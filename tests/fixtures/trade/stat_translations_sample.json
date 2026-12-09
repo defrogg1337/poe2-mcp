@@ -1,0 +1,453 @@
+[
+ {
+  "English": [
+   {
+    "condition": [
+     {
+      "min": 1,
+      "max": 1
+     },
+     {}
+    ],
+    "format": [
+     "ignore",
+     "ignore"
+    ],
+    "index_handlers": [
+     [],
+     []
+    ],
+    "string": "Loads an additional bolt"
+   },
+   {
+    "condition": [
+     {
+      "min": 2
+     },
+     {}
+    ],
+    "format": [
+     "#",
+     "ignore"
+    ],
+    "index_handlers": [
+     [],
+     []
+    ],
+    "string": "Loads {0} additional bolts"
+   }
+  ],
+  "ids": [
+   "base_number_of_crossbow_bolts",
+   "quality_display_base_number_of_crossbow_bolts_is_gem"
+  ],
+  "trade_stats": [
+   {
+    "id": "desecrated.stat_1967051901",
+    "text": "Loads an additional bolt",
+    "type": "desecrated"
+   },
+   {
+    "id": "enchant.stat_1967051901",
+    "text": "Loads an additional bolt",
+    "type": "enchant"
+   },
+   {
+    "id": "explicit.stat_1967051901",
+    "text": "Loads an additional bolt",
+    "type": "explicit"
+   },
+   {
+    "id": "fractured.stat_1967051901",
+    "text": "Loads an additional bolt",
+    "type": "fractured"
+   },
+   {
+    "id": "implicit.stat_1967051901",
+    "text": "Loads an additional bolt",
+    "type": "implicit"
+   }
+  ]
+ },
+ {
+  "English": [
+   {
+    "condition": [
+     {
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "format": [
+     "ignore"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "Bow [Attack|Attacks] fire an additional Arrow"
+   },
+   {
+    "condition": [
+     {
+      "min": 2
+     }
+    ],
+    "format": [
+     "#"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "Bow [Attack|Attacks] fire {0} additional Arrows"
+   }
+  ],
+  "ids": [
+   "number_of_additional_arrows"
+  ],
+  "trade_stats": [
+   {
+    "id": "desecrated.stat_3885405204",
+    "text": "Bow Attacks fire # additional Arrows",
+    "type": "desecrated"
+   },
+   {
+    "id": "enchant.stat_3885405204",
+    "text": "Bow Attacks fire # additional Arrows",
+    "type": "enchant"
+   },
+   {
+    "id": "explicit.stat_3885405204",
+    "text": "Bow Attacks fire # additional Arrows",
+    "type": "explicit"
+   },
+   {
+    "id": "fractured.stat_3885405204",
+    "text": "Bow Attacks fire # additional Arrows",
+    "type": "fractured"
+   },
+   {
+    "id": "implicit.stat_3885405204",
+    "text": "Bow Attacks fire # additional Arrows",
+    "type": "implicit"
+   },
+   {
+    "id": "rune.stat_3885405204",
+    "text": "Bow Attacks fire # additional Arrows",
+    "type": "augment"
+   }
+  ]
+ },
+ {
+  "English": [
+   {
+    "condition": [
+     {
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "format": [
+     "ignore"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "[Grenade] Skills Fire an additional [Projectile|Projectile]"
+   },
+   {
+    "condition": [
+     {
+      "min": 2
+     }
+    ],
+    "format": [
+     "#"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "[Grenade] Skills Fire {0} additional [Projectile|Projectiles]"
+   }
+  ],
+  "ids": [
+   "grenade_skill_number_of_additional_projectiles"
+  ],
+  "trade_stats": [
+   {
+    "id": "desecrated.stat_1980802737",
+    "text": "Grenade Skills Fire an additional Projectile",
+    "type": "desecrated"
+   },
+   {
+    "id": "explicit.stat_1980802737",
+    "text": "Grenade Skills Fire an additional Projectile",
+    "type": "explicit"
+   },
+   {
+    "id": "fractured.stat_1980802737",
+    "text": "Grenade Skills Fire an additional Projectile",
+    "type": "fractured"
+   },
+   {
+    "id": "implicit.stat_1980802737",
+    "text": "Grenade Skills Fire an additional Projectile",
+    "type": "implicit"
+   }
+  ]
+ },
+ {
+  "English": [
+   {
+    "condition": [
+     {
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "format": [
+     "ignore"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "[Attack|Attacks] [Chain] an additional time"
+   },
+   {
+    "condition": [
+     {
+      "min": 2
+     }
+    ],
+    "format": [
+     "#"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "[Attack|Attacks] [Chain] {0} additional times"
+   }
+  ],
+  "ids": [
+   "attacks_num_of_additional_chains"
+  ],
+  "trade_stats": [
+   {
+    "id": "desecrated.stat_3868118796",
+    "text": "Attacks Chain an additional time",
+    "type": "desecrated"
+   },
+   {
+    "id": "explicit.stat_3868118796",
+    "text": "Attacks Chain an additional time",
+    "type": "explicit"
+   }
+  ]
+ },
+ {
+  "English": [
+   {
+    "condition": [
+     {
+      "min": 1,
+      "max": 99
+     }
+    ],
+    "format": [
+     "#"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "{0}% chance to Poison on Hit with [Attack|Attacks]"
+   },
+   {
+    "condition": [
+     {
+      "min": 100
+     }
+    ],
+    "format": [
+     "ignore"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "Always Poison on Hit with [Attack|Attacks]"
+   }
+  ],
+  "ids": [
+   "chance_to_poison_on_hit_with_attacks_%"
+  ],
+  "trade_stats": [
+   {
+    "id": "explicit.stat_3954735777",
+    "text": "#% chance to Poison on Hit with Attacks",
+    "type": "explicit"
+   },
+   {
+    "id": "implicit.stat_3954735777",
+    "text": "#% chance to Poison on Hit with Attacks",
+    "type": "implicit"
+   }
+  ]
+ },
+ {
+  "English": [
+   {
+    "condition": [
+     {
+      "min": -1,
+      "max": -1
+     }
+    ],
+    "format": [
+     "ignore"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "You can apply one fewer [Curse]"
+   },
+   {
+    "condition": [
+     {
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "format": [
+     "ignore"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "You can apply an additional [Curse]"
+   },
+   {
+    "condition": [
+     {
+      "min": 2
+     }
+    ],
+    "format": [
+     "#"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "You can apply {0} additional [Curse|Curses]"
+   }
+  ],
+  "ids": [
+   "number_of_additional_curses_allowed"
+  ],
+  "trade_stats": [
+   {
+    "id": "explicit.stat_30642521",
+    "text": "You can apply # additional Curses",
+    "type": "explicit"
+   }
+  ]
+ },
+ {
+  "English": [
+   {
+    "condition": [
+     {
+      "min": 1,
+      "max": 99
+     }
+    ],
+    "format": [
+     "#"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "{0}% chance to [Chain] an additional time"
+   },
+   {
+    "condition": [
+     {
+      "min": 100
+     }
+    ],
+    "format": [
+     "ignore"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "Chains an additional time"
+   }
+  ],
+  "ids": [
+   "local_additional_attack_chain_chance_%"
+  ],
+  "trade_stats": [
+   {
+    "id": "crafted.stat_1028592286",
+    "text": "#% chance to Chain an additional time",
+    "type": "crafted"
+   },
+   {
+    "id": "explicit.stat_1028592286",
+    "text": "#% chance to Chain an additional time",
+    "type": "explicit"
+   },
+   {
+    "id": "fractured.stat_1028592286",
+    "text": "#% chance to Chain an additional time",
+    "type": "fractured"
+   },
+   {
+    "id": "implicit.stat_1028592286",
+    "text": "#% chance to Chain an additional time",
+    "type": "implicit"
+   }
+  ]
+ },
+ {
+  "English": [
+   {
+    "condition": [
+     {
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "format": [
+     "ignore"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "Arrows [Pierce] an additional Target"
+   },
+   {
+    "condition": [
+     {
+      "min": 2
+     }
+    ],
+    "format": [
+     "#"
+    ],
+    "index_handlers": [
+     []
+    ],
+    "string": "Arrows [Pierce] {0} additional Targets"
+   }
+  ],
+  "ids": [
+   "arrow_base_number_of_targets_to_pierce"
+  ],
+  "trade_stats": [
+   {
+    "id": "explicit.stat_3423006863",
+    "text": "Arrows Pierce an additional Target",
+    "type": "explicit"
+   }
+  ]
+ }
+]

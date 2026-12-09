@@ -1,0 +1,423 @@
+# Endgame progression checklists for PoE2 (0.5.x live, 1.0 pre-release info).
+# Researched 2026-12-08. No source publishes official GGG stat thresholds; numeric gear targets below
+# come from a single guide (timesaver.gg, 0.5.5) and are marked as such.
+# Campaign entries (stage: campaign) feed progression_next for characters below level 65; details live in
+# data/content/leveling/*.yaml. They avoid the route tags campaign/interlude/act5/act6 on purpose, so they
+# are not repeated as 1.0 rule-change caveats (patch/*.yaml entries carry those).
+
+- id: prog-campaign-checklist-1-0
+  title: "Campaign checklist 1.0: Acts 1-6, permanent rewards and ascendancy trials"
+  category: progression
+  patch: "1.0"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/getting-started/permanent-stats-from-campaign"
+      kind: guide
+      date: "2026-09-18"
+    - url: "https://maxroll.gg/poe2/getting-started/trials-of-ascendancy"
+      kind: guide
+      date: "2026-12-07"
+    - url: "https://www.poe2wiki.net/wiki/Quest_reward"
+      kind: wiki
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "Acts 1-4 rewards and trials are not changed by the official 1.0.0 notes: grab +30/+30 Spirit, +10% each ele res, 16 passive points, ascend in Act 2 (Sekhemas) and Act 3 (Chaos). Acts 5-6 replace the Interludes; the notes only say Interlude content 'has been moved elsewhere in the game', so where the Interlude rewards (+40 Spirit, +5% life, 8 points, Seven Pillars) went is not yet documented."
+  details: |
+    - Checked against the official 1.0.0 notes (pathofexile2.com post 683, 2026-12-08): campaign experience was adjusted to reduce being underlevelled; Act 1 'Finding the Forge' now starts from Renly after healing The Hooded One; Rattlecage (Sekhemas) first kill drops an Uncut Spirit Gem; in Sekhemas, damage to Ward now causes Honour loss; existing characters lost Seven Pillars (Qimah) bonuses. No Act 1-4 reward is listed as changed.
+    - Details per topic: lvl-quest-passive-points, lvl-quest-spirit, lvl-quest-resists-life-other,
+      lvl-ascendancy-trials-timing, lvl-resist-and-level-targets, lvl-campaign-structure; per class: lvl-class-*.
+    - Campaign bosses with curated mechanics: boss-campaign-count-geonor, boss-campaign-jamanra,
+      boss-campaign-viper-napuatzi, boss-campaign-doryani.
+    - Confidence: Acts 1-4 facts are 0.5.5 data the 1.0.0 notes do not touch (likely, an inference from silence); Acts 5-6 reward locations are unverified (not in official 1.0.0 notes).
+  tags: [leveling, campaign-checklist, quest-reward, spirit, ascendancy, trial-of-the-sekhemas, trial-of-chaos, acts-1-6, "1.0"]
+  stage: campaign
+  checklist:
+    - "Act 1: Beira +10% cold res; Crowbell +2 pts; King in the Mists (Freythorn) +30 Spirit; Una's Lute +2 pts; Candlemass +20 life."
+    - "Act 2: Balbala (Traitor's Passage) -> Trial of the Sekhemas = ascendancy 1-2; Kabala +2; Shambrin letter +2; Garukhan +10% light res."
+    - "Act 3: Xyclucian -> Trial of Chaos = ascendancy 3-4; Silverfist +2; Ignagduk +30 Spirit; Blackjaw +10% fire res; Aggorat heart +2."
+    - "Act 4: Dark Mists +2; Yama/Hinekora +2; 3 Halls of the Dead tattoos (res or attribute, permanent); Silent Hall +5% mana."
+    - "Acts 5-6 (new): Interlude rewards (+40 Spirit, +5% life, 8 pts) moved, locations unverified; Djinn Barya 60+ = ascendancy 5-6."
+    - "Res near 75% before act bosses. Resist penalty as of 0.5 (-10% per act, -60% in endgame); the official 1.0.0 notes do not mention it, so treat 1.0 values as unconfirmed until checked in game. Permanent picks: Servi draught, tattoos, Shark Fin."
+    - "Act 2 clan relics (Valley of the Titans) give +1 charm slot; Act 3 Orok Campsite basket gives a Lesser Jeweller's Orb."
+  gear_targets:
+    resists: "as close to 75% fire/cold/lightning as gear allows; ~30-40% cold minimum for the Act 1 boss (maxroll)"
+    life: "not published: no campaign life target in the sources checked (maxroll, poe2wiki; 2026-12-08)"
+    dps: "not published: campaign DPS checks are bosses (e.g. Mektul has a time limit), no numbers in sources"
+
+- id: prog-campaign-checklist-0-5
+  title: "Campaign checklist 0.5: Acts 1-4 + Interludes, permanent rewards and ascendancy trials"
+  category: progression
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Quest_reward"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Ascension_Trials"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/getting-started/permanent-stats-from-campaign"
+      kind: guide
+      date: "2026-09-18"
+    - url: "https://maxroll.gg/poe2/getting-started/comprehensive-league-start-leveling-guide"
+      kind: guide
+      date: "2026-09-08"
+  summary: "0.5.5 campaign: 24 passive points, 100 Spirit (30 Act 1, 30 Act 3, 40 Interlude 3), +10% each ele res plus choices, +20 life and +5% life; ascend in Act 2 Sekhemas and Act 3 Chaos; the Interludes (area 54-64) end near level 65."
+  details: |
+    - Same Acts 1-4 steps as prog-campaign-checklist-1-0; Interludes add Oswin +2, Akthi & Anundr +2, Molten
+      One's Gift +5% life, Seven Pillars choice in Qimah, Lythara +40 Spirit, Yeti +2, all Interludes done +2.
+    - Details: lvl-quest-passive-points, lvl-quest-spirit, lvl-quest-resists-life-other, lvl-ascendancy-trials-timing.
+  tags: [leveling, campaign-checklist, quest-reward, spirit, ascendancy, interludes, "0.5"]
+  stage: campaign
+  checklist:
+    - "Act 1: Beira +10% cold res; Crowbell +2 pts; King in the Mists (Freythorn) +30 Spirit; Una's Lute +2 pts; Candlemass +20 life."
+    - "Act 2: Balbala (Traitor's Passage) -> Trial of the Sekhemas = ascendancy 1-2; Kabala +2; Shambrin letter +2; Garukhan +10% light res."
+    - "Act 3: Xyclucian -> Trial of Chaos = ascendancy 3-4; Silverfist +2; Ignagduk +30 Spirit; Blackjaw +10% fire res; Aggorat heart +2."
+    - "Act 4: Dark Mists +2; Yama/Hinekora +2; 3 Halls of the Dead tattoos (res or attribute, permanent); Silent Hall +5% mana."
+    - "Interludes: Oswin +2; Akthi & Anundr +2; Molten One's Gift +5% life; Qimah Seven Pillars; Lythara +40 Spirit; Yeti +2."
+    - "Finish all three Interludes (+2); res near 75% (-10% per act, -40/-50% Interludes); Djinn Barya 60+ = ascendancy 5-6."
+  gear_targets:
+    resists: "as close to 75% as gear allows; ~30-40% cold minimum for the Act 1 boss (maxroll)"
+    life: "not published: no campaign life target in the sources checked (maxroll, poe2wiki; 2026-12-08)"
+    dps: "not published"
+
+- id: prog-campaign-end-to-first-maps
+  title: "Campaign end to first maps (0.5)"
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+    - url: "https://gamesfuze.com/guides/poe-2-atlas-progression-guide-after-patch-0-5-early-path/"
+      kind: guide
+      date: "2026-06-02"
+    - url: "https://boostroom.com/blog/poe-2-forbidden-rites-endgame-guide-maps-bosses-progression"
+      kind: guide
+      date: "2026-09-22"
+  summary: "After the campaign: open the Waygate, rush the first map boss to unlock the hideout Map Device and Doryani/Farrow quests, take Hilda's first Beast Contract, then go straight for the nearby Precursor Tower."
+  details: |
+    - First map unlocks the Map Device and quests with Doryani and Farrow (domistae).
+    - Hilda's first Beast Contract: 25% chance to upgrade a normal map boss to a Powerful one (drops waystones one tier higher).
+    - Completing the first Precursor Tower reveals the Fortress / city region where most Atlas points come from.
+    - Atlas starts near the Ziggurat Refuge (boostroom).
+    - 3rd Ascendancy: Trial of the Sekhemas from a level-60 Djinn Barya, stack Honour resistance (domistae).
+  tags: [campaign, first-maps, waygate, doryani, precursor-tower, ascendancy]
+  stage: early_endgame
+  checklist:
+    - "Open the Waygate and kill the first map boss (unlocks Map Device, Doryani/Farrow quests)."
+    - "Take only Hilda's first Beast Contract (25% Powerful boss chance -> higher-tier waystone)."
+    - "Complete the nearby Precursor Tower to reveal the Fortress region."
+    - "Spend first Atlas points on waystone sustain / drop chance."
+    - "Do the 3rd Ascendancy (Sekhemas, level-60 Djinn Barya) when convenient."
+    - "Cap fire/cold/lightning resistances before going past white maps."
+  gear_targets:
+    resists: "75% fire/cold/lightning (cap) as early as possible"
+    life: "unverified: no source gives a number for this stage"
+    dps: "unverified: no source gives a number for this stage"
+
+- id: prog-white-yellow-waystones
+  title: "White and yellow waystones T1-T10: sustain and gear check"
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://boostroom.com/blog/poe-2-forbidden-rites-endgame-guide-maps-bosses-progression"
+      kind: guide
+      date: "2026-09-22"
+    - url: "https://timesaver.gg/blog/poe2-atlas-guide"
+      kind: guide
+      date: "2026-07-16"
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+    - url: "https://boostmatch.gg/blog/poe-2/articles/poe2-atlas-tree-guide-0-5-0-return-of-the-ancients"
+      kind: guide
+      date: "2026-05-28"
+  summary: "T1-T5 (white) teach your build's weaknesses and build a waystone pool; T6-T10 (yellow) test resistances, recovery and weapon. Always run your highest tier and secure waystone sustain on the Atlas before pushing."
+  details: |
+    - Colours: T1-T5 white, T6-T10 yellow, T11-T15 red, T16 only by Vaal-corrupting a T15 (timesaver).
+    - Doryani sells waystones one tier below your highest completed (domistae).
+    - Three lower-tier maps can be reforged into one higher-tier waystone (boostroom).
+    - Powerful Map Bosses drop waystones one tier higher; spend best waystones on boss/objective nodes.
+    - Quest gates: Origins of Divinity requires T6, T11 and T14 completions (domistae).
+    - Named sustain node: Constant Crossroads (+20% waystone quantity) (boostmatch, pre-launch).
+  tags: [waystones, t1, t10, sustain, white-maps, yellow-maps]
+  stage: early_endgame
+  checklist:
+    - "Allocate waystone drop / tier-up Atlas nodes first."
+    - "Always run the highest tier you own; use Doryani's stock as backup."
+    - "Reforge 3 low maps into a higher one when short."
+    - "Fix resistances and recovery (leech/regen/flasks) during yellow maps."
+    - "Pick one money mechanic for later; Essence/Expedition/Abyss are low-risk early choices."
+  gear_targets:
+    resists: "75% fire/cold/lightning"
+    life: "unverified: no numeric target in sources for T1-T10"
+    dps: "unverified: no numeric target in sources for T1-T10"
+
+- id: prog-red-waystones-t11-t15
+  title: "Red waystones T11-T15: park at T11, gear for T15"
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+    - url: "https://timesaver.gg/blog/poe2-t15-dps-requirement-0-5-5"
+      kind: guide
+      date: "2026-09-08"
+    - url: "https://boostroom.com/blog/poe-2-forbidden-rites-endgame-guide-maps-bosses-progression"
+      kind: guide
+      date: "2026-09-22"
+  summary: "T11 (area level 75) is the parking tier for gearing and levelling; T15 needs real defensive layers. Rough guide numbers: ~100k DPS barely, 200-500k comfortable T15, 75% res, ~3000+ EHP."
+  details: |
+    - domistae: T11 = area level 75 = item level 75; going T11 -> T15 is a marginal gain for much more risk.
+    - timesaver (0.5.5, author estimate): T15 = area level 79, T16 = 80. Rares dying in <3 s = farming band; >6 s = scale before pushing.
+    - Accuracy: keep hit chance >~90% (timesaver).
+    - Level-75 four-trial Djinn Barya from T11 maps is the easiest 4th Ascendancy key (domistae).
+  tags: [waystones, t11, t15, red-maps, dps-check, gear-targets]
+  conflicts: "Item level at T15: domistae says T15 gives ilvl 82; timesaver says T15 is area level 79 and T16 is 80. Breach/abyss guides say ilvl 82 bases need T16."
+  stage: mid_endgame
+  checklist:
+    - "Park at T11 until resists are capped and the build is stable."
+    - "Do the 4th Ascendancy with a level-75 Djinn Barya from T11."
+    - "Check DPS on a live rare: <3 s kill = ok to push, >6 s = upgrade first."
+    - "Move to T15 once comfortable; Halls (Spark/Cradle) need T15."
+    - "Start using Tablets for one mechanic only when the Atlas supports it."
+  gear_targets:
+    resists: "75% fire/cold/lightning (timesaver)"
+    life: "~3000+ effective HP (life/ES/hybrid) plus one defensive layer (timesaver, author estimate)"
+    dps: "~100k barely T15; 200-500k comfortable T15; hard map bosses 500k+ (timesaver, author estimate)"
+    max_hit: "not published: no 0.5 guide checked (maxroll, timesaver, switchblade, poe-vault, domistae; 2026-12-08) gives a max-hit target for T15"
+
+- id: prog-fortress-arbiter-of-ash
+  title: "Precursor Fortress to Arbiter of Ash"
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+    - url: "https://kami-labs.fr/en/path-of-exile-2/atlas-poe2-0-5-debloquer-tous-les-points/"
+      kind: guide
+      date: "2026-06-01"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/patch-notes-0-5-5-path-of-exile-2-forbidden-rites/"
+      kind: other
+      date: "2026-09-03"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "Route through the Fortress by shortest path: Burning Monolith, Western and Eastern Gateways, both Enigma Chambers (Crisis Fragments), then kill the Arbiter of Ash at the Burning Monolith."
+  details: |
+    - Atlas tree section 2 unlocks after Gateways + Arbiter of Ash and applies at area level 70+; section 3 after Enigma bosses, applies at 75+ (domistae).
+    - 0.5.5: Arbiter of Ash lost all-elemental resistance, now has Fire Resistance and Cold Vulnerability (cold damage favoured).
+    - 0.5.5c: you must be present when Enigma bosses die to get Crisis Fragments.
+  tags: [fortress, arbiter-of-ash, enigma-chamber, crisis-fragments, atlas-sections]
+  stage: mid_endgame
+  checklist:
+    - "Take the shortest path to each Fortress objective; do not clear every map."
+    - "Kill both Enigma Chamber bosses yourself (presence rule) and keep both Crisis Fragments."
+    - "Kill Arbiter of Ash (has fire res, weak to cold since 0.5.5)."
+    - "Spend section-2/3 Atlas points (apply at AL70+/75+)."
+  gear_targets:
+    resists: "75% fire/cold/lightning"
+    life: "Arbiter of Ash: 5000+ life or ~10000 ES, fire res 80-85% recommended (Switchblade 0.5.2 'hard' tier, community heuristic); ~3000+ EHP is only the generic T15 floor (timesaver)"
+    dps: "pinnacle-level: ~1M+ single-target suggested by timesaver for pinnacles (author estimate)"
+    max_hit: "not published: no 0.5 source gives a max-hit target; Switchblade only warns one un-dodged phase-2 combo can take 50%+ of the pool"
+
+- id: prog-arbiter-of-divinity-full-atlas
+  title: "Origin Tower, Halls and Arbiter of Divinity: completing the Atlas"
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://kami-labs.fr/en/path-of-exile-2/atlas-poe2-0-5-debloquer-tous-les-points/"
+      kind: guide
+      date: "2026-06-01"
+    - url: "https://gamesfuze.com/guides/poe-2-atlas-progression-guide-after-patch-0-5-early-path/"
+      kind: guide
+      date: "2026-06-02"
+    - url: "https://www.pathofexile.com/forum/view-thread/3999865"
+      kind: dev_post
+      date: "2026-08-27"
+    - url: "https://boostroom.com/blog/poe-2-forbidden-rites-endgame-guide-maps-bosses-progression"
+      kind: guide
+      date: "2026-09-22"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "After Arbiter of Ash: Origin Tower, then Patriarch Hall (Origin Spark) and Matriarch Hall (Origin Cradle) on T15, combine into an Origin Core, kill Arbiter of Divinity. Five kills unlock every Atlas region; since 0.5.5 a non-quest Core completes the whole Fortress."
+  details: |
+    - ~8 Halls exist (4 Patriarch + 4 Matriarch); kills 2-5 use Halls outside the city, marked by light beams (kami-labs).
+    - Arbiter of Divinity has unlimited attempts (gamesfuze).
+    - 0.5.5: Arbiter of Divinity has Lightning Resistance and Fire Vulnerability; Halls can spawn closer to the Ziggurat Refuge.
+    - Do not sell Spark/Cradle until you have finished your own kills (domistae).
+    - Past the Arbiter: Site of the Chosen (once per league a level-100 player can sacrifice the character; others claim +1 passive) (domistae).
+  tags: [arbiter-of-divinity, origin-core, patriarch-hall, matriarch-hall, atlas-points, pinnacle]
+  stage: late_endgame
+  checklist:
+    - "Complete the Origin Tower quest after Arbiter of Ash."
+    - "Run Patriarch + Matriarch Halls on T15 waystones; be present at the boss kill."
+    - "Combine Spark + Cradle into an Origin Core at the Precursor Reactor."
+    - "Kill Arbiter of Divinity (fire damage favoured since 0.5.5)."
+    - "Repeat with outside Halls until 5 kills / full Fortress completion."
+    - "Then allocate top-of-tree nodes that scale waystone and tablet mods."
+  gear_targets:
+    resists: "75% fire/cold/lightning; lightning 87%+ suggested for Arbiter of Divinity (Switchblade 0.5.2)"
+    life: "Arbiter of Divinity: 6000+ life or ~12000 ES plus 2+ defensive layers (Switchblade 0.5.2 'apex' tier, community heuristic); ~3000+ EHP is only the generic T15 floor (timesaver)"
+    dps: "~1M+ single-target with good uptime for pinnacles (timesaver, author estimate)"
+    max_hit: "not published: no 0.5 source gives a max-hit or EHP target for Arbiter of Divinity (checked 2026-12-08)"
+
+- id: prog-atlas-priorities-0-5
+  title: "Atlas passive priorities in 0.5"
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+    - url: "https://timesaver.gg/blog/poe2-atlas-guide"
+      kind: guide
+      date: "2026-07-16"
+    - url: "https://gamesfuze.com/guides/poe-2-atlas-progression-guide-after-patch-0-5-early-path/"
+      kind: guide
+      date: "2026-06-02"
+    - url: "https://www.aoeah.com/news/4538--poe-2-05-best-atlas-tree--map-farming-strats-return-of-the-ancients--poe-2-runes-of-aldur-atlas-guide"
+      kind: guide
+      date: "2026-06-09"
+  summary: "Order: waystone sustain and tablet unlocks -> monster effectiveness/quantity once the build can handle it -> after first Arbiter kill, top-tree waystone/tablet scaling -> one league sub-tree you actually farm. Commit to one mechanic."
+  details: |
+    - Atlas Masters (Doryani, Hilda, Jado): pick one at a time; each has a small node set (domistae: 12 nodes, 4 active; boostroom: four points). Doryani/Jado for currency, Hilda for pinnacles (timesaver).
+    - gamesfuze: Essence and Shrine nodes are strong first picks; use the Atlas search bar ('rare', 'tablet').
+    - Mechanic sub-tree points come from each mechanic's questline (optional).
+    - Precursor tablets: 1 mechanic per map early, 2 mid, 2 of the same + Overseer (+1 monster area level) late (domistae).
+  tags: [atlas-tree, atlas-masters, doryani, hilda, jado, tablets, priorities]
+  conflicts: "Respec: domistae says allocated Atlas nodes cannot be respecced (multi-choice nodes toggle freely); boostmatch (pre-launch) claimed full respec. Total points 301 vs 311."
+  stage: early_endgame
+  checklist:
+    - "Waystone drop chance / sustain nodes first."
+    - "Unlock tablet nodes, then monster effectiveness and pack size."
+    - "Choose one Atlas Master that matches your goal (currency vs bossing)."
+    - "Pick ONE league sub-tree to max; do its questline for sub-tree points."
+    - "After first Arbiter of Divinity kill, take top-tree waystone/tablet scaling."
+  gear_targets:
+    resists: "n/a (Atlas checklist)"
+    life: "n/a"
+    dps: "n/a"
+
+- id: prog-mechanic-pinnacles-0-5
+  title: "Mechanic questlines and pinnacles (0.5)"
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+    - url: "https://boostroom.com/blog/poe-2-forbidden-rites-endgame-guide-maps-bosses-progression"
+      kind: guide
+      date: "2026-09-22"
+    - url: "https://conquestcapped.com/guides/path-of-exile-2/poe-2-abyss-guide/"
+      kind: guide
+      date: "2026-06-08"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/breach-guide/"
+      kind: guide
+      date: "2026-06-13"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "Each mechanic has a questline that grants sub-tree points and ends in a pinnacle: Breach -> Xesht, Delirium -> Simulacrum/Tangmazu, Ritual -> King in the Mists, Rite of the Nameless, Bodach, Abyss -> Vessel of Kulemak, Vaal Temple -> Atziri, Expedition -> Grand Expedition bosses."
+  details: |
+    - Suggested opener around T11 (domistae): Doryani point, then Abyss (kill Kulemak), then Breach (kill Xesht); Abyss-then-Ritual also valid.
+    - Side-content order (domistae): Ritual, Fate of the Vaal, Delirium, remaining Hilda Great Beasts, Jado, Grand Expedition.
+    - Devs expect most players to skip Fate of the Vaal and Delirium.
+    - Kulemak: key = Kulemak's Invitation from Tasgul/Vandroth in AL79+ Depths; each Kulemak cycle grants Abyss passives.
+    - King in the Mists: 4 tiers x 2 Ritual points = 8.
+  tags: [pinnacle, xesht, tangmazu, kulemak, king-in-the-mists, atziri, bodach, questlines]
+  stage: pinnacle
+  checklist:
+    - "Pick 1-2 mechanics; do their questlines for sub-tree points."
+    - "Start pinnacles on the lowest difficulty tier."
+    - "Do not run a mechanic's own tablets while questing it if it slows progress (domistae)."
+    - "Keep pinnacle keys if you will run them; otherwise sell early-league when prices are high."
+  gear_targets:
+    resists: "75% fire/cold/lightning; check each boss's damage type (e.g. Kulemak deals fire/cold/physical)"
+    life: "per pinnacle tier (Switchblade 0.5.2, community heuristic): entry Zarokh/Trialmaster 3000+ life or ~6000 ES; mid Xesht/Olroth/Simulacrum/Kulemak 4000+ or ~8000 ES; hard Arbiter of Ash/King 5000+ or ~10000 ES; apex Arbiter of Divinity 6000+ or ~12000 ES"
+    dps: "~1M+ single-target for pinnacles (timesaver, author estimate); Switchblade tiers 200K / 500K / 1M+ / 1M+"
+    max_hit: "not published: no 0.5 source (maxroll, timesaver, switchblade, poe-vault, domistae; checked 2026-12-08) gives a max-hit target for pinnacles or uber/max-difficulty versions"
+
+- id: prog-endgame-common-mistakes
+  title: "Common endgame mistakes (0.5)"
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+    - url: "https://boostroom.com/blog/poe-2-forbidden-rites-endgame-guide-maps-bosses-progression"
+      kind: guide
+      date: "2026-09-22"
+    - url: "https://gamesfuze.com/guides/poe-2-atlas-progression-guide-after-patch-0-5-early-path/"
+      kind: guide
+      date: "2026-06-02"
+  summary: "Most frequent errors: pushing tiers before the character is ready, no waystone sustain, using premium tablets too early, clearing every city map by hand, selling Spark/Cradle, ignoring the party presence rule, and trying every mechanic at once."
+  details: |
+    - Sprinting to T15 before gearing; not allocating sustain first.
+    - Premium tablets before the Atlas supports that mechanic.
+    - Manually clearing 100-150 city maps instead of using Arbiter of Divinity kills.
+    - Selling Origin Cradle/Spark keys you still need.
+    - 0.5.5c: not being present at the Enigma/Hall boss kill in party -> no fragment/key.
+    - Over-investing Wildwood wisps -> unfinishable maps.
+    - Running mid-game Ritual before the build handles up to 5 stacked bosses.
+    - Chasing Vaal body-part room buffs on characters that die often.
+    - Fighting Arbiter of Divinity under-geared.
+  tags: [mistakes, tips, waystones, tablets, party]
+  stage: mid_endgame
+  checklist:
+    - "Before pushing a tier: resists capped, rares die in <3 s, no frequent deaths."
+    - "Sustain nodes before juice nodes."
+    - "Tablets only for the mechanic your tree supports."
+    - "Use Arbiter kills, not manual clears, to finish the Atlas."
+    - "In party, be present at every key-dropping boss kill."
+  gear_targets:
+    resists: "75% fire/cold/lightning"
+    life: "~3000+ EHP (timesaver generic)"
+    dps: "200-500k for comfortable T15 (timesaver generic)"
+
+- id: prog-1-0-endgame-start
+  title: "What is known about endgame start in 1.0 (pre-release)"
+  category: progression
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917/page/1"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://www.poe-vault.com/poe2/news/path-of-exile-2-1-0-cuts-the-atlas-tree-to-70-nodes-and-adds-25-new-endgame-maps"
+      kind: other
+    - url: "https://www.pcgames.de/Path-of-Exile-2-Spiel-72499/Specials/Patch-10-Casual-Highlights-1560281"
+      kind: other
+      date: "2026-11-18"
+    - url: "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      kind: poe2db
+  summary: "1.0 (2026-12-11): campaign grows to Acts 5-6; the Core Atlas Tree is rebuilt and needs 75 points to complete (official 1.0.0 notes; press said ~70 nodes), with points only from maps with Icons in the fortress and quest objectives; league pinnacles give 3 points (was 6). Press/keynote extras (25 new endgame maps, direct travel to quest activities, slower quests) are not in official 1.0.0 notes."
+  details: |
+    - Official 1.0.0 notes (pathofexile2.com post 683): Core Atlas Tree recreated with far fewer nodes, some difficulty nodes now optional multi-choice; 75 points to fully allocate; "Points for the Core Atlas Tree now only come from maps with Icons in the fortress or quest objectives", far more available than needed; the old mechanics that completed fortress maps for you are removed; GGG expects most players to finish the tree around the fortress Pinnacle kill. Patriarch/Matriarch Halls, Jade Isles, Sacred Reservoir, Derelict Mansion and Sealed Vault can now be failed (no repeat on death).
+    - Press release (2026-11-12, superseded where it differs): Atlas tree reforged into 70 more impactful nodes; points earned by completing objectives, defeating powerful bosses and conquering special maps; 150+ endgame maps total.
+    - poe-vault (ExileCon report): 25 new endgame maps with new versions of campaign bosses; fortress objectives/marked maps give points, more from reactors, towers, bosses; rushing objectives yields ~50 points by the Arbiter of Divinity and the tree can be finished around then (GGG statement as reported).
+    - poe-vault: direct travel to an endgame activity from the map screen once you have its quest; new quests arrive at a slower rate.
+    - pcgames.de: full tree needs 70 points instead of 330+; effects stronger and available sooner.
+    - League: Commanders and castle sieges, see farm-1-0-commanders-atlas / farm-1-0-castle-sieges.
+    - Not in the official 1.0.0 notes: waystone tier/area levels, tablet changes, death/portal rules, gear thresholds (Waystone popups now show the area's monster level). Assume 0.5 checklists apply.
+  tags: ["1.0", atlas-tree, 75-points, 70-nodes, new-maps, endgame-start, pre-release, conquerors-of-wraeclast]
+  poe1_difference: "Conquerors of Wraeclast (PoE2 1.0) is unrelated to PoE1's 3.9 Conquerors of the Atlas; do not import PoE1 conqueror/Sirus/watchstone mechanics."
+  stage: early_endgame
+  checklist:
+    - "Finish Acts 5-6 (new in 1.0) before the Atlas."
+    - "Run maps with Icons in the fortress and quest objectives for Atlas points (75 complete the tree; GGG expects that around the fortress Pinnacle kill)."
+    - "Use direct travel from the map screen to quest activities (keynote; not in the 1.0.0 notes)."
+    - "Treat all 0.5 thresholds as provisional: the 1.0.0 notes publish none."
+  gear_targets:
+    resists: "unverified for 1.0; 75% ele cap assumed from 0.5"
+    life: "unverified for 1.0"
+    dps: "unverified for 1.0"

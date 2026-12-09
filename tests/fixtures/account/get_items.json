@@ -1,0 +1,19 @@
+{
+  "_comment": "SYNTHETIC: shape of PoE1 /character-window/get-items (not recorded from PoE2 — no session available on 2026-12-08)",
+  "items": [
+    {"verified": false, "w": 2, "h": 4, "icon": "", "league": "Forbidden Rites", "id": "a1",
+     "name": "<<set:MS>><<set:M>><<set:S>>Doom Spire", "typeLine": "Gemini Bow", "baseType": "Gemini Bow",
+     "identified": true, "ilvl": 79, "frameType": 2, "inventoryId": "Weapon", "x": 0, "y": 0,
+     "implicitMods": ["Bow Attacks fire an additional Arrow"],
+     "explicitMods": ["120% increased Physical Damage", "+4 to Level of all Projectile Skills"],
+     "socketedItems": []},
+    {"verified": false, "w": 2, "h": 3, "icon": "", "league": "Forbidden Rites", "id": "a2",
+     "name": "", "typeLine": "Expert Hexer's Robe", "baseType": "Expert Hexer's Robe", "identified": true,
+     "ilvl": 80, "frameType": 0, "inventoryId": "BodyArmour", "x": 0, "y": 0, "corrupted": true},
+    {"verified": false, "w": 1, "h": 1, "icon": "", "league": "Forbidden Rites", "id": "a3",
+     "name": "", "typeLine": "Chaos Orb", "baseType": "Chaos Orb", "identified": true, "ilvl": 0,
+     "frameType": 5, "inventoryId": "MainInventory", "x": 3, "y": 1, "stackSize": 7}
+  ],
+  "character": {"name": "TestRanger", "realm": "poe2", "class": "Deadeye", "classId": 2,
+                "ascendancyClass": 1, "league": "Forbidden Rites", "level": 92, "experience": 1}
+}

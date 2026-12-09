@@ -1,0 +1,131 @@
+{
+ "classes": [
+  {
+   "name": "Witch",
+   "overridePairs": {},
+   "ascendancies": [
+    {
+     "id": "Witch3",
+     "name": "Lich",
+     "overridePairs": []
+    },
+    {
+     "id": "Witch3b",
+     "name": "Abyssal Lich",
+     "overridePairs": {
+      "23352": 390,
+      "62797": 11965
+     }
+    }
+   ]
+  },
+  {
+   "name": "Huntress",
+   "overridePairs": {
+    "56651": 39263
+   },
+   "ascendancies": []
+  }
+ ],
+ "nodes": {
+  "23352": {
+   "id": "AscendancyWitch3Notable2",
+   "skill": 23352,
+   "name": "Rupture the Soul",
+   "isNotable": true,
+   "ascendancyId": "Witch3",
+   "stats": [
+    "[Curse|Cursed] Enemies killed by you, or by [Allies] in your [Presence], have a 33% chance to explode, dealing a quarter of their maximum Life as [Chaos] damage"
+   ],
+   "group": 1215,
+   "x": 4429.43,
+   "y": -18384.9,
+   "out": [],
+   "in": [
+    "62797"
+   ]
+  },
+  "62797": {
+   "id": "AscendancyWitch3Small2",
+   "skill": 62797,
+   "name": "Curse Area",
+   "ascendancyId": "Witch3",
+   "stats": [
+    "15% increased Area of Effect of [Curse|Curses]"
+   ],
+   "group": 1182,
+   "x": 4806.54,
+   "y": -18720.7,
+   "out": [
+    "23352"
+   ],
+   "in": []
+  },
+  "58932": {
+   "id": "AscendancyWitch3Notable8",
+   "skill": 58932,
+   "name": "Eldritch Empowerment",
+   "isNotable": true,
+   "ascendancyId": "Witch3",
+   "stats": [
+    "[Sacrifice|Sacrificing] [EnergyShield|Energy Shield] does not interrupt [ESRecharge|Recharge]",
+    "[Sacrifice] 5% of maximum [EnergyShield|Energy Shield] when you Cast a [Spell]\n[Spell|Spells] for which this [Sacrifice] was fully made deal 30% more Damage"
+   ],
+   "group": 1160,
+   "x": 4542.44,
+   "y": -18072.1,
+   "out": [],
+   "in": []
+  },
+  "56651": {
+   "id": "projectiles15",
+   "skill": 56651,
+   "name": "Projectile Damage",
+   "stats": [
+    "10% increased [Projectile] Damage"
+   ],
+   "group": 927,
+   "x": 1535.77,
+   "y": 727.985,
+   "out": [],
+   "in": []
+  }
+ },
+ "skillOverrides": {
+  "390": {
+   "id": "AscendancyAltWitch1Notable1",
+   "skill": 390,
+   "name": "Rupture the Flesh",
+   "isNotable": true,
+   "ascendancyId": "Witch3b",
+   "stats": [
+    "[Curse|Cursed] Enemies Killed by you, or by [Allies] in your [Presence], have a 33% chance to Explode, dealing a quarter of their maximum Life as [Physical] Damage"
+   ]
+  },
+  "11965": {
+   "id": "AscendancyAltWitch3Small2",
+   "skill": 11965,
+   "name": "Curse Area",
+   "stats": [
+    "15% increased Area of Effect of [Curse|Curses]"
+   ]
+  },
+  "39263": {
+   "id": "huntress_class_start1",
+   "skill": 39263,
+   "name": "Attack Damage",
+   "stats": [
+    "10% increased [Attack] Damage"
+   ]
+  },
+  "26297": {
+   "id": "generic_attribute_strength",
+   "skill": 26297,
+   "name": "Strength",
+   "grantedStrength": 5,
+   "stats": [
+    "+5 to [Strength]"
+   ]
+  }
+ }
+}

@@ -1,0 +1,593 @@
+# Bench / vendor / NPC recipes and conversions for Path of Exile 2 (live 0.5.5h; 1.0 notes where known).
+# In PoE2 the wiki page "Vendor recipe" redirects to "Reforging Bench": there is no PoE1-style vendor-recipe system.
+# Sources were read 2026-12-08.
+
+- id: rcp-reforging-bench-rules
+  title: "Reforging Bench (3-to-1): input rules and output"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+      kind: guide
+  summary: "3 items of the same base type and rarity -> 1 new item of that base and rarity with rerolled mods, sockets and quality; item level = LOWEST input ilvl. Inputs must be identified, not Normal (except waystones), not corrupted/mirrored; sanctified is allowed."
+  details: |
+    - Unlocked by giving The Hammer of Kamasa to Oswald (quest Treasures of Utzaal, Act 3); bench appears in towns and hideout.
+    - Uniques: all three must be the same unique.
+    - Socketed augments are lost. Items wider than 2 cells cannot be used.
+    - Never mix a low-ilvl item with high-ilvl ones: the output takes the lowest ilvl.
+    - maxroll notes output gear is unidentified.
+    - 0.5 added another Reforging Bench at the Trial of the Sekhemas entrance.
+    - 1.0.0 renames it the Forgemaster's Bench (official notes; see rcp-reforge-renamed-forgemaster-1-0).
+  tags: [reforging bench, forgemaster's bench, 3-to-1, item level, recipe, bench]
+  item_targets: ["equipment", "unique", "jewel", "waystone"]
+  steps:
+    - "Put 3 qualifying items into the Reforging Bench."
+    - "Confirm; collect the new item."
+  cost_estimate: "Free."
+  poe1_difference: "Replaces the PoE1 idea of vendor recipes; nothing is sold to a vendor."
+
+- id: rcp-reforge-renamed-forgemaster-1-0
+  title: "1.0: Reforging Bench renamed to Forgemaster's Bench"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "Official 1.0.0 notes (General Changes): 'The Reforging Bench has been renamed to the Forgemaster's Bench.' No change to its 3-to-1 recipes is mentioned."
+  details: |
+    - Resolves the naming conflict: poe2db's translation of the Chinese notes said "Master Smith's Bench" and the unofficial English mirror said "Forgemaster's Workbench"; GGG's English name is **Forgemaster's Bench**.
+    - Separate from the league 'Reforging' (castle treasury material that replaces mods with fractured ones, p10-reforging-fractured-mods).
+  conflicts: "Earlier entries (id rcp-reforge-renamed-master-smith-1-0) used the wrong translated name 'Master Smith's Bench'."
+  tags: [1.0, forgemaster's bench, forgemaster, reforging bench, master smith's bench, rename]
+  item_targets: []
+  steps: ["Look for the 'Forgemaster's Bench' in towns/hideout after 1.0 (same 3-to-1 recipes)."]
+  cost_estimate: "n/a"
+
+- id: rcp-essence-upgrade-3to1
+  title: "3 Lesser Essences -> 1 Essence -> 1 Greater (same type)"
+  category: crafting
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Essence"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+      kind: guide
+  summary: "Since 0.3, 3 Lesser Essences of one type reforge into 1 regular Essence of the SAME type, and 3 regular into 1 Greater of the same type. 3 Greater -> random Greater; 3 Perfect -> random Perfect (can be the same type)."
+  details: |
+    - Useful to turn many cheap lesser essences into the Greater you need (e.g. Greater Essence of the Body).
+    - 3x Perfect -> random Perfect can be +EV when the cheap Perfect is far below Battle/Sorcery prices (check exchange first).
+  tags: [essence, reforging bench, upgrade, greater essence, perfect essence]
+  item_targets: []
+  steps:
+    - "Collect 3 essences of the same type and tier."
+    - "Reforge."
+  cost_estimate: "3x input essence."
+  conflicts: "maxroll's reforging page (older text) says essences reforge into a RANDOM essence with a small Greater chance; poe2wiki (0.3 undocumented change) says same-type tier-up for Lesser/regular. Wiki is newer."
+
+- id: rcp-rune-upgrade-3to1
+  title: "3 Lesser Runes -> 1 Rune -> 1 Greater Rune (same type); Perfect is a 4th tier"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+    - url: "https://repoe-fork.github.io/poe2/"
+      kind: other
+    - url: "https://www.poe2wiki.net/wiki/Solo_Self_Found_Guide"
+      kind: wiki
+  summary: "3 Lesser runes of a type -> 1 regular rune of that type; 3 regular -> 1 Greater. Attribute runes included since 0.2.0f. No random-rune output since 0.2. Runes have a 4th tier above Greater: Perfect (req. level 50). The known route to Perfect is a Masterwork Rune (Expedition) placed onto a socketed tiered rune, not the 3-to-1 bench; a 3 Greater -> 1 Perfect bench recipe is not documented in the sources read."
+  details: |
+    - Tiers in game data 0.5.5: Lesser (no level req.), regular (req. 15), Greater (req. 30), Perfect (req. 50). Example Body Rune on armour: +30 / +45 / +60 / +75 maximum Life (game.db currency_items, RePoE 0.5.5.10).
+    - Masterwork Rune (game text): "Place into an Augment Socket containing any tiered Rune to upgrade that Rune." The wiki SSF guide lists it as an Expedition reward that upgrades socketed Greater Runes to Perfect. 0.5.4b added support for using it on runes in the Martial Artist's Runic Meridians.
+    - The wiki Reforging Bench recipe table lists only Lesser->regular and regular->Greater; a Greater->Perfect bench recipe is unverified - check the bench in game before promising it.
+    - The official 1.0.0 notes give 4 values per rune when they change runes (e.g. Body Rune leech "previously 3/4/5/6%"), so the 4-tier structure continues in 1.0.
+    - Interlude 1: Soul of the Ferryman sells Greater Runes (wiki Vendor page) - Interludes are removed in 1.0.
+    - 1.0 (official 1.0.0 notes): several rune reworks (Iron/Body/Stone/Desert/Glacial/Storm buffed, Rune of Acrobatics renamed Rune of Liberation, Vision Runes unobtainable).
+  tags: [rune, reforging bench, greater rune, perfect rune, masterwork rune, upgrade]
+  item_targets: []
+  steps: ["Put 3 same-type runes of the same tier in the bench.", "For Perfect: socket a Masterwork Rune onto the item's socketed Greater rune."]
+  cost_estimate: "3x lower-tier rune."
+
+- id: rcp-soulcore-catalyst-wombgift-reroll
+  title: "3 Soul Cores / Catalysts / Wombgifts -> 1 random of the same family"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+      kind: guide
+  summary: "3 regular Soul Cores of the same type -> 1 random regular Soul Core (weighted); 3 Catalysts of the same type -> 1 random Catalyst (weighted); 3 Wombgifts of the same type -> 1 random Wombgift. Profitable only when cheap inputs can hit expensive outputs."
+  details: |
+    - Check the Currency Exchange price spread before reforging; weights mean the most common outputs are cheap.
+    - Catalyst weight data: reddit study of 15,000 catalyst reforges (linked on wiki).
+  tags: [soul core, catalyst, wombgift, reforging bench, gamble, currency exchange]
+  item_targets: []
+  steps:
+    - "Compare exchange prices of input vs. weighted outputs."
+    - "Reforge 3 identical cheap ones."
+  cost_estimate: "3x cheapest type."
+
+- id: rcp-liquid-emotion-tier-up
+  title: "3 Liquid Emotions -> 1 of the next tier"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Liquid_emotion"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+      kind: guide
+  summary: "3 Liquid Emotions of one type -> 1 Liquid Emotion one tier higher. Not for Ancient Liquid Emotions. maxroll: each tier is worth ~3x the previous one, so upgrading usually loses value - do it only if you need that tier."
+  details: |
+    - Tiers run from Ire (lowest) up to the Concentrated tiers.
+    - 0.3.1b fixed a bug that allowed upgrading in the Essence Stash Tab.
+  tags: [liquid emotion, delirium, reforging bench, upgrade]
+  item_targets: []
+  steps: ["Put 3 same-type emotions in the bench."]
+  cost_estimate: "3x input emotion."
+
+- id: rcp-waystone-3to1
+  title: "3 same-tier Waystones -> 1 Waystone one tier higher"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+      kind: guide
+  summary: "Waystones ignore the rarity rule: any 3 of the same tier -> 1 waystone of tier+1, up to Tier 15. maxroll: T1 to T10 by reforging alone takes 9,841 reforges - use it to jump 1-2 tiers or to recycle bad-mod maps."
+  details: |
+    - maxroll: output rarity follows the lowest input; 3 rares (even with 2-3 mods) give a random rare of the next tier.
+    - Corrupted waystones cannot be used.
+  tags: [waystone, reforging bench, tier, maps]
+  item_targets: ["waystone"]
+  steps: ["Put 3 same-tier uncorrupted waystones in the bench."]
+  cost_estimate: "3 waystones."
+
+- id: rcp-tablet-3to1
+  title: "3 same-type Tablets -> 1 Tablet with summed uses (max 10)"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+  summary: "3 tablets of the same type, at least magic, -> 1 tablet of that type with rerolled affixes; number of uses = sum of inputs, capped at 10."
+  details: "Turn three half-used tablets into one fresh one; rerolls mods so do it before investing in mods."
+  tags: [tablet, precursor tablet, reforging bench, uses]
+  item_targets: ["tablet"]
+  steps: ["Put 3 same-type magic+ tablets in the bench."]
+  cost_estimate: "3 tablets."
+
+- id: rcp-pearlescent-amulet
+  title: "Lapis + Jade + Amber Amulet -> Pearlescent Amulet"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+  summary: "Reforging 1 Lapis Amulet + 1 Jade Amulet + 1 Amber Amulet (same rarity) yields a Pearlescent Amulet."
+  details: "Mixed-base special recipe; normal rule (same base) does not apply here. Output ilvl = lowest input."
+  tags: [amulet, pearlescent amulet, reforging bench, special recipe]
+  item_targets: ["amulet"]
+  steps: ["Put one magic/rare Lapis, Jade and Amber Amulet (same rarity) into the bench."]
+  cost_estimate: "Three cheap amulets."
+
+- id: rcp-diamond-jewel
+  title: "Ruby + Emerald + Sapphire -> Diamond (Time-Lost too)"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+  summary: "1 Ruby + 1 Emerald + 1 Sapphire of the same rarity -> 1 Diamond; Time-Lost Ruby + Time-Lost Emerald + Time-Lost Sapphire -> Time-Lost Diamond. Added in 0.5 (undocumented)."
+  details: "Diamonds combine the mod pools of the three jewel types."
+  tags: [diamond, time-lost diamond, jewel, reforging bench]
+  item_targets: ["jewel"]
+  steps: ["Put one of each jewel (same rarity) into the bench."]
+  cost_estimate: "Three failed jewels."
+
+- id: rcp-salvage-bench
+  title: "Salvage Bench: gear -> quality currency + Artificer's Shards"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Salvage_Bench"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Version_0.5.0"
+      kind: wiki
+  summary: "Salvaging equipment gives 1 quality currency per 5% quality (chance for one more for partial steps) and 1 Artificer's Shard per socket. Martial weapons -> Blacksmith's Whetstone, wands/staves/sceptres -> Arcanist's Etcher, armour/off-hands -> Armourer's Scrap, flasks/charms -> Glassblower's Bauble."
+  details: |
+    - Unlocked by handing Smithing Tools to Renly (Finding the Forge, Act 1); available in towns and hideout for all characters in the league.
+    - Gems and jewellery cannot be salvaged; socketed augments are NOT returned.
+    - 0.5: items with alternate quality from Breach Catalysts can be salvaged to return a portion of the catalysts.
+    - Pick up white/magic items with quality or sockets while levelling - this is the PoE2 replacement for quality vendor recipes.
+  tags: [salvage bench, quality, artificer's shard, whetstone, armourer's scrap, catalyst]
+  item_targets: ["armour", "weapon", "flask", "charm"]
+  steps:
+    - "Loot items with quality and/or sockets."
+    - "Salvage at the Salvage Bench."
+  cost_estimate: "Free."
+  poe1_difference: "PoE1 sold 40% total quality to a vendor for a whetstone/scrap; PoE2 uses the Salvage Bench per item."
+
+- id: rcp-disenchant-shards
+  title: "Disenchant at the caster vendor: magic -> Transmutation Shard, rare -> Regal Shard, unique -> Chance Shard"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Vendor"
+      kind: wiki
+  summary: "The caster/trinket vendor (Una, Zarka, Servi, Rog, Delwyn, Zolin) can disenchant items instead of buying them: Magic -> 1 Transmutation Shard, Rare -> 1 Regal Shard (2 if it has 6+ mods), Unique -> 1 Chance Shard. Irreversible (no buyback)."
+  details: |
+    - Choose disenchant over selling when you need crafting currency rather than gold; 6-mod rares give double.
+    - Disenchanting a Bind Spectre / Tame Beast gem with a bound monster unbinds it (keeps level and sockets).
+  tags: [disenchant, vendor, regal shard, transmutation shard, chance shard]
+  item_targets: []
+  steps:
+    - "Open the disenchant tab at a caster/trinket vendor."
+    - "Insert magic/rare/unique items; collect shards."
+  cost_estimate: "Free (forgo gold)."
+
+- id: rcp-disenchant-currency-split
+  title: "Split Perfect/Greater currency into 3 lower-tier orbs at the vendor"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Vendor"
+      kind: wiki
+  summary: "Since 0.3 you can disenchant a Perfect currency into 3 Greater, or a Greater into 3 regular, of the same orb (e.g. Greater Exalted Orb -> 3 Exalted Orbs). Undocumented change."
+  details: |
+    - Check the exchange: if 3x lower tier is worth more than 1 higher, split it (arbitrage).
+    - One-way: there is no 3 -> 1 upgrade for basic currency.
+  tags: [disenchant, greater exalted orb, perfect exalted orb, currency, arbitrage]
+  item_targets: []
+  steps: ["Disenchant the Greater/Perfect orb at the caster vendor."]
+  cost_estimate: "Free."
+
+- id: rcp-sell-for-gold
+  title: "Sell to vendors for Gold (and buyback)"
+  category: economy
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Vendor"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Gold"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Version_0.5.0"
+      kind: wiki
+  summary: "Items sold to vendors give Gold (account-bound, shared per league). Recently sold items can be bought back; disenchanted/salvaged ones cannot. 0.5: legacy Expedition currency can be sold for Gold."
+  details: |
+    - Gold is needed for respecs, Currency Exchange fees, async trade, gambling.
+    - Normal items drop as gold more often than higher-rarity ones.
+  tags: [gold, vendor, sell, buyback, expedition]
+  item_targets: []
+  steps: ["Sell unneeded items; check Buyback if you misclicked."]
+  cost_estimate: "n/a"
+
+- id: rcp-omen-bartering-gambling
+  title: "Omen of Bartering / Omen of Gambling: vendor tricks"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://poe2db.tw/us/Omen"
+      kind: poe2db
+  summary: "Omen of Bartering makes the vendor misjudge the gold value of the next item you sell (random); Omen of Gambling gives the next gamble purchase a 50% chance to cost no gold and not consume the omen."
+  details: |
+    - Both are Ritual omens (non-crafting).
+    - Bartering outcome direction/magnitude not documented in the source read - treat as a gamble.
+  tags: [omen of bartering, omen of gambling, vendor, gold, gamble]
+  item_targets: []
+  steps:
+    - "Activate the omen."
+    - "Sell an item (Bartering) or buy from the Gambler (Gambling)."
+  cost_estimate: "Omen price."
+
+- id: rcp-gambler-ilvl82-bases
+  title: "Gambler: buy random-rarity bases; endgame cap ilvl 82"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Vendor"
+      kind: wiki
+  summary: "Gamblers sell items of random base type and rarity for gold. Max item level per gambler: Finn 15, Risu 32, Alva 44, Tujen 53, Interludes 64, endgame Ange 82 - a gold sink that yields ilvl 82 crafting bases."
+  details: |
+    - Costs scale with item class and ilvl (amulets 3x and rings 2x a quiver).
+    - Campaign gamblers have limited purchases (+1 per unique monster killed in the act, store up to 100); endgame has no limit.
+    - Gambler gains extra purchases on unique kills.
+  tags: [gambler, gold, base, item level 82, ange]
+  item_targets: ["any base"]
+  steps:
+    - "Visit the endgame gambler (Ange) with gold."
+    - "Buy bases of the class you need; keep ilvl 82 ones for crafting."
+  cost_estimate: "Thousands of gold per item at ilvl 71+."
+
+- id: rcp-currency-exchange-tips
+  title: "Currency Exchange (Ange): gold fees and listing tricks"
+  category: economy
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Currency_exchange_market"
+      kind: wiki
+  summary: "The Currency Exchange (Ange, Act 4 / hideout; Alva before 0.3) trades currency, essences, omens, catalysts, emotions, runes, soul cores, uncut gems and boss invitations; each order costs Gold (e.g. Divine 800, Mirror 25000)."
+  details: |
+    - Ctrl+Left-click an inventory item to fill 'I have'.
+    - Listing and cancelling returns a fresh copy of the item - used to refresh legacy support gem icons (cosmetic only).
+    - 0.5: Omen of Corruption and Homogenising omens only appear on the exchange in Standard.
+    - Uncut Skill/Support/Spirit Gems tradable since 0.3.
+  tags: [currency exchange, ange, alva, gold, trade]
+  item_targets: []
+  steps: ["Talk to Ange; set I want / I have; pay the gold fee."]
+  cost_estimate: "Gold fee per order."
+
+- id: rcp-doryani-waystones
+  title: "Doryani sells Waystones; 1.0 Archaic Corruption for essences"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Vendor"
+      kind: wiki
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "Doryani in the Ziggurat Refuge sells up to 10 Waystones: Tier 1 or one tier below your highest completed (since 0.2) - an emergency map-sustain source. 1.0 (official 1.0.0 notes): his Archaic Corruption Atlas Master Option also has 13% chance when Corrupting Essences to Corrupt them an additional time."
+  details: "Use to recover from running out of waystones instead of re-running low tiers. (Earlier text used the translated name 'Aged Corruption'.)"
+  tags: [doryani, waystone, vendor, sustain, archaic corruption, aged corruption]
+  item_targets: ["waystone"]
+  steps: ["Visit Doryani in the Ziggurat Refuge; buy waystones for gold."]
+  cost_estimate: "Gold."
+
+- id: rcp-expedition-vendor-stash-currency
+  title: "Expedition vendors accept currency from stash (0.5)"
+  category: economy
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Version_0.5.0"
+      kind: wiki
+  summary: "Since 0.5 Expedition vendor purchases can be paid with currency directly from your stash; leftover items from deprecated inventories (Recombinator, old Expedition vendors) are recovered with /reclaimexpeditioninventories."
+  details: "Run /reclaimexpeditioninventories once if you used the Recombinator before 0.5."
+  tags: [expedition, vendor, reclaim, recombinator]
+  item_targets: []
+  steps: ["Type /reclaimexpeditioninventories in chat to recover old items."]
+  cost_estimate: "n/a"
+
+- id: rcp-atziri-temple-benches
+  title: "Atziri's Temple benches (itemisable): Regal/Alchemy/Exalted Workbench, Forging, Gemcutting"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Atziri%27s_Temple"
+      kind: wiki
+  summary: "Temple rooms contain benches that can be used or taken as currency: Commander/Guardhouse/Dynamo rooms may have Regal/Alchemy/Exalted Workbenches; Bronzeworks Forging Workbench (big quality); Thaumaturge's Laboratory Gemcutting Workbench (3 support sockets, or Lesser Jeweller's Orb); Cuttery Gemcutting Mechanism (gem quality, or Gemcutter's Prism); Crimson Hall Corruption Altar (or Vaal Orb)."
+  details: |
+    - Only the temple owner can use the benches.
+    - Higher tiers: Corruption Instiller (Architect's Orb), Gem Corrupter (Crystallised Corruption), Morphology Mechanism (Vaal Cultivation Orb), Masterwork Forge (Vaal Infuser).
+    - The Act 3 Corruption Altar in Jiquani's Sanctum works like a Vaal Orb, once per character.
+  tags: [atziri's temple, workbench, gemcutting, corruption altar, vaal]
+  item_targets: []
+  steps: ["Build/upgrade the relevant rooms; use the bench or take it as the item."]
+  cost_estimate: "Temple progression."
+
+- id: rcp-jiquani-free-vaal
+  title: "Jiquani's Sanctum Corruption Altar: one free Vaal per character"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+  summary: "The Corruption Altar in Jiquani's Sanctum (Act 3) functions identically to a Vaal Orb and can be used once per character - corrupt a levelling unique or a gem for a free socket/level chance."
+  details: "Finish quality/sockets on the target item first."
+  tags: [corruption altar, jiquani's sanctum, vaal orb, campaign]
+  item_targets: ["any"]
+  steps: ["Bring the item to the altar in Jiquani's Sanctum and use it."]
+  cost_estimate: "Free."
+
+- id: rcp-starlit-ore-runeforge
+  title: "Starlit Ores -> specific uniques at the Verisium Anvil"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Runeforging"
+      kind: wiki
+  summary: "Runeforging these items costs nothing and creates an ilvl 84 unique: Starlit Ore -> Serle's Grit; Revered Starlit Ore -> The Unleashed; Venerable -> Eyes of the Runefather; Veridical -> Eventide Petals; Warding -> Duality; Shattered Triskelion -> The Triskelion Reforged."
+  details: "Runes of Aldur content (0.5); availability after 1.0 not confirmed."
+  tags: [starlit ore, runeforging, verisium anvil, unique, runes of aldur]
+  item_targets: ["unique"]
+  steps: ["Place the ore at the Verisium Anvil and runeforge."]
+  cost_estimate: "Free (ore drop)."
+
+- id: rcp-essence-monster-vaal-exalt
+  title: "Vaal Orb / Exalted Orb on an imprisoned essence monster"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Essence"
+      kind: wiki
+  summary: "Using a Vaal Orb on an imprisoned essence monster can add an essence, reroll them, upgrade one tier, or turn Perfect into a random Corrupted Essence (or free the monsters). With the atlas passive Inexplicable Alchemy, an Exalted Orb on the monster adds a random essence (once)."
+  details: |
+    - Order: Exalted Orb first (with Inexplicable Alchemy), then Vaal Orb.
+    - 1.0 (official 1.0.0 notes): Doryani's Archaic Corruption Atlas Master Option adds 13% chance when Corrupting Essences to Corrupt them an additional time.
+  tags: [essence, vaal orb, exalted orb, inexplicable alchemy, corrupted essence]
+  item_targets: []
+  steps:
+    - "Find an essence encounter; do not open it."
+    - "Exalted Orb (if Inexplicable Alchemy allocated), then Vaal Orb on the monster."
+  cost_estimate: "1 Exalt + 1 Vaal."
+
+- id: rcp-poe1-chaos-recipe-trap
+  title: "PoE1 Chaos/Regal recipe does NOT exist in PoE2"
+  category: trap
+  patch: "any"
+  confidence: likely
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Vendor"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+  summary: "Selling a full set of ilvl 60-74 rares to a vendor does not give Chaos or Regal Orbs in PoE2. Vendors only pay Gold or disenchant each item individually (rare -> Regal Shard, 2 if 6 mods)."
+  details: "The PoE2 wiki 'Vendor recipe' page redirects to Reforging Bench; the Vendor page documents only selling for gold, disenchanting and gambling."
+  wrong_belief: "Sell a full rare set (helmet, body, gloves, boots, belt, 2 rings, amulet, weapon) for a Chaos Orb."
+  correct_rule: "No set recipes. Disenchant rares for Regal Shards, or sell for Gold."
+  tags: [trap, chaos recipe, regal recipe, vendor recipe, poe1]
+  item_targets: []
+  steps: ["Disenchant rares at the caster vendor instead."]
+  cost_estimate: "n/a"
+  poe1_difference: "PoE1 has the chaos/regal set recipe; PoE2 does not."
+
+- id: rcp-poe1-chromatic-socket-link-trap
+  title: "PoE1 chromatic / 6-socket / 6-link recipes do NOT exist in PoE2"
+  category: trap
+  patch: "any"
+  confidence: likely
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+  summary: "PoE2 has no socket colours or item links: supports go into sockets on the skill gem itself (up to 5 via Jeweller's Orbs), and item sockets hold runes/soul cores (Artificer's Orb). So RGB -> Chromatic, 6-socket -> Jeweller's and 6-link -> Divine recipes cannot exist."
+  details: |
+    - Item socket max: 2 on two-handed weapons/body armour, 1 on other weapons/armour (Vaal can add 1 beyond the limit on armour/martial weapons).
+    - Skill gem sockets: Lesser Jeweller's Orb (2->3), Greater (->4), Perfect (->5).
+  wrong_belief: "Sell an RGB-linked item for a Chromatic Orb, or a 6-link for a Divine Orb."
+  correct_rule: "No socket colours or links exist; gem sockets are on skill gems; item sockets hold runes/soul cores only."
+  tags: [trap, chromatic recipe, 6 link, 6 socket, jeweller's orb, poe1]
+  item_targets: []
+  steps: ["Use Lesser/Greater/Perfect Jeweller's Orb on skill gems; Artificer's Orb on items."]
+  cost_estimate: "n/a"
+  poe1_difference: "PoE1 colours/links and the related vendor recipes are gone."
+
+- id: rcp-poe1-quality-recipe-trap
+  title: "PoE1 40%-quality vendor recipes (GCP/whetstone/scrap) do NOT exist in PoE2"
+  category: trap
+  patch: "any"
+  confidence: likely
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Salvage_Bench"
+      kind: wiki
+  summary: "You do not sell 40% total quality to a vendor for Gemcutter's Prism, Whetstone or Scrap. Equipment is salvaged one by one at the Salvage Bench (1 quality currency per 5% quality); gems and jewellery cannot be salvaged at all."
+  details: "Gemcutter's Prism sources include drops and the Atziri's Temple Gemcutting Mechanism (itemisable)."
+  wrong_belief: "Sell 20% quality gems / 40% total quality items for Gemcutter's Prism / Blacksmith's Whetstone."
+  correct_rule: "Salvage Bench per item; gems cannot be salvaged."
+  tags: [trap, quality recipe, gemcutter's prism, salvage bench, poe1]
+  item_targets: []
+  steps: ["Use the Salvage Bench."]
+  cost_estimate: "n/a"
+
+- id: rcp-poe1-currency-missing-trap
+  title: "Orb of Alteration, Scouring, Fusing, Chromatic, Blessed: not in PoE2"
+  category: trap
+  patch: "any"
+  confidence: likely
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+  summary: "The PoE2 crafting currency list has no Orb of Alteration, Orb of Scouring, Orb of Fusing, Chromatic Orb or Blessed Orb. Spam-rolling magic items with alts is impossible; implicit rerolls use Omen of the Blessed + Divine Orb; 'scouring' is done by removing mods with Orb of Annulment."
+  details: |
+    - PoE2 Chaos Orb removes 1 mod and adds 1 (not a full reroll).
+    - Removing all mods to restart is impractical; buy a new base instead.
+  wrong_belief: "Alt-spam a magic base or Scour a failed rare back to white."
+  correct_rule: "No Alteration/Scouring; use Transmute/Augment on fresh bases, Annul/Chaos to change single mods."
+  tags: [trap, orb of alteration, orb of scouring, fusing, chromatic, blessed orb, poe1]
+  item_targets: []
+  steps: ["Buy multiple bases instead of rerolling one."]
+  cost_estimate: "n/a"
+
+- id: rcp-poe1-crafting-bench-trap
+  title: "No PoE1 crafting bench (prefixes/suffixes cannot be made, 'can have multiple crafted mods' absent)"
+  category: trap
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Version_0.5.0"
+      kind: wiki
+  summary: "PoE2 has no hideout crafting bench that adds chosen mods for currency. Deterministic mods come from Essences, Alloys, Liquid Emotions (jewels) and desecration choices; since 0.5 an item can have only ONE crafted modifier."
+  details: "Benches that do exist: Salvage, Reforging (3-to-1), Well of Souls reveal, Atziri's Temple workbenches, Verisium Anvil, Decanter of Madness."
+  wrong_belief: "Craft 'Prefixes Cannot Be Changed' or bench-craft resistances on the crafting bench."
+  correct_rule: "No crafting bench; use omens (Sinistral/Dextral) for side control and essences for guaranteed mods."
+  tags: [trap, crafting bench, metacraft, crafted modifier, poe1]
+  item_targets: []
+  steps: ["Use Sinistral/Dextral omens to control prefix/suffix outcomes."]
+  cost_estimate: "n/a"
+
+- id: rcp-recombinator-removed-trap
+  title: "Recombinator is disabled since 0.5"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Recombinator"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Version_0.5.0"
+      kind: wiki
+  summary: "The Expedition Recombinator (0.2-0.4) was disabled in 0.5 and Omen of Recombination removed (deleted on login). Guides that recommend recombining two items are outdated."
+  details: "Recover leftovers with /reclaimexpeditioninventories."
+  wrong_belief: "Combine two rares at the Recombinator to merge their mods."
+  correct_rule: "Disabled in 0.5; not available in 0.5.x (1.0 status not announced in read notes)."
+  tags: [trap, recombinator, expedition, outdated]
+  item_targets: []
+  steps: []
+  cost_estimate: "n/a"
+
+- id: rcp-disabled-omens-trap
+  title: "Drop-disabled omens: Coronation, Alchemy, Greater Annulment, Homogenising, Corruption"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Omen"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Version_0.5.0"
+      kind: wiki
+  summary: "Omen of Sinistral/Dextral Coronation, Sinistral/Dextral Alchemy and Greater Annulment stopped dropping in 0.3; Homogenising Exaltation/Coronation in 0.4; Omen of Corruption in 0.5 (these last three only on the Standard exchange). Old guides using them do not apply to the current league."
+  details: "Use Sinistral/Dextral Exaltation after a plain Regal instead of Coronation omens."
+  wrong_belief: "Regal with Omen of Dextral Coronation to force a suffix in a fresh league."
+  correct_rule: "Those omens are drop-disabled; plan crafts around Exaltation/Annulment/Erasure/Crystallisation omens."
+  tags: [trap, omen, coronation, alchemy, homogenising, greater annulment, omen of corruption]
+  item_targets: []
+  steps: []
+  cost_estimate: "n/a"
+
+- id: rcp-chaos-orb-not-reroll-trap
+  title: "Chaos Orb is not a full reroll in PoE2"
+  category: trap
+  patch: "any"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+  summary: "PoE2 Chaos Orb removes one random explicit modifier and adds one; it does not reroll the whole rare. Omen of Whittling / Sinistral or Dextral Erasure control what is removed."
+  details: "Reforging Bench (3 identical-base items) is the closest thing to a full reroll."
+  wrong_belief: "Chaos-spam a rare until all mods are good."
+  correct_rule: "Chaos swaps one mod; spam is only for fixing a single slot."
+  tags: [trap, chaos orb, chaos spam, poe1]
+  item_targets: []
+  steps: []
+  cost_estimate: "n/a"

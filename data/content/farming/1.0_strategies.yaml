@@ -1,0 +1,218 @@
+# Early 1.0 farming strategies that exist BECAUSE of systems added/changed in the official 1.0.0 notes
+# (https://pathofexile2.com/community/post/683, local copy data/raw/patchnotes/1.0.0.official.md).
+# Written 2026-12-08, before the 2026-12-11 launch. IMPORTANT for every entry below:
+#   - Patch notes describe SYSTEMS, not profitability. No entry here has a measured return, drop rate,
+#     timer or price; "returns" says so. Re-check against live data (price_check, farm_advice) after launch.
+#   - confidence: "likely" = the system is official and the loop follows directly from the official text;
+#     "unverified" = the strategy depends on numbers/details the notes do not give.
+#   - requirements: null where nothing is published (GGG publishes no DPS/EHP thresholds).
+# Related existing entries: farm-1-0-commanders-atlas, farm-1-0-castle-sieges (farming/strategies.yaml),
+# p10e-* topic entries (patch/1.0_endgame.yaml).
+
+- id: farm-1-0-campaign-caches-army
+  title: "1.0 league start: grab Conquerors supply caches and points of interest while levelling"
+  category: farming
+  patch: "1.0"
+  confidence: likely
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["supply caches", "Varric", "campaign league mechanic", "тайники снабжения"]
+  summary: "In Conquerors of Wraeclast every campaign area has a small supply cache guarded by monsters, and 70+ points of interest let you recruit troops and take unique missions; collecting them while levelling builds the army that the league's battles and endgame stronghold use. Patch notes describe the system, not how much skipping costs."
+  details: |
+    - Official: caches are in "each area throughout the campaign": kill the guards, grab the cache, "return to Varric to make your next battle plan."
+    - Official: "over 70 new points of interest, offering opportunities to recruit troops and take on unique missions."
+    - Why it is a strategy: the endgame stronghold, commanders and castle war all run on troops; the campaign is where the first troops come from (inference — the notes do not say whether troops can be recruited later instead).
+    - Trade-off: every cache/POI costs campaign time. Racing players may skip some; the cost of skipping is unknown before launch.
+  tags: ["1.0", conquerors, campaign, varric, troops, supply-cache, league-start]
+  stage: campaign
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: false
+    min_chaos_res: null
+    other: ["Conquerors of Wraeclast league (SC/HC/SSF); not in Standard"]
+  playstyle: mixed
+  investment: none
+  atlas_setup: "None (campaign)."
+  loop: "Enter area -> kill the cache guards -> pick up the cache -> continue; visit points of interest for recruits/missions -> return to Varric between battles."
+  returns: "Troops and battle progress; no item/currency figures in the patch notes (they describe the system, not its value)."
+  risks: "Unknown time cost per cache; troop strengths/weaknesses undisclosed, so early recruitment choices may be suboptimal."
+
+- id: farm-1-0-atlas-75-rush
+  title: "1.0 Atlas rush: 75 Core points from fortress icon maps and quest objectives only"
+  category: farming
+  patch: "1.0"
+  confidence: likely
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["atlas rush 1.0", "atlas points 1.0", "раш атласа"]
+  summary: "In 1.0 the Core Atlas Tree needs only 75 points and points come only from maps with Icons in the fortress and quest objectives (many more available than needed), so the fastest start is to path between icon maps and quest objectives and skip everything else; the 0.5 trick of auto-completing fortress regions via repeated Arbiter of Divinity kills no longer gives points."
+  details: |
+    - Official: 75 points to fully allocate; "Points for the Core Atlas Tree now only come from maps with Icons in the fortress or quest objectives. There are a lot more points available than points required meaning that the vast majority of these maps are optional."
+    - Official: "The previous mechanics that involved completing fortress maps for you in order to give you points have been removed" — replaces the 0.5 route in farm-atlas-rush-fortress-points (Origin Core / Arbiter auto-completion).
+    - GGG intent: most players finish the tree at about the time they kill the fortress Pinnacle boss — so the tree is not a long grind any more; budget the early endgame around the Pinnacle fight instead.
+    - Difficulty nodes are now optional multi-choice nodes: weaker characters can take the non-difficulty option while rushing (official: "allowing these difficulty increases to be optional").
+    - Mechanic trees: League Pinnacle Bosses give only 3 points to their tree (was 6), Expedition excepted — filling a mechanic tree via pinnacle kills takes twice as many kills as in 0.5.
+  tags: ["1.0", atlas, atlas-points, atlas-tree, fortress, league-start, progression]
+  stage: early_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["fortress Pinnacle boss requirements not published for 1.0"]
+  playstyle: mixed
+  investment: low
+  atlas_setup: "Take the non-difficulty choice on multi-choice nodes while rushing; Waystone sustain first (inference)."
+  loop: "Run the highest Waystone you sustain on the shortest path to the next fortress icon map or quest objective -> collect the point -> repeat until 75 -> fortress Pinnacle boss."
+  returns: "A full Core Atlas Tree (75 points); currency is incidental. The notes give no point counts per icon map."
+  risks: "Icon-map locations and boss difficulty are unknown before launch; failable unique maps (Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, Patriarch/Matriarch Halls) cannot be retried after death."
+
+- id: farm-1-0-castle-treasury-reforging
+  title: "1.0 castle treasuries: farm the fracture-reforging material for gear upgrades"
+  category: farming
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["castle treasury", "treasury farming", "reforging material", "казна замка"]
+  summary: "Conquering castles opens treasury rooms with gold, items and often a new material that replaces unwanted modifiers on your gear with random fractured (locked) modifiers. Patch notes describe the system only: drop rate, cost and market value of the material are unknown, so this is an unverified strategy."
+  details: |
+    - Official: "Conquer castles to uncover their treasury rooms. Alongside piles of gold and useful items, you'll often find a new type of crafting material that lets you reforge your gear, replacing unwanted modifiers with random fractured modifiers which are then locked onto the item even when doing other crafts."
+    - Use: on an item with one or two bad mods, reforge them into random fractured mods, then keep crafting around the locked mods (Chaos/Annul cannot touch fractured mods). Random result -> best on items whose good mods are already set.
+    - Desecrated mods cannot be Fractured (official). The Forgemaster's Bench is only the renamed Reforging Bench, not this material.
+    - Unknown: material name (fan names Forgemarks/Bloodvials unconfirmed), how many mods per use, whether it can target prefix/suffix, how often treasuries roll it, tradability.
+  tags: ["1.0", conquerors, castle, treasury, reforging, fractured, crafting, gold]
+  stage: mid_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["must be able to conquer castles (Conquerors league); castle difficulty not published"]
+  playstyle: mixed
+  investment: low
+  atlas_setup: "Unknown before launch."
+  loop: "Conquer a castle -> loot treasury room (gold, items, reforging material) -> use material on gear with unwanted mods or sell (if tradable)."
+  returns: "Gold + items + reforging material; no figures in the patch notes (they describe systems, not profitability)."
+  risks: "Random fractured result can be worse than the removed mod and is locked; value unknown until the market forms."
+
+- id: farm-1-0-faction-castle-rarity-maps
+  title: "1.0 faction castles as mapping base: rarity bonus and special rewarding maps"
+  category: farming
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["captured castle", "special maps", "faction castle", "launching point"]
+  summary: "After the endgame storyline, capturing a castle from another faction gives benefits including increased item rarity and access to special maps with rewarding modifiers, and any castle your faction holds can be a launching point for the Atlas — so map from territory your faction holds. Patch notes give no rarity values or map modifiers; unverified."
+  details: |
+    - Official: "Capture a castle from another faction to gain various benefits, including increased item rarity and access to special maps with rewarding modifiers. In addition, any castle held by your faction can serve as a launching point for exploring the Atlas."
+    - Gate: "available to everyone who has completed the endgame storyline".
+    - Faction-wide: 100+ castles per league; your result depends on what your whole faction holds (inference: a faction losing castles loses the benefit).
+    - Unknown: rarity amount, capture duration, special-map modifiers, whether the bonus applies to you personally or the whole faction.
+    - See farm-1-0-castle-sieges for the siege itself.
+  tags: ["1.0", conquerors, castle, faction, rarity, special-maps, atlas, mapping]
+  stage: late_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["endgame storyline completed (official gate)"]
+  playstyle: mixed
+  investment: medium
+  atlas_setup: "Start Atlas exploration from a castle your faction holds (official); otherwise unknown."
+  loop: "Finish storyline -> help faction capture a castle -> run its special maps / map from held castles with the rarity bonus."
+  returns: "Increased item rarity + rewarding special maps (official, no numbers); profitability unknown."
+  risks: "Depends on faction performance; all values unpublished pre-launch."
+
+- id: farm-1-0-commanders-parallel-mapping
+  title: "1.0 commanders in parallel: spare Waystones -> commander maps while you play"
+  category: farming
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["commanders", "idle mapping", "delegated mapping", "командиры"]
+  summary: "Commanders run in real time: give them troops and Waystones and their army clears maps and collects rewards, so surplus Waystones (e.g. low tiers or ones you will not run yourself) can be turned into extra map rewards while you do other content. The notes describe the system only; reward size and Waystone efficiency are unknown."
+  details: |
+    - Official: "a new real-time endgame system that lets you delegate your Atlas progression to your own commanders. Assign your commander with troops and Waystones, and they'll send their army to clear maps and collect the rewards."
+    - Idea: never let Waystones sit in the stash — any Waystone you won't run is input for a commander (inference). Compare against vendor/trade value of the Waystone once prices exist.
+    - Unknown: number of commanders (announcement said up to 3; not in the notes), timers, whether commander maps give Atlas points (Core points come only from fortress icon maps and quest objectives), whether Tablets can be assigned.
+    - Base entry: farm-1-0-commanders-atlas.
+  tags: ["1.0", conquerors, commander, waystone, idle, afk, atlas, mapping]
+  stage: early_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: false
+    min_chaos_res: null
+    other: ["troops and Waystones to assign; no character stats required by the system as described"]
+  playstyle: afk_safe
+  investment: low
+  atlas_setup: "Unknown before launch."
+  loop: "Keep commanders busy: assign troops + spare Waystones -> do your own maps/bosses -> collect commander rewards -> reassign."
+  returns: "Extra map rewards over time; no figures published (patch notes describe systems, not profitability)."
+  risks: "Commanders may consume Waystones you need for your own sustain; real-time timers unknown."
+
+- id: farm-1-0-abyss-quantity-omens
+  title: "1.0 Abyss omens: item-quantity stacking now scales Abyssal Omen drops"
+  category: farming
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Abyssal Omens", "Amanamu's Void Omens", "quantity abyss"]
+  summary: "In 1.0 all Abyssal Omens scale with quantity modifiers but have a lower base drop chance, and Amanamu's Void Omens are no longer guaranteed. Abyss farming for omens therefore favours high item-quantity setups and is worse without quantity than in 0.5. Patch notes give no base chances, so the break-even is unknown."
+  details: |
+    - Official: "Amanamu's Void Omens now only have a chance to drop, rather than being 100% chance. All Abyssal Omens now scale with quantity modifiers but have a lower base chance to drop."
+    - Strategy: if you farm Abyss for omens, stack item quantity (Waystone/Tablet/Atlas quantity) — the change is the reason to. Without quantity, expect fewer omens than 0.5.
+    - Also official: Rogue Exiles can appear near an Abyss without becoming Lichborn (Lichborn exiles drop Heart of the Well jewels in 0.5 — fewer forced Lichborn may change that; unknown).
+    - 0.5 baseline route: farm-abyss-pits-and-exiles-basic. Change list: p10e-abyss-changes.
+  tags: ["1.0", abyss, omen, amanamu, quantity, farming, nerf]
+  stage: mid_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["item-quantity sources needed for the change to pay off"]
+  juice:   # map_clear / farm_advice clear verdict (Abyss tablet; 1.0 tier/tablet details unpublished)
+    mechanics: [abyss]
+    tablets: ["Abyss Tablet"]
+  playstyle: mixed
+  investment: medium
+  atlas_setup: "Abyss tree plus every item-quantity source you can run (inference)."
+  loop: "Run Abyss-heavy maps with stacked quantity -> close pits/depths -> collect omens."
+  returns: "Abyssal Omens; 1.0 base rates unpublished (notes describe the system, not profitability). Worse than 0.5 without quantity."
+  risks: "Quantity investment may not pay off if the base chance cut is large; omen prices unknown."
+
+- id: farm-1-0-hooded-one-gem-reshape
+  title: "1.0 gold sink: Hooded One reshapes unwanted gems into uncut gems of the same level"
+  category: farming
+  patch: "1.0"
+  confidence: likely
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["gem reshaping", "Hooded One", "reshape gems", "uncut gem", "перековка камней"]
+  summary: "New in 1.0: the Hooded One reshapes skill and support gems into an uncut gem of the matching type and level for gold. Spare/dropped gems you don't use become uncut gems you can cut into the skill or support you need — a way to turn gold and junk gems into targeted gems, especially while levelling and early endgame. Gold cost is not published."
+  details: |
+    - Official (Skill Changes): "The Hooded One can now reshape your skill and support gems in exchange for gold, turning them into an uncut gem of the matching type and level. Gems that cannot be crafted using an uncut gem cannot be reshaped."
+    - Use: unused level-N skill gem -> uncut skill gem level N -> cut the skill you actually want; same for supports (matching type).
+    - Not usable for gems that cannot be made from uncut gems.
+    - Unknown: gold cost per level; whether quality/corruption is kept (probably not — it becomes an uncut gem).
+  tags: ["1.0", hooded-one, uncut-gem, gem, gold, levelling, league-start]
+  stage: campaign
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: false
+    min_chaos_res: null
+    other: ["access to the Hooded One (campaign NPC)", "gold"]
+  playstyle: mixed
+  investment: low
+  atlas_setup: "None."
+  loop: "Keep spare skill/support gems -> reshape at the Hooded One for gold -> cut the needed gem from the uncut gem."
+  returns: "Targeted gems from junk gems + gold; gold cost unpublished."
+  risks: "Gold cost may make it inefficient at high levels; unknown before launch."

@@ -1,0 +1,6 @@
+[
+  {"name": "TestRanger", "realm": "poe2", "class": "Deadeye", "classId": 2, "ascendancyClass": 1,
+   "league": "Forbidden Rites", "level": 92, "experience": 1, "lastActive": true},
+  {"name": "OldWitch", "realm": "poe2", "class": "Infernalist", "classId": 3, "ascendancyClass": 1,
+   "league": "Standard", "level": 70, "experience": 1}
+]

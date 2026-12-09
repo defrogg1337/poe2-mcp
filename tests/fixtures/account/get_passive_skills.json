@@ -1,0 +1,12 @@
+{
+  "_comment": "SYNTHETIC: shape of PoE1 /character-window/get-passive-skills (not recorded from PoE2)",
+  "hashes": [4739, 55193, 10364, 44683],
+  "hashes_ex": [],
+  "mastery_effects": {},
+  "items": [
+    {"verified": false, "w": 1, "h": 1, "icon": "", "id": "j1", "name": "Storm Eye", "typeLine": "Emerald",
+     "baseType": "Emerald", "identified": true, "ilvl": 82, "frameType": 2, "inventoryId": "PassiveJewels",
+     "x": 0, "y": 0, "explicitMods": ["10% increased Projectile Damage"]}
+  ],
+  "jewel_data": {"0": {"type": "JewelDex"}}
+}

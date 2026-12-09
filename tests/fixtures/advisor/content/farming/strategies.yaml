@@ -1,0 +1,102 @@
+# Fixture strategies for advisor tests (shape of data/content/farming/strategies.yaml).
+- id: fx-easy-clear
+  title: Easy clear farm
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: https://timesaver.gg/blog/fixture-t15
+      kind: guide
+    - url: https://www.pathofexile.com/forum/view-thread/1
+      kind: patchnotes
+  summary: Generic T15 clear farm.
+  tags: [clear, fixture]
+  stage: mid_endgame
+  requirements:
+    min_dps: 200000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["generic comfortable-T15 estimate (timesaver)", "needs pack clear"]
+  juice:   # tests/test_mapsim.py: T15 + Irradiated (+1 area level) with Breach
+    mechanics: [breach]
+    waystone_tier: 15
+    tablets: ["Irradiated Tablet"]
+  playstyle: clear
+  investment: low
+  atlas_setup: "3 Abyss tablets"
+  loop: run maps
+  returns: "0.5: omens"
+  risks: none
+
+- id: fx-hard-boss
+  title: Hard bossing farm
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: https://example.com/hard
+      kind: guide
+  summary: Pinnacle bossing.
+  tags: [bossing, fixture]
+  stage: pinnacle
+  requirements:
+    min_dps: 1000000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: 20
+    other: ["1M = generic pinnacle estimate"]
+  playstyle: bossing
+  investment: medium
+  loop: kill boss
+
+- id: fx-new-patch-farm
+  title: New patch farm
+  category: farming
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: https://www.pathofexile.com/forum/view-thread/2
+      kind: dev_post
+  summary: Farm added in 1.0.
+  tags: [fixture]
+  stage: mid_endgame
+  requirements:
+    min_dps: 200000
+    min_ehp: 3000
+    resists_capped: true
+    other: ["generic estimate"]
+  playstyle: clear
+  investment: low
+  loop: run it
+
+- id: fx-early-no-numbers
+  title: Early farm without numbers
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: https://example.com/early
+      kind: guide
+  summary: Early maps.
+  tags: [fixture]
+  stage: early_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    other: ["no numbers in sources"]
+  playstyle: mixed
+  investment: none
+  loop: run maps
+
+- id: fx-patch-change-not-a-strategy
+  title: A patch change filed under farming
+  category: farming
+  patch: "1.0"
+  confidence: likely
+  sources:
+    - url: https://example.com/patch
+      kind: patchnotes
+  summary: Not a strategy (no requirements/loop) and must be ignored by the advisor.
+  tags: [fixture]

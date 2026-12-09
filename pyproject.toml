@@ -1,0 +1,36 @@
+[project]
+name = "poe2mcp"
+version = "0.1.0"
+description = "Path of Exile 2 assistant MCP server: PoB calcs, crafting engine, trade, prices, mechanics KB"
+requires-python = ">=3.12"
+dependencies = [
+  "mcp>=1.20",
+  "httpx>=0.28",
+  "pyyaml>=6.0",
+  "pydantic>=2.9",
+  "keyring>=25.0",
+  "numpy>=2.1",
+  "lupa>=2.8",
+  "beautifulsoup4>=4.15.0",
+]
+
+[project.scripts]
+poe2mcp = "poe2mcp.server:main"
+poe2mcp-ingest = "poe2mcp.data.ingest.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-asyncio>=0.24", "respx>=0.21"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# A hung test dumps every thread's stack after 5 minutes instead of blocking silently.
+faulthandler_timeout = 300
+addopts = "-m 'not network and not pob'"
+markers = ["network: test hits the real network (deselect with -m 'not network')",
+           "pob: test needs the PoB runtime installed"]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"

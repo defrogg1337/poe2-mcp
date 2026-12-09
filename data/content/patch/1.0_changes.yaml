@@ -1,0 +1,1325 @@
+# Path of Exile 2 — 1.0.0 "Conquerors of Wraeclast" (full launch 2026-12-11) — structured changes.
+# SOURCE STATUS (re-checked 2026-12-08): GGG's OFFICIAL notes "Content Update 1.0.0 — Path of Exile 2: Full
+# Release" are published at https://pathofexile2.com/community/post/683 (local copy:
+# data/raw/patchnotes/1.0.0.official.md). Every entry below was checked line by line against that text:
+#   verified   = the claim is in the official notes (names and numbers corrected to GGG's English)
+#   unverified = the claim is NOT in the official 1.0.0 notes (kept from the unofficial machine-translated
+#                mirror https://github.com/jackietieu/path-of-exile-2-1.0-patch-notes-en, data/raw/patchnotes/1.0.0.md,
+#                which may carry extra lines from a CN/Tencent version) — marked "not in official 1.0.0 notes".
+# The mirror's Chinese-derived names were replaced by the official ones (e.g. Solvent -> Flux, Odur's -> Aldur's
+# Legacy, Forgemaster's Workbench -> Forgemaster's Bench, Stalker -> Infiltrator, Weaponmaster -> Master at Arms,
+# Voltaic Rounds -> Galvanic Rounds, Whirling Dragon -> Twister, Varik -> Varric).
+# Tag `breaking` = invalidates knowledge/advice that was correct in 0.5.x.
+
+# ---------------------------------------------------------------- CRAFTING / ITEMS
+- id: p10-reforging-fractured-mods
+  title: "Reforging: new Conquerors league material replaces unwanted mods with random Fractured mods"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Conquered castles' treasury rooms in Conquerors of Wraeclast often contain a new crafting material that reforges gear: it replaces unwanted modifiers with random Fractured modifiers that stay locked on the item even through other crafts."
+  details: |
+    - Official: "Conquer castles to uncover their treasury rooms. Alongside piles of gold and useful items, you'll often find a new type of crafting material that lets you reforge your gear, replacing unwanted modifiers with random fractured modifiers which are then locked onto the item even when doing other crafts."
+    - The official notes give NO material name, cost, number of mods per use or preconditions. Names like Crimson Iron / Scarlet Hide / Vermilion Gold Forgemark and Bloodvials are fan/datamine names (see p10-forgemarks-bloodvials).
+    - The notes do not say which bench (if any) is used. Separate rename: the 3-to-1 Reforging Bench is now the **Forgemaster's Bench** (p10-forgemaster-workbench).
+    - Interactions (official): Desecrated modifiers state they cannot be Fractured; Fracturing Orb now needs 4 *fracturable* mods (p10-fracturing-orb-fracturable).
+  tags: [reforging, fractured, crafting, league, conquerors, castle, treasury]
+
+- id: p10-forgemaster-workbench
+  title: "Reforging Bench renamed to the Forgemaster's Bench"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official 1.0.0 (General Changes): 'The Reforging Bench has been renamed to the Forgemaster's Bench.' Look for the new name in 1.0; no change to its 3-to-1 recipes is mentioned."
+  details: |
+    - Pure rename. Earlier names from translated notes — 'Forgemaster's Workbench' (unofficial mirror) and "Master Smith's Bench" (poe2db translation of the CN notes) — are translation artefacts.
+    - The notes do not link this bench to the Conquerors league reforging material (p10-reforging-fractured-mods).
+  conflicts: "Resolved by the official notes: the name is Forgemaster's Bench (not Forgemaster's Workbench, not Master Smith's Bench)."
+  tags: [reforging, bench, forgemaster, rename, crafting]
+
+- id: p10-forgemarks-bloodvials
+  title: "Forgemarks and Infused Bloodvials (target-slot crafting) — not in official 1.0.0 notes"
+  category: crafting
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - {url: "https://poe2dex.com/guides/poe2-1-0-patch-notes-summary", kind: guide, date: "2026-12-05"}
+  summary: "A fan digest lists 'target-slot crafting' with Crimson Iron / Scarlet Hide / Vermilion Gold Forgemarks and Komaki / Eldra / Rithva Infused Bloodvials; not in official 1.0.0 notes, which only describe an unnamed reforging material from castle treasury rooms."
+  details: |
+    - poe2dex (unofficial, no source cited) names: **Crimson Iron Forgemark, Scarlet Hide Forgemark, Vermilion Gold Forgemark**, and **Komaki, Eldra, Rithva Infused Bloodvials**. No mechanics or numbers given.
+    - Official 1.0.0 notes: only "a new type of crafting material that lets you reforge your gear" (no names). Probably the same system — an inference.
+    - Treat names as unconfirmed until 1.0 game data (poe2db) exists.
+  conflicts: "Official notes: unnamed reforging material from castle treasury rooms. poe2dex: named Forgemarks + Bloodvials. Not contradictory, but names unconfirmed."
+  tags: [forgemark, bloodvial, crafting, reforging, league, unverified]
+
+- id: p10-solvents-one-mod
+  title: "Fluxes (Chilling/Blazing/Crackling/Void) now transform a single random modifier"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official: 'Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier to their corresponding type, and can no longer create multiple modifiers of the same type.' (0.5: all matching resistance mods)."
+  details: |
+    - Affects: Chilling Flux (cold), Blazing Flux (fire), Crackling Flux (lightning), Void Flux (chaos). The names did NOT change — "Frigid/Blazing/Voltaic/Void Solvent" in the unofficial mirror were translation artefacts.
+    - 1.0: converts **1 random** eligible modifier; can no longer produce several mods of the same type. Any 0.5 method relying on converting all resistances at once no longer works.
+  tags: [flux, solvent, crafting, breaking, chilling-flux, blazing-flux, crackling-flux, void-flux]
+
+- id: p10-fracturing-orb-fracturable
+  title: "Fracturing Orb requires 4 fracturable modifiers; Desecrated mods cannot be fractured"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Fracturing Orb works only on Rares with at least 4 Fracturable mods (was: at least 4 mods of any kind). Desecrated mods now state they cannot be Fractured."
+  details: |
+    - Official: "Fracturing Orbs can now only be used on a Rare item with at least 4 Fracturable Modifiers (previously 4 Modifiers)." and "Desecrated Modifiers now state that they cannot be Fractured."
+    - So a Desecrated mod no longer counts toward the 4.
+    - Jewels: the +1 Prefix / +1 Suffix Modifier Allowed mods from **Ancient Potent Liquid Contempt** and **Ancient Liquid Contempt** are now Fractured Modifiers.
+    - Essence of the Breach now applies its +20% to Maximum Quality as a Fractured Modifier.
+    - UI: mods that are both Crafted and Fractured are now visually easier to distinguish.
+  tags: [fracturing, fracture, desecrated, fracturing orb, fractured, crafting, breaking, jewel, liquid-contempt]
+
+- id: p10-martial-crit-local
+  title: "Martial weapon crit mods become local % increased (T1 57-66%)"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Critical Hit Chance mods on Martial Weapons now give increased local crit chance, T1 57-66% (was +4.41-5% flat); existing items unaffected."
+  details: |
+    - Before: T1 +4.41–5% to Critical Hit Chance (local, flat).
+    - 1.0: T1 **57–66% increased** local Critical Hit Chance; lower tiers adjusted. Existing items unaffected.
+    - "of Unmaking" mod: 35–40% increased crit (was 35–38%), divinable.
+    - Celestial Alloy on Martial Weapons: 5–8% increased Critical Hit Chance (was 5–8% increased Attack Speed).
+    - Context: the passive tree lost almost all increased crit chance and jewels can no longer roll crit, so weapon base crit and these mods matter much more.
+  tags: [crit, critical, weapon, martial, breaking, alloy, celestial-alloy]
+
+- id: p10-caster-gem-level-mods
+  title: "Staff/Wand/Focus +gem level mods lowered and moved to prefixes; spell-damage prefixes become 'more'"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Staves max +4 to all Spell Gems (was +6) and +5 to tagged spells (was +7); Wands +3 (was +4) / +4 (was +5); Foci +1 (was up to +2). All these level mods are now PREFIXES (were suffixes)."
+  details: |
+    - Official goal: reduce how much gem levels out-compete other caster damage sources.
+    - Prefixes on Staves, Wands and Foci granting increased Spell damage / increased damage of a type now grant **more** damage of that type; values "not finalised", generally lower than before, especially at high tiers.
+    - Additional Suffix modifiers will be added to Staves, Wands and Foci (details not finalised).
+    - Crafting impact: a caster weapon can no longer hold +levels and %damage in separate affix slots — prefix space is contested.
+  tags: [staff, wand, focus, gem-level, spell, prefix, suffix, crafting, breaking, caster]
+
+- id: p10-gloves-crit-swap
+  title: "Gloves: Critical Damage Bonus removed, Critical Hit Chance added"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Critical Damage Bonus modifiers can no longer roll on Gloves; Critical Hit Chance modifiers now can."
+  details: |
+    - 0.5 gloves crit-damage crafting targets are gone for new items; crit chance replaces them.
+    - Also: the 'of Amanamu' Gloves mod granting chance to Daze on Hit can no longer roll.
+  tags: [gloves, crit, crafting, breaking, modifiers]
+
+- id: p10-jewel-mod-pool-changes
+  title: "Jewels: no crit chance, no bleed/blind/daze/incision chance, generic attack speed"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Jewels can no longer roll Critical Hit Chance or chance to Bleed/Blind/Daze/Incision; Attack Speed only as generic (all weapons); most jewel mods have smaller ranges; 16 new jewel mods and 14 new Time-Lost mods."
+  details: |
+    - Removed from jewels: Critical Hit Chance; weapon-/skill-type-specific critical damage bonus; chance to inflict Bleeding (also from Radius Jewels, Mace Corruption Outcomes and Desecration Outcomes); chance to Blind / Daze / inflict Incision; Poison Chance (also from Corruption Implicits).
+    - Added to all jewel types: increased Critical Damage Bonus and increased effect of Ailments from Critical Hits.
+    - Attack Speed: only increased Attack Speed for all weapon types.
+    - Most jewel modifiers now have a smaller range of values.
+    - Added 16 Jewel mods and 14 Time-Lost Jewel mods (Duelist, Shadow, Warrior themes).
+    - Time-Lost: 'Bolting' crossbow dmg 1–2% (was 2–3%), 'Perforating' bow dmg 1–2% (was 2–3%), Notables-in-radius life regen 0.1–0.15%/s (was 0.03–0.07%).
+  tags: [jewel, time-lost, crit, bleed, attack-speed, crafting, breaking]
+
+- id: p10-radius-jewels-30pct
+  title: "All radius jewels: radius reduced by 30% (including existing and uniques)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Every jewel that modifies passives in a radius has a 30% smaller radius; applies to uniques and to existing items."
+  details: |
+    - Official: "The effect Radius of all Jewels that modify Passives in a radius has been lowered by 30%. This includes Unique items, and existing items will be affected by this change."
+    - Ancient Potent Liquid Melancholy on any Time-Lost Jewel: upgrades radius to Large and 25% reduced effect of Small Passive Skills in radius (previously no penalty); its crafted mod now upgrades radius to Large (previously Very Large).
+    - Against the Darkness: Notables in radius also grant +6–8 Spirit (was +8–12).
+    - Re-check any 0.5 jewel placement plan — notables may fall out of range. Jewel sockets themselves moved (p10-tree-free-respec).
+  tags: [jewel, radius, time-lost, unique, breaking, passive-tree]
+
+- id: p10-liquid-emotion-jewel-crafts
+  title: "Liquid Emotions on jewels: Despair and Fear outcomes changed"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Ancient Liquid Despair: Emeralds -> increased Ailment Magnitude (was Attack crit chance), Sapphires -> increased Skill Effect Duration (was Spell crit chance). Concentrated Liquid Fear and Ancient Concentrated Liquid Fear -> Critical Hit Damage on all jewels."
+  details: |
+    - Ancient Liquid Despair: Emerald = increased Ailment Magnitude (was Critical Hit Chance for Attacks); Sapphire = increased Skill Effect Duration (was Critical Hit Chance for Spells).
+    - Concentrated Liquid Fear / Ancient Concentrated Liquid Fear: Critical Hit Damage on all jewels (was Warcry Speed, Attack crit damage, Spell crit damage).
+    - Ancient Potent Liquid Contempt / Ancient Liquid Contempt: their +1 Prefix / +1 Suffix Modifier Allowed jewel mods now count as Fractured.
+    - Ancient Potent Liquid Melancholy: see p10-radius-jewels-30pct.
+  tags: [liquid-emotion, delirium, jewel, crafting, breaking, despair, fear, contempt]
+
+- id: p10-twohand-damage-ratio
+  title: "Two-handed martial weapons ~1.3x one-handers (was ~1.4x); 2H added dmg mods -9%"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Quarterstaves, Two-hand Maces and Crossbows now deal ~1.3x the damage of a one-handed martial weapon (was ~1.4x); explicit added Physical/Elemental mods on two-handers reduced ~9%."
+  details: |
+    - Base damage, attack speed and crit adjusted across many martial weapons (base damage changes are not listed in the notes).
+    - Explicit Physical and Elemental Added Damage modifiers on Two-hand Weapons reduced by roughly 9%.
+  tags: [two-handed, weapon, damage, quarterstaff, mace, crossbow, breaking]
+
+- id: p10-weapon-base-aps-changes
+  title: "Weapon base changes: spears, maces, quarterstaves, crossbows"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Most spears/1H maces/quarterstaves lose 0.05-0.1 APS; several 2H maces gain APS; Barbarous/Sinister/Gothic Quarterstaff 13% base crit; crossbow reload times and implicits reworked; 18 new weapon suffixes."
+  details: |
+    - Spears: Winged / Runeforged Winged / Soaring Spear 1.6 APS (was 1.7); War / Runeforged War / Swift / Flying / Crossblade Spear 1.55 (was 1.6); Seaglass and Akoyan Spear 1.55 APS and 7.5% crit (was 1.6 / 7%). Sword Spear renamed Bladed Spear.
+    - 1H Maces: e.g. Slim / Runeforged Slim / Flared / Flanged Mace 1.45 (was 1.55); Morning Star 1.35 (was 1.45); Plated / Marching / Crown Mace 1.35 (was 1.4).
+    - 2H Maces: Felled Greatclub 1.2 (was 1.1), Studded Greatclub 1.15 (was 1.1), Forge Maul / Blacksmith Maul / Anvil Maul 1.1 (was 1.05), Oak / Ironwood Greathammer 1.05 (was 1.0), Giant Maul 1.0 (was 1.1).
+    - Quarterstaves: generally -0.05/-0.1 APS; Barbarous, Sinister and Gothic Quarterstaff 1.3 APS and 13% crit (was 1.4 / 12%); Runemastered Gothic 1.5 APS (was 1.4).
+    - Crossbows: Elegant & Piercing 8.5% crit (was 5%); Engraved / Painted / Varnished reload 0.6 s (was 0.8 s); Runemastered Dyad reload 0.5 s, crit 10%.
+    - Crossbow implicits (new items only): Dyad/Twin/Gemini -> Rain Skills fire an additional Projectile (was +1 bolt); Construct/Bleak/Desolate -> Loads an additional Bolt; Piercing/Elegant -> Bolts Pierce an additional target (was 20–30% chance); Blackfire -> 30–40% increased Ignite Magnitude; Trarthan Cannon gains 15–25% Grenade CDR implicit.
+    - New mace implicits (new items only): Spiked Club 25% Melee Strike Range; Plated/Marching/Crown Mace 20–25% chance for Empowered Slams to Aftershock; Brigand Mace Hits Break 15–25 Armour; Marauding Mace 150–250; Morning Star 15–20% chance to Sunder Fully Broken Armour; Construct/Fortified Hammer 25% chance for Slams to create Jagged Ground (was 40% Daze); Jade/Akoyan Club 1 Glory on kill (was Always Hits).
+    - Added 18 new Suffix Modifiers that can roll on Weapons.
+  tags: [weapon, base-type, spear, mace, quarterstaff, crossbow, implicit, attack-speed]
+
+- id: p10-base-level-requirements
+  title: "Many endgame bases now require level 61 (was 65)"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "16 bases (e.g. Death Mask, Heroic Armour, Magus Tiara, Heavy Bow, Helix Spear, Wyrm Quarterstaff) require level 61 instead of 65; Conqueror Plate, Corvus Mantle and Enlightened Robe 67 (was 68)."
+  details: |
+    - Level 61 (was 65): Blacksteel Tower Shield, Death Mask, Dueling Wand, Engraved Bracers, Exquisite Vest, Giant Maul, Havoc Raiment, Heavy Bow, Helix Spear, Heroic Armour, Magus Tiara, Ornate Gauntlets, Revered Vestments, Torment Club, Utility Wraps, Wyrm Quarterstaff.
+    - 67 (was 68): Conqueror Plate, Corvus Mantle, Enlightened Robe.
+    - Raised: Sanctified Staff 58 (56), Execratus Hammer 57 (55), Paralysing Staff 54 (52), Tense Crossbow 5 (4). Lowered: Stratified Targe and Voltfang Talisman 45 (46).
+  tags: [base-type, level-requirement, crafting, gear]
+
+- id: p10-mod-tier-changes-jewellery
+  title: "Mod tier changes: body life up, amulet spell dmg up, ring ele dmg up, cast speed down"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "T1 body life +225-250 (was 200-214); T1 amulet spell dmg 39-45% (was 27-30%); T1 ring fire/cold/lightning/chaos dmg 35-40% (was 27-30%); T1 cast speed nerfed on jewellery/wands/foci/staves."
+  details: |
+    - Body Armour T1 Maximum Life: +225–250 (was +200–214).
+    - Amulet T1 increased Spell Damage: 39–45% (was 27–30%).
+    - Ring T1 increased Fire/Cold/Lightning/Chaos Damage: 35–40% each (was 27–30%).
+    - Cast Speed T1: Jewellery 21–24% (was 25–28%); Wands/Foci 28–30% (was 33–35%); Staves 43–48% (was 50–52%).
+    - Belts: new prefixes granting Flasks +0.56–0.62 charges/s at top tier; Fine Belt implicit 0.25–0.33 charges/s (was 0.17); Rawhide/Linen Belt implicits 30–40% increased Life/Mana recovery from Flasks (was 20–30%).
+    - Lower tiers adjusted accordingly. Hard cap on item quality now 50% (was 40%).
+  tags: [modifiers, tiers, life, spell-damage, cast-speed, ring, amulet, body-armour, belt, crafting]
+
+- id: p10-quiver-changes
+  title: "Quivers: no added elemental attack dmg, lower proj speed and bow dmg, Toxic/Serrated implicits changed"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Cremating/Entombing/Electrocuting added elemental damage to attacks no longer roll on quivers; T1 projectile speed 36-40% (was 42-46%); T1 bow skill dmg 41-45% (was 51-58%)."
+  details: |
+    - Removed from quivers: added Fire (Cremating), Cold (Entombing), Lightning (Electrocuting) Damage to Attacks.
+    - T1 Projectile Speed 36–40% (was 42–46%); T1 Damage with Bow Skills 41–45% (was 51–58%).
+    - Toxic Quiver implicit: 15–25% increased Magnitude of Poisons (was 20–30% chance to Poison on Hit with Attacks).
+    - Serrated Quiver implicit: 15–20% chance to Maim on Hit (was 20–30% chance to Bleed). Existing items unaffected.
+  tags: [quiver, bow, crafting, breaking, poison, bleed]
+
+- id: p10-charm-slots
+  title: "Max Charm slots 6 (was 3); belt implicit +1-2 (was +1-3); Rune of Liberation +1 slot"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Players can have up to 6 Charm slots (previously 3). Belt implicits roll +1-2 Charm slots (was +1-3); the Rune of Acrobatics is renamed Rune of Liberation and grants +1 Charm Slot in a Weapon."
+  details: |
+    - Maximum Charm Slots: 6 (was 3).
+    - Belt implicit: +1–2 Charm Slots (was +1–3).
+    - Rune of Acrobatics -> **Rune of Liberation**: socketed in a Weapon grants +1 Charm Slot.
+    - Swift Alloy on belts no longer grants 0.75–1 Flask Charges per second.
+    - Pragmatism (reworked unique) gets +1–3 Charm Slots; Legacy of Elevore rune no longer gives +1 Charm Slot.
+  tags: [charm, belt, rune, breaking, flask]
+
+- id: p10-runes-caster-buffs
+  title: "Runes: big buffs for wands/staves (elemental runes 12-18% extra dmg, Iron Rune up to 60%)"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "In Wands/Staves: Desert/Glacial/Storm Rune 12/14/16/18% damage as extra element (was 6/8/10/12%); Iron Rune 25/40/50/60% spell damage (was 20/25/30/35%); Saqawal's Rune of the Sky 7% of each element (was 5%)."
+  details: |
+    - Desert / Glacial / Storm Rune in Wands/Staves: 12/14/16/18% of Damage as Extra Fire/Cold/Lightning (was 6/8/10/12%).
+    - Iron Rune in Wands/Staves: 25/40/50/60% increased Spell Damage (was 20/25/30/35%); Bonded mod now 15% increased Immobilisation Buildup (was spell crit armour break).
+    - Saqawal's Rune of the Sky: 7% of Damage as extra of all Elements (was 5%).
+    - Body Rune: Martial leech 5/6/7/8% phys as life (was 3/4/5/6%); Wand/Staff +30/45/60/75 ES (was 30/40/50/60); Armour +30/60/75/90 life (was 30/45/60/75).
+    - Mind Rune: Martial leech 5/6/7/8% as mana (was 2/3/4/5%).
+    - Stone Rune in Armour: +50/80/110/140 Stun AND Ailment Threshold (was +50/75/100/125 Stun only).
+    - Vision Runes: no longer obtainable. Warding Rune of Equinox: 60% less Mana Regeneration (was 40%). Thrud's Might rune no longer lets its item roll increased speed or crit mod magnitudes. Astrid's Creativity Rune is Socket-Bound.
+    - Soul Cores/Idols: new Soul Core of Vizoma; Soul Core of Quipolatl Limited to 1; Fox Idol no longer grants its own Bonded mod in Body Armour; Idol of Thruldana (Martial Weapon) +1 Poison on target, poisons 10% slower; Idol of Maxarius +0.30 flask charges/s in Sceptres (was +0.20).
+  tags: [rune, socketable, wand, staff, caster, crafting, soul-core, idol]
+
+- id: p10-odur-legacy-runes
+  title: "Aldur's Legacy runes: 7 new, Socket-Bound, no self-socketing, several Legacy runes changed"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Runes created by Aldur's Legacy can no longer be socketed into the Unique they came from and are now Socket-Bound; 7 new Aldur's Legacy runes; Legacy of Kingsguard disabled; bleed-related Legacy runes reworked."
+  details: |
+    - Name: **Aldur's Legacy** (the mirror's "Odur's Legacy" is a translation artefact).
+    - Socket-Bound: can no longer be socketed in Martial Artist Runic Meridian Tattoos; /reclaimsocketboundtattooedrunes returns tattooed ones.
+    - Legacy of Bristleboar: no Rage when Critically Hit; now Every Rage also grants 1 Life Regeneration per second.
+    - Legacy of The Unleashed: 20% of hit damage bypasses ES while ES below half (was 25%).
+    - Legacy of Wanderlust: 66% reduced Slowing Potency of Debuffs on You (was Your Speed is Unaffected by Slows).
+    - Legacy of Hoghunt: +3% to Critical Hit Chance (was +5%). Legacy of Runeseeker's Call: 65% increased effect of socketed runes for Wands (was 75%).
+    - Legacy of the Smiling Knight: 50% chance to Aggravate Bleed on Crit (was 100%); Bonded 15% crit (was 20%).
+    - Legacy of Edyrn's Tusks: now +120–160 Physical Thorns (lost bleed chance and slow reduction).
+    - Legacy of The Blood Thorn: Adds 10–17 Physical (was 4–8), no bleed; Bonded +5% Thorns crit chance.
+    - Legacy of Elevore: Use a Random Charm when you Deflect a Hit (was charm charges and +1 charm slot). Legacy of Spiteful Floret Bonded: +10 Strength.
+    - Legacy of a Worthy Foe renamed Legacy of Eyes of the Runefather. Legacy of Kingsguard disabled (existing items unaffected).
+  tags: [rune, aldur, odur, legacy, unique, crafting, breaking]
+
+- id: p10-idols-shields-classes
+  title: "Shields split into Tower Shield/Crest Shield/Targe classes; Targes grant Parry"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Shields are now three item classes (Tower Shields, Crest Shields, Targes) plus Bucklers, all still Shields; Targes now grant Parry instead of Raise Shield. Fox Idol in body armour no longer grants its Bonded mod."
+  details: |
+    - Existing shields are updated to their new item class.
+    - Targes: grant Parry (was Raise Shield). Parry and Raise Shield now have gem level scaling 1–20 (previously one level); existing items unaffected. Parry deals 65–171% at gem 1–20 and adds damage from the shield's Armour and Evasion.
+    - Fox Idol in Body Armour: no longer grants its own Bonded Modifier.
+  tags: [shield, targe, parry, idol, item-class]
+
+- id: p10-new-items-bases-uniques
+  title: "1.0 adds new Sword/Dagger/Trap bases, 120+ Act 5-6 bases, 66 new uniques, Soul Core of Vizoma"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Added 20+ One Hand Sword, 20+ Two Hand Sword, 20+ Dagger and 20+ Trap base types, 120+ other new bases (Act 5-6 art), the Soul Core of Vizoma and 66 new uniques (e.g. Aegis Aurora, Kaom's Roots, Belmund's Bandolier, Seven-League Step). Headhunter is not a new unique: it appears only under rebalanced uniques."
+  details: |
+    - New uniques (official list): Abyssus, Aegis Aurora, Agnar, Ancestral Commander, Ashcaller, Belmund's Bandolier, Belmund's Bane, Benevolence, Blue Tongue, Bonemeld, Conqueror's Demand, Cradle of Blood, Daresso's Defiance, Death's Hand, Domhan's Despair, Dreadroar, Duskblight, Edge of Confluence, Elysium, Ervig's Ruin, Fellflight, Fidelio, Gatecrasher, Graveturn Bell, Greentusk, Hand of the Lords, Hand of Weeping Black, Hiltless, Hinekora's Will, Iter Exilium, Kaom's Roots, Makoto, Nighthowl, Nightwalker, Oro's Sacrifice, Penance, Reach of Night, Redbeak, Reins of the Lord, Requiem, Riptide, Sable Edge, Screamcatcher, Seven-League Step, Shattered Moon, Shiversting, Siegebreaker, Solerai's Radiance, Sorrowshroud, Spinehail, Stalwart Ode, The Celestial Brace, The Flame of Hope, The Hallowed Monarch, The Honoured Dead, The Leviathan, The River, The Sands of Time, The Thaumic Draw, The Wanderer, The Watcher in the Dark, Torchoak Step, Vile Communion, Windripper, Winter's Bite, Zalatl's Ire.
+    - 8 Dec update renamed four before launch: Benevolence (was Keeper's Oblation), Graveturn Bell (Dead Ringer), Sable Edge (Rod of Enervation), Vile Communion (Feast of Entropy).
+    - Lament, Portent, Absent and Corona Amulets from The Genesis Tree no longer always generate as Normal rarity; Lament/Portent/Absent are weighted (Lament most common, Absent rarest).
+    - Endgame: Twilight Reliquary gains 2259 more foiled unique options; Corrupted Precursor Beacon gains 48 unique options plus Swords, Daggers and Traps, and all weapon types can get a guaranteed "of Unmaking".
+  tags: [unique, base-type, sword, dagger, trap, soul-core, vizoma]
+
+- id: p10-unique-reworks-notable
+  title: "Notable unique changes: Headhunter nerf, Ab Aeterno/Foxshade buffs, Runeseeker's Call halved, skill-granting reworks"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Headhunter +10-20 Str/Dex (was 20-40) and a special corruption enchant; Ab Aeterno 30% MS; Foxshade 20% MS on full life; Runeseeker's Call 100% rune effect (was 200%); many uniques now grant skills."
+  details: |
+    - Headhunter: +10–20 Str and Dex (was +20–40); Divine can make old copies worse; corrupting can grant an enchant that replaces one specific stolen modifier with another.
+    - Ab Aeterno: 30% MS (was 15–30%), divinable. Foxshade: 20% MS on Full Life (was 10%), +80–120 Evasion.
+    - Runeseeker's Call: 100% increased effect of socketed runes (was 200%); The Stars Answer reworked (Small Stars 11% crit, Large 14%).
+    - Seed of Cataclysm 25–40% spell crit (was 30–50%); Nightscale 30–40% crit (was 30–50%); The Ordained +3–7% base crit (was +5–8%); Tangletongue +4–6% (was +5–8%).
+    - Skill-granting reworks: Birth of Fury (Flamewalker), Candlemaker (Candlemaker's Incinerate), Idle Hands (Puppets cast your spells), Obern's Bastion (Bastion of Light), Gloomform (Shadow Illusion), Alpha's Howl (Werewolf Pack; +60 Spirit, was +100), Tidebreaker (Anchor Drop), Thunderstep (obtainable again, Thunderous Impact), The Infinite Pursuit (Bonespear Field), Quatl's Molt (Serpent Bearer), Apron of Emiran (Guillotine), Icetomb (Arctic Tomb), Pandemonius (Heart of Ice), Radiant Grief (Radiance).
+    - Renames: Kingsguard -> The Biting Gale (Deflect all Hits while you have Endurance Charges); Infernoclasp -> Molten Tenet (obtainable again); Aerisvane's Wings -> Pledge of Absolution; The Dancing Mirage -> Vow of Noama.
+    - The Knight-errant: no Iron Reflexes; gains 1 Valour per metre travelled (Valour = 1% more Armour and Evasion, max 40%).
+    - Blood Price: Blood Magic, attacks add phys equal to 25–33% of life cost. Melting Maelstrom: only one flask-effect instance active.
+    - Bleed/poison chance removed from: Edyrn's Tusks, Icefang's Orbit (now 25–35% poison magnitude), Venopuncture (bleeding kills Shatter), Atziri's Acuity mutated mod (now bleed magnitude), The Unborn Lich desecrated prefix (now Pin buildup).
+  tags: [unique, headhunter, runeseeker, ab-aeterno, foxshade, nerf, buff, breaking]
+
+# ---------------------------------------------------------------- CORE MECHANICS
+- id: p10-corrupted-blood-rework
+  title: "Corrupted Blood reworked: stored pool that doubles life loss"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Corrupted Blood is now a debuff that causes additional Life loss: it can be inflicted up to half of max Life, and Life lost to damage removes an equal amount of Corrupted Blood to double that loss."
+  details: |
+    - Cap: by default up to half of the target's Maximum Life (players and monsters).
+    - When losing Life from damage: an equal amount of Corrupted Blood is removed to double the Life lost; excess beyond the stored amount is not doubled.
+    - Excess Life Recovery harmlessly removes Corrupted Blood.
+    - Hits that inflict Corrupted Blood cannot also remove it.
+    - Corrupting Cry now inflicts 21–1033 Corrupted Blood by parent gem level, 50% more vs Unique enemies. Bloodbarrier and Ritualist Blood Boil reworked around it.
+  tags: [corrupted-blood, mechanic, breaking, ailment, defence]
+
+- id: p10-poison-changes
+  title: "Poison base duration 4s (was 2s); Necrotic Poison; poison chance removed from tree/jewels/corruptions"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Poison has a 4 second base duration (previously 2). New Necrotic Poison ignores the poison stack limit; Gas Clouds apply one Necrotic Poison while you stand in them. Chance to Poison was removed from the passive tree, jewels and corruption implicits; Poison I-III supports are no longer obtainable."
+  details: |
+    - Base Poison duration 2 s -> **4 s** (the unofficial mirror said 3 s — wrong).
+    - Necrotic Poison: does not count toward the maximum number of Poisons on a target, otherwise a normal Poison. Gas Clouds always inflict a single Necrotic Poison that lasts while the target is in the cloud; a target can't have several Gas Cloud poisons.
+    - Removed: Bleeding and Poison sources on the passive tree (incl. Incision); Poison Chance from Corruption Implicits and Jewels; Poison I/II/III support gems.
+    - Poison chance replaced by Poison magnitude in places (Toxic Quiver, Icefang's Orbit). Contagion and Herald of Plague now spread each poison to a single enemy. Splinter of Lorrata: poisons are Necrotic (no longer infinite stacking).
+    - Poison clouds no longer detonate when touching Ignited enemies.
+    - Impale + Poison: extracting Impale from a Poisoned target explodes (see p10-impale-rework).
+  tags: [poison, necrotic, mechanic, breaking, ailment, chaos]
+
+- id: p10-ailment-base-values
+  title: "Ailment/buff base values: Bleed 30% magnitude, Ignite 5s, Exposure -30%, Arcane Surge 8s, Volatility removed"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Bleeding base magnitude 30% of the hit's pre-mitigation physical damage per second (was 15%); Ignite base duration 5s (was 4s); Exposure -30% (was -20%); Arcane Surge 8s (was 4s); Volatility removed entirely."
+  details: |
+    - Bleeding: 30% of pre-mitigation Physical Hit damage per second (was 15%); base duration on Monsters 8 s (was 5 s), players/minions unchanged.
+    - Ignite: base duration 5 s (was 4 s); Wildfire-type spreading now every 0.5 s (was 1 s).
+    - Exposure: -30% to Elemental Resistances by default (was -20%).
+    - Arcane Surge buff: 8 s (was 4 s).
+    - Volatility: no longer obtainable from any source; related support gems are deleted on login.
+    - Hazards: only trigger while armed; duration ticks only while armed.
+    - New keywords: Opening Blows (hit while target above 65/80/90/95% life for Normal/Magic/Rare/Unique) and Decay (chaos debuff removed by Soul Extraction etc.).
+  tags: [bleed, ignite, exposure, arcane-surge, volatility, hazard, opening-blows, decay, mechanic, breaking]
+
+- id: p10-critical-weakness
+  title: "Critical Weakness: +1% total crit per stack, 8s, max 10 stacks"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Critical Weakness grants +1% to TOTAL Critical Hit Chance (was +1% base, so no longer scaled by increased crit); default duration 8s (was 4s); max 10 stacks (was 20)."
+  details: |
+    - Before: +1% to base crit chance per stack, 4 s, max 20 stacks.
+    - 1.0: +1% to Total Critical Hit Chance, 8 s, max 10 stacks; no longer scales with % modifiers to the hit's crit chance.
+    - Find Weakness (renamed Ambush support) inflicts 5 Critical Weakness on Hit vs Full Life enemies.
+  tags: [crit, critical-weakness, debuff, mechanic, breaking]
+
+- id: p10-armour-break-values
+  title: "Armour Break/Fully Broken 15s; Fully Broken 25% phys taken; Sundered Armour +25%"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Armour Break and Fully Broken Armour on enemies last 15s base (was 12s); Fully Broken Armour gives 25% increased Physical Damage taken (was 20%); Sundered Armour adds another 25% (was 20%)."
+  details: |
+    - Sundered Armour and Riven Armour now refresh and inherit the duration of Fully Broken Armour.
+    - Armour Break sources were removed from the passive tree; Armour Break I/II/III supports unobtainable (existing gems act as Break Endurance).
+    - Supports: Corrosion breaks armour = 30% of poison dmg (was 80%); Uul-Netol's Embrace 5% of chaos (was 20%); Mark for Death I/II 30%/40% increased Armour Break taken by marked enemies.
+    - Ferocious Roar armour break per empowered hit ~30% lower. Molten Blast ignites also break armour = 50% of ignite damage.
+    - High Velocity Rounds: Riven Armour lasts 15 s and refreshes.
+  tags: [armour-break, sundered-armour, riven-armour, physical, mechanic, breaking]
+
+- id: p10-impale-rework
+  title: "Impale: max 20 stacks (was 60), easier to inflict, explodes on poisoned targets"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Default Impale limit 20 stacks (was 60); hits that can inflict Impale can no longer extract it; extracting Impale from a Poisoned target deals the stored damage as an unscalable 1.5m physical explosion."
+  details: |
+    - Official: Impale "is now easier to apply and has new options available on the Passive Skill Tree", while generic sources of Impale were removed from the tree.
+    - Hits that can inflict Impale are always prevented from extracting it (Dreadfist loses its now-redundant line).
+    - Poisoned target: extraction explosion = stored Impale damage to target + all within 1.5 m, unscalable secondary damage.
+    - Gemling Advanced Thaumaturgy Bonestorm quality: 60% more Impale Magnitude.
+  tags: [impale, physical, poison, mechanic, breaking]
+
+- id: p10-freeze-pin-consumption
+  title: "Freeze and Pin can be consumed multiple times (1/2/3 by rarity)"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Freeze/Pin can be Consumed once on Normal/Magic, twice on Rare and three times on Unique enemies before the immobilisation ends; immunity only after the last consumption."
+  details: |
+    - Other sources can increase the number of consumptions. Snipe and Snap can consume Freeze multiple times on Rare/Unique.
+    - Glacial Cascade final burst: Consumes Freeze to deal 250% more damage at level 1 up to 345% at level 20 (was 250% vs non-unique / 425% vs unique at all levels).
+    - Frostfire support consumes all Freeze consumptions: 25% more Ignite damage + 25% per consumption consumed.
+  tags: [freeze, pin, immobilise, mechanic, breaking, cold]
+
+- id: p10-withered-jagged-ground
+  title: "Withered: +5% DoT taken per stack (10 max); Jagged Ground 4s base and 40% slow"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Withered now inflicts 5% increased Damage over Time taken (was 5% increased Chaos Damage taken), up to 10 times. Jagged Ground has a 4s base duration and slows enemies by 40% by default."
+  details: |
+    - Withered: chaos-only -> all DoT. New keystone **Withering Disintegration**: Withered also increases Chaos HIT damage taken, but you deal no Damage over Time.
+    - Blackflame: Withered also increases Fire HIT damage taken (was all Fire damage).
+    - Jagged Ground: 4 s base, 40% slow; Jagged Ground I support 8 s (was 4 s); Jagged Ground II renamed Tectonic Ground; Earthquake loses its 100% Jagged Ground magnitude bonus.
+  tags: [withered, jagged-ground, dot, chaos, mechanic, breaking]
+
+- id: p10-combo-dualwield
+  title: "Combo decays after 6s universally; dual-wield attack speed rules unified"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Combo falloff always occurs after 6s (was set per gem). Dual wield: attacks hitting with both weapons use the average attack speed; weapon-hit-triggered attacks use that weapon's damage; other triggered attacks alternate weapons."
+  details: |
+    - Combo Finisher I: 40% more damage, requires 6 Combo (was 25%, 3). Combo Finisher II: 50% more (was 40%), requires 8 Combo (was 5). Garukhan's Resolve joins the Combo Finisher family and requires 12 Combo.
+    - Practiced Combo: 50% chance to build an additional Combo (was 40%).
+    - Dual mace default attack: base attack speed 130% (was a 30% more stat).
+  tags: [combo, dual-wield, attack-speed, mechanic]
+
+- id: p10-animation-movement
+  title: "Animation-driven skill movement scales with Movement Speed and shrinks with Skill Speed"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Steps/leaps built into skills now pathfind around obstacles, travel further with movement speed when aligned with your movement, and travel less at high use speed; dashes/teleports/large leaps unchanged."
+  details: |
+    - Prevents momentum loss when chaining melee skills while moving, and spamming movement attacks outpacing running.
+    - Channelled skills that end without releasing the input now need a re-press (Parry excepted).
+  tags: [movement, melee, skill-speed, mechanic]
+
+- id: p10-misc-player-mechanics
+  title: "Misc: player Power 1 (was 5), Companion revive 15s, 'Close Range' = 2 m, Archon of Undeath"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Players count as Power 1 where Power matters (was 5); Companions revive after 15s (other minions 7.5s); 'Close Range' wording replaced by 2 metres; Archon of Undeath now boosts Undead minions only."
+  details: |
+    - Archon of Undeath: 25% more Undead Minion Damage (was Minion Damage), 100% increased CDR for Undead Minion Command Skills (was 200% more for Command Skills); Temporary Minion Skills still 100% more Limit.
+    - Monster bleed duration: see p10-monster-bleed-duration.
+    - Rite of Passage Spirit buffs (Owl, Serpent, Primate, Bear, Boar, Ox, Wolf, Stag, Cat) all have new bonuses and summon spirit animals.
+    - "Enemy" in most skill texts replaced by "Target" (works on player-created objects too).
+    - Not in official 1.0.0 notes: the mirror's claim that "many 'Recently' conditions became 'in the past 8 seconds'" (only specific supports changed, see p10-recently-to-8-seconds).
+  tags: [power, companion, minion, archon, close-range, mechanic]
+
+# ---------------------------------------------------------------- SKILLS
+- id: p10-totems-pay-cost-share-cd
+  title: "Totems: player pays skill cost; proxies share your cooldowns and charges"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Costs of skills used by Totems must now be paid by the player each use; Totems and other objects that use your skills share your skill cooldowns and can consume your Charges/Infusions."
+  details: |
+    - Breaks 0.5 totem setups that relied on independent totem cooldowns.
+    - Compensation: Ancestral Warrior Totem has no mana cost to place; Shockwave Totem mana cost -70%; Oracle Harmony Within gives totem skills 50% increased Cost Efficiency; 37 new Totem passives; new Escalating Totems support.
+    - Ballistae/Mortar: Artillery Ballista bolts 29–52% (was 24–40%), Siege Ballista up; both 12 s duration (was 8 s) and 35% less Life; Mortar Cannon cooldown = socketed grenade's.
+    - Not in official 1.0.0 notes: an "Empowered Totem" support (mirror only).
+  tags: [totem, ballista, cooldown, cost, mechanic, breaking]
+
+- id: p10-cooldowns-attack-time
+  title: "Cooldowns start when the effect begins; Total Attack Time replaced by Added Attack Time"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Most player skills now go on cooldown when their effect begins (interrupts no longer waste the cooldown) and bypassing a cooldown restarts it. All 'Total Attack Time' skills now use 'Added Attack Time', so global attack speed fully scales them."
+  details: |
+    - Some travel skills got a minimum use time (Leap Slam 0.65 s, Escape Shot 0.5 s, Pounce 0.5 s, Thunderous Leap 0.7 s).
+    - Molten Fissure aftershocks: min 0.5 s apart (was 0.2 s) and all fissure skills deal 70% less with aftershocks, but overlapping fissures can hit the same target.
+    - Inherently triggered skills with 0 mana cost now have no cost (added costs no longer apply).
+    - Using a Limit skill over its limit removes only as many objects as are created.
+  tags: [cooldown, attack-time, attack-speed, fissure, mechanic, breaking]
+
+- id: p10-banner-rework
+  title: "Banners: 1 of each type, 100 Glory, 10s duration, half Glory per hit"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "No shared banner limit — 1 of each Banner type; cost 100 Glory (was 200) but Banners generate half as much Glory per hit and 50% less from Uniques; duration 10s at all levels (was 6-9.8s); aura radius 4.5-6.1 m by level (was 6 m)."
+  details: |
+    - Tactician 'Whoever Pays Best' now lets skills store up to double max Glory (unlimited banners is now baseline).
+    - Refraction III renamed **Subjugation**: enemies in supported Banners' radius get 2% Elemental Exposure per 1000 player Armour, max 50% (was 80%).
+    - Not in official 1.0.0 notes (mirror only): notables "Resilient Rally" (banner removes damaging ailments, 15% aura magnitude) and "Symbol of Defiance" (banner recovers 8% life & mana).
+  tags: [banner, glory, tactician, mechanic, breaking]
+
+- id: p10-mace-added-attack-time
+  title: "Mace skills: attack speed penalties replaced by Added Attack Time"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Many mace skills now use 100% base attack speed plus a flat Added Attack Time that scales with attack speed — generally faster with 2H maces (e.g. Boneshatter 100% +0.45s, was 60%)."
+  details: |
+    - Armour Breaker 100% +0.15 s (was 80%); Boneshatter 100% +0.45 s (was 60%), Stuns grant Endurance Charges (1/2/3 by rarity); Forge Hammer 100% +0.3 s (was 70%); Earthquake 100% +0.2 s (was 75%); Earthshatter 100% +0.1 s (was 80%), spikes renamed Earthen Pillars (6–9); Molten Blast 100% +0.2 s (was 75%); Volcanic Fissure 100% +0.15 s (was 80%); Sunder 100% +0.7 s (was 40%).
+    - Armour Breaker/Boneshatter lose +0.2 m melee range. Perfect Strike and Supercharged Slam can be charged while moving; Stampede windup ~70% shorter; Shield Wall 1 s base attack time.
+    - Mace base weapon range (set in 0.5.0: 1H 1.3 m, 2H 1.5 m) is not mentioned as changed.
+  tags: [mace, attack-speed, boneshatter, warrior, skill]
+
+- id: p10-ancestral-boost-channel
+  title: "Ancestrally Boosted strikes create 2 Ancestors dealing 50% less; channelled strikes eligible"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Ancestral Boost now creates 2 Ancestors that deal damage as if they were you but 50% less, often hitting the same target; Channelled Strikes can be boosted; skills with a usage condition (e.g. Glory) can no longer be used by the ancestral spirits."
+  details: |
+    - Spirit Strikes reworked: always created, attack shortly after the player.
+    - Fist of War III: boost once every 10 s (was 14 s).
+  tags: [ancestral, warrior, strike, skill]
+
+- id: p10-crossbow-grenade-rework
+  title: "Crossbow/grenade rework: 1 cooldown use per grenade, Heat costs 5, inactive ammo reloads"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Each Grenade fired consumes 1 cooldown and extra grenades fire as a quick barrage; Ammo skills keep reloading in the background while you use another and pay costs on use; Cluster/Explosive Grenade and Incendiary Shot consume 5 Heat (was 15)."
+  details: |
+    - Gas Grenade: 1.8 m radius, up to 6 cooldown charges at gem 20 (was 3), more damage.
+    - Rapid Shot no longer overheats. Plasma Blast can't be cancelled past 90% charge.
+    - Shockburst Rounds renamed **Galvanic Rounds**: can Shock, chaining beams (chain twice), 30–190% dmg (was 10–36%), 400% more chance to Shock, now Tier 5 (was 11).
+    - Stormblast Bolts explosions 267–632% (was 222–470%), 30% more when detonated by a Detonator, now Tier 11.
+    - Long Fuse I/II: grenades can be detonated early. Double Barrel I–III cost multiplier 100%.
+    - Fresh Clip II renamed **Rapid Clip** (2% more per bolt reloaded in past 4 s); Fresh Clip I = Fresh Clip (past 8 s). Ammo Conservation III -> Measured Ammo Conservation (35%).
+  tags: [crossbow, grenade, heat, ammo, skill, breaking]
+
+- id: p10-skill-renames-reworks
+  title: "Skill renames/reworks: Galvanic Shards→Shockburst Shards, Mirage Archer→Projected Mirage, Explosive Shot"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Galvanic Shards -> Shockburst Shards (pulse vs Shocked targets, no shock/electrocute/chain, Tier 9); Mirage Archer -> Projected Mirage; Explosive Shot explodes on Ignited enemies but can't ignite; Refutation no longer obtainable."
+  details: |
+    - Shockburst Shards: hitting a Shocked enemy causes a pulse scaling with fragments that hit; cannot Shock, build Electrocution, or Chain; Tier 9 (was 5).
+    - Explosive Shot: hit on an Ignited enemy -> explosion dealing part of the Ignite's DPS; cannot Ignite.
+    - Detonating Arrow base mana cost -20%. Mantra of Destruction is now a Spell.
+    - Refutation (Kalguuran) can no longer be obtained. Not in official 1.0.0 notes: the mirror's "Riposte (Counter)" removal — probably Refutation mistranslated.
+    - Herald of Blood: 10–29% bleed magnitude, no aggravate chance. Herald of Ash: ignites as though dealing 30–49% of overkill as fire.
+    - Leylines: 10–29% more Damage of all kinds while on a Leyline (was spell damage only).
+  tags: [skill, rename, shockburst, galvanic, mirage-archer, explosive-shot, breaking]
+
+- id: p10-skill-damage-changes
+  title: "Skill number changes: Gas Arrow/Tornado/Plague Bearer up; Twister/Snipe/Killing Palm down"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Gas Arrow explosion 307-876% (was 147-281%); Tornado 50% more phys; Plague Bearer stores 6% (was 4%); Twister 65-171% (was 80-232%); Snipe Icy Blast 484-2337% (was 764-3067%); Killing Palm capped at 2-4 extra targets."
+  details: |
+    - Twister (spear) is the nerfed skill (the mirror's "Whirling Dragon" was a mistranslation); Twisters fired together hit a target at most once per 1 s (was 0.66 s).
+    - "50% more damage vs Unique enemies" bonuses removed: Elemental Sundering (Cold Pulse), Fragmentation Rounds, Snap, Snipe.
+    - Toxic Domain / Toxic Growth / Poison Spores pustule scaling per level improved; Poison Spores cooldown 1 s (was 0.1 s).
+    - Essence Drain 16.5–454.8 chaos DPS at gem 3–20 (was 19.3–443.5), scales further (2368.1 at 30). Dark Effigy mana -70%. Fury of the Mountain mana -25%.
+    - Spectres and Tamed Beasts: a damage bug fix means ~25%/55%/70% less spell and flat-added damage at gem 10/20/30 (high-power attack minions partly compensated).
+    - Magma Barrier fully Imbued after 4 s (was 8 s). Infernal Cry Combust uses weapon dmg 61–181%.
+    - Whirling Assault quality: 30% more stun buildup. Overwhelming Presence: 18–24% less ailment threshold & 19–25% less stun threshold (was 'reduced').
+  tags: [skill, balance, gas-arrow, tornado, twister, snipe, killing-palm, spectre, nerf, buff]
+
+- id: p10-minion-quality-persistent
+  title: "Persistent minion gem quality now affects commanded skills"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Gem Quality of Persistent Minion gems now also applies to the skills those minions use when commanded (previously only the summon skill)."
+  details: |
+    - Tooltips now state that levelling a minion skill improves the minions' base stats. New 'Undead' type for Undead minion skills (zombies, skeletons, spectres, Unearth, Soul Crystal).
+  tags: [minion, quality, gem, command]
+
+- id: p10-gemling-thaumaturgy
+  title: "Gemling Legionnaire Advanced Thaumaturgy quality bonuses rewritten (~75 skills)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Most 'chance not to consume charges' / 'reduced mana cost' / '+radius' quality effects replaced by '20% more AoE', extra-damage or other effects; many values reduced (e.g. Supercharged Slam 100% more stun buildup, was 300%)."
+  details: |
+    - Examples: Boneshatter 20% more AoE (was +2 m); Spark +3 projectiles (was +4); Frostbolt/Ball Lightning +10% chance to fire 8 extra projectiles in a circle; Rapid Shot 20% more APS (was +30 max Heat); Lightning Conduit +2 bolts (was +4); Arctic Armour 5% armour/stage (was 20%); Twister 20% more Duration (was 20% more projectile speed).
+    - Full list in the official notes, section "Ascendancy Changes / Gemling Legionnaire".
+  tags: [gemling, legionnaire, quality, ascendancy, breaking]
+
+# ---------------------------------------------------------------- SUPPORT GEMS
+- id: p10-support-trigger-attacks-spells
+  title: "Triggered-effect supports now support both attacks and spells"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Supports whose triggered effect dealt only Attack or Spell damage now fit Spells and Attacks and deal the matching damage type: Accelerated Growth (I/II), Catalysing Elements, Electromagnetism, Fan the Flames I/II, Mana Flare, Living Lightning I/II, Static Shocks."
+  details: |
+    - Triggered supports now scale with the supported skill's level instead of a fixed % of default attack damage: Brambleslam 50–109% weapon dmg at 20, Caltrops 75–234%, Crater 50–109% (fissures 10 s), Dreamer's Knell 40–125%, Volcanic Eruption 20–62%, Stomping Ground 50–156%.
+    - Supports no longer assume attacks hit: attacks that do not hit (Hollow Form, throwing a Trap) can't be supported by many hit-supports; skills socketed into them still can.
+    - Shock-requiring supports (Coursing Current, Electromagnetism, Thrill of the Kill, Static Shocks) also work on Electrocute.
+  tags: [support, trigger, attack, spell, mechanic]
+
+- id: p10-elemental-penetration-merge
+  title: "Fire/Cold/Lightning Penetration supports merged into Elemental Penetration"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Cold, Fire and Lightning Penetration can no longer be obtained; existing gems convert into the new Elemental Penetration support (Fire Penetration II also unobtainable)."
+  details: |
+    - Numbers of Elemental Penetration are not given in the notes.
+  tags: [support, penetration, elemental, breaking]
+
+- id: p10-supports-removed
+  title: "Supports removed in 1.0 (Bleed I-IV, Poison I-III, Inexorable Critical, Pinpoint, etc.)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "No longer obtainable: Bleed I-IV, Poison I-III, Inexorable Critical I-II, Pinpoint Critical, Incision, Blindside, Bounty II, Branching Fissures, Brutus' Brain, Catha's Brilliance, Admixture, Alignment I-III, Overreach and more; Volatility and Catharsis are deleted on login."
+  details: |
+    - Also unobtainable: Barbs III, Commiserate, Crackling Barrier, Excise, Execrate, Persistent Ground III, Pin II/III, Practical Magic II, Projectile Acceleration III, Rapid Attacks III, Reinforced Totems I/II, Remnant Potency III, Rending Apex, Syzygy, Upwelling I/II, Urgent Totems III, Fire Penetration II, Cold/Fire/Lightning Penetration (converted).
+    - Deleted from existing characters on login: Volatility, Catharsis.
+    - Armour Break I/II/III: unobtainable; existing gems behave as Break Endurance.
+    - Obtainable again: Break Endurance (re-enabled), Break Posture.
+    - Not in official 1.0.0 notes (mirror only): "Infernal Legion III re-enabled".
+  tags: [support, removed, bleed, poison, crit, breaking]
+
+- id: p10-supports-renamed
+  title: "Support renames (Empowered Sparks→Charged/Polar Sparks, Projectile Deceleration→Heavy Projectiles, etc.)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Renamed: Accelerated Growth II→Malignant Growth, Ambush→Find Weakness, Blind I→Surprise Attack, Blind II→Blinding Potency, Brutality III→Pure Brutality, Eternal Flame III→Inferno, Overcharge→Overamplification, Nova Projectiles II→Burst Nova, Stun III→Relentless Stun, Swift Affliction III→Acute Affliction, and more."
+  details: |
+    - Empowered Sparks I -> Charged Sparks (Power Charge gain -> next 3 Spells trigger it); Empowered Sparks II -> Polar Sparks.
+    - Projectile Acceleration II -> Phasing (40% increased proj speed; can't collide with enemies within 6 m). Projectile Deceleration I/II -> Heavy Projectiles I/II (+10%/+15% more projectile damage).
+    - Inhibitor -> Charge Inhibitor (more damage while you have a Charge, can't consume Charges).
+    - Crescendo III -> Ancestral Crescendo; Jagged Ground II -> Tectonic Ground; Profanity II -> Pervasive Profanity; Rapid Attacks III -> Frantic Rapid Attacks; Remnant Potency II -> Remnant Resonance; Upheaval II -> Seismic Upheaval; Fresh Clip II -> Rapid Clip; Pin I -> Pin; Thrill of the Kill -> Thrill of the Kill I; Bidding III -> Master's Will; Ammo Conservation III -> Measured Ammo Conservation; Elemental Armament III -> Elemental Conflux; Refraction III -> Subjugation; Mirage Archer -> Projected Mirage.
+    - The mirror's names (Charged/Arctic Orb, Elusive Shot, Brute Force, Infernal Blaze, Overamplify, Projectile Burst, Sudden Agony, Faultline Ground, Quick Clip, Shifting Rapid Casting) were translation artefacts.
+  tags: [support, rename, breaking]
+
+- id: p10-ignition-searing-nerf
+  title: "Ignite I-III supports nerfed (flammability 30/40/50% more, was 100/150/200%)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Ignite I/II/III: 30/40/50% more Flammability Magnitude (was 100/150/200%), ignites deal damage 20/25/30% faster. Searing Flame I/II: 10%/20% less hit damage (was 25/30%), 50%/75% more ignite magnitude (was 75/100%)."
+  details: |
+    - Eternal Flame I: no longer 25% less Flammability; 75% increased Ignite duration (was 100%). Eternal Flame III renamed Inferno (own category).
+    - Stormfire: Ignite on Shocked targets deals 25% of Fire as extra Lightning (was 20%). New Searing Flame III support.
+  tags: [ignite, ignition, fire, support, nerf, breaking]
+
+- id: p10-brutality-change
+  title: "Brutality now 'damage as extra physical' and 50% less elemental"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Brutality I: gain 25% of damage as extra Physical and deal 50% less Elemental (was 25% more Physical, no Elemental, no Chaos); Brutality II: 30%; Brutality III renamed Pure Brutality and loses its 20% chance to ignore phys reduction."
+  details: |
+    - Chaos damage is no longer disabled by Brutality.
+  tags: [brutality, physical, support, breaking]
+
+- id: p10-support-buffs
+  title: "Support buffs: Controlled Destruction 30%, Stoicism 4-5%/s, Ricochet, Cooldown Recovery, Fan the Flames"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Controlled Destruction 30% more spell hit (was 25%); Stoicism I/II 4%/5% more per second (was 1%/2%); Ricochet I/II 75%/100% terrain chain (was 40/50%) at 120% cost; Cooldown Recovery I/II 30/40% (was 25/30%)."
+  details: |
+    - Fan the Flames: 10 cooldown charges (was 5), +1 every 0.2 s (was 0.5 s).
+    - Tasalio's Rhythm 15% more per stack, max 3 (was 10%, 5). Perfection 8% per stack, max 3 (was 5%, 4).
+    - Crazed Minions 40% more if revived Recently (was 30%), cost 100%. Feeding Frenzy II 35% more dmg / 30% more taken.
+    - Window of Opportunity II 45% more (was 35%). Swift Affliction I/II gain 30% more damaging ailment magnitude.
+    - Nerfs: Supercritical 75% increased crit damage (was 100%); Rapid Attacks II 20% increased APS (was 25%).
+    - Uhtred's Constellation: can't support triggered gems, cost 150%. Rakiata's Flow: only Empowered Spells/Attacks.
+    - Vanguard I/II scale with parent gem level: 10–66 Guard on Stun; 10–200 (I) / 15–300 (II) Guard on Heavy Stun.
+  tags: [support, buff, nerf, controlled-destruction, ricochet, stoicism]
+
+- id: p10-mysticism-retaliate-reworks
+  title: "Reworked supports: Mysticism, Retaliate, Medved's Felling, Bounty, Innervate, Enduring Impact"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Mysticism: on full ES you gain 15% more Spell damage and mana costs become ES costs; Retaliate I/II 35%/40% more attack damage while you have Stun buildup; Innervate: Shock/Electrocute grants 25% damage as Lightning for 5s."
+  details: |
+    - Medved's Felling: pay 1% of max Life per 5 Rage -> 20% of max Rage on Melee hit, 5% increased APS per 5 Rage.
+    - Bounty: kill grants 5 Life/Mana Flask and Charm charges, +10 more 4 s later.
+    - Enduring Impact I/II: +10%/+15% Surpassing Chance per enemy Power to gain an Endurance Charge on Heavy Stun; Break Endurance 10% Surpassing per Power on Full Armour Break.
+    - Derange: extra ES cost = 100% of mana cost, 30% more non-ailment DoT; can support channelling.
+    - Impending Doom triggers Doom Blast when a cursed target dies (was on curse expiry).
+    - Decaying Hex: Profane Decay is a non-damaging debuff inflicting Decay.
+  tags: [support, rework, mysticism, retaliate, energy-shield]
+
+- id: p10-new-supports-skills
+  title: "New skills (~55) and supports (~70) incl. 12 Lineage supports"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "New Duelist sword skills (Cyclone, Worldcutter, Rain of Steel...), Shadow dagger/trap skills (Blade Vortex, Viper Strike, Whirling Blades, Fire/Freezing/Poison/Electrocution/Null/Cluster Trap...) and supports (Elemental Penetration, Multitrap, Amplification, Vampirism...). New Lineage: Ngamahu's Fire, Silas' Hunger, Solerai's Spite, Hyrri's Draw..."
+  details: |
+    - Lineage supports added: Darktongue's Reproach, Greatwolf's Bane, Hyrri's Draw, Innocence's Ambition, Lundara's Gale, Meginord's Pride, Ngamahu's Fire, Sevira's Devotion, Sevira's Malice, Silas' Hunger, Solerai's Spite, Viridi's Lead.
+    - Other new skills: Molten Forge (mace), Blood Rage (spear), Spirits of Solerai (Sorceress persistent), Soul Extraction (occult), Soul Rend (Rending Staff base).
+    - Full lists in the official notes (New Class sections, Support Gem Changes).
+    - Gem UI: crafting a higher-tier support while a Skill tab is selected upgrades it in place; Gemcutting defaults to the equipped martial weapon type. The Hooded One reshapes skill/support gems into an uncut gem of matching type and level for gold.
+  tags: [skill, support, lineage, trap, sword, dagger, new]
+
+# ---------------------------------------------------------------- PASSIVE TREE
+- id: p10-tree-free-respec
+  title: "Free passive tree reset for all existing characters; 63 relocated jewel sockets"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Every existing character gets a free Passive Tree refund. Jewel sockets left the attribute highways: there are now 63 sockets behind Notables (/reclaimjewels returns missing jewels)."
+  details: |
+    - Nodes added: 140 Duelist, 166 Shadow, 31 Huntress, 22 Fissure, 20 Fragment-skill, 37 Totem, 23 Physical Spell/Pin, 23 Mana Flask, 35 Flask, 12 Decay, 5 Recoup Speed, 8 Ignite speed/fire. Small Recoup passives 4% (was 3%).
+    - Full tree data/JSON was promised "shortly before release" — notable values are not in the notes.
+  tags: [passive-tree, respec, jewel-socket, build]
+
+- id: p10-tree-crit-removed
+  title: "Passive tree: increased Critical Hit Chance mostly removed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Almost all sources of increased Critical Hit Chance were removed from the Passive Tree (replaced by conditional crit damage/bonus); crit now comes from weapon base crit, local weapon mods, gloves and specific sources."
+  details: |
+    - Also: crit chance can't roll on jewels; Critical Damage Bonus can't roll on gloves.
+    - Not in official 1.0.0 notes (mirror only): Power-Charge crit-damage passives changed to "consumed a Power Charge in the past 8 seconds".
+  tags: [crit, passive-tree, breaking]
+
+- id: p10-tree-chance-ailments-charges-removed
+  title: "Tree loses Blind/Daze/Impale/Armour Break/Bleed/Poison sources and most max-charge nodes"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Removed from the tree: sources of Armour Break, Blind, Daze, Impale, Bleeding and Poison (incl. Incision); max Endurance/Frenzy/Power charge sources except the old +2 notables, which now give +1."
+  details: |
+    - Notables that gave +1 max charge now have higher values of their other stats.
+    - All Slam Aftershock chance on the tree is now Surpassing, with larger values.
+  tags: [passive-tree, charges, blind, daze, impale, poison, armour-break, breaking]
+
+- id: p10-flask-passives-fixed-duration
+  title: "'During Flask Effect' passives become fixed-duration; flask passives ~2-2.5x"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Flask passives that gave bonuses 'during Flask Effect' now grant them for a fixed duration; Mana Flask recovery rate passives mostly 25% (was 10%), Life recovery from flasks 20% (was 10%), flask charges/sec 0.25 (was 0.1)."
+  details: |
+    - Goal: flask investment as good as leech for sustain in boss fights.
+    - Uhtred's Rite support: bonuses if a Life/Mana flask was used in the past 8 seconds.
+    - Not in official 1.0.0 notes (mirror only): notable values Arcane Alchemy 0.25 mana flask charges/s, Hardy Traveller/Staunching 0.25/s, Refill 0.33/s, Gulp Down guard 8% of recovery, Wellspring 40%.
+  tags: [flask, passive-tree, mana, life, breaking]
+
+- id: p10-new-keystones
+  title: "New keystones: Emergency Aid, Trarthan Ingenuity, Arcane Archery, Withering Disintegration, Indomitable Will, Embrace the Night"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Emergency Aid: Companions use your Life Flasks at Low Life. Trarthan Ingenuity: Grenade skills with any main-hand martial weapon (cost 10 mana flask charges). Arcane Archery: wand with a bow (50% reduced wand bonuses). Withering Disintegration: Withered boosts chaos hit damage, no DoT. Indomitable Will: %ES-to-threshold mods use mana. Embrace the Night: no Spirit, Nightguard."
+  details: |
+    - Embrace the Night (NE of Shadow/Monk): no Spirit; base max Nightguard 100 +10 per level; damage is Reserved from Nightguard first, reservation lasts 5 s.
+    - Reworked: Pain Attunement (20% more damage for 8 s when hit on Low Life; hits vs you 50% more crit damage bonus); Unwavering Stance (see p10-unwavering-stance); Dance with Death (moved to Duelist, Parry-based Heavy Stun).
+    - The mirror's names "Withered Collapse" and "Unyielding Will" were translation artefacts.
+  tags: [keystone, passive-tree, nightguard, withered, companion, grenade]
+
+- id: p10-notable-nerfs
+  title: "Notable value changes (skill speed nerfs, Overwhelm, Domination, Flashfire) — not in official 1.0.0 notes"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - {url: "https://github.com/jackietieu/path-of-exile-2-1.0-patch-notes-en", kind: other, date: "2026-12-07"}
+  summary: "Mirror only, not in official 1.0.0 notes: Acceleration 6% skill speed (was 10%), Battle Fever 4% (was 5%), Honed Instincts 6% (was 8%), Overwhelm 25% 2H dmg (was 40%), Domination Archon 65% less effect. GGG said the tree data comes 'shortly before release'."
+  details: |
+    - Furious Bear 25% dmg / 5% skill speed (was 30/10). Alpha Wolf 6% (8), Swift Claws 8% (10), Lightning Quick 6% (8).
+    - Electrotherapy: 20% Electrocute duration, no skill speed. Flashfire: 15% dmg as extra fire if consumed Endurance Charge in past 8 s.
+    - Split the Earth: 20% extra Aftershock (was 10%). Viper's Pact companion poison 10% (was 40%).
+    - Small passives: chaos dmg 13% (was 7%); spear dmg 12% (was 10%); companion APS 5% (was 10%); Monk start smalls 10% attack damage (was 4% skill speed). Only "Recoup 4% (was 3%)" is in the official notes.
+    - Re-check all of these against the 1.0 passive tree data.
+  tags: [passive-tree, notable, skill-speed, nerf, unverified]
+
+# ---------------------------------------------------------------- CLASSES / ASCENDANCIES
+- id: p10-duelist-shadow-classes
+  title: "New classes Duelist (Knight, Master at Arms) and Shadow (Assassin, Infiltrator)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official 1.0.0: Duelist with Ascendancies The Knight and The Master at Arms; Shadow with The Assassin and The Infiltrator. Duelist brings One/Two Hand Swords, Shadow brings Daggers and Traps."
+  details: |
+    - Tree areas: Duelist with Mercenary (140 nodes), Shadow with Monk (166 nodes).
+    - Duelist: 20+ One Hand and 20+ Two Hand Sword bases; skills incl. Arcane Parry, Cyclone, Worldcutter, Rain of Steel, Echoing Strikes, Gladiator's Prowess, Seething Metal.
+    - Shadow: 20+ Dagger and 20+ Trap bases; skills incl. Blade Vortex, Eclipse, Shroud, Cloak of Darkness, Grim Bargain, Whispers of the Damned and 8 traps.
+    - Ascendancy node details are not in the notes.
+  conflicts: "Resolved: the machine-translated mirror said 'Stalker' and 'Weaponmaster'; the official notes name Infiltrator and Master at Arms (GGG press releases/poe2db spelled it 'Master-at-Arms' / 'Master of Arms'; one press release said it would come at a later date, but the official 1.0.0 notes list it as a new Ascendancy)."
+  tags: [class, duelist, shadow, ascendancy, knight, assassin, infiltrator, master-at-arms, stalker, weaponmaster]
+
+- id: p10-blood-mage-changes
+  title: "Blood Mage: Dominion of Blood (Dominate), Exsanguinate, Blood Reservoir; Gore Spike removed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "New Dominion of Blood grants Dominate (curse an area; slain monsters are briefly controlled); Blood Barbs now grants Exsanguinate (chaining blood tendrils inflicting Corrupted Blood); Sanguine Tides now requires Vitality Siphon and grants Blood Reservoir; Gore Spike removed."
+  details: |
+    - Blood Reservoir stores blood equal to a % of life recovered from Leech; using it expels the blood, damaging enemies around you for a short duration.
+    - The mirror's names (Blood Dominion, Crimson Ray, Blood Vessel, Bloodtide) were translation artefacts.
+  tags: [blood-mage, ascendancy, witch, corrupted-blood, breaking]
+
+- id: p10-infernalist-changes
+  title: "Infernalist: Pyromantic Pact skill, Hellhound no longer Companion, Vassal of K'Tash, Infernal Covenant"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Pyromantic Pact is now a skill (+5% dmg as extra fire; non-channelling spells cost extra mana and deal extra fire, doubled on High Mana); Infernal Hound not a Companion, gets a charge-and-explode command; Loyal Pack +2 hounds; Beidat's nodes reserve 33% life (was 25%); Altered Flesh 15% phys taken as fire (was 20% as chaos)."
+  details: |
+    - New: Vassal of K'Tash (Summon Demon Magus, a reviving minion that casts socketed Spells); Infernal Covenant multi-choice (Covenant of Beidat / Ghorr / K'Tash area buffs).
+    - Removed: Bringer of Flame, Grinning Immolation, Seething Body.
+    - The mirror's names (Retainer of Kothashi, Infernal Pact, Goor's/Kothashi's Pact) were translation artefacts.
+  tags: [infernalist, ascendancy, witch, minion, breaking]
+
+- id: p10-chayula-oracle-other-asc
+  title: "Acolyte of Chayula (Keeper of the Flame companion), Oracle, Tactician, Witch Hunter changes"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Chayula: Order of the Keepers (Keeper of the Flame companion), Shared Teachings (Dreamer's Path), Herald of the Dreamer; Unravelling becomes 4-option; Inner Turmoil removed. Witch Hunter Sorcery Ward cap 5,000 (was 32,000); Oracle Forced Outcome 50% less crit dmg per missed crit (was 30%)."
+  details: |
+    - Chayula's Gift: also 20% of Physical damage taken as Chaos. Archon of Chayula now has the Sustained tag. Void Illusion is now a Shade.
+    - Oracle First Sting: 50% poison chance vs non-poisoned (was 30%), 30% magnitude (was 80%). Harmony Within: totem skills 50% increased Cost Efficiency.
+    - Tactician Whoever Pays Best: store double max Glory.
+    - Witch Hunter Sorcery Ward: barrier = 30% of Armour+Evasion, max 5,000 (was 32,000) — big nerf.
+  tags: [ascendancy, chayula, oracle, tactician, witchhunter, breaking]
+
+- id: p10-ascendancy-misc
+  title: "Other ascendancy changes: Warbringer, Smith of Kitava, Titan, Invoker, Pathfinder, Spirit Walker, Abyssal Lich, Martial Artist"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Multi-choice ascendancy nodes now display as a list and must be re-selected. Warbringer block/totem buffs, Smith of Kitava manifested weapons 50% more damage, Titan Earthbreaker 35% Surpassing, Invoker 15% extra cold/lightning, Pathfinder concoction buffs, Spirit Walker new tamed beasts."
+  details: |
+    - Warbringer: Turtle Charm 15% of blocked damage taken (was 20%); Wooden Wall 30% (was 20%); Ancestral Spirits gain effects; small block passives 8% (was 6%).
+    - Smith of Kitava: Heat of the Forge 20–400% increased damage for socketed skills; Living Weapon manifested weapons 50% more damage.
+    - Invoker: 15% extra Cold/Lightning (was 10%); Unbound Avatar 50% more elemental (was 40%); ...and Protect me from Harm 25% less Evasion (was 35%); Elemental Expression is now an attack.
+    - Pathfinder: Running Assault 40%; Sustainable Practices 60%; Shattering/Fulminating/Explosive/Bleeding Concoction damage up.
+    - Spirit Walker: tamed Ashar/Akthi/Karash deal added chaos instead of Impale; new tamed Vermin Lord and Siro; Primal Bounty reworked; nodes renamed The Catha's Guidance / The Mórrigan's Balance.
+    - Ritualist Blood Boil reworked; Lich Price of Power text clarified; Abyssal Lich Umbral Souls bonuses changed; Disciple of Varashta Ruzhan's Trap renamed Ruzhan's Gambit; Martial Artist Fist of Stone mods lowered and per-level mods now per 2 levels.
+  tags: [ascendancy, warbringer, smith-of-kitava, titan, invoker, pathfinder, spirit-walker, martial-artist, breaking]
+
+# ---------------------------------------------------------------- ATLAS / ENDGAME
+- id: p10-atlas-tree-75-points
+  title: "Core Atlas Tree recreated: 75 points to complete; points only from icon maps and quest objectives"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The Core Atlas Tree was rebuilt into far fewer nodes (some difficulty nodes became optional multi-choice); fully allocating it takes 75 points. Points come only from maps with Icons in the fortress or from quest objectives — far more are available than needed."
+  details: |
+    - Official intent: most players complete the tree at about the time they kill the Pinnacle boss of the fortress.
+    - Removed: mechanics that completed fortress maps for you to give points; those maps stay available to do later.
+    - League Pinnacle Bosses give 3 points (see p10-pinnacle-atlas-points).
+  tags: [atlas, atlas-tree, atlas-points, endgame, fortress, breaking, rule-change]
+
+- id: p10-pinnacle-atlas-points
+  title: "League pinnacle bosses grant 3 Atlas points (was 6), Expedition excepted"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Defeating a League Pinnacle Boss awards 3 Atlas Passive Points for that mechanic's tree (previously 6). Expedition is not affected."
+  details: |
+    - Plan more maps/other sources to fill mechanic trees vs 0.5.
+  tags: [atlas, pinnacle, atlas-points, endgame, breaking, rule-change]
+
+- id: p10-league-spawn-transition
+  title: "Lower random league-content spawn before using Waystones/Tablets — not in official 1.0.0 notes"
+  category: farming
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - {url: "https://github.com/jackietieu/path-of-exile-2-1.0-patch-notes-en", kind: other, date: "2026-12-07"}
+  summary: "Mirror only (not in official 1.0.0 notes): random league content spawn chance reduced to smooth campaign→endgame; no longer applies once you use Waystones and Tablets."
+  details: |
+    - Not found anywhere in GGG's official 1.0.0 notes (post 683); may be a line of the CN version or a mistranslation. Do not rely on it.
+  tags: [atlas, league-content, tablets, waystones, endgame, rule-change, unverified]
+
+- id: p10-crisis-fragment-drops
+  title: "Crisis Fragments / Origin Cradle & Origin Spark no longer boosted by tablet waystone mods"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Ancient/Faded/Weathered Crisis Fragment, Origin Cradle and Origin Spark drop chances no longer scale with the Tablet 'increased Waystones found in Area' modifier; Waystone-found chance on Waystones themselves still applies."
+  tags: [crisis-fragment, tablet, waystone, pinnacle, farming, breaking, rule-change]
+
+- id: p10-failable-maps
+  title: "Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, Patriarch/Matriarch Halls can be failed"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, The Patriarch Halls and The Matriarch Halls can now be failed: they cannot be repeated on death."
+  details: |
+    - Ancient Modifiers no longer appear in City Biomes. The Immured Fury now has a minimap icon before it spawns.
+    - The mirror's names (Abandoned Mansion, Hall of the Elders/Matron) were translation artefacts.
+  tags: [unique-map, death, atlas, endgame, breaking, rule-change]
+
+- id: p10-doryani-master-changes
+  title: "Atlas Masters: Doryani's Archaic Corruption +13% extra essence corruption; Dam the River; Jado's Secrets of the Azmeri"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Doryani's Archaic Corruption now also has 13% chance when Corrupting Essences to Corrupt them an additional time; Dam the River additionally lets Azmeri Spirits Influence Rare Monsters; Jado's Eastern Knowledge replaced by Secrets of the Azmeri."
+  details: |
+    - Head of the Snake text: Players may not Revive during Pinnacle Boss Encounters (descriptive only). Stitch the Flesh: revives may not exceed 6 (descriptive).
+    - Secrets of the Azmeri: killing Possessed monsters Possesses you with a Non-Released Spirit (0.5 s per 10 empowerment), 50% reduced max Azmeri empowerment.
+    - Jado's Stolen Relics strongbox is now Ornate (not disabled by Intriguing Designs).
+    - Correction: the mirror's "Dam the Rivers +15% rarity from Wisp-affected monsters" is wrong — the official change is Azmeri Spirits may Influence Rare Monsters.
+  tags: [doryani, jado, atlas-master, essence, corruption, azmeri, crafting]
+
+- id: p10-wisp-atlas-rework
+  title: "Azmeri Spirit-releasing Atlas passives clarified; Sacred Sap -20% release"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Atlas passives that Release Spirits now give a bonus per empowerment and spawn that Spirit if released (release chance still split among possessing Spirits); Sacred Sap's double-possession choice adds 20% reduced chance to Release Spirits."
+  details: |
+    - Azmeri Bloodline Ancient Modifier: Rogue Exiles possessed by an additional random Spirit and 2 additional Azmeri Spirits.
+  tags: [wisp, azmeri, spirit, atlas, farming, rule-change]
+
+- id: p10-league-content-nerfs
+  title: "Abyssal Omens not guaranteed (verified); Runic rarity / Delirium Tablet cuts not in official notes"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+    - {url: "https://github.com/jackietieu/path-of-exile-2-1.0-patch-notes-en", kind: other, date: "2026-12-07"}
+  summary: "Official: Amanamu's Void Omens now only have a chance to drop (was 100%); all Abyssal Omens scale with quantity modifiers but have a lower base drop chance. Simulacrum Splinters are no longer withheld until a Delirium encounter ends."
+  details: |
+    - Ritual: Omen of Chaotic Rarity / Quantity / Monsters / Effectiveness are no longer obtainable.
+    - Not in official 1.0.0 notes (mirror only, unverified): Runic Modifier rarity bonus 1/3 for Normal and 1/2 for Magic monsters; fewer Delirium Tablets from The Grand Mirror / permanent-Delirium maps.
+  tags: [expedition, runic, delirium, tablet, abyss, omen, ritual, farming, nerf, breaking, rule-change]
+
+# ---------------------------------------------------------------- LEAGUE / CAMPAIGN
+- id: p10-conquerors-league-overview
+  title: "Conquerors of Wraeclast league: Varric, troops, strongholds, castles"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Join Varric and his mercenaries to stop the ancient Blood Lord: collect supply caches in every campaign area and find 70+ points of interest to recruit troops; in the endgame build a stronghold (1 of 3 factions), let commanders run maps, and capture castles whose treasury rooms hold gold, items and the reforging material."
+  details: |
+    - Battles: each unit has strengths and weaknesses; you push into the enemy back line to kill their strongest fighters.
+    - Factions: 3, each with its own fortress style and unique troops.
+    - Commanders (real-time): assign troops + Waystones; their army clears maps and collects rewards (delegated Atlas progression).
+    - Global feature after the endgame storyline: 100+ castles to siege per league; capturing one from another faction gives increased item rarity and access to special maps with rewarding modifiers; any faction castle is a launch point for the Atlas.
+    - Challenges: 2/4/6/8 -> Lordsworn Armour Set pieces (league-only); a Totem Pole decoration piece from the 1st challenge on.
+    - Standard/Hardcore/SSF variants; HC deaths -> Conquerors Standard. Private league versions possible.
+    - The mirror's "Varik" and "Oathsworn Guard" were translation artefacts.
+  tags: [league, conquerors, varric, faction, castle, stronghold, commander, challenges]
+
+- id: p10-campaign-acts-5-6
+  title: "Six-act campaign: Acts 5 and 6 added, Interludes removed"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Acts 5 (Oriath) and 6 complete the story: 24 distinct areas, 18 new unique bosses, 20+ new Champion Rare encounters, 120+ new base types. The Interludes are removed (their content moved elsewhere); their quests (Recruit the Ezomytes/Maraketh/Vaal, Clearing the Way, Howling Winds, Siege of Oriath) are disabled."
+  details: |
+    - Campaign experience adjusted to reduce being underlevelled.
+    - Act 1 'Finding the Forge' now starts from Renly after healing The Hooded One in Clearfell.
+    - Una can be summoned into the Grim Tangle right after freeing The Hooded One from the Tree of Souls.
+    - Rattlecage (Trial of the Sekhemas) first kill drops an Uncut Spirit Gem.
+    - Early Access characters in the Interludes were moved to Kingsmarch (Act 4 town); characters with a Seven Pillars (Qimah) bonus lost it.
+    - Cruel difficulty is not mentioned in the official notes.
+  conflicts: "poe2dex says Acts 5 and 6 'eliminate Cruel difficulty'; the official 1.0.0 notes only mention removal of the Interludes and do not mention Cruel."
+  tags: [campaign, act5, act6, interlude, quest, breaking]
+
+- id: p10-early-access-league-closed
+  title: "Early Access leagues: character creation closed at launch"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "With Full Release, character creation for the Early Access Leagues has closed; existing EA characters and items remain accessible. GGG encourages playing Conquerors of Wraeclast or Standard."
+  details: |
+    - EA characters with Endgame Town access keep it and can go back to Kingsmarch to play Acts 5–6.
+  tags: [early-access, standard, league, launch]
+
+- id: p10-qol-features
+  title: "QoL/platform: Death Recap, KBM/controller switch, dual-account couch co-op, macOS, Turkish"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Adds the Death Recap UI, in-game switching between Mouse/Keyboard and Controller UI, couch co-op with two accounts, macOS (standalone and Steam), Turkish, FSR 4.1/DLSS 4.5/XeSS 3.0 and Intel XeLL; while paused you can inspect inventory, character and skills."
+  details: |
+    - Hold Shift on character select to log into town if the hideout fails.
+    - Option to show English item names in other languages; English search terms work in the passive/Atlas trees.
+    - Trade Market: search box auto-focus, Enter searches, filters can be toggled.
+    - Waystone popups show the area's Monster Level. Option to split the Life orb into Life/ES.
+    - Not in official 1.0.0 notes (mirror only): "DX12 Advanced Shader Delivery".
+  tags: [qol, ui, death-recap, controller, coop, macos, trade]
+
+- id: p10-tamed-beasts-crit
+  title: "Tamed beasts Mighty Silverfist/Zekoa/Quadrilla Sergeant crit lowered"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "As tamed Beasts, Mighty Silverfist, Zekoa the Headcrusher and Quadrilla Sergeant now have 15% base crit (was 25%) and no extra crit damage."
+  details: |
+    - See also the Spectre/Tamed Beast damage bug fix in p10-skill-damage-changes.
+  tags: [companion, beast, tame, crit, nerf, breaking]
+
+# ---------------------------------------------------------------- ADDITIONAL SPECIFIC ENTRIES
+- id: p10-alloy-changes
+  title: "Alloys: Celestial Alloy gives crit on martial weapons; Swift Alloy belt flask charges removed"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Celestial Alloy on Martial Weapons: 5-8% increased Critical Hit Chance (was 5-8% increased Attack Speed). Swift Alloy on Belts no longer grants 0.75-1 Flask Charges/s. Omen of Dextral/Sinistral Crystallisation text now notes they work with Alloys."
+  details: |
+    - Alloys (added 0.5.0) replace an existing modifier with a crafted one, like Perfect Essences.
+    - The Crystallisation omens working with Alloys is "purely a descriptive change" (behaviour already existed).
+  tags: [alloy, celestial-alloy, swift-alloy, omen, crystallisation, crafting, breaking]
+
+- id: p10-headhunter
+  title: "Headhunter: attributes halved, new corruption enchant swaps a stolen mod"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Headhunter now +10-20 Strength and +10-20 Dexterity (was +20-40 each); 'Existing items can be made worse with a Divine Orb'; corrupting can add a special Corruption Enchantment that replaces one specific stolen modifier with another."
+  tags: [headhunter, unique, belt, corruption, nerf]
+
+- id: p10-sorcery-ward-nerf
+  title: "Witch Hunter Sorcery Ward capped at 5,000 (was 32,000)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Obsessive Rituals' Sorcery Ward Barrier takes Elemental Damage equal to 30% of your Armour and Evasion Rating, up to 5,000 (previously 32,000)."
+  tags: [witchhunter, sorcery-ward, mercenary, defence, nerf, breaking]
+
+- id: p10-recently-to-8-seconds
+  title: "Some 'Recently' conditions now 'in the past 8 seconds' (supports verified, tree nodes not)"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+    - {url: "https://github.com/jackietieu/path-of-exile-2-1.0-patch-notes-en", kind: other, date: "2026-12-07"}
+  summary: "Official: Uhtred's Rite (flask used in the past 8 seconds), Rising Tempest (elemental types used in the past 8 seconds) and Fresh Clip (bolts reloaded in the past 8 s, was 6 s) use explicit 8-second windows."
+  details: |
+    - Rising Tempest: 12% more Elemental Damage per Elemental type of Skills used in the past 8 s (tracks twice as long; functionality otherwise unchanged).
+    - Not in official 1.0.0 notes (mirror only, unverified): charge-consumption passives (Power -> crit damage, Endurance -> armour, Frenzy for Furious Bear) and an "Arcane Elixir" mana flask notable switching to 8 s.
+  tags: [recently, charges, passive-tree, mechanic]
+
+- id: p10-unwavering-stance
+  title: "Unwavering Stance: no Light Stun, sprint hits build 35% Heavy Stun, sprint bonuses halved"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Reworked keystone: Cannot be Light Stunned; Hits you take while Sprinting build up 35% Heavy Stun instead of Heavily Stunning; Sprint bonus is halved."
+  tags: [keystone, unwavering-stance, stun, sprint, breaking]
+
+- id: p10-voltaic-rounds
+  title: "Shockburst Rounds → Galvanic Rounds: can Shock, chaining beams, 30-190% dmg"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Crossbow ammo Shockburst Rounds renamed Galvanic Rounds: no longer 'Cannot Shock', hits emit Chaining Lightning beams (chain twice, same damage as the projectile), 30-190% attack damage at gem 1-20 (was 10-36%), 400% more chance to Shock, Tier 5 (was 11)."
+  details: |
+    - Names swap with Galvanic Shards -> Shockburst Shards (p10-skill-renames-reworks). The mirror's "Voltaic Rounds" was a translation artefact.
+    - Stormblast Bolts can be detonated by arcing shots such as Galvanic Rounds' chains.
+  tags: [crossbow, galvanic-rounds, voltaic-rounds, shockburst, lightning, skill, breaking]
+
+- id: p10-heralds-leyline
+  title: "Herald of Ash/Blood and Leylines changes"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Herald of Ash ignites as though dealing 30-49% of overkill damage as fire (bug-fix rework); Herald of Blood grants 10-29% Bleed magnitude, no aggravate chance, no longer destroys corpses; Leylines grants 10-29% more Damage while on a Leyline (was spell only)."
+  tags: [herald, herald-of-ash, herald-of-blood, leyline, skill]
+
+- id: p10-trap-skills
+  title: "Traps arrive: 8 trap skills, Multitrap, Planned Fuse; Rearm I now Tier 1"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "New trap skills (Cluster, Concussive, Electrocution, Fire, Freezing, Null, Poison and Weaver's Trap) plus Detonate and Contingency Plan, 20+ Trap base types; supports Multitrap and Planned Fuse; Rearm I Tier 1 with 25% Surpassing chance (was Tier 3, 20%); Rearm II 35%."
+  details: |
+    - Throwing a Trap is an attack that does not hit, so many hit-supports can't support the throw (they can support the trap's triggered skill).
+    - Hazards: only trigger while armed; duration ticks only while armed. Delayed Reaction gives Hazards with no duration a 2 s base duration.
+    - The mirror's trap names (Seismic, Lightning, Freeze, Void Trap; Multiple Traps; Preset Fuse) were translation artefacts.
+  tags: [trap, hazard, rearm, shadow, skill, support]
+
+- id: p10-remnant-supports
+  title: "Remnant supports re-tiered: Remnant Potency I 25% (T3), Remnant Resonance 40% after 5s (T5)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Remnant Potency I 25% remnant effect (was 20%), now Tier 3; Remnant Potency II renamed Remnant Resonance (40% after 5s, was 30% after 4s), Tier 5; Remnant Potency III removed; Harmonic Remnants pickup range 40%/60%; Selfless Remnants Tier 5."
+  tags: [remnant, support, tier]
+
+- id: p10-blind-supports
+  title: "Blind supports: Surprise Attack (Blind on Full Life hit), Blinding Potency 40%"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Blind I renamed Surprise Attack — Blinds only full-life enemies; Blind II renamed Blinding Potency — no Blind on hit, 40% increased Blind effect (was 20%). Blind sources were removed from the passive tree."
+  details: |
+    - Separately, the Ambush support was renamed Find Weakness (5 Critical Weakness on Hit vs Full Life enemies).
+  tags: [blind, support, rename, breaking]
+
+- id: p10-ballista-mortar
+  title: "Ballistae and Mortar Cannon: 12s duration, 35% less life, mortar cooldown = grenade"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Artillery Ballista bolts 29-52% (was 24-40%); Siege Ballista artillery 54-87% / explosion 108-174%; both 12s duration (was 8s) and 35% less life. Mortar Cannon: cooldown = socketed grenade's, 12s duration, 50% less placement cost and grenade mana cost; its default limit is fixed to 1 (was wrongly 2)."
+  tags: [ballista, mortar-cannon, totem, grenade, skill]
+
+- id: p10-electrocute-shock-support
+  title: "Electrocute support no longer prevents Shock"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Electrocute support no longer has 'cannot inflict Shock'; Innervate now triggers on Shock/Electrocute; Thrill of the Kill I/II grant 25% damage as Lightning to all skills (was attacks only)."
+  tags: [electrocute, shock, lightning, support]
+
+- id: p10-monster-bleed-duration
+  title: "Bleeding on monsters: base duration 8s (was 5s); players and minions unaffected"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official (Player Changes): 'Bleeding now has a base duration of 8 seconds on Monsters (previously 5 seconds). Players and Minions are not affected by this change.' So bleeds YOU inflict on monsters last longer."
+  details: |
+    - Listed under Player Changes next to the new base Bleeding magnitude (30% of pre-mitigation physical hit damage per second, was 15%), so it means bleeding applied to monsters.
+  conflicts: "Resolved: the mirror put this under Monster Changes with ambiguous wording; the official notes list it as a player-side change."
+  tags: [bleed, monster, duration, mechanic]
+
+- id: p10-crit-ecosystem-summary
+  title: "Crit in 1.0 — where Critical Hit Chance still comes from"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Where to get critical hit chance in 1.0: passive tree % crit almost gone, jewels can't roll critical chance, gloves lose Critical Damage Bonus but gain Critical Hit Chance, martial weapon critical mods become local % increased (T1 57-66%), Celestial Alloy gives weapon crit, several bases have higher base critical chance."
+  details: |
+    - Synthesis of: p10-tree-crit-removed, p10-jewel-mod-pool-changes, p10-gloves-crit-swap, p10-martial-crit-local, p10-alloy-changes, p10-weapon-base-aps-changes, p10-critical-weakness.
+    - Removed supports: Inexorable Critical I/II, Pinpoint Critical; Supercritical 75% (was 100%).
+  tags: [crit, critical, critical-hit-chance, build, summary, breaking]
+
+- id: p10-ui-trade-currency
+  title: "UI: trade market filters, currency stack order, Waystone monster level tooltip"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Repeat-applying currency now drains a stack fully before the next, in reverse order of entering the inventory; Trade Market search auto-focus/Enter/filter toggles; Waystone popups show the area Monster Level; support popups show whether equipped granted skills are supportable."
+  tags: [ui, trade, currency, waystone, qol]

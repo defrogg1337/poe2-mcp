@@ -1,0 +1,41 @@
+- id: boss-fixture-arbiter
+  title: Fixture Arbiter (pinnacle)
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: https://www.pathofexile.com/forum/view-thread/3
+      kind: patchnotes
+    - url: https://www.switchbladegaming.com/fixture-boss-guide/
+      kind: guide
+  summary: Fixture pinnacle boss.
+  tags: [arbiter, pinnacle, fixture]
+  tier: pinnacle
+  entry: "Ancient + Weathered Crisis Fragment into the Monolith"
+  requirements:
+    min_dps: 1000000
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other:
+      - "min_dps is a community heuristic (Switchblade Gaming, 0.5.2)"
+      - "community: 5000+ life or ~10000 ES"
+  dangerous_mechanics: ["Flame Seed: huge fire AoE, leave the area"]
+  drops: ["fixture loot"]
+
+- id: boss-fixture-no-numbers
+  title: Fixture map boss
+  category: boss
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: https://example.com/mapboss
+      kind: guide
+  summary: Map boss without numbers.
+  tags: [fixture]
+  tier: map_boss
+  entry: map
+  requirements:
+    resists_capped: true
+    other: ["no numbers in sources"]
+  dangerous_mechanics: ["Slam: dodge"]

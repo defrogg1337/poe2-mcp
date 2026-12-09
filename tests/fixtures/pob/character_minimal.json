@@ -1,0 +1,21 @@
+{
+ "name": "FixtureWitch",
+ "class": "Witch",
+ "level": 20,
+ "league": "Standard",
+ "equipment": [],
+ "jewels": [],
+ "skills": [
+  {"typeLine": "Ice Shot", "support": false, "properties": [{"name": "Level", "values": [["10", 0]]}]},
+  {"typeLine": "Fireball", "support": false, "properties": [{"name": "Level", "values": [["10", 0]]}]}
+ ],
+ "passives": {
+  "hashes": [],
+  "specialisations": {},
+  "jewel_data": {},
+  "skill_overrides": {},
+  "alternate_ascendancy": 0,
+  "mastery_effects": {},
+  "quest_stats": []
+ }
+}

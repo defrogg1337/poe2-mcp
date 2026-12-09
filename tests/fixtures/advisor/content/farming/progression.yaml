@@ -1,0 +1,27 @@
+- id: prog-fixture-early
+  title: Fixture first maps
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: https://example.com/prog-early
+      kind: guide
+  summary: First maps checklist.
+  tags: [fixture]
+  stage: early_endgame
+  checklist: ["Cap resists", "Do the 3rd ascendancy"]
+  gear_targets: {resists: "75% fire/cold/lightning", life: "unverified", dps: "unverified"}
+
+- id: prog-fixture-mid
+  title: Fixture red maps
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: https://example.com/prog-mid
+      kind: guide
+  summary: Red maps checklist.
+  tags: [fixture]
+  stage: mid_endgame
+  checklist: ["Park at T11", "Push T15"]
+  gear_targets: {resists: "75%", life: "~3000+ EHP", dps: "200-500k"}

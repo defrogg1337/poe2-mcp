@@ -1,0 +1,22 @@
+# Boots pool with a hybrid prefix whose two lines ALSO read as two ordinary mods (R4-S07:
+# '42% increased Evasion Rating' + '+101 to Stun Threshold'). Weights are invented.
+bases:
+  - {id: "Test/Boots", name: "Test Boots", item_class: "Boots", tags: [boots, default]}
+mods:
+  - {id: MoveSpd, name: "Cheetah's", affix: prefix, groups: [MovementVelocity], level: 1, tier: 1,
+     text: "(25-30)% increased Movement Speed", weights: {boots: 1000}}
+  - {id: Life, name: "Athlete's", affix: prefix, groups: [IncreasedLife], level: 1, tier: 1,
+     text: "+(120-149) to maximum Life", weights: {boots: 1000}}
+  - {id: EvaPct, name: "Agile", affix: prefix, groups: [DefencesPercent], level: 1, tier: 6,
+     text: "(27-42)% increased Evasion Rating", weights: {boots: 1000}}
+  - {id: EvaStun, name: "Hummingbird's", affix: prefix, groups: [DefencesPercentAndStunThreshold],
+     level: 1, tier: 1, text: "(39-42)% increased Evasion Rating\n+(95-136) to Stun Threshold",
+     weights: {boots: 1000}}
+  - {id: Stun, name: "of the Mountain", affix: suffix, groups: [StunThreshold], level: 1, tier: 6,
+     text: "+(98-124) to Stun Threshold", weights: {boots: 1000}}
+  - {id: Fire, name: "of Magma", affix: suffix, groups: [FireResistance], level: 1, tier: 2,
+     text: "+(36-40)% to Fire Resistance", weights: {boots: 1000}}
+  - {id: Cold, name: "of the Polar Bear", affix: suffix, groups: [ColdResistance], level: 1, tier: 3,
+     text: "+(31-35)% to Cold Resistance", weights: {boots: 1000}}
+  - {id: Light, name: "of the Lightning", affix: suffix, groups: [LightningResistance], level: 1,
+     tier: 2, text: "+(36-40)% to Lightning Resistance", weights: {boots: 1000}}

@@ -1,0 +1,1051 @@
+# Generated 2026-12-08 from poe2db.tw (Stackable_Currency / Omen / Essence / Abyss / Crafting), 0.5.x patch notes mirror, community guides.
+# Schema: docs/CONTENT_SCHEMA.md (category crafting). Live patch 0.5.5h; 1.0 entries are marked patch "1.0".
+- id: "craft-essence-body"
+  title: "Essence of the Body (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of the Body: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of the Body: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour or Belt: +(30 — 39) to maximum Life
+        - Jewellery: +(20 — 29) to maximum Life
+    - Essence of the Body: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Belt, Body Armour, Helmet or Shield: +(85 — 99) to maximum Life
+        - Amulet, Boots, Gloves or Ring: +(70 — 84) to maximum Life
+    - Greater Essence of the Body: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Belt, Body Armour, Helmet or Shield: +(100 — 119) to maximum Life
+        - Amulet, Boots or Gloves: +(85 — 99) to maximum Life
+    - Perfect Essence of the Body: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Body Armour: (8 — 10)% increased maximum Life
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "body", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-mind"
+  title: "Essence of the Mind (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of the Mind: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of the Mind: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Belt, Boots, Gloves, Helmet or Jewellery: +(25 — 34) to maximum Mana
+    - Essence of the Mind: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Belt, Boots, Gloves or Helmet: +(65 — 79) to maximum Mana
+        - Jewellery: +(80 — 89) to maximum Mana
+    - Greater Essence of the Mind: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Belt, Boots, Gloves or Helmet: +(80 — 89) to maximum Mana
+        - Jewellery: +(90 — 104) to maximum Mana
+    - Perfect Essence of the Mind: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Ring: (4 — 6)% increased maximum Mana
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "mind", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-enhancement"
+  title: "Essence of Enhancement (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Enhancement: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Enhancement: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour: (27 — 42)% increased Armour, Evasion and Energy Shield
+    - Essence of Enhancement: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour: (56 — 67)% increased Armour, Evasion and Energy Shield
+    - Greater Essence of Enhancement: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour: (68 — 79)% increased Armour, Evasion and Energy Shield
+    - Perfect Essence of Enhancement: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Amulet: (20 — 30)% increased Global Armour, Evasion and Energy Shield
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "enhancement", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-abrasion"
+  title: "Essence of Abrasion (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Abrasion: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Abrasion: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (4 — 6) to (7 — 11) Physical Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (5 — 8) to (10 — 15) Physical Damage
+    - Essence of Abrasion: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (10 — 15) to (18 — 26) Physical Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (14 — 21) to (25 — 37) Physical Damage
+    - Greater Essence of Abrasion: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (16 — 24) to (28 — 42) Physical Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (23 — 35) to (39 — 59) Physical Damage
+    - Perfect Essence of Abrasion: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Gain (15 — 20)% of Damage as Extra Physical Damage
+        - Two Handed Melee Weapon or Crossbow: Gain (25 — 33)% of Damage as Extra Physical Damage
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "abrasion", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-flames"
+  title: "Essence of Flames (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Flames: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Flames: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (4 — 6) to (7 — 10) Fire Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (6 — 9) to (10 — 16) Fire Damage
+    - Essence of Flames: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (20 — 24) to (32 — 37) Fire Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (30 — 37) to (45 — 56) Fire Damage
+    - Greater Essence of Flames: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (35 — 44) to (56 — 71) Fire Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (56 — 70) to (84 — 107) Fire Damage
+    - Perfect Essence of Flames: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Gain (15 — 20)% of Damage as Extra Fire Damage
+        - Two Handed Melee Weapon or Crossbow: Gain (25 — 33)% of Damage as Extra Fire Damage
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "flames", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-ice"
+  title: "Essence of Ice (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Ice: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Ice: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (3 — 5) to (6 — 9) Cold Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (5 — 8) to (9 — 14) Cold Damage
+    - Essence of Ice: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (17 — 20) to (26 — 32) Cold Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (25 — 30) to (38 — 46) Cold Damage
+    - Greater Essence of Ice: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (31 — 38) to (47 — 59) Cold Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (46 — 57) to (70 — 88) Cold Damage
+    - Perfect Essence of Ice: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Gain (15 — 20)% of Damage as Extra Cold Damage
+        - Two Handed Melee Weapon or Crossbow: Gain (25 — 33)% of Damage as Extra Cold Damage
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "ice", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-electricity"
+  title: "Essence of Electricity (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Electricity: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Electricity: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds 1 to (13 — 19) Lightning Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (1 — 2) to (19 — 27) Lightning Damage
+    - Essence of Electricity: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (1 — 3) to (55 — 60) Lightning Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (1 — 4) to (80 — 88) Lightning Damage
+    - Greater Essence of Electricity: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Adds (1 — 6) to (85 — 107) Lightning Damage
+        - Two Handed Melee Weapon or Crossbow: Adds (1 — 8) to (128 — 162) Lightning Damage
+    - Perfect Essence of Electricity: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - One Handed Melee Weapon or Bow: Gain (15 — 20)% of Damage as Extra Lightning Damage
+        - Two Handed Melee Weapon or Crossbow: Gain (25 — 33)% of Damage as Extra Lightning Damage
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "electricity", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-ruin"
+  title: "Essence of Ruin (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Ruin: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Ruin: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(4 — 7)% to Chaos Resistance
+    - Essence of Ruin: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(8 — 11)% to Chaos Resistance
+    - Greater Essence of Ruin: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(16 — 19)% to Chaos Resistance
+    - Perfect Essence of Ruin: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Body Armour: (10 — 15)% of Physical Damage from Hits taken as Chaos Damage
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "ruin", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-battle"
+  title: "Essence of Battle (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Battle: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Battle: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Martial Weapon: +(61 — 84) to Accuracy Rating
+    - Essence of Battle: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Martial Weapon: +(124 — 167) to Accuracy Rating
+    - Greater Essence of Battle: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Martial Weapon, Gloves or Quiver: +(237 — 346) to Accuracy Rating
+    - Perfect Essence of Battle: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - One Handed Melee Weapon or Bow: +2 to Level of all Attack Skills
+        - Two Handed Melee Weapon or Crossbow: +3 to Level of all Attack Skills
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+    - 0.5.0: Perfect Essence of Battle on 2H melee/crossbow now +3 to Level of all Attack Skills (previously +5).
+  tags: ["essence", "battle", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-sorcery"
+  title: "Essence of Sorcery (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Sorcery: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Sorcery: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Focus or Wand: (35 — 44)% increased Spell Damage
+        - Staff: (69 — 88)% increased Spell Damage
+    - Essence of Sorcery: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Focus or Wand: (55 — 64)% increased Spell Damage
+        - Staff: (109 — 128)% increased Spell Damage
+    - Greater Essence of Sorcery: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Focus or Wand: (75 — 89)% increased Spell Damage
+        - Staff: (149 — 188)% increased Spell Damage
+    - Perfect Essence of Sorcery: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Wand: +3 to Level of all Spell Skills
+        - Staff: +5 to Level of all Spell Skills
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "sorcery", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-haste"
+  title: "Essence of Haste (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Haste: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Haste: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Melee Weapon: (11 — 13)% increased Attack Speed
+        - Bow or Crossbow: (8 — 10)% increased Attack Speed
+    - Essence of Haste: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Melee Weapon: (17 — 19)% increased Attack Speed
+        - Bow or Crossbow: (11 — 13)% increased Attack Speed
+    - Greater Essence of Haste: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Melee Weapon: (23 — 25)% increased Attack Speed
+        - Bow or Crossbow: (14 — 16)% increased Attack Speed
+    - Perfect Essence of Haste: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Martial Weapon: (20 — 25)% chance to gain Onslaught on Killing Hits with this Weapon
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "haste", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-infinite"
+  title: "Essence of the Infinite (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of the Infinite: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of the Infinite: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Equipment: +(9 — 12) to Strength, Dexterity or Intelligence
+    - Essence of the Infinite: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Equipment: +(17 — 20) to Strength, Dexterity or Intelligence
+    - Greater Essence of the Infinite: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Equipment: +(25 — 27) to Strength, Dexterity or Intelligence
+    - Perfect Essence of the Infinite: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Amulet: (7 — 10)% increased Strength, Dexterity or Intelligence
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "infinite", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-seeking"
+  title: "Essence of Seeking (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Seeking: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Seeking: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Martial Weapon: +(1.51 — 2.1)% to Critical Hit Chance
+        - Focus or Wand: (34 — 39)% increased Critical Hit Chance for Spells
+        - Staff: (50 — 59)% increased Critical Hit Chance for Spells
+    - Essence of Seeking: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Martial Weapon: +(2.11 — 2.7)% to Critical Hit Chance
+        - Focus or Wand: (40 — 46)% increased Critical Hit Chance for Spells
+        - Staff: (60 — 69)% increased Critical Hit Chance for Spells
+    - Greater Essence of Seeking: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Martial Weapon: +(3.11 — 3.8)% to Critical Hit Chance
+        - Focus or Wand: (47 — 53)% increased Critical Hit Chance for Spells
+        - Staff: (70 — 79)% increased Critical Hit Chance for Spells
+    - Perfect Essence of Seeking: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Body Armour: Hits against you have (40 — 50)% reduced Critical Damage Bonus
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "seeking", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-hysteria"
+  title: "Essence of Hysteria (corrupted essence)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Hysteria: corrupted essence - Rare only, removes a random modifier and adds the listed guaranteed modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Essence of Hysteria: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Helmet: +1 to Level of all Minion Skills
+        - Body Armour: (64 — 97) to (98 — 145) Physical Thorns damage
+        - Gloves: (25 — 29)% increased Critical Damage Bonus
+        - Boots: 30% increased Movement Speed
+        - Ring: (50 — 59)% increased Mana Regeneration Rate
+        - Amulet: (19 — 21)% of Damage taken Recouped as Life
+        - Belt: +(254 — 304) to Stun Threshold
+        - Shield: (20 — 24)% increased Block chance
+        - Quiver: (43 — 50)% increased Damage with Bow Skills
+        - Focus: (20 — 23)% increased Energy Shield Recharge Rate
+
+    Rules:
+    - Corrupted Essence (metadata CurrencyCorruptedEssence*): 'Removes a random modifier and augments a Rare item with a new guaranteed modifier'.
+    - Omen of Sinistral/Dextral Crystallisation restricts the removal to prefixes/suffixes ('Perfect or Corrupted Essence').
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+    - 0.5.0: Focus mod lowered to 20-23% ES Recharge Rate (previously 41-45%).
+  tags: ["essence", "hysteria", "corrupted essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-delirium"
+  title: "Essence of Delirium (corrupted essence)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Delirium: corrupted essence - Rare only, removes a random modifier and adds the listed guaranteed modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Essence of Delirium: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Body Armour: Allocates a random Notable Passive Skill
+
+    Rules:
+    - Corrupted Essence (metadata CurrencyCorruptedEssence*): 'Removes a random modifier and augments a Rare item with a new guaranteed modifier'.
+    - Omen of Sinistral/Dextral Crystallisation restricts the removal to prefixes/suffixes ('Perfect or Corrupted Essence').
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "delirium", "corrupted essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-horror"
+  title: "Essence of Horror (corrupted essence)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Horror: corrupted essence - Rare only, removes a random modifier and adds the listed guaranteed modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Essence of Horror: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Gloves or Boots: 60% increased effect of Socketed Augment Items
+
+    Rules:
+    - Corrupted Essence (metadata CurrencyCorruptedEssence*): 'Removes a random modifier and augments a Rare item with a new guaranteed modifier'.
+    - Omen of Sinistral/Dextral Crystallisation restricts the removal to prefixes/suffixes ('Perfect or Corrupted Essence').
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "horror", "corrupted essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-insanity"
+  title: "Essence of Insanity (corrupted essence)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Insanity: corrupted essence - Rare only, removes a random modifier and adds the listed guaranteed modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Essence of Insanity: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Belt: On Corruption, Item gains two Enchantments
+
+    Rules:
+    - Corrupted Essence (metadata CurrencyCorruptedEssence*): 'Removes a random modifier and augments a Rare item with a new guaranteed modifier'.
+    - Omen of Sinistral/Dextral Crystallisation restricts the removal to prefixes/suffixes ('Perfect or Corrupted Essence').
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "insanity", "corrupted essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-abyss"
+  title: "Essence of the Abyss (corrupted essence)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of the Abyss: corrupted essence - Rare only, removes a random modifier and adds the listed guaranteed modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Essence of the Abyss: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Equipment: Mark of the Abyssal Lord
+
+    Rules:
+    - Corrupted Essence (metadata CurrencyCorruptedEssence*): 'Removes a random modifier and augments a Rare item with a new guaranteed modifier'.
+    - Omen of Sinistral/Dextral Crystallisation restricts the removal to prefixes/suffixes ('Perfect or Corrupted Essence').
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "abyss", "corrupted essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-breach"
+  title: "Essence of the Breach (corrupted essence)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of the Breach: corrupted essence - Rare only, removes a random modifier and adds the listed guaranteed modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Essence of the Breach: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Jewellery: +20% to Maximum Quality
+
+    Rules:
+    - Corrupted Essence (metadata CurrencyCorruptedEssence*): 'Removes a random modifier and augments a Rare item with a new guaranteed modifier'.
+    - Omen of Sinistral/Dextral Crystallisation restricts the removal to prefixes/suffixes ('Perfect or Corrupted Essence').
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "breach", "corrupted essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-insulation"
+  title: "Essence of Insulation (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Insulation: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Insulation: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(11 — 15)% to Fire Resistance
+    - Essence of Insulation: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(21 — 25)% to Fire Resistance
+    - Greater Essence of Insulation: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(31 — 35)% to Fire Resistance
+    - Perfect Essence of Insulation: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Belt: (26 — 30)% of Fire Damage taken Recouped as Life
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "insulation", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-thawing"
+  title: "Essence of Thawing (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Thawing: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Thawing: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(11 — 15)% to Cold Resistance
+    - Essence of Thawing: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(21 — 25)% to Cold Resistance
+    - Greater Essence of Thawing: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(31 — 35)% to Cold Resistance
+    - Perfect Essence of Thawing: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Helmet: (26 — 30)% of Cold Damage taken Recouped as Life
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "thawing", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-grounding"
+  title: "Essence of Grounding (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Grounding: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Grounding: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(11 — 15)% to Lightning Resistance
+    - Essence of Grounding: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(21 — 25)% to Lightning Resistance
+    - Greater Essence of Grounding: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Armour, Belt or Jewellery: +(31 — 35)% to Lightning Resistance
+    - Perfect Essence of Grounding: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Gloves: (26 — 30)% of Lightning Damage taken Recouped as Life
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "grounding", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-alacrity"
+  title: "Essence of Alacrity (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Alacrity: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Alacrity: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Focus or Wand: (13 — 16)% increased Cast Speed
+        - Staff: (20 — 25)% increased Cast Speed
+    - Essence of Alacrity: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Focus or Wand: (17 — 20)% increased Cast Speed
+        - Staff: (26 — 31)% increased Cast Speed
+    - Greater Essence of Alacrity: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Focus or Wand: (25 — 28)% increased Cast Speed
+        - Staff: (38 — 43)% increased Cast Speed
+    - Perfect Essence of Alacrity: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Focus or Wand: (18 — 20)% increased Mana Cost Efficiency
+        - Staff: (28 — 32)% increased Mana Cost Efficiency
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "alacrity", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-opulence"
+  title: "Essence of Opulence (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Opulence: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Opulence: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Boots, Gloves, Helmet or Jewellery: (6 — 10)% increased Rarity of Items found
+    - Essence of Opulence: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Boots, Gloves, Helmet or Jewellery: (11 — 14)% increased Rarity of Items found
+    - Greater Essence of Opulence: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Boots, Gloves, Helmet or Jewellery: (15 — 18)% increased Rarity of Items found
+    - Perfect Essence of Opulence: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Gloves: (10 — 15)% increased Quantity of Gold Dropped by Slain Enemies
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "opulence", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-essence-command"
+  title: "Essence of Command (Lesser/Normal/Greater/Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Essence", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Essence of Command: Lesser/Normal/Greater turn Magic -> Rare adding a guaranteed modifier; Perfect removes a random modifier from a Rare and adds a stronger special modifier."
+  details: |
+    Tiers and guaranteed modifiers (poe2db, exact):
+    - Lesser Essence of Command: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Sceptre: Allies in your Presence deal (35 — 44)% increased Damage
+    - Essence of Command: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Sceptre: Allies in your Presence deal (55 — 64)% increased Damage
+    - Greater Essence of Command: "Upgrades a Magic item to a Rare item, adding a guaranteed modifier"
+        - Sceptre: Allies in your Presence deal (75 — 89)% increased Damage
+    - Perfect Essence of Command: "Removes a random modifier and augments a Rare item with a new guaranteed modifier"
+        - Sceptre: Aura Skills have (15 — 20)% increased Magnitudes
+
+    Rules:
+    - Lesser/normal/Greater: 'Upgrades a Magic item to a Rare item, adding a guaranteed modifier' (existing magic mods are kept, works like a Regal with a fixed mod).
+    - Perfect: 'Removes a random modifier and augments a Rare item with a new guaranteed modifier' (Rare only); Crystallisation omens choose the removed side.
+    - The essence mod is treated as the item's crafted modifier (community: max 1 crafted mod per item; likely).
+    - If the item class is not listed, the essence cannot be applied.
+  tags: ["essence", "command", "perfect essence"]
+  poe1_difference: "PoE1 essences reforge the whole item (Normal/Rare) with one guaranteed mod; PoE2 essences upgrade Magic->Rare keeping mods, and Perfect/corrupted ones swap one mod on a Rare."
+  conflicts: "Crafted-mod-limit counting for essences is community-sourced (codex), not on poe2db."
+- id: "craft-alloy-runic-alloy"
+  title: "Runic Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Runic Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Ring: +(37 — 49) to maximum Runic Ward
+    - Amulet: (6 — 10)% increased maximum Runic Ward
+    - Belt: (15 — 20)% increased Runic Ward Regeneration Rate
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "runic_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Amulet", "Belt", "Ring"]
+- id: "craft-alloy-adaptive-alloy"
+  title: "Adaptive Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Adaptive Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Staff: Gain (42 — 52)% of Damage as Extra Fire Damage while you are missing Runic Ward
+    - Wand: Gain (21 — 26)% of Damage as Extra Fire Damage while you are missing Runic Ward
+    - Sceptre: (30 — 50)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill
+    - Gloves: (10 — 15)% increased Attack Speed while missing Runic Ward
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "adaptive_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Gloves", "Sceptre", "Staff", "Wand"]
+- id: "craft-alloy-protective-alloy"
+  title: "Protective Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Protective Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Belt: Recover (32 — 45) Runic Ward when a Charm is used
+    - Weapons: +(51 — 74) to maximum Runic Ward
+    - Shield: Recover (10 — 15) Runic Ward when you Block
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "protective_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Belt", "Shield", "Weapons"]
+- id: "craft-alloy-expansive-alloy"
+  title: "Expansive Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Expansive Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Gloves: Remnants can be collected from (35 — 50)% further away
+    - Body Armour: (35 — 50)% increased Presence Area of Effect
+    - Helmet: (18 — 29)% increased Mana Cost Efficiency
+    - Boots: Temporary Minion Skills have +(1 — 2) to Limit of Minions summoned
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "expansive_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Body Armour", "Boots", "Gloves", "Helmet"]
+- id: "craft-alloy-swift-alloy"
+  title: "Swift Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Swift Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Gloves: (9 — 12)% increased Cast Speed
+    - Ring: (7 — 9)% increased Attack Speed
+    - Belt: Flasks gain (0.75 — 1) charges per Second
+    - Shield or Focus: (30 — 49)% increased Totem Placement speed
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+    - 1.0 (unverified notes copy): on Belts no longer grants 0.75-1 Flask charges per second.
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "swift_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Belt", "Gloves", "Ring", "Shield or Focus"]
+- id: "craft-alloy-cyclonic-alloy"
+  title: "Cyclonic Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Cyclonic Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Body Armour: (15 — 30)% reduced Slowing Potency of Debuffs on You
+    - Boots: (15 — 19)% increased Skill Effect Duration
+    - Gloves: (20 — 25)% increased Duration of Damaging Ailments on Enemies
+    - Helmet: (35 — 42)% increased Archon Buff duration
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "cyclonic_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Body Armour", "Boots", "Gloves", "Helmet"]
+- id: "craft-alloy-prismatic-alloy"
+  title: "Prismatic Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Prismatic Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Gloves: Damage Penetrates (9 — 15)% Elemental Resistances
+    - Martial Weapon: (20 — 30)% increased Magnitude of Ailments you inflict
+    - Focus, Staff or Wand: (40 — 50)% increased Exposure Effect
+    - Sceptre: Minions have (40 — 49)% increased Magnitude of Damaging Ailments
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "prismatic_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Focus, Staff or Wand", "Gloves", "Martial Weapon", "Sceptre"]
+- id: "craft-alloy-mystic-alloy"
+  title: "Mystic Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Mystic Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Helmet: Spell Skills have (10 — 15)% increased Area of Effect
+    - Gloves: (10 — 15)% increased Area of Effect for Attacks
+    - Boots: +(10 — 15) to Spirit
+    - Quiver: (25 — 35)% chance to Chain an additional time
+    - Caster Weapon: +1 to maximum number of Elemental Infusions
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "mystic_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Boots", "Caster Weapon", "Gloves", "Helmet", "Quiver"]
+- id: "craft-alloy-sovereign-alloy"
+  title: "Sovereign Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Sovereign Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Weapons: (20 — 30)% increased effect of Socketed Augment Items
+    - Armour: (24 — 30)% increased Runic Ward
+    - Jewellery or Belt: (20 — 30)% increased Explicit Resistance Modifier magnitudes
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "sovereign_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Armour", "Jewellery or Belt", "Weapons"]
+- id: "craft-alloy-celestial-alloy"
+  title: "Celestial Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Celestial Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Staff or Wand: +(142 — 188) to maximum Mana / +1 to Level of all Spell Skills
+    - Martial Weapon: +(327 — 427) to Accuracy Rating / (5 — 8)% increased Attack Speed
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+    - 1.0 (unverified notes copy): on Martial Weapons now 5-8% increased Critical Hit Chance (previously 5-8% increased Attack Speed).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "celestial_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Martial Weapon", "Staff or Wand"]
+- id: "craft-alloy-transcendent-alloy"
+  title: "Transcendent Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Transcendent Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Staff: (39 — 47)% increased Cast Speed / Gain (11 — 16)% of Elemental Damage as Extra Cold Damage
+    - Focus or Wand: (26 — 31)% increased Cast Speed / Gain (7 — 11)% of Elemental Damage as Extra Cold Damage
+    - Martial Weapon: (15 — 20)% increased Physical Damage / +(7 — 10) to all Attributes
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+    - 0.5.2 removed then restored Foci/Wands application.
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "transcendent_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Focus or Wand", "Martial Weapon", "Staff"]
+- id: "craft-alloy-the-runebinders-alloy"
+  title: "The Runebinder's Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "The Runebinder's Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Staff: (25 — 50)% chance to gain Nature's Archon when your Plants Overgrow
+    - Wand: +1 to Limit for Elemental Skills
+    - Sceptre: + (4 — 5) maximum stacks of Puppet Master
+    - Crossbow: +2 to maximum number of Summoned Ballista Totems
+    - Bow: (40 — 50)% increased Effect of your Mark Skills
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "the_runebinders_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Bow", "Crossbow", "Sceptre", "Staff", "Wand"]
+- id: "craft-alloy-the-runefathers-alloy"
+  title: "The Runefather's Alloy (Alloy)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Runic_Alloy", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "The Runefather's Alloy: Rare only - removes a random modifier and adds a guaranteed (crafted) modifier depending on item class. Works like a Perfect Essence."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new guaranteed modifier".
+    Guaranteed modifier by class:
+    - Mace: (60 — 75)% chance for Skills to retain 40% of Glory on use
+    - Quarterstaff: Tempest Bells are destroyed after an additional (4 — 5) Hits
+    - Spear: +(8 — 10) to Weapon Range
+    - Talisman: Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes
+    - 0.5.0: 13 Alloys added (unlocked via Remnant encounters after Farrow's quest, Act 2); 'add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences'.
+    - Crystallisation omens: 1.0 notes copy says their description now notes they also work with Alloys (text-only change) -> they already work in 0.5 (likely).
+  tags: ["alloy", "verisium", "runes of aldur", "crafted", "the_runefathers_alloy"]
+  poe1_difference: "No PoE1 equivalent."
+  item_targets: ["Mace", "Quarterstaff", "Spear", "Talisman"]

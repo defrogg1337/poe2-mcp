@@ -1,0 +1,15 @@
+# Fixture: a curated PoE1 trap about damage conversion.
+- id: trap-conversion-order
+  title: "Damage conversion has no fixed order and does not keep old modifiers"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Damage_conversion", kind: guide, date: "2026-06-18"}
+  summary: "Damage conversion can go in any direction; converted damage only uses modifiers of its final damage type."
+  details: |
+    - PoE1 had a strict conversion order and converted damage kept modifiers of earlier types.
+    - PoE2: skill conversion first, then other conversion; only the final type scales the damage.
+  wrong_belief: "Converted damage is scaled by modifiers of every damage type it passed through."
+  correct_rule: "Converted damage only uses modifiers of its final damage type."
+  tags: [conversion, damage conversion, poe1]

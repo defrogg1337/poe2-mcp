@@ -1,0 +1,27 @@
+Lightning Spear Amazon Endgame Build Guide
+Last Updated: Dec 7, 2026 | Patch 1.0
+Build Overview
+Lightning Spear Amazon throws spears that chain between enemies and electrocute them. The Amazon ascendancy adds critical damage and accuracy scaling.
+
+Leveling
+Use Lightning Spear from Act 1 with Rapid Attacks I. Pick up Elemental Discharge in Act 2 and swap to the endgame setup at level 65.
+
+Skill Gems
+Lightning Spear
+Rapid Attacks II
+Lightning Penetration
+Chain II
+Overcharge
+Lightning Exposure
+Elemental Discharge
+Magnified Area I
+Concentrated Area
+
+Passive Tree
+Take Resonance early and path to Giant's Blood once you use a two-handed weapon.
+
+Gear
+Ingenuity and Atziri's Acuity are the best-in-slot uniques; Morior Invictus is a budget chest.
+
+Path of Building: https://pobb.in/AbCdEf123
+Planner: https://maxroll.gg/poe2/planner/xy12ab34

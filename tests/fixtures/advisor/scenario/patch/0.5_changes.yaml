@@ -1,0 +1,10 @@
+- id: sc-p05-hotfixes-league-end
+  title: "0.5.5 hotfixes, leagues ended 2026-12-08"
+  category: league
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/1", kind: patchnotes, date: "2026-09-11"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/2", kind: patchnotes, date: "2026-12-08"}
+  summary: Runes of Aldur and Forbidden Rites ended.
+  tags: [hotfix, league-end, migration]

@@ -1,0 +1,3999 @@
+# PoE2 crafting rules for the simulator engine.
+# Generated 2026-12-08. Document 1 = live patch 0.5 (0.5.5h). Document 2 = 1.0 (inherits 0.5, lists overrides/additions/removals).
+#
+# confidence: verified (poe2db text / official notes mirror) | likely (community consensus or inference) | unverified (single/pre-release source)
+#
+# ---------------- OPS (pipeline, executed in order) ----------------
+# remove_random{count, filter, only_if?}      remove N random explicit mods matching filter (fractured mods never eligible)
+# add_random{count, filter, min_mod_level?, distribution?}  add N random mods; min_mod_level comes from tier; distribution={prefix:n,suffix:m}
+# upgrade_rarity{to}                          normal->magic / magic->rare keeping existing mods
+# set_rarity{to}                              set rarity directly (used after clear_mods)
+# reroll_values{filter, scope}                Divine: reroll numeric values inside tier ranges; scope explicit|implicit|explicit_and_implicit
+# reroll_implicits                            (reserved)
+# fracture_random{count, filter}              mark N random eligible mods as fractured
+# corrupt{outcome_table}                      corrupt item and apply ONE outcome from the table (weights relative; null = unknown)
+# add_guaranteed{mod_ref, crafted?}           add a fixed mod; mod_ref = list of {classes, text} (pick entry matching item class; fail if none)
+# add_socket{socket, count}                   add augment socket
+# set_quality{type, amount, cap, replace_other_types}  catalyst-type quality
+# --- added ops ---
+# clear_mods{filter}                          remove all explicit mods (Alchemy: "Current modifiers are not retained")
+# multiply_values{range, base, round, per_mod} multiply each mod's CURRENT value by U(range) (Sanctify, Vaal unique outcome, 0.5 rule)
+# set_flag{flag, locks_item?}                 sanctified / foresee_next_currency ...
+# add_quality{amount, cap, corrupt_chance?}   plain quality currency / Vaal infusers
+# set_gem_sockets{count}                      Jeweller's orbs (skill gem support sockets)
+# set_gem_level{level}                        Thaumaturgic / Perfect Flux
+# transform_mods{filter, exclude, to, count}  Fluxes: convert resistance mods to another element, tier-for-tier
+# add_unrevealed_desecrated{count, filter, min_mod_level?, special_pool?}  desecration bones
+# reveal_desecrated{choices, rerolls, at}     Well of Souls: choose 1 of N options
+# replace_all_with_unrevealed{max}            Omen of Putrefaction
+# replace_random{count|count_range, filter}   remove + add same number (Vaal "1-3 affixes")
+# upgrade_corruption_enchant                  Orbs of Sacrifice
+# chance_unique{success, failure, p_success}  Orb of Chance
+# transform_unique{to}                        Vaal Cultivation Orb (non-Vaal uniques)
+# branch{if, then, else}                      conditional pipeline
+# destroy{chance, return?}                    Orb of Extraction / risky corrupt
+# modify_affix_limit{from_mod}                Potent Liquid Contempt: +1 prefix/suffix allowed
+# mirror / identify                           Mirror of Kalandra / Scroll of Wisdom
+# reroll_all_mods{exclude_stat}               Chaotic waystone omens
+# add_or_remove_random{ignore_limits}         Vaal outcome on magic/rare jewels
+# add_corruption_enchant / no_change          Vaal outcomes (used inside outcome_table)
+#
+# ---------------- FILTERS ----------------
+# any, prefix, suffix, lowest_mod_level, desecrated, non_fractured, tag:<tag>, same_tag_as_existing
+# added: fracturable (1.0: non-fractured AND non-desecrated AND not Contempt-granted), crafted, non_crafted,
+#        mod_group:<ulaman|amanamu|kurgal>, tag:resistance
+#        filter_any: [f1, f2] (a mod matching ANY of them), multi_element_resistance (a resistance mod with
+#        more than one element tag: all-res / hybrid res)
+#
+# ---------------- OMEN effect keys ----------------
+# op_override + filter/count/distribution : replace the params of the first op of that type in the modified currency's pipeline
+# replace_ops : replace whole pipeline;  remove_outcome : drop an outcome from corrupt table;  failure/success : chance_unique overrides
+# requires_rarity / requires_class : omen only triggers on that rarity/class;  rerolls : Well of Souls rerolls
+# modifies: currency id, or family: essence_perfect_or_corrupted | desecration_bone | desecration_reveal | recombinator
+version: "0.5"
+patch_detail: "0.5.5h"
+generated: "2026-12-08"
+rarity_limits:
+  normal:
+    prefix: 0
+    suffix: 0
+  magic:
+    prefix: 1
+    suffix: 1
+  rare:
+    prefix: 3
+    suffix: 3
+item_class_overrides:
+  - classes: ["jewel"]
+    rare:
+      prefix: 2
+      suffix: 2
+    magic:
+      prefix: 1
+      suffix: 1
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    confidence: "likely"
+    note: "Inferred from Potent Liquid Contempt '+1 Prefix/Suffix Modifier allowed' on jewels and community data; poe2db does not state the base cap explicitly."
+  - classes: ["waystone"]
+    rare:
+      prefix: 3
+      suffix: 3
+    source: "https://maxroll.gg/poe2/resources/corruption-outcomes"
+    confidence: "unverified"
+    note: "assumed same as equipment"
+  - classes: ["flask", "charm", "relic"]
+    max_rarity: "magic"
+    rare:
+      prefix: 0
+      suffix: 0
+    source: "https://www.poe2wiki.net/wiki/Crafting"
+    confidence: "verified"
+    note: "Crafting.wikitext: Orb of Alchemy 'Cannot be used on flasks/charms/relics'; magic items 'includes almost all flasks, charms, and relics' (1P/1S). Engine: no currency may raise them above magic (Alchemy, Regal, essences)."
+global_limits:
+  - name: "explicit_mods_max_rare"
+    value: 6
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Exalted_Orb"
+    note: "Exalted Orb tooltip: 'Rare items can have up to six random modifiers.'"
+  - name: "crafted_mods_max"
+    value: 1
+    confidence: "verified"
+    source: "https://www.pathofexile.com/forum/view-thread/3932540"
+    quote: "All crafted modifiers are now guaranteed, but items can only have 1 crafted modifier at a time."
+    applies_to: ["essence", "perfect_essence", "corrupted_essence", "alloy", "liquid_emotion"]
+    note: "Official 0.5.0 patch notes (Item Changes; data/raw/patchnotes/0.5.0.md). Which currencies add 'crafted' mods (essences, alloys, liquid emotions) follows wiki Crafting ('one guaranteed crafted modifier')."
+  - name: "desecrated_mods_max"
+    value: 1
+    confidence: "verified"
+    source: "https://www.pathofexile.com/forum/view-thread/3932540"
+    quote: "Desecrated modifiers no longer count as crafted modifiers, but items are limited to 1 Desecrated modifier."
+    exceptions: ["omen_of_putrefaction (up to 6 unrevealed, corrupts)", "uniques with 'Can gain N custom Desecrated Modifiers' (Grip of Kulemak, Heart of the Well)"]
+    note: "Official 0.5.0 patch notes (Item Changes). Unique exceptions per poe2db Abyss page."
+  - name: "one_mod_per_mod_group"
+    value: true
+    confidence: "likely"
+    source: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+    note: "guaranteed-mod currencies fail rather than duplicate a mod group"
+  - name: "fractured_mods_immutable"
+    value: true
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Fracturing_Orb"
+    note: "never removed by remove_random; not transformed by Fluxes (0.5.x notes); values not rerolled (assumption)"
+  - name: "fractured_mods_max"
+    value: 1
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Fracturing_Orb"
+    note: "Fracturing Orb 'Cannot be used on Fractured items'"
+  - name: "corrupted_items_unmodifiable"
+    value: true
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Vaal_Orb"
+    exceptions: ["architects_orb", "crystallised_corruption", "orbs_of_sacrifice", "vaal_cultivation_orb"]
+  - {name: "sanctified_items_unmodifiable", value: true, confidence: "likely", source: "https://poe2.mrwproject.com/changes/"}
+  - name: "omen_stacking"
+    value: "one_per_kind_different_kinds_combine"
+    confidence: "likely"
+    source: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+    note: "e.g. Greater + Dextral Exaltation together; up to 3 Chaotic waystone omens at once (0.5.0 notes, verified)"
+  - name: "recombinator_enabled"
+    value: false
+    confidence: "verified"
+    source: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050"
+    note: "0.5.0: 'The Recombinator has been disabled. The Omen of Recombination has been removed.'"
+  - {name: "omen_of_corruption_obtainable", value: false, confidence: "verified", source: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050"}
+  - {name: "infuser_min_quality", value: 20, confidence: "verified", source: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050"}
+currencies:
+  - id: "orb_of_transmutation"
+    name: "Orb of Transmutation"
+    tiers:
+      - {name: "Orb of Transmutation", min_mod_level: null}
+      - {name: "Greater Orb of Transmutation", min_mod_level: 44}
+      - {name: "Perfect Orb of Transmutation", min_mod_level: 70}
+    applies_to:
+      rarity: ["normal"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "upgrade_rarity", to: "magic"}
+      - {op: "add_random", count: 1, filter: "any"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "orb_of_augmentation"
+    name: "Orb of Augmentation"
+    tiers:
+      - {name: "Orb of Augmentation", min_mod_level: null}
+      - {name: "Greater Orb of Augmentation", min_mod_level: 44}
+      - {name: "Perfect Orb of Augmentation", min_mod_level: 70}
+    applies_to:
+      rarity: ["magic"]
+      corrupted: false
+    preconditions:
+      - {open_affix: true}
+    ops:
+      - {op: "add_random", count: 1, filter: "any"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "regal_orb"
+    name: "Regal Orb"
+    tiers:
+      - {name: "Regal Orb", min_mod_level: null}
+      - {name: "Greater Regal Orb", min_mod_level: 35}
+      - {name: "Perfect Regal Orb", min_mod_level: 50}
+    applies_to:
+      rarity: ["magic"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "upgrade_rarity", to: "rare"}
+      - {op: "add_random", count: 1, filter: "any"}
+    omen_hooks: ["omen_of_sinistral_coronation", "omen_of_dextral_coronation", "omen_of_homogenising_coronation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "orb_of_alchemy"
+    name: "Orb of Alchemy"
+    tiers: []
+    applies_to:
+      rarity: ["normal", "magic"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "clear_mods", filter: "any"}
+      - {op: "set_rarity", to: "rare"}
+      - {op: "add_random", count: 4, filter: "any"}
+    omen_hooks: ["omen_of_sinistral_alchemy", "omen_of_dextral_alchemy"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Orb_of_Alchemy"
+    notes: "Magic items ARE valid targets in PoE2 (unlike a common PoE1 assumption): poe2db tooltip re-checked 2026-12-08 'Upgrades a Normal or Magic item to a Rare item with 4 random modifiers'; data/raw/wiki/Crafting.wikitext agrees ('Only usable on normal or magic items'). Existing mods are cleared (clear_mods)."
+  - id: "exalted_orb"
+    name: "Exalted Orb"
+    tiers:
+      - {name: "Exalted Orb", min_mod_level: null}
+      - {name: "Greater Exalted Orb", min_mod_level: 35}
+      - {name: "Perfect Exalted Orb", min_mod_level: 50}
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions:
+      - {open_affix: true}
+    ops:
+      - {op: "add_random", count: 1, filter: "any"}
+    omen_hooks: ["omen_of_greater_exaltation", "omen_of_sinistral_exaltation", "omen_of_dextral_exaltation", "omen_of_homogenising_exaltation", "omen_of_catalysing_exaltation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "chaos_orb"
+    name: "Chaos Orb"
+    tiers:
+      - {name: "Chaos Orb", min_mod_level: null}
+      - {name: "Greater Chaos Orb", min_mod_level: 35}
+      - {name: "Perfect Chaos Orb", min_mod_level: 50}
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions:
+      - {min_mods: 1, mod_filter: "non_fractured"}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - {op: "add_random", count: 1, filter: "any"}
+    omen_hooks: ["omen_of_whittling", "omen_of_sinistral_erasure", "omen_of_dextral_erasure", "omen_of_chaotic_rarity", "omen_of_chaotic_quantity", "omen_of_chaotic_monsters", "omen_of_chaotic_effectiveness"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Whether the added mod can be the same mod that was removed is not documented (assume yes)."
+  - id: "orb_of_annulment"
+    name: "Orb of Annulment"
+    tiers: []
+    applies_to:
+      rarity: ["magic", "rare"]
+      corrupted: false
+    preconditions:
+      - {min_mods: 1, mod_filter: "non_fractured"}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+    omen_hooks: ["omen_of_greater_annulment", "omen_of_sinistral_annulment", "omen_of_dextral_annulment", "omen_of_light"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Orb_of_Annulment"
+  - id: "divine_orb"
+    name: "Divine Orb"
+    tiers: []
+    applies_to:
+      rarity: ["magic", "rare", "unique"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "reroll_values", filter: "non_fractured", scope: "explicit_and_implicit"}
+    omen_hooks: ["omen_of_the_blessed", "omen_of_sanctification"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Scope (implicits included?) not stated on poe2db; Omen of the Blessed restricting to implicits implies default covers explicit (+implicit?) — treat scope as likely."
+  - id: "fracturing_orb"
+    name: "Fracturing Orb"
+    tiers: []
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+      fractured: false
+    preconditions:
+      - {min_mods: 4, mod_filter: "any"}
+    ops:
+      - {op: "fracture_random", count: 1, filter: "any"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Fracturing_Orb"
+  - id: "orb_of_chance"
+    name: "Orb of Chance"
+    tiers: []
+    applies_to:
+      rarity: ["normal"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "chance_unique", success: "upgrade_to_unique_of_base", failure: "destroy", p_success: null}
+    omen_hooks: ["omen_of_chance", "omen_of_the_ancients"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "vaal_orb"
+    name: "Vaal Orb"
+    tiers: []
+    applies_to:
+      rarity: ["normal", "magic", "rare", "unique"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "corrupt"
+        outcome_table:
+          equipment_non_unique:
+            - {outcome: "no_change", weight: 1}
+            - {outcome: "replace_random", count_range: [1, 3], filter: "non_fractured", weight: 1}
+            - {outcome: "add_corruption_enchant", weight: 1}
+            - outcome: "add_socket"
+              socket: "augment"
+              ignore_limit: true
+              classes: ["weapon", "armour"]
+              note: "all weapons incl. sceptres, wands and staves (0.2.0g replaced the caster +-10% quality outcome with a rune socket); jewellery: no change"
+              weight: 1
+          unique:
+            - {outcome: "no_change", weight: 1}
+            - {outcome: "multiply_values", range: [0.78, 1.22], base: "current", weight: 1}
+            - {outcome: "add_corruption_enchant", weight: 1}
+            - {outcome: "add_socket", socket: "augment", ignore_limit: true, classes: ["weapon", "armour"], weight: 1}
+          gem:
+            - {outcome: "no_change", weight: 1}
+            - {outcome: "change_gem_level", delta: [-1, 1], weight: 1}
+            - {outcome: "add_or_remove_gem_socket", weight: 1}
+            - {outcome: "change_quality", delta_range: [-10, 10], max_quality: 23, weight: 1}
+          flask_charm:
+            - {outcome: "change_quality", delta_range: [-10, 10], max_quality: 23, weight: 1}
+          jewel_magic_rare:
+            - {outcome: "no_change", weight: 1}
+            - {outcome: "replace_random", count_range: [1, 3], weight: 1}
+            - {outcome: "add_corruption_enchant", weight: 1}
+            - {outcome: "add_or_remove_random", ignore_limits: true, weight: 1}
+          jewel_unique:
+            - {outcome: "no_change", weight: 1}
+            - {outcome: "add_corruption_enchant", weight: 1}
+            - {outcome: "multiply_values", range: [0.78, 1.22], weight: 1}
+            - {outcome: "no_change", weight: 1, note: "second no-change outcome, unaffected by Omen of Corruption"}
+          waystone:
+            - {outcome: "no_change", weight: 1}
+            - {outcome: "change_tier", delta: [-1, 1], reroll_mods: true, weight: 1, note: "main source of Tier 16 waystones (corrupt a Tier 15)"}
+            - {outcome: "lock_one_side_reforge_other", weight: 1}
+            - {outcome: "lock_all_add_mods", count_range: [0, 4], max_mods: 8, weight: 1}
+    omen_hooks: ["omen_of_corruption"]
+    confidence: "likely"
+    source: "https://www.poe2wiki.net/wiki/Corrupted"
+    notes: "Outcome lists from wiki Corrupted (data/raw/wiki/Corrupted.wikitext, 'Corruption outcomes'): non-unique and unique equipment, gems, flasks/charms, jewels, waystones. Not simulated (op 'corrupt')."
+    conflicts: "Outcomes 'seem to be all equally likely' (wiki), not datamined; replace vs reroll-values semantics of 'reroll up to three modifiers' unconfirmed."
+  - id: "mirror_of_kalandra"
+    name: "Mirror of Kalandra"
+    tiers: []
+    applies_to:
+      rarity: ["normal", "magic", "rare", "unique"]
+      corrupted: null
+      mirrored: false
+    preconditions: []
+    ops:
+      - {op: "mirror"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "hinekoras_lock"
+    name: "Hinekora's Lock"
+    tiers: []
+    applies_to:
+      rarity: ["normal", "magic", "rare", "unique"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "set_flag", flag: "foresee_next_currency"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "scroll_of_wisdom"
+    name: "Scroll of Wisdom"
+    tiers: []
+    applies_to:
+      identified: false
+    preconditions: []
+    ops:
+      - {op: "identify"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "blacksmiths_whetstone"
+    name: "Blacksmith's Whetstone"
+    tiers: []
+    applies_to:
+      classes: ["martial_weapon"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "add_quality", amount: null, cap: 20}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified"
+  - id: "arcanists_etcher"
+    name: "Arcanist's Etcher"
+    tiers: []
+    applies_to:
+      classes: ["wand", "staff", "sceptre"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "add_quality", amount: null, cap: 20}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified"
+  - id: "armourers_scrap"
+    name: "Armourer's Scrap"
+    tiers: []
+    applies_to:
+      classes: ["armour"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "add_quality", amount: null, cap: 20}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified"
+  - id: "glassblowers_bauble"
+    name: "Glassblower's Bauble"
+    tiers: []
+    applies_to:
+      classes: ["flask"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "add_quality", amount: null, cap: 20}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified"
+  - id: "gemcutters_prism"
+    name: "Gemcutter's Prism"
+    tiers: []
+    applies_to:
+      classes: ["skill_gem"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "add_quality", amount: null, cap: 20}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified"
+  - id: "lesser_jewellers_orb"
+    name: "Lesser Jeweller's Orb"
+    tiers: []
+    applies_to:
+      classes: ["skill_gem", "item_with_granted_skill"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "set_gem_sockets", count: 3, target: "gem_or_all_item_granted_skills"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Since 0.5.0 also usable on items with skills: 'can now be used on items with skills on them to increase the number of sockets on the item's granted skills ... will affect all skills on that item' (official 0.5.0 notes, https://www.pathofexile.com/forum/view-thread/3932540)."
+  - id: "greater_jewellers_orb"
+    name: "Greater Jeweller's Orb"
+    tiers: []
+    applies_to:
+      classes: ["skill_gem", "item_with_granted_skill"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "set_gem_sockets", count: 4, target: "gem_or_all_item_granted_skills"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Since 0.5.0 also usable on items with skills (sockets of every item-granted skill; official 0.5.0 notes, https://www.pathofexile.com/forum/view-thread/3932540)."
+  - id: "perfect_jewellers_orb"
+    name: "Perfect Jeweller's Orb"
+    tiers: []
+    applies_to:
+      classes: ["skill_gem", "item_with_granted_skill"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "set_gem_sockets", count: 5, target: "gem_or_all_item_granted_skills"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Since 0.5.0 also usable on items with skills (sockets of every item-granted skill; official 0.5.0 notes, https://www.pathofexile.com/forum/view-thread/3932540)."
+  - id: "artificers_orb"
+    name: "Artificer's Orb"
+    tiers: []
+    applies_to:
+      classes: ["martial_weapon", "wand", "staff", "armour"]
+      corrupted: false
+    preconditions:
+      - {below_socket_limit: true}
+    ops:
+      - {op: "add_socket", socket: "augment", count: 1}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "orb_of_extraction"
+    name: "Orb of Extraction"
+    tiers: []
+    applies_to:
+      classes: ["equipment"]
+    preconditions: []
+    ops:
+      - {op: "destroy", chance: 1.0, return: "non_socket_bound_augments"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "architects_orb"
+    name: "Architect's Orb"
+    tiers: []
+    applies_to:
+      classes: ["equipment", "jewel"]
+      corrupted: true
+    preconditions: []
+    ops:
+      - {op: "corrupt", outcome_table: "unknown", destroy_chance: null, allow_already_corrupted: true}
+    omen_hooks: []
+    confidence: "unverified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "effect text verified; outcome table unknown"
+  - id: "crystallised_corruption"
+    name: "Crystallised Corruption"
+    tiers: []
+    applies_to:
+      classes: ["skill_gem"]
+      corrupted: true
+    preconditions: []
+    ops:
+      - {op: "corrupt", outcome_table: "unknown", destroy_chance: null, allow_already_corrupted: true}
+    omen_hooks: []
+    confidence: "unverified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "core_destabiliser"
+    name: "Core Destabiliser"
+    tiers: []
+    applies_to:
+      classes: ["soul_core"]
+    preconditions: []
+    ops:
+      - {op: "corrupt", outcome_table: "unknown", destroy_chance: null}
+    omen_hooks: []
+    confidence: "unverified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "ancient_infuser"
+    name: "Ancient Infuser"
+    tiers: []
+    applies_to:
+      classes: ["tablet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "corrupt", outcome_table: "unknown"}
+    omen_hooks: []
+    confidence: "unverified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "vaal_cultivation_orb"
+    name: "Vaal Cultivation Orb"
+    tiers: []
+    applies_to:
+      rarity: ["unique"]
+    preconditions: []
+    ops:
+      - op: "branch"
+        if: "corrupted_vaal_unique"
+        then:
+          - {op: "replace_random", count_range: [1, 2], filter: "any"}
+        else:
+          - {op: "transform_unique", to: "random_corrupted_unique_same_class"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "'up to 2' distribution unknown"
+  - id: "yaomacs_orb_of_sacrifice"
+    name: "Yaomac's Orb of Sacrifice"
+    tiers: []
+    applies_to:
+      rarity: ["rare"]
+      classes: ["weapon", "quiver"]
+      corrupted: true
+    preconditions:
+      - {has: "corruption_enchant"}
+    ops:
+      - {op: "upgrade_corruption_enchant"}
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "kopecs_orb_of_sacrifice"
+    name: "Kopec's Orb of Sacrifice"
+    tiers: []
+    applies_to:
+      rarity: ["rare"]
+      classes: ["armour"]
+      corrupted: true
+    preconditions:
+      - {has: "corruption_enchant"}
+    ops:
+      - {op: "upgrade_corruption_enchant"}
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "kamasas_orb_of_sacrifice"
+    name: "Kamasa's Orb of Sacrifice"
+    tiers: []
+    applies_to:
+      rarity: ["rare"]
+      classes: ["amulet", "ring", "belt"]
+      corrupted: true
+    preconditions:
+      - {has: "corruption_enchant"}
+    ops:
+      - {op: "upgrade_corruption_enchant"}
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "yuguls_orb_of_sacrifice"
+    name: "Yugul's Orb of Sacrifice"
+    tiers: []
+    applies_to:
+      rarity: ["rare"]
+      classes: ["jewel"]
+      corrupted: true
+    preconditions:
+      - {has: "corruption_enchant"}
+    ops:
+      - {op: "upgrade_corruption_enchant"}
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "vaal_armourers_infuser"
+    name: "Vaal Armourer's Infuser"
+    tiers: []
+    applies_to:
+      classes: ["armour"]
+      corrupted: false
+    preconditions:
+      - {min_quality: 20}
+    ops:
+      - {op: "add_quality", amount: null, cap: 30, corrupt_chance: null}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "vaal_blacksmiths_infuser"
+    name: "Vaal Blacksmith's Infuser"
+    tiers: []
+    applies_to:
+      classes: ["martial_weapon"]
+      corrupted: false
+    preconditions:
+      - {min_quality: 20}
+    ops:
+      - {op: "add_quality", amount: null, cap: 30, corrupt_chance: null}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "vaal_arcanists_infuser"
+    name: "Vaal Arcanist's Infuser"
+    tiers: []
+    applies_to:
+      classes: ["wand", "staff", "sceptre"]
+      corrupted: false
+    preconditions:
+      - {min_quality: 20}
+    ops:
+      - {op: "add_quality", amount: null, cap: 30, corrupt_chance: null}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "vaal_catalysing_infuser"
+    name: "Vaal Catalysing Infuser"
+    tiers: []
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions:
+      - {min_quality: 20}
+    ops:
+      - {op: "add_quality", amount: null, cap: 30, corrupt_chance: null}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "blazing_flux"
+    name: "Blazing Flux"
+    tiers: []
+    applies_to:
+      rarity: ["magic", "rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "transform_mods"
+        filter_any: ["tag:cold_resistance", "tag:lightning_resistance"]
+        exclude: ["fractured", "multi_element_resistance", "tag:chaos_resistance"]
+        to: "fire_resistance"
+        count: "all"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db: 'Transforms all Cold and Lightning Resistance modifiers on an item to equivalent Fire Resistance modifiers'. Single-element resistance mods only: all-resistance / hybrid mods (several element tags, e.g. AllResistances) and chaos resistance are not converted."
+  - id: "chilling_flux"
+    name: "Chilling Flux"
+    tiers: []
+    applies_to:
+      rarity: ["magic", "rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "transform_mods"
+        filter_any: ["tag:fire_resistance", "tag:lightning_resistance"]
+        exclude: ["fractured", "multi_element_resistance", "tag:chaos_resistance"]
+        to: "cold_resistance"
+        count: "all"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Converts single-element Fire and Lightning Resistance mods to Cold (poe2db pattern as Blazing Flux); all-resistance / hybrid and chaos resistance mods are not converted."
+  - id: "crackling_flux"
+    name: "Crackling Flux"
+    tiers: []
+    applies_to:
+      rarity: ["magic", "rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "transform_mods"
+        filter_any: ["tag:fire_resistance", "tag:cold_resistance"]
+        exclude: ["fractured", "multi_element_resistance", "tag:chaos_resistance"]
+        to: "lightning_resistance"
+        count: "all"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Converts single-element Fire and Cold Resistance mods to Lightning (poe2db pattern as Blazing Flux); all-resistance / hybrid and chaos resistance mods are not converted."
+  - id: "void_flux"
+    name: "Void Flux"
+    tiers: []
+    applies_to:
+      rarity: ["magic", "rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "transform_mods"
+        filter_any: ["tag:fire_resistance", "tag:cold_resistance", "tag:lightning_resistance"]
+        exclude: ["fractured", "multi_element_resistance"]
+        to: "chaos_resistance"
+        count: "all"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db: 'Transforms all Fire, Cold and Lightning Resistance modifiers ... to equivalent Chaos Resistance'. Single-element mods only (all-resistance / hybrid mods are not converted)."
+  - id: "perfect_flux"
+    name: "Perfect Flux"
+    tiers: []
+    applies_to: {}
+    preconditions: []
+    ops:
+      - {op: "set_gem_level", level: 20, target: "item_granted_skills"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "thaumaturgic_flux"
+    name: "Thaumaturgic Flux (Level N)"
+    tiers:
+      - {name: "Thaumaturgic Flux (Level 5)", set_level: 5}
+      - {name: "Thaumaturgic Flux (Level 6)", set_level: 6}
+      - {name: "Thaumaturgic Flux (Level 7)", set_level: 7}
+      - {name: "Thaumaturgic Flux (Level 8)", set_level: 8}
+      - {name: "Thaumaturgic Flux (Level 9)", set_level: 9}
+      - {name: "Thaumaturgic Flux (Level 10)", set_level: 10}
+      - {name: "Thaumaturgic Flux (Level 11)", set_level: 11}
+      - {name: "Thaumaturgic Flux (Level 12)", set_level: 12}
+      - {name: "Thaumaturgic Flux (Level 13)", set_level: 13}
+      - {name: "Thaumaturgic Flux (Level 14)", set_level: 14}
+      - {name: "Thaumaturgic Flux (Level 15)", set_level: 15}
+      - {name: "Thaumaturgic Flux (Level 16)", set_level: 16}
+      - {name: "Thaumaturgic Flux (Level 17)", set_level: 17}
+      - {name: "Thaumaturgic Flux (Level 18)", set_level: 18}
+      - {name: "Thaumaturgic Flux (Level 19)", set_level: 19}
+      - {name: "Thaumaturgic Flux (Level 20)", set_level: 20}
+    applies_to:
+      classes: ["kalguuran_skill_gem"]
+    preconditions: []
+    ops:
+      - {op: "set_gem_level", level: "tier.set_level"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+  - id: "gnawed_jawbone"
+    name: "Gnawed Jawbone"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["weapon", "quiver"]
+      corrupted: false
+      max_item_level: 64
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any"}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction", "omen_of_the_sovereign", "omen_of_the_liege", "omen_of_the_blackblooded"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "preserved_jawbone"
+    name: "Preserved Jawbone"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["weapon", "quiver"]
+      corrupted: false
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any"}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction", "omen_of_the_sovereign", "omen_of_the_liege", "omen_of_the_blackblooded"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "ancient_jawbone"
+    name: "Ancient Jawbone"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["weapon", "quiver"]
+      corrupted: false
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any", min_mod_level: 40}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction", "omen_of_the_sovereign", "omen_of_the_liege", "omen_of_the_blackblooded"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "gnawed_rib"
+    name: "Gnawed Rib"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["armour"]
+      corrupted: false
+      max_item_level: 64
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any"}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "preserved_rib"
+    name: "Preserved Rib"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["armour"]
+      corrupted: false
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any"}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "ancient_rib"
+    name: "Ancient Rib"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["armour"]
+      corrupted: false
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any", min_mod_level: 40}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "gnawed_collarbone"
+    name: "Gnawed Collarbone"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["amulet", "ring", "belt"]
+      corrupted: false
+      max_item_level: 64
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any"}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction", "omen_of_the_sovereign", "omen_of_the_liege", "omen_of_the_blackblooded"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "preserved_collarbone"
+    name: "Preserved Collarbone"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["amulet", "ring", "belt"]
+      corrupted: false
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any"}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction", "omen_of_the_sovereign", "omen_of_the_liege", "omen_of_the_blackblooded"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "ancient_collarbone"
+    name: "Ancient Collarbone"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["amulet", "ring", "belt"]
+      corrupted: false
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any", min_mod_level: 40}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction", "omen_of_the_sovereign", "omen_of_the_liege", "omen_of_the_blackblooded"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "preserved_cranium"
+    name: "Preserved Cranium"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["jewel"]
+      corrupted: false
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any"}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "preserved_vertebrae"
+    name: "Preserved Vertebrae"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["waystone"]
+      corrupted: false
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any"}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "altered_collarbone"
+    name: "Altered Collarbone"
+    tiers: []
+    family: "desecration_bone"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["amulet", "ring", "belt"]
+      corrupted: false
+    preconditions:
+      - {max_desecrated_mods: 0}
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured", only_if: "no_open_affix"}
+      - {op: "add_unrevealed_desecrated", count: 1, filter: "any", special_pool: "otherworldly_chance"}
+      - {op: "reveal_desecrated", choices: 3, rerolls: 0, at: "well_of_souls"}
+    omen_hooks: ["omen_of_sinistral_necromancy", "omen_of_dextral_necromancy", "omen_of_abyssal_echoes", "omen_of_putrefaction", "omen_of_the_sovereign", "omen_of_the_liege", "omen_of_the_blackblooded"]
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    conflicts: "Effect text verified (poe2db); 1 desecrated mod per item is official (0.5.0 notes, global_limits desecrated_mods_max). remove-if-full is community-sourced (codex, maxroll)."
+  - id: "flesh_catalyst"
+    name: "Flesh Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:life"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "neural_catalyst"
+    name: "Neural Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:mana"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "carapace_catalyst"
+    name: "Carapace Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:armour_evasion_and_energy_shield"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "uul_netols_catalyst"
+    name: "Uul-Netol's Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:physical"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "xophs_catalyst"
+    name: "Xoph's Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:fire"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "tuls_catalyst"
+    name: "Tul's Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:cold"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "eshs_catalyst"
+    name: "Esh's Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:lightning"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "chayulas_catalyst"
+    name: "Chayula's Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:chaos"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "reaver_catalyst"
+    name: "Reaver Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:attack"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "sibilant_catalyst"
+    name: "Sibilant Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:caster"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "skittering_catalyst"
+    name: "Skittering Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:speed"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "adaptive_catalyst"
+    name: "Adaptive Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:attribute"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "necrotic_catalyst"
+    name: "Necrotic Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["ring", "amulet"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:minion"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_flesh_catalyst"
+    name: "Refined Flesh Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:life"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_neural_catalyst"
+    name: "Refined Neural Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:mana"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_carapace_catalyst"
+    name: "Refined Carapace Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:armour_evasion_and_energy_shield"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_uul_netols_catalyst"
+    name: "Refined Uul-Netol's Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:physical"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_xophs_catalyst"
+    name: "Refined Xoph's Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:fire"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_tuls_catalyst"
+    name: "Refined Tul's Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:cold"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_eshs_catalyst"
+    name: "Refined Esh's Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:lightning"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_chayulas_catalyst"
+    name: "Refined Chayula's Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:chaos"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_reaver_catalyst"
+    name: "Refined Reaver Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:attack"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_sibilant_catalyst"
+    name: "Refined Sibilant Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:caster"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_skittering_catalyst"
+    name: "Refined Skittering Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:speed"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_adaptive_catalyst"
+    name: "Refined Adaptive Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:attribute"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "refined_necrotic_catalyst"
+    name: "Refined Necrotic Catalyst"
+    tiers: []
+    family: "catalyst"
+    applies_to:
+      classes: ["jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - op: "set_quality"
+        type: "catalyst:minion"
+        amount: null
+        cap: 20
+        replace_other_types: true
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "amount per use unverified; cap 20 for normal jewellery (codex)"
+  - id: "diluted_liquid_ire"
+    name: "Diluted Liquid Ire"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "prefix", text: "(10 — 20)% increased Armour"}
+          - {jewel: "sapphire", affix: "prefix", text: "(10 — 20)% increased maximum Energy Shield"}
+          - {jewel: "emerald", affix: "prefix", text: "(10 — 20)% increased Evasion Rating"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "diluted_liquid_guilt"
+    name: "Diluted Liquid Guilt"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "prefix", text: "(5 — 15)% increased Fire Damage"}
+          - {jewel: "sapphire", affix: "prefix", text: "(5 — 15)% increased Cold Damage"}
+          - {jewel: "emerald", affix: "prefix", text: "(5 — 15)% increased Lightning Damage"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "diluted_liquid_greed"
+    name: "Diluted Liquid Greed"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "prefix", text: "(5 — 15)% increased Global Physical Damage"}
+          - {jewel: "sapphire", affix: "prefix", text: "(7 — 13)% increased Chaos Damage"}
+          - {jewel: "emerald", affix: "prefix", text: "(5 — 15)% increased Elemental Damage"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "liquid_paranoia"
+    name: "Liquid Paranoia"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "prefix", text: "(5 — 15)% increased Attack Damage"}
+          - {jewel: "sapphire", affix: "suffix", text: "(2 — 4)% increased Cast Speed"}
+          - {jewel: "emerald", affix: "suffix", text: "(2 — 4)% increased Attack Speed"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "liquid_envy"
+    name: "Liquid Envy"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "suffix", text: "(4 — 6)% of Skill Mana Costs Converted to Life Costs"}
+          - {jewel: "sapphire", affix: "prefix", text: "(5 — 15)% increased Spell Damage"}
+          - {jewel: "emerald", affix: "suffix", text: "(3 — 5)% increased Cooldown Recovery Rate"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "liquid_disgust"
+    name: "Liquid Disgust"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "suffix", text: "(5 — 10)% increased Life Regeneration rate"}
+          - {jewel: "sapphire", affix: "suffix", text: "Recover (1 — 2)% of maximum Mana on Kill"}
+          - {jewel: "emerald", affix: "suffix", text: "Recover (1 — 2)% of maximum Life on Kill"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "liquid_despair"
+    name: "Liquid Despair"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "suffix", text: "Gain 1 Rage on Melee Hit"}
+          - {jewel: "sapphire", affix: "suffix", text: "(5 — 15)% increased Critical Hit Chance for Spells"}
+          - {jewel: "emerald", affix: "suffix", text: "(6 — 16)% increased Critical Hit Chance for Attacks"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "concentrated_liquid_fear"
+    name: "Concentrated Liquid Fear"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "suffix", text: "(10 — 20)% increased Warcry Speed"}
+          - {jewel: "sapphire", affix: "suffix", text: "(10 — 20)% increased Critical Spell Damage Bonus"}
+          - {jewel: "emerald", affix: "suffix", text: "(10 — 20)% increased Critical Damage Bonus for Attack Damage"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "concentrated_liquid_suffering"
+    name: "Concentrated Liquid Suffering"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "prefix", text: "+(1 — 2) to Maximum Rage"}
+          - {jewel: "sapphire", affix: "prefix", text: "(4 — 6)% increased Area of Effect"}
+          - {jewel: "emerald", affix: "suffix", text: "(1 — 2)% increased Movement Speed"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "concentrated_liquid_isolation"
+    name: "Concentrated Liquid Isolation"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "suffix", text: "+1% to Maximum Fire Resistance"}
+          - {jewel: "sapphire", affix: "suffix", text: "+1% to Maximum Cold Resistance"}
+          - {jewel: "emerald", affix: "suffix", text: "+1% to Maximum Lightning Resistance"}
+          - {jewel: "diamond", affix: "suffix", text: "+1% to Maximum Chaos Resistance"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_diluted_liquid_ire"
+    name: "Ancient Diluted Liquid Ire"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (2 — 3)% increased Armour"
+          - jewel: "sapphire"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (2 — 3)% increased maximum Energy Shield"
+          - jewel: "emerald"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (2 — 3)% increased Evasion Rating"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_diluted_liquid_guilt"
+    name: "Ancient Diluted Liquid Guilt"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (1 — 2)% increased Fire Damage"
+          - jewel: "sapphire"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (1 — 2)% increased Cold Damage"
+          - jewel: "emerald"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (1 — 2)% increased Lightning Damage"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_diluted_liquid_greed"
+    name: "Ancient Diluted Liquid Greed"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (1 — 2)% increased Global Physical Damage"
+          - jewel: "sapphire"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (1 — 2)% increased Chaos Damage"
+          - jewel: "emerald"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (1 — 2)% increased Elemental Damage"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_liquid_paranoia"
+    name: "Ancient Liquid Paranoia"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (1 — 2)% increased Attack Damage"
+          - jewel: "sapphire"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant (1 — 2)% increased Cast Speed"
+          - jewel: "emerald"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant (1 — 2)% increased Attack Speed"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_liquid_envy"
+    name: "Ancient Liquid Envy"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant (2 — 3)% of Skill Mana Costs Converted to Life Costs"
+          - jewel: "sapphire"
+            affix: "prefix"
+            text: "Small Passive Skills in Radius also grant (1 — 2)% increased Spell Damage"
+          - jewel: "emerald"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant (1 — 3)% increased Cooldown Recovery Rate"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_liquid_disgust"
+    name: "Ancient Liquid Disgust"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant (3 — 5)% increased Life Regeneration rate"
+          - jewel: "sapphire"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill"
+          - jewel: "emerald"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_liquid_despair"
+    name: "Ancient Liquid Despair"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit"
+          - jewel: "sapphire"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant (3 — 7)% increased Critical Hit Chance for Spells"
+          - jewel: "emerald"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant (3 — 7)% increased Critical Hit Chance for Attacks"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_concentrated_liquid_fear"
+    name: "Ancient Concentrated Liquid Fear"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "suffix"
+            text: "Small Passive Skills in Radius also grant (2 — 3)% increased Warcry Speed"
+          - jewel: "sapphire"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant (5 — 10)% increased Critical Spell Damage Bonus"
+          - jewel: "emerald"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant (5 — 10)% increased Critical Damage Bonus for Attack Damage"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_concentrated_liquid_suffering"
+    name: "Ancient Concentrated Liquid Suffering"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "prefix"
+            text: "Notable Passive Skills in Radius also grant +1 to Maximum Rage"
+          - jewel: "sapphire"
+            affix: "prefix"
+            text: "Notable Passive Skills in Radius also grant (2 — 3)% increased Area of Effect"
+          - jewel: "emerald"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant 1% increased Movement Speed"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_concentrated_liquid_isolation"
+    name: "Ancient Concentrated Liquid Isolation"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "prefix"
+            text: "Increases and Reductions to / Cold and Lightning Damage in Radius are transformed to apply to Fire Damage"
+          - jewel: "sapphire"
+            affix: "prefix"
+            text: "Increases and Reductions to / Fire and Lightning Damage in Radius are transformed to apply to Cold Damage"
+          - jewel: "emerald"
+            affix: "prefix"
+            text: "Increases and Reductions to / Cold and Fire Damage in Radius are transformed to apply to Lightning Damage"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "potent_liquid_melancholy"
+    name: "Potent Liquid Melancholy"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "suffix"
+            text: "Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree"
+          - jewel: "sapphire"
+            affix: "suffix"
+            text: "Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree"
+          - jewel: "emerald"
+            affix: "suffix"
+            text: "Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "potent_liquid_ferocity"
+    name: "Potent Liquid Ferocity"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "prefix", text: "(40 — 60)% increased Effect of Suffixes"}
+          - {jewel: "ruby", affix: "suffix", text: "(40 — 60)% increased Effect of Prefixes"}
+          - {jewel: "sapphire", affix: "prefix", text: "(40 — 60)% increased Effect of Suffixes"}
+          - {jewel: "sapphire", affix: "suffix", text: "(40 — 60)% increased Effect of Prefixes"}
+          - {jewel: "emerald", affix: "prefix", text: "(40 — 60)% increased Effect of Suffixes"}
+          - {jewel: "emerald", affix: "suffix", text: "(40 — 60)% increased Effect of Prefixes"}
+          - {jewel: "diamond", affix: "prefix", text: "(40 — 60)% increased Effect of Suffixes"}
+          - {jewel: "diamond", affix: "suffix", text: "(40 — 60)% increased Effect of Prefixes"}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "potent_liquid_contempt"
+    name: "Potent Liquid Contempt"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["basic_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "prefix", text: "+1 Suffix Modifier allowed"}
+          - {jewel: "ruby", affix: "suffix", text: "+1 Prefix Modifier allowed"}
+          - {jewel: "sapphire", affix: "prefix", text: "+1 Suffix Modifier allowed"}
+          - {jewel: "sapphire", affix: "suffix", text: "+1 Prefix Modifier allowed"}
+          - {jewel: "emerald", affix: "prefix", text: "+1 Suffix Modifier allowed"}
+          - {jewel: "emerald", affix: "suffix", text: "+1 Prefix Modifier allowed"}
+          - {jewel: "diamond", affix: "prefix", text: "+1 Suffix Modifier allowed"}
+          - {jewel: "diamond", affix: "suffix", text: "+1 Prefix Modifier allowed"}
+      - {op: "modify_affix_limit", from_mod: true}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_potent_liquid_melancholy"
+    name: "Ancient Potent Liquid Melancholy"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "prefix"
+            text: "Upgrades Radius to Very Large / local jewel effect base radius [500]"
+          - jewel: "sapphire"
+            affix: "prefix"
+            text: "Upgrades Radius to Very Large / local jewel effect base radius [500]"
+          - jewel: "emerald"
+            affix: "prefix"
+            text: "Upgrades Radius to Very Large / local jewel effect base radius [500]"
+          - jewel: "diamond"
+            affix: "prefix"
+            text: "Upgrades Radius to Very Large / local jewel effect base radius [500]"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_potent_liquid_ferocity"
+    name: "Ancient Potent Liquid Ferocity"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - jewel: "ruby"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant +(5 — 7)% to Fire Resistance"
+          - jewel: "sapphire"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant +(5 — 7)% to Cold Resistance"
+          - jewel: "emerald"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant +(5 — 7)% to Lightning Resistance"
+          - jewel: "diamond"
+            affix: "suffix"
+            text: "Notable Passive Skills in Radius also grant +(4 — 5)% to Chaos Resistance"
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "ancient_potent_liquid_contempt"
+    name: "Ancient Potent Liquid Contempt"
+    tiers: []
+    family: "liquid_emotion"
+    applies_to:
+      rarity: ["rare"]
+      classes: ["time_lost_jewel"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {jewel: "ruby", affix: "prefix", text: "+1 Suffix Modifier allowed"}
+          - {jewel: "ruby", affix: "suffix", text: "+1 Prefix Modifier allowed"}
+          - {jewel: "sapphire", affix: "prefix", text: "+1 Suffix Modifier allowed"}
+          - {jewel: "sapphire", affix: "suffix", text: "+1 Prefix Modifier allowed"}
+          - {jewel: "emerald", affix: "prefix", text: "+1 Suffix Modifier allowed"}
+          - {jewel: "emerald", affix: "suffix", text: "+1 Prefix Modifier allowed"}
+          - {jewel: "diamond", affix: "prefix", text: "+1 Suffix Modifier allowed"}
+          - {jewel: "diamond", affix: "suffix", text: "+1 Prefix Modifier allowed"}
+      - {op: "modify_affix_limit", from_mod: true}
+    omen_hooks: []
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "poe2db text misspells 'modifer'. Crafted-limit interaction likely."
+  - id: "runic_alloy"
+    name: "Runic Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {classes: "Ring", text: "+(37 — 49) to maximum Runic Ward"}
+          - {classes: "Amulet", text: "(6 — 10)% increased maximum Runic Ward"}
+          - {classes: "Belt", text: "(15 — 20)% increased Runic Ward Regeneration Rate"}
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "adaptive_alloy"
+    name: "Adaptive Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - classes: "Staff"
+            text: "Gain (42 — 52)% of Damage as Extra Fire Damage while you are missing Runic Ward"
+          - classes: "Wand"
+            text: "Gain (21 — 26)% of Damage as Extra Fire Damage while you are missing Runic Ward"
+          - classes: "Sceptre"
+            text: "(30 — 50)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"
+          - {classes: "Gloves", text: "(10 — 15)% increased Attack Speed while missing Runic Ward"}
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "protective_alloy"
+    name: "Protective Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {classes: "Belt", text: "Recover (32 — 45) Runic Ward when a Charm is used"}
+          - {classes: "Weapons", text: "+(51 — 74) to maximum Runic Ward"}
+          - {classes: "Shield", text: "Recover (10 — 15) Runic Ward when you Block"}
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "expansive_alloy"
+    name: "Expansive Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {classes: "Gloves", text: "Remnants can be collected from (35 — 50)% further away"}
+          - {classes: "Body Armour", text: "(35 — 50)% increased Presence Area of Effect"}
+          - {classes: "Helmet", text: "(18 — 29)% increased Mana Cost Efficiency"}
+          - classes: "Boots"
+            text: "Temporary Minion Skills have +(1 — 2) to Limit of Minions summoned"
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "swift_alloy"
+    name: "Swift Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {classes: "Gloves", text: "(9 — 12)% increased Cast Speed"}
+          - {classes: "Ring", text: "(7 — 9)% increased Attack Speed"}
+          - {classes: "Belt", text: "Flasks gain (0.75 — 1) charges per Second"}
+          - {classes: "Shield or Focus", text: "(30 — 49)% increased Totem Placement speed"}
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "cyclonic_alloy"
+    name: "Cyclonic Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {classes: "Body Armour", text: "(15 — 30)% reduced Slowing Potency of Debuffs on You"}
+          - {classes: "Boots", text: "(15 — 19)% increased Skill Effect Duration"}
+          - classes: "Gloves"
+            text: "(20 — 25)% increased Duration of Damaging Ailments on Enemies"
+          - {classes: "Helmet", text: "(35 — 42)% increased Archon Buff duration"}
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "prismatic_alloy"
+    name: "Prismatic Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {classes: "Gloves", text: "Damage Penetrates (9 — 15)% Elemental Resistances"}
+          - {classes: "Martial Weapon", text: "(20 — 30)% increased Magnitude of Ailments you inflict"}
+          - {classes: "Focus, Staff or Wand", text: "(40 — 50)% increased Exposure Effect"}
+          - classes: "Sceptre"
+            text: "Minions have (40 — 49)% increased Magnitude of Damaging Ailments"
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "mystic_alloy"
+    name: "Mystic Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {classes: "Helmet", text: "Spell Skills have (10 — 15)% increased Area of Effect"}
+          - {classes: "Gloves", text: "(10 — 15)% increased Area of Effect for Attacks"}
+          - {classes: "Boots", text: "+(10 — 15) to Spirit"}
+          - {classes: "Quiver", text: "(25 — 35)% chance to Chain an additional time"}
+          - {classes: "Caster Weapon", text: "+1 to maximum number of Elemental Infusions"}
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "sovereign_alloy"
+    name: "Sovereign Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {classes: "Weapons", text: "(20 — 30)% increased effect of Socketed Augment Items"}
+          - {classes: "Armour", text: "(24 — 30)% increased Runic Ward"}
+          - {classes: "Jewellery or Belt", text: "(20 — 30)% increased Explicit Resistance Modifier magnitudes"}
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "celestial_alloy"
+    name: "Celestial Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - classes: "Staff or Wand"
+            text: "+(142 — 188) to maximum Mana / +1 to Level of all Spell Skills"
+          - classes: "Martial Weapon"
+            text: "+(327 — 427) to Accuracy Rating / (5 — 8)% increased Attack Speed"
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "transcendent_alloy"
+    name: "Transcendent Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - classes: "Staff"
+            text: "(39 — 47)% increased Cast Speed / Gain (11 — 16)% of Elemental Damage as Extra Cold Damage"
+          - classes: "Focus or Wand"
+            text: "(26 — 31)% increased Cast Speed / Gain (7 — 11)% of Elemental Damage as Extra Cold Damage"
+          - classes: "Martial Weapon"
+            text: "(15 — 20)% increased Physical Damage / +(7 — 10) to all Attributes"
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "the_runebinders_alloy"
+    name: "The Runebinder's Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - classes: "Staff"
+            text: "(25 — 50)% chance to gain Nature's Archon when your Plants Overgrow"
+          - {classes: "Wand", text: "+1 to Limit for Elemental Skills"}
+          - {classes: "Sceptre", text: "+ (4 — 5) maximum stacks of Puppet Master"}
+          - {classes: "Crossbow", text: "+2 to maximum number of Summoned Ballista Totems"}
+          - {classes: "Bow", text: "(40 — 50)% increased Effect of your Mark Skills"}
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+  - id: "the_runefathers_alloy"
+    name: "The Runefather's Alloy"
+    tiers: []
+    family: "alloy"
+    applies_to:
+      rarity: ["rare"]
+      corrupted: false
+    preconditions: []
+    ops:
+      - {op: "remove_random", count: 1, filter: "non_fractured"}
+      - op: "add_guaranteed"
+        crafted: true
+        mod_ref:
+          - {classes: "Mace", text: "(60 — 75)% chance for Skills to retain 40% of Glory on use"}
+          - {classes: "Quarterstaff", text: "Tempest Bells are destroyed after an additional (4 — 5) Hits"}
+          - {classes: "Spear", text: "+(8 — 10) to Weapon Range"}
+          - classes: "Talisman"
+            text: "Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
+    omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Stackable_Currency"
+    notes: "Crystallisation omen hook: likely (1.0 notes copy says text-only change)"
+essences:
+  - id: "essence_of_body"
+    name: "Essence of the Body"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of the Body"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour or Belt", text: "+(30 — 39) to maximum Life"}
+              - {classes: "Jewellery", text: "+(20 — 29) to maximum Life"}
+        omen_hooks: []
+      - name: "Essence of the Body"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Belt, Body Armour, Helmet or Shield", text: "+(85 — 99) to maximum Life"}
+              - {classes: "Amulet, Boots, Gloves or Ring", text: "+(70 — 84) to maximum Life"}
+        omen_hooks: []
+      - name: "Greater Essence of the Body"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Belt, Body Armour, Helmet or Shield", text: "+(100 — 119) to maximum Life"}
+              - {classes: "Amulet, Boots or Gloves", text: "+(85 — 99) to maximum Life"}
+        omen_hooks: []
+      - name: "Perfect Essence of the Body"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Body Armour", text: "(8 — 10)% increased maximum Life"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_mind"
+    name: "Essence of the Mind"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of the Mind"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Belt, Boots, Gloves, Helmet or Jewellery", text: "+(25 — 34) to maximum Mana"}
+        omen_hooks: []
+      - name: "Essence of the Mind"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Belt, Boots, Gloves or Helmet", text: "+(65 — 79) to maximum Mana"}
+              - {classes: "Jewellery", text: "+(80 — 89) to maximum Mana"}
+        omen_hooks: []
+      - name: "Greater Essence of the Mind"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Belt, Boots, Gloves or Helmet", text: "+(80 — 89) to maximum Mana"}
+              - {classes: "Jewellery", text: "+(90 — 104) to maximum Mana"}
+        omen_hooks: []
+      - name: "Perfect Essence of the Mind"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Ring", text: "(4 — 6)% increased maximum Mana"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_enhancement"
+    name: "Essence of Enhancement"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Enhancement"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour", text: "(27 — 42)% increased Armour, Evasion and Energy Shield"}
+        omen_hooks: []
+      - name: "Essence of Enhancement"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour", text: "(56 — 67)% increased Armour, Evasion and Energy Shield"}
+        omen_hooks: []
+      - name: "Greater Essence of Enhancement"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour", text: "(68 — 79)% increased Armour, Evasion and Energy Shield"}
+        omen_hooks: []
+      - name: "Perfect Essence of Enhancement"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - classes: "Amulet"
+                text: "(20 — 30)% increased Global Armour, Evasion and Energy Shield"
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_abrasion"
+    name: "Essence of Abrasion"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Abrasion"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (4 — 6) to (7 — 11) Physical Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (5 — 8) to (10 — 15) Physical Damage"}
+        omen_hooks: []
+      - name: "Essence of Abrasion"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (10 — 15) to (18 — 26) Physical Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (14 — 21) to (25 — 37) Physical Damage"}
+        omen_hooks: []
+      - name: "Greater Essence of Abrasion"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (16 — 24) to (28 — 42) Physical Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (23 — 35) to (39 — 59) Physical Damage"}
+        omen_hooks: []
+      - name: "Perfect Essence of Abrasion"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Gain (15 — 20)% of Damage as Extra Physical Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Gain (25 — 33)% of Damage as Extra Physical Damage"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_flames"
+    name: "Essence of Flames"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Flames"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (4 — 6) to (7 — 10) Fire Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (6 — 9) to (10 — 16) Fire Damage"}
+        omen_hooks: []
+      - name: "Essence of Flames"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (20 — 24) to (32 — 37) Fire Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (30 — 37) to (45 — 56) Fire Damage"}
+        omen_hooks: []
+      - name: "Greater Essence of Flames"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (35 — 44) to (56 — 71) Fire Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (56 — 70) to (84 — 107) Fire Damage"}
+        omen_hooks: []
+      - name: "Perfect Essence of Flames"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Gain (15 — 20)% of Damage as Extra Fire Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Gain (25 — 33)% of Damage as Extra Fire Damage"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_ice"
+    name: "Essence of Ice"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Ice"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (3 — 5) to (6 — 9) Cold Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (5 — 8) to (9 — 14) Cold Damage"}
+        omen_hooks: []
+      - name: "Essence of Ice"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (17 — 20) to (26 — 32) Cold Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (25 — 30) to (38 — 46) Cold Damage"}
+        omen_hooks: []
+      - name: "Greater Essence of Ice"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (31 — 38) to (47 — 59) Cold Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (46 — 57) to (70 — 88) Cold Damage"}
+        omen_hooks: []
+      - name: "Perfect Essence of Ice"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Gain (15 — 20)% of Damage as Extra Cold Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Gain (25 — 33)% of Damage as Extra Cold Damage"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_electricity"
+    name: "Essence of Electricity"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Electricity"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds 1 to (13 — 19) Lightning Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (1 — 2) to (19 — 27) Lightning Damage"}
+        omen_hooks: []
+      - name: "Essence of Electricity"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (1 — 3) to (55 — 60) Lightning Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (1 — 4) to (80 — 88) Lightning Damage"}
+        omen_hooks: []
+      - name: "Greater Essence of Electricity"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Adds (1 — 6) to (85 — 107) Lightning Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Adds (1 — 8) to (128 — 162) Lightning Damage"}
+        omen_hooks: []
+      - name: "Perfect Essence of Electricity"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "Gain (15 — 20)% of Damage as Extra Lightning Damage"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "Gain (25 — 33)% of Damage as Extra Lightning Damage"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_ruin"
+    name: "Essence of Ruin"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Ruin"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(4 — 7)% to Chaos Resistance"}
+        omen_hooks: []
+      - name: "Essence of Ruin"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(8 — 11)% to Chaos Resistance"}
+        omen_hooks: []
+      - name: "Greater Essence of Ruin"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(16 — 19)% to Chaos Resistance"}
+        omen_hooks: []
+      - name: "Perfect Essence of Ruin"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - classes: "Body Armour"
+                text: "(10 — 15)% of Physical Damage from Hits taken as Chaos Damage"
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_battle"
+    name: "Essence of Battle"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Battle"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Martial Weapon", text: "+(61 — 84) to Accuracy Rating"}
+        omen_hooks: []
+      - name: "Essence of Battle"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Martial Weapon", text: "+(124 — 167) to Accuracy Rating"}
+        omen_hooks: []
+      - name: "Greater Essence of Battle"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Martial Weapon, Gloves or Quiver", text: "+(237 — 346) to Accuracy Rating"}
+        omen_hooks: []
+      - name: "Perfect Essence of Battle"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "One Handed Melee Weapon or Bow", text: "+2 to Level of all Attack Skills"}
+              - {classes: "Two Handed Melee Weapon or Crossbow", text: "+3 to Level of all Attack Skills"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_sorcery"
+    name: "Essence of Sorcery"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Sorcery"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Focus or Wand", text: "(35 — 44)% increased Spell Damage"}
+              - {classes: "Staff", text: "(69 — 88)% increased Spell Damage"}
+        omen_hooks: []
+      - name: "Essence of Sorcery"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Focus or Wand", text: "(55 — 64)% increased Spell Damage"}
+              - {classes: "Staff", text: "(109 — 128)% increased Spell Damage"}
+        omen_hooks: []
+      - name: "Greater Essence of Sorcery"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Focus or Wand", text: "(75 — 89)% increased Spell Damage"}
+              - {classes: "Staff", text: "(149 — 188)% increased Spell Damage"}
+        omen_hooks: []
+      - name: "Perfect Essence of Sorcery"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Wand", text: "+3 to Level of all Spell Skills"}
+              - {classes: "Staff", text: "+5 to Level of all Spell Skills"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_haste"
+    name: "Essence of Haste"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Haste"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Melee Weapon", text: "(11 — 13)% increased Attack Speed"}
+              - {classes: "Bow or Crossbow", text: "(8 — 10)% increased Attack Speed"}
+        omen_hooks: []
+      - name: "Essence of Haste"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Melee Weapon", text: "(17 — 19)% increased Attack Speed"}
+              - {classes: "Bow or Crossbow", text: "(11 — 13)% increased Attack Speed"}
+        omen_hooks: []
+      - name: "Greater Essence of Haste"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Melee Weapon", text: "(23 — 25)% increased Attack Speed"}
+              - {classes: "Bow or Crossbow", text: "(14 — 16)% increased Attack Speed"}
+        omen_hooks: []
+      - name: "Perfect Essence of Haste"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - classes: "Martial Weapon"
+                text: "(20 — 25)% chance to gain Onslaught on Killing Hits with this Weapon"
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_infinite"
+    name: "Essence of the Infinite"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of the Infinite"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Equipment", text: "+(9 — 12) to Strength, Dexterity or Intelligence"}
+        omen_hooks: []
+      - name: "Essence of the Infinite"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Equipment", text: "+(17 — 20) to Strength, Dexterity or Intelligence"}
+        omen_hooks: []
+      - name: "Greater Essence of the Infinite"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Equipment", text: "+(25 — 27) to Strength, Dexterity or Intelligence"}
+        omen_hooks: []
+      - name: "Perfect Essence of the Infinite"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Amulet", text: "(7 — 10)% increased Strength, Dexterity or Intelligence"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_seeking"
+    name: "Essence of Seeking"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Seeking"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Martial Weapon", text: "+(1.51 — 2.1)% to Critical Hit Chance"}
+              - {classes: "Focus or Wand", text: "(34 — 39)% increased Critical Hit Chance for Spells"}
+              - {classes: "Staff", text: "(50 — 59)% increased Critical Hit Chance for Spells"}
+        omen_hooks: []
+      - name: "Essence of Seeking"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Martial Weapon", text: "+(2.11 — 2.7)% to Critical Hit Chance"}
+              - {classes: "Focus or Wand", text: "(40 — 46)% increased Critical Hit Chance for Spells"}
+              - {classes: "Staff", text: "(60 — 69)% increased Critical Hit Chance for Spells"}
+        omen_hooks: []
+      - name: "Greater Essence of Seeking"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Martial Weapon", text: "+(3.11 — 3.8)% to Critical Hit Chance"}
+              - {classes: "Focus or Wand", text: "(47 — 53)% increased Critical Hit Chance for Spells"}
+              - {classes: "Staff", text: "(70 — 79)% increased Critical Hit Chance for Spells"}
+        omen_hooks: []
+      - name: "Perfect Essence of Seeking"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - classes: "Body Armour"
+                text: "Hits against you have (40 — 50)% reduced Critical Damage Bonus"
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_hysteria"
+    name: "Essence of Hysteria"
+    family: "essence"
+    tiers:
+      - name: "Essence of Hysteria"
+        tier: "corrupted"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Helmet", text: "+1 to Level of all Minion Skills"}
+              - {classes: "Body Armour", text: "(64 — 97) to (98 — 145) Physical Thorns damage"}
+              - {classes: "Gloves", text: "(25 — 29)% increased Critical Damage Bonus"}
+              - {classes: "Boots", text: "30% increased Movement Speed"}
+              - {classes: "Ring", text: "(50 — 59)% increased Mana Regeneration Rate"}
+              - {classes: "Amulet", text: "(19 — 21)% of Damage taken Recouped as Life"}
+              - {classes: "Belt", text: "+(254 — 304) to Stun Threshold"}
+              - {classes: "Shield", text: "(20 — 24)% increased Block chance"}
+              - {classes: "Quiver", text: "(43 — 50)% increased Damage with Bow Skills"}
+              - {classes: "Focus", text: "(20 — 23)% increased Energy Shield Recharge Rate"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_delirium"
+    name: "Essence of Delirium"
+    family: "essence"
+    tiers:
+      - name: "Essence of Delirium"
+        tier: "corrupted"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Body Armour", text: "Allocates a random Notable Passive Skill"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_horror"
+    name: "Essence of Horror"
+    family: "essence"
+    tiers:
+      - name: "Essence of Horror"
+        tier: "corrupted"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Gloves or Boots", text: "60% increased effect of Socketed Augment Items"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_insanity"
+    name: "Essence of Insanity"
+    family: "essence"
+    tiers:
+      - name: "Essence of Insanity"
+        tier: "corrupted"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Belt", text: "On Corruption, Item gains two Enchantments"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_abyss"
+    name: "Essence of the Abyss"
+    family: "essence"
+    tiers:
+      - name: "Essence of the Abyss"
+        tier: "corrupted"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Equipment", text: "Mark of the Abyssal Lord"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_breach"
+    name: "Essence of the Breach"
+    family: "essence"
+    tiers:
+      - name: "Essence of the Breach"
+        tier: "corrupted"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Jewellery", text: "+20% to Maximum Quality"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_insulation"
+    name: "Essence of Insulation"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Insulation"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(11 — 15)% to Fire Resistance"}
+        omen_hooks: []
+      - name: "Essence of Insulation"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(21 — 25)% to Fire Resistance"}
+        omen_hooks: []
+      - name: "Greater Essence of Insulation"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(31 — 35)% to Fire Resistance"}
+        omen_hooks: []
+      - name: "Perfect Essence of Insulation"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Belt", text: "(26 — 30)% of Fire Damage taken Recouped as Life"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_thawing"
+    name: "Essence of Thawing"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Thawing"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(11 — 15)% to Cold Resistance"}
+        omen_hooks: []
+      - name: "Essence of Thawing"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(21 — 25)% to Cold Resistance"}
+        omen_hooks: []
+      - name: "Greater Essence of Thawing"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(31 — 35)% to Cold Resistance"}
+        omen_hooks: []
+      - name: "Perfect Essence of Thawing"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Helmet", text: "(26 — 30)% of Cold Damage taken Recouped as Life"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_grounding"
+    name: "Essence of Grounding"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Grounding"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(11 — 15)% to Lightning Resistance"}
+        omen_hooks: []
+      - name: "Essence of Grounding"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(21 — 25)% to Lightning Resistance"}
+        omen_hooks: []
+      - name: "Greater Essence of Grounding"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Armour, Belt or Jewellery", text: "+(31 — 35)% to Lightning Resistance"}
+        omen_hooks: []
+      - name: "Perfect Essence of Grounding"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Gloves", text: "(26 — 30)% of Lightning Damage taken Recouped as Life"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_alacrity"
+    name: "Essence of Alacrity"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Alacrity"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Focus or Wand", text: "(13 — 16)% increased Cast Speed"}
+              - {classes: "Staff", text: "(20 — 25)% increased Cast Speed"}
+        omen_hooks: []
+      - name: "Essence of Alacrity"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Focus or Wand", text: "(17 — 20)% increased Cast Speed"}
+              - {classes: "Staff", text: "(26 — 31)% increased Cast Speed"}
+        omen_hooks: []
+      - name: "Greater Essence of Alacrity"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Focus or Wand", text: "(25 — 28)% increased Cast Speed"}
+              - {classes: "Staff", text: "(38 — 43)% increased Cast Speed"}
+        omen_hooks: []
+      - name: "Perfect Essence of Alacrity"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Focus or Wand", text: "(18 — 20)% increased Mana Cost Efficiency"}
+              - {classes: "Staff", text: "(28 — 32)% increased Mana Cost Efficiency"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_opulence"
+    name: "Essence of Opulence"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Opulence"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Boots, Gloves, Helmet or Jewellery", text: "(6 — 10)% increased Rarity of Items found"}
+        omen_hooks: []
+      - name: "Essence of Opulence"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Boots, Gloves, Helmet or Jewellery", text: "(11 — 14)% increased Rarity of Items found"}
+        omen_hooks: []
+      - name: "Greater Essence of Opulence"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Boots, Gloves, Helmet or Jewellery", text: "(15 — 18)% increased Rarity of Items found"}
+        omen_hooks: []
+      - name: "Perfect Essence of Opulence"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - classes: "Gloves"
+                text: "(10 — 15)% increased Quantity of Gold Dropped by Slain Enemies"
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+  - id: "essence_of_command"
+    name: "Essence of Command"
+    family: "essence"
+    tiers:
+      - name: "Lesser Essence of Command"
+        tier: "lesser"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Sceptre", text: "Allies in your Presence deal (35 — 44)% increased Damage"}
+        omen_hooks: []
+      - name: "Essence of Command"
+        tier: "normal"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Sceptre", text: "Allies in your Presence deal (55 — 64)% increased Damage"}
+        omen_hooks: []
+      - name: "Greater Essence of Command"
+        tier: "greater"
+        applies_to:
+          rarity: ["magic"]
+          corrupted: false
+        ops:
+          - {op: "upgrade_rarity", to: "rare"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Sceptre", text: "Allies in your Presence deal (75 — 89)% increased Damage"}
+        omen_hooks: []
+      - name: "Perfect Essence of Command"
+        tier: "perfect"
+        applies_to:
+          rarity: ["rare"]
+          corrupted: false
+        ops:
+          - {op: "remove_random", count: 1, filter: "non_fractured"}
+          - op: "add_guaranteed"
+            mod_ref:
+              - {classes: "Sceptre", text: "Aura Skills have (15 — 20)% increased Magnitudes"}
+        omen_hooks: ["omen_of_sinistral_crystallisation", "omen_of_dextral_crystallisation"]
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Essence"
+    notes: "ops given per tier; crafted-limit interaction see global_limits"
+omens:
+  - id: "omen_of_whittling"
+    name: "Omen of Whittling"
+    modifies: "chaos_orb"
+    effect:
+      op_override: "remove_random"
+      filter: "lowest_mod_level"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_sinistral_erasure"
+    name: "Omen of Sinistral Erasure"
+    modifies: "chaos_orb"
+    effect:
+      op_override: "remove_random"
+      filter: "prefix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_dextral_erasure"
+    name: "Omen of Dextral Erasure"
+    modifies: "chaos_orb"
+    effect:
+      op_override: "remove_random"
+      filter: "suffix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_sinistral_alchemy"
+    name: "Omen of Sinistral Alchemy"
+    modifies: "orb_of_alchemy"
+    effect:
+      op_override: "add_random"
+      distribution:
+        prefix: 3
+        suffix: 1
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+    obtainable: false
+    note: "Drop-disabled (wiki Crafting, data/raw/wiki/Crafting.wikitext); only existing copies trade. Default plans leave it out."
+  - id: "omen_of_dextral_alchemy"
+    name: "Omen of Dextral Alchemy"
+    modifies: "orb_of_alchemy"
+    effect:
+      op_override: "add_random"
+      distribution:
+        prefix: 1
+        suffix: 3
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+    obtainable: false
+    note: "Drop-disabled (wiki Crafting, data/raw/wiki/Crafting.wikitext); only existing copies trade. Default plans leave it out."
+  - id: "omen_of_sinistral_coronation"
+    name: "Omen of Sinistral Coronation"
+    modifies: "regal_orb"
+    effect:
+      op_override: "add_random"
+      filter: "prefix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+    obtainable: false
+    note: "Drop-disabled (wiki Crafting, data/raw/wiki/Crafting.wikitext); only existing copies trade. Default plans leave it out."
+  - id: "omen_of_dextral_coronation"
+    name: "Omen of Dextral Coronation"
+    modifies: "regal_orb"
+    effect:
+      op_override: "add_random"
+      filter: "suffix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+    obtainable: false
+    note: "Drop-disabled (wiki Crafting, data/raw/wiki/Crafting.wikitext); only existing copies trade. Default plans leave it out."
+  - id: "omen_of_corruption"
+    name: "Omen of Corruption"
+    modifies: "vaal_orb"
+    effect:
+      remove_outcome: "no_change"
+    confidence: "verified"
+    source: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050"
+    obtainable: false
+  - id: "omen_of_greater_exaltation"
+    name: "Omen of Greater Exaltation"
+    modifies: "exalted_orb"
+    effect:
+      op_override: "add_random"
+      count: 2
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_sinistral_exaltation"
+    name: "Omen of Sinistral Exaltation"
+    modifies: "exalted_orb"
+    effect:
+      op_override: "add_random"
+      filter: "prefix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_dextral_exaltation"
+    name: "Omen of Dextral Exaltation"
+    modifies: "exalted_orb"
+    effect:
+      op_override: "add_random"
+      filter: "suffix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_greater_annulment"
+    name: "Omen of Greater Annulment"
+    modifies: "orb_of_annulment"
+    effect:
+      op_override: "remove_random"
+      count: 2
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+    obtainable: false
+    note: "Drop-disabled (wiki Crafting, data/raw/wiki/Crafting.wikitext); only existing copies trade. Default plans leave it out."
+  - id: "omen_of_sinistral_annulment"
+    name: "Omen of Sinistral Annulment"
+    modifies: "orb_of_annulment"
+    effect:
+      op_override: "remove_random"
+      filter: "prefix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_dextral_annulment"
+    name: "Omen of Dextral Annulment"
+    modifies: "orb_of_annulment"
+    effect:
+      op_override: "remove_random"
+      filter: "suffix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_homogenising_exaltation"
+    name: "Omen of Homogenising Exaltation"
+    modifies: "exalted_orb"
+    effect:
+      op_override: "add_random"
+      filter: "same_tag_as_existing"
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Omen"
+    obtainable: false
+    note: "0.5.0 official notes: only appears on the Currency Exchange in Standard Leagues (https://www.pathofexile.com/forum/view-thread/3932540). Default plans leave it out."
+    conflicts: "'same type' = shared tag (assumption)."
+  - id: "omen_of_homogenising_coronation"
+    name: "Omen of Homogenising Coronation"
+    modifies: "regal_orb"
+    effect:
+      op_override: "add_random"
+      filter: "same_tag_as_existing"
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Omen"
+    obtainable: false
+    note: "0.5.0 official notes: only appears on the Currency Exchange in Standard Leagues (https://www.pathofexile.com/forum/view-thread/3932540). Default plans leave it out."
+    conflicts: "'same type as an existing Modifier' interpreted as sharing a mod tag; exact definition unconfirmed."
+  - id: "omen_of_the_blessed"
+    name: "Omen of the Blessed"
+    modifies: "divine_orb"
+    effect:
+      op_override: "reroll_values"
+      scope: "implicit"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_chaotic_rarity"
+    name: "Omen of Chaotic Rarity"
+    modifies: "chaos_orb"
+    effect:
+      requires_class: "waystone"
+      replace_ops:
+        - {op: "reroll_all_mods", exclude_stat: "item_rarity"}
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_chaotic_quantity"
+    name: "Omen of Chaotic Quantity"
+    modifies: "chaos_orb"
+    effect:
+      requires_class: "waystone"
+      replace_ops:
+        - {op: "reroll_all_mods", exclude_stat: "pack_size"}
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_chaotic_monsters"
+    name: "Omen of Chaotic Monsters"
+    modifies: "chaos_orb"
+    effect:
+      requires_class: "waystone"
+      replace_ops:
+        - {op: "reroll_all_mods", exclude_stat: "monster_rarity"}
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_chaotic_effectiveness"
+    name: "Omen of Chaotic Effectiveness"
+    modifies: "chaos_orb"
+    effect:
+      requires_class: "waystone"
+      replace_ops:
+        - {op: "reroll_all_mods", exclude_stat: "monster_effectiveness"}
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_chance"
+    name: "Omen of Chance"
+    modifies: "orb_of_chance"
+    effect:
+      failure: "no_destroy"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_the_ancients"
+    name: "Omen of the Ancients"
+    modifies: "orb_of_chance"
+    effect:
+      success: "random_unique_same_item_class"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_sanctification"
+    name: "Omen of Sanctification"
+    modifies: "divine_orb"
+    effect:
+      requires_rarity: "rare"
+      replace_ops:
+        - op: "multiply_values"
+          range: [0.78, 1.22]
+          base: "current"
+          round: "up"
+          per_mod: true
+        - {op: "set_flag", flag: "sanctified", locks_item: true}
+    confidence: "likely"
+    source: "https://poe2db.tw/us/Omen"
+    conflicts: "Range 0.78-1.22 from community overlay notes; 0.5.0 notes confirm 'multiplies each modifier value based on the current value'."
+  - id: "omen_of_dextral_crystallisation"
+    name: "Omen of Dextral Crystallisation"
+    modifies: "essence_perfect_or_corrupted"
+    effect:
+      op_override: "remove_random"
+      filter: "suffix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_sinistral_crystallisation"
+    name: "Omen of Sinistral Crystallisation"
+    modifies: "essence_perfect_or_corrupted"
+    effect:
+      op_override: "remove_random"
+      filter: "prefix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_catalysing_exaltation"
+    name: "Omen of Catalysing Exaltation"
+    modifies: "exalted_orb"
+    effect:
+      op_override: "add_random"
+      weight_boost: "catalyst_quality_type"
+      consume: "catalyst_quality"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_abyssal_echoes"
+    name: "Omen of Abyssal Echoes"
+    modifies: "desecration_reveal"
+    effect:
+      rerolls: 1
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_the_sovereign"
+    name: "Omen of the Sovereign"
+    modifies: "desecration_bone"
+    effect:
+      requires_class: ["weapon", "quiver", "amulet", "ring", "belt"]
+      filter: "mod_group:ulaman"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_the_liege"
+    name: "Omen of the Liege"
+    modifies: "desecration_bone"
+    effect:
+      requires_class: ["weapon", "quiver", "amulet", "ring", "belt"]
+      filter: "mod_group:amanamu"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_the_blackblooded"
+    name: "Omen of the Blackblooded"
+    modifies: "desecration_bone"
+    effect:
+      requires_class: ["weapon", "quiver", "amulet", "ring", "belt"]
+      filter: "mod_group:kurgal"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_putrefaction"
+    name: "Omen of Putrefaction"
+    modifies: "desecration_bone"
+    effect:
+      replace_ops:
+        - {op: "replace_all_with_unrevealed", max: 6}
+        - {op: "corrupt", outcome_table: "none"}
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_light"
+    name: "Omen of Light"
+    modifies: "orb_of_annulment"
+    effect:
+      op_override: "remove_random"
+      filter: "desecrated"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_sinistral_necromancy"
+    name: "Omen of Sinistral Necromancy"
+    modifies: "desecration_bone"
+    effect:
+      op_override: "add_unrevealed_desecrated"
+      filter: "prefix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_dextral_necromancy"
+    name: "Omen of Dextral Necromancy"
+    modifies: "desecration_bone"
+    effect:
+      op_override: "add_unrevealed_desecrated"
+      filter: "suffix"
+    confidence: "verified"
+    source: "https://poe2db.tw/us/Omen"
+  - id: "omen_of_recombination"
+    name: "Omen of Recombination"
+    modifies: "recombinator"
+    effect:
+      disabled: true
+    confidence: "verified"
+    source: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050"
+    obtainable: false
+---
+version: "1.0"
+inherits: "0.5"
+status: "pre-release"
+confidence_default: "unverified"
+source_note: "Checked 2026-12-08 against GGG's official 'Content Update 1.0.0' notes (https://pathofexile2.com/community/post/683, local copy data/raw/patchnotes/1.0.0.official.md). Rules quoted there are 'verified'; status stays pre-release until 1.0 game data (poe2db/RePoE) is out. The earlier third-party machine-translated copy (github jackietieu) had wrong names (e.g. 'Solvent' for Flux, 'Forgemaster's Workbench') and is no longer used."
+global_limits_overrides:
+  - name: "desecrated_mods_fracturable"
+    value: false
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+    quote: "Desecrated Modifiers now state that they cannot be Fractured."
+  - name: "contempt_affix_limit_mods_count_as_fractured"
+    value: true
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+    quote: "The +1 Prefix Modifiers Allowed and +1 Suffix Modifier Allowed Jewel Modifiers granted by the Ancient Potent Liquid Contempt and Ancient Liquid Contempt are now considered Fractured Modifiers."
+  - name: "item_quality_hard_cap"
+    value: 50
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+    quote: "The hard cap on item quality is now 50% (previously 40%). Note for worried Gemlings: this cap only applies to quality on the item itself, not quality granted to the item by another source."
+currency_overrides:
+  - id: "fracturing_orb"
+    preconditions:
+      - {min_mods: 4, mod_filter: "fracturable"}
+    ops:
+      - {op: "fracture_random", count: 1, filter: "fracturable"}
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+    quote: "Fracturing Orbs can now only be used on a Rare item with at least 4 Fracturable Modifiers (previously 4 Modifiers)."
+  - id: "blazing_flux"
+    ops:
+      - op: "transform_mods"
+        filter_any: ["tag:cold_resistance", "tag:lightning_resistance"]
+        exclude: ["fractured", "multi_element_resistance", "tag:chaos_resistance"]
+        to: "fire_resistance"
+        count: 1
+        no_duplicate_type: true
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+    quote: "Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier to their corresponding type, and can no longer create multiple modifiers of the same type."
+    conflicts: "The names stay Chilling/Blazing/Crackling/Void Flux (official 1.0.0 notes). The machine-translated copy's 'Frigid/Blazing/Voltaic/Void Solvent' were translation artefacts, not renames."
+  - id: "chilling_flux"
+    ops:
+      - op: "transform_mods"
+        filter_any: ["tag:fire_resistance", "tag:lightning_resistance"]
+        exclude: ["fractured", "multi_element_resistance", "tag:chaos_resistance"]
+        to: "cold_resistance"
+        count: 1
+        no_duplicate_type: true
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+    quote: "Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier to their corresponding type, and can no longer create multiple modifiers of the same type."
+  - id: "crackling_flux"
+    ops:
+      - op: "transform_mods"
+        filter_any: ["tag:fire_resistance", "tag:cold_resistance"]
+        exclude: ["fractured", "multi_element_resistance", "tag:chaos_resistance"]
+        to: "lightning_resistance"
+        count: 1
+        no_duplicate_type: true
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+    quote: "Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier to their corresponding type, and can no longer create multiple modifiers of the same type."
+  - id: "void_flux"
+    ops:
+      - op: "transform_mods"
+        filter_any: ["tag:fire_resistance", "tag:cold_resistance", "tag:lightning_resistance"]
+        exclude: ["fractured", "multi_element_resistance"]
+        to: "chaos_resistance"
+        count: 1
+        no_duplicate_type: true
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+    quote: "Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier to their corresponding type, and can no longer create multiple modifiers of the same type."
+  - id: "swift_alloy"
+    mod_ref_remove:
+      - {classes: "Belt", text: "Flasks gain (0.75 — 1) charges per Second"}
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+    quote: "The Swift Allow [sic] no longer grants Flasks Gain 0.75-1 Charges per Second when used on a Belt. (No replacement belt outcome is named.)"
+  - id: "celestial_alloy"
+    mod_ref_change:
+      - {classes: "Martial Weapon", from: "(5 — 8)% increased Attack Speed", to: "(5 — 8)% increased Critical Hit Chance"}
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+    quote: "The Celestial Alloy now grants 5-8% increased Critical Hit Chance when used on Martial Weapons (previously 5-8% increased Attack Speed)."
+  - id: "essence_of_breach"
+    note: "The +20% to Maximum Quality is now applied as a Fractured modifier (official 1.0.0: 'Essence of the Breach now applies +20% to Maximum Quality as a Fractured Modifier'); the engine still adds it as a normal modifier."
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+  - id: "divine_orb"
+    note: "Many reworked uniques: 'Existing items can be updated to the new values with a Divine Orb' (some values get worse, e.g. Headhunter: 'Existing items can be made worse with a Divine Orb'); others say existing items are not affected."
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+omen_overrides:
+  - id: "omen_of_sinistral_crystallisation"
+    modifies: ["essence_perfect_or_corrupted", "alloy"]
+    note: "text-only change: 'now state that they also work with Alloys, this is purely a descriptive change'"
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+  - id: "omen_of_dextral_crystallisation"
+    modifies: ["essence_perfect_or_corrupted", "alloy"]
+    note: "text-only change"
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+additions:
+  - id: "reforging_forgemark"
+    name: "Conquerors reforging material (castle treasury)"
+    ops:
+      - {op: "mark_mods", count: ">=1", filter: "non_fractured"}
+      - {op: "replace_marked_with_random", result_flag: "fractured"}
+    confidence: "likely"
+    source: "https://pathofexile2.com/community/post/683"
+    note: "Official 1.0.0: in Conquerors of Wraeclast castle treasury rooms 'you'll often find a new type of crafting material that lets you reforge your gear, replacing unwanted modifiers with random fractured modifiers which are then locked onto the item even when doing other crafts.' The notes give NO item name, cost, count or precondition (the ops above model the quoted effect; how mods are chosen is a guess). Names Crimson Iron / Scarlet Hide / Vermilion Gold Forgemark come from fan/datamine sources and are not in the official notes. Not related to the Reforging Bench (3-to-1), which 1.0.0 renames to the Forgemaster's Bench."
+  - id: "bloodvial_of_rithva"
+    name: "Bloodvial of Rithva"
+    ops:
+      - {op: "runeforge_bias", mod_group: "rithva"}
+    confidence: "unverified"
+    source: "https://www.exiledbench.com/blog/poe2-1-0-crafting-changes"
+    note: "not in official 1.0.0 notes. Bloodvial name/behaviour per Maxroll summary of the 1.0 reveal only."
+  - id: "essence_corruption_extra"
+    note: "Atlas: Doryani's Archaic Corruption Atlas Master Option 'now additionally has 13% chance when Corrupting Essences to Corrupt them an additional time' (official 1.0.0)."
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+  - id: "thruds_might_rune"
+    note: "Official 1.0.0: 'The Thrud's Might rune no longer allows items it is socketed into to roll increased speed or critical modifier magnitudes.' (not modelled)"
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+removals:
+  - id: "illusion_rune"
+    note: "Vision Rune: 'Vision Runes can no longer be obtained.' (official 1.0.0; 'Illusion Rune' was the translated copy's name)"
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"
+  - id: "ritual_chaotic_omens"
+    note: "Official 1.0.0: 'Omen of Chaotic Rarity, Omen of Chaotic Quantity, Omen of Chaotic Monsters, and Omen of Chaotic Effectiveness' are no longer obtainable (Ritual map omens, not crafting omens; not modelled)."
+    confidence: "verified"
+    source: "https://pathofexile2.com/community/post/683"

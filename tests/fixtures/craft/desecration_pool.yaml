@@ -1,0 +1,43 @@
+# Hand-checkable pool for desecration (bones), flask and lumping tests. Weights are invented.
+# Staff prefixes (ilvl 82): PhysPctT1 100 + PhysPctT2 900 + FlatPhys 1000 + ElemDmg 1000.
+# Staff desecrated prefixes: 3 lords x 500 (level 65); suffixes: Amanamu Combo, Ulaman LifeCost.
+bases:
+  - {id: "Test/Staff", name: "Test Staff", item_class: "Warstaff", tags: [warstaff, weapon, default]}
+  - {id: "Test/Flask", name: "Test Flask", item_class: "LifeFlask", tags: [flask, default]}
+mods:
+  - {id: PhysPctT1, name: "Tyrannical", affix: prefix, groups: [LocalPhysicalDamagePercent], level: 60,
+     tier: 1, text: "(170-179)% increased Physical Damage", weights: {weapon: 100}}
+  - {id: PhysPctT2, name: "Merciless", affix: prefix, groups: [LocalPhysicalDamagePercent], level: 1,
+     tier: 2, text: "(155-169)% increased Physical Damage", weights: {weapon: 900}}
+  - {id: FlatPhys, name: "Glinting", affix: prefix, groups: [LocalAddedPhys], level: 1, tier: 1,
+     text: "Adds (5-8) to (10-14) Physical Damage", weights: {weapon: 1000}}
+  - {id: ElemDmg, name: "Charged", affix: prefix, groups: [LocalLightningDamage], level: 1, tier: 1,
+     text: "Adds 1 to (40-50) Lightning Damage", weights: {weapon: 1000}}
+  - {id: AtkSpd, name: "of Celebration", affix: suffix, groups: [LocalAttackSpeed], level: 1, tier: 1,
+     text: "(20-25)% increased Attack Speed", weights: {weapon: 1000}}
+  - {id: Crit, name: "of Annihilation", affix: suffix, groups: [LocalCrit], level: 1, tier: 1,
+     text: "+(4-5)% to Critical Hit Chance", weights: {weapon: 1000}}
+  - {id: Acc, name: "of the Marksman", affix: suffix, groups: [LocalAccuracy], level: 1, tier: 1,
+     text: "+(100-150) to Accuracy Rating", weights: {weapon: 1000}}
+  - {id: Dex, name: "of the Fox", affix: suffix, groups: [Dexterity], level: 1, tier: 1,
+     text: "+(10-15) to Dexterity", weights: {weapon: 1000}}
+  - {id: FlaskLife, name: "Saturated", affix: prefix, groups: [FlaskLife], level: 1, tier: 1,
+     text: "(40-50)% increased Life Recovered", weights: {flask: 1000}}
+  - {id: FlaskDur, name: "of the Owl", affix: suffix, groups: [FlaskDuration], level: 1, tier: 1,
+     text: "(20-30)% increased Duration", weights: {flask: 1000}}
+desecrated_mods:
+  - {id: UlamanLightPen, name: "Ulaman's", affix: prefix, groups: [LightningResistancePenetration],
+     level: 65, tier: 1, text: "Attacks with this Weapon Penetrate (15-25)% Lightning Resistance",
+     weights: {weapon: 500}, confidence: uniform}
+  - {id: AmanamuFirePen, name: "Amanamu's", affix: prefix, groups: [FireResistancePenetration],
+     level: 65, tier: 1, text: "Attacks with this Weapon Penetrate (15-25)% Fire Resistance",
+     weights: {weapon: 500}, confidence: uniform}
+  - {id: KurgalColdPen, name: "Kurgal's", affix: prefix, groups: [ColdResistancePenetration],
+     level: 65, tier: 1, text: "Attacks with this Weapon Penetrate (15-25)% Cold Resistance",
+     weights: {weapon: 500}, confidence: uniform}
+  - {id: AmanamuCombo, name: "of Amanamu", affix: suffix, groups: [AdditionalComboChance], level: 65,
+     tier: 1, text: "(25-40)% chance to build an additional Combo on Hit", weights: {weapon: 500},
+     confidence: uniform}
+  - {id: UlamanLifeCost, name: "of Ulaman", affix: suffix, groups: [LifeCost], level: 65, tier: 1,
+     text: "(15-20)% of Skill Mana Costs Converted to Life Costs", weights: {weapon: 500},
+     confidence: uniform}

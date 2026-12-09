@@ -1,0 +1,154 @@
+# Scenario fixture (S2/S6 findings): real-shaped strategies around the 0.5 -> 1.0 switch.
+- id: sc-abyss-omens
+  title: Abyss omen farm
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://timesaver.gg/blog/abyss", kind: guide}]
+  summary: Mid endgame Abyss omens.
+  tags: [abyss, omens, t15]
+  stage: mid_endgame
+  requirements: {min_dps: 200000, min_ehp: 3000, resists_capped: true, other: ["generic T15 baseline (timesaver)"]}
+  playstyle: clear
+  investment: medium
+  loop: run maps
+
+- id: sc-delirium-fog
+  title: Delirium fog farm
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://timesaver.gg/blog/delirium", kind: guide}]
+  summary: Delirium fog.
+  tags: [delirium, t15]
+  stage: mid_endgame
+  requirements: {min_dps: 200000, min_ehp: 3000, resists_capped: true, other: ["generic T15 baseline (timesaver)"]}
+  playstyle: clear
+  investment: medium
+  loop: run maps
+
+- id: sc-breach-lavish
+  title: Breach Lavish Wombgifts
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://timesaver.gg/blog/breach", kind: guide}]
+  summary: Breach catalysts.
+  tags: [breach, t15]
+  stage: mid_endgame
+  requirements: {min_dps: 200000, min_ehp: 3000, resists_capped: true, other: ["generic T15 baseline (timesaver)"]}
+  playstyle: clear
+  investment: medium
+  loop: run maps
+
+- id: sc-ritual-omens
+  title: Ritual omen farm
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://timesaver.gg/blog/ritual", kind: guide}]
+  summary: Ritual omens.
+  tags: [ritual, t15]
+  stage: mid_endgame
+  requirements: {min_dps: 200000, min_ehp: 3000, resists_capped: true, other: ["generic T15 baseline (timesaver)"]}
+  playstyle: clear
+  investment: medium
+  loop: run maps
+
+- id: sc-ravines
+  title: Abyssal Ravines
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources: [{url: "https://www.pathofexile.com/forum/view-thread/10", kind: patchnotes}]
+  summary: Ravines, no numbers.
+  tags: [abyss, budget]
+  stage: mid_endgame
+  requirements: {resists_capped: true, other: ["no numeric requirement published"]}
+  playstyle: clear
+  investment: low
+  loop: follow the ravine
+
+- id: sc-expedition-tablets
+  title: Expedition tablets
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://example.com/exp", kind: guide}]
+  summary: Early Expedition.
+  tags: [expedition, league-start]
+  stage: early_endgame
+  requirements: {resists_capped: true, other: ["no numbers"]}
+  playstyle: mixed
+  investment: low
+  loop: run maps
+
+- id: sc-atlas-rush
+  title: "Atlas rush: Fortress objectives and Arbiter kills"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://example.com/atlas-rush", kind: guide}]
+  summary: Atlas points through Fortress objectives.
+  tags: [atlas, league-start]
+  stage: early_endgame
+  requirements: {resists_capped: true, other: ["must kill Arbiter of Ash and Arbiter of Divinity (pinnacle-level fights)"]}
+  playstyle: mixed
+  investment: low
+  loop: "Run maps to the next objective -> after the first Arbiter of Divinity farm Halls and re-kill Arbiter; collect the Tangmazu key"
+
+- id: sc-pinnacle-rush
+  title: Pinnacle boss rush
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources: [{url: "https://example.com/rush", kind: guide}]
+  summary: Late bossing.
+  tags: [bossing]
+  stage: late_endgame
+  requirements: {min_dps: 1000000, min_ehp: 3000, resists_capped: true, other: ["1M = generic estimate"]}
+  playstyle: bossing
+  investment: high
+  loop: kill bosses
+
+- id: sc-runes-of-aldur
+  title: "Runes of Aldur: Remnants (league mechanic)"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://example.com/aldur", kind: guide}]
+  summary: Runes of Aldur league content.
+  tags: [runes-of-aldur, league-start, league-only]
+  stage: campaign
+  requirements: {resists_capped: false, other: ["campaign content"]}
+  playstyle: mixed
+  investment: none
+  loop: do remnants
+
+- id: sc-forbidden-rites-wisps
+  title: Forbidden Rites wisps
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources: [{url: "https://www.pathofexile.com/forum/view-thread/11", kind: patchnotes}]
+  summary: Forbidden Rites only wisps.
+  tags: [ritual, wisps, league-only]
+  stage: mid_endgame
+  requirements: {resists_capped: false, other: ["no numbers"]}
+  playstyle: clear
+  investment: low
+  loop: collect wisps
+
+- id: sc-1-0-commanders
+  title: "1.0: Commanders farming the Atlas"
+  category: farming
+  patch: "1.0"
+  confidence: unverified
+  sources: [{url: "https://example.com/commanders", kind: other}]
+  summary: Pre-release league farm.
+  tags: [1.0, commanders, pre-release]
+  stage: early_endgame
+  requirements: {resists_capped: false, other: ["passive system"]}
+  playstyle: afk_safe
+  investment: low
+  loop: assign commanders

@@ -1,0 +1,844 @@
+# Community knowledge extracted from YouTube videos (PoE2).
+# Text source note: full transcripts were NOT available (YouTube caption endpoints refused
+# automated access). Entries are built from (a) video titles, descriptions and chapter lists
+# fetched from the watch pages, and (b) written articles that recap the same videos
+# (linked as secondary sources). Anything about 1.0 was pre-release info; on 2026-12-08 every 1.0 entry was
+# re-checked against GGG's official 1.0.0 notes (https://pathofexile2.com/community/post/683): confirmed ->
+# verified + that source; otherwise unverified with a "not in official 1.0.0 notes" line.
+# Collected 2026-12-08 (live patch 0.5.5, 1.0 launches 2026-12-11 PST).
+
+# ---------------------------------------------------------------------------
+# 1.0 launch logistics
+# ---------------------------------------------------------------------------
+- id: yt-1-0-launch-timing-and-f2p
+  title: "1.0 launch: free-to-play on Dec 11 (PST), realms close ~12h before"
+  category: league
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=yul3Bt_irNY"
+      kind: youtube
+      date: "2026-11-10"
+    - url: "https://www.youtube.com/watch?v=W7mIhfTlzGo"
+      kind: youtube
+      date: "2026-11-08"
+    - url: "https://poe2.evergamer.com/every-announced-1-0-change"
+      kind: other
+  summary: "PoE2 leaves Early Access with 1.0 on 11 Dec 2026 (PST) and becomes free-to-play on PC (Steam/Epic), PS5 and Xbox Series X|S; a Mac version was also announced."
+  details: |
+    - Announced in the official ExileCon 2026 keynote (event 6 Nov 2026, VOD uploaded 10 Nov).
+    - A recap page that tracks announcements gives launch at 11:00 AM PST (19:00 UTC) on 11 Dec and
+      realms closing about 12 hours earlier; GGG said patch notes come roughly one week before launch.
+    - Plan around downtime the night before launch (realms down) — do not expect to play 0.5.5 then.
+    - Launch date/time and free-to-play are not in official 1.0.0 notes (keynote/press only); the notes (published 2026-12-08, pathofexile2.com post 683) do confirm macOS support (standalone and Steam) and Turkish.
+  tags: [launch, "1.0", free-to-play, release-date, servers]
+
+- id: yt-1-0-early-access-characters-stay
+  title: "Early Access characters stay in separate 'early access' leagues"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.youtube.com/watch?v=3bHSA-VQuGY"
+      kind: youtube
+      date: "2026-11-24"
+    - url: "https://poe2.evergamer.com/every-announced-1-0-change"
+      kind: other
+  summary: "Existing Early Access characters stay in the Early Access Leagues, which no longer accept new characters; 1.0 is a fresh start in Conquerors of Wraeclast or Standard. Confirmed by the official 1.0.0 notes."
+  details: |
+    - Official 1.0.0: "With the launch of Full Release, character creation for the Early Access Leagues has closed. All of your characters and items obtained in Early Access can still be accessed, but we highly encourage you to take part in the new Conquerors of Wraeclast or Standard Leagues."
+    - First reported by Jonathan Rogers in the Munich group interview (Dreamcore chapters "Standard League 1.0" 8:15, "Private League Start 1.0" 9:10).
+    - Practical consequence: everyone starts from zero in the 1.0 Conquerors league; old stash/characters do not carry into it.
+  tags: [launch, standard, early-access, characters, league-start]
+
+- id: yt-1-0-pick-league-not-standard
+  title: "Play the Conquerors league, not Standard, at 1.0 launch"
+  category: league
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=gEc8HhNiASs"
+      kind: youtube
+      date: "2026-12-06"
+  summary: "Nova Gaming's league guide explicitly advises choosing the Conquerors of Wraeclast league over Standard, since the league mechanic, its crafting materials and faction castles only exist there."
+  details: |
+    - Video chapter 01:13 "Pick Conquerors, not Standard"; the guide frames the league as a 5-step loop:
+      campaign battles -> story/faction/Stronghold -> Commanders -> Castles & Hunting Grounds -> Treasury crafting.
+    - The creator notes everything is based on the keynote and press interviews and numbers may change.
+    - Official 1.0.0 notes describe armies, castles, commanders and the reforging material as Conquerors of Wraeclast challenge-league features and the Lordsworn Armour Set challenge rewards as "only obtainable in this league"; that Standard lacks the mechanic is implied, not stated. The advice itself is opinion (not in official 1.0.0 notes).
+  tags: [league-start, standard, conquerors, advice]
+
+# ---------------------------------------------------------------------------
+# Conquerors of Wraeclast league mechanic
+# ---------------------------------------------------------------------------
+- id: yt-conquerors-campaign-armies-varek
+  title: "Conquerors: recruiting an army in the campaign (Varric, battles, treasury keys)"
+  category: league
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=yul3Bt_irNY"
+      kind: youtube
+      date: "2026-11-10"
+    - url: "https://www.youtube.com/watch?v=gEc8HhNiASs"
+      kind: youtube
+      date: "2026-12-06"
+    - url: "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+      kind: guide
+  summary: "Early in Act 1 you free captured mercenaries led by Varric (official spelling; videos/recaps wrote 'Varek'); you then recruit troops at league points of interest, place them before each battle and fight alongside them. Each battle ends with an enemy commander whose kill drops a key to their treasury."
+  details: |
+    - Official 1.0.0 notes confirm: "join Varric and his mercenaries"; supply caches in each campaign area returned to Varric; 70+ new points of interest to recruit troops and take on missions; units have strengths and weaknesses. Not in official 1.0.0 notes: the Act 1 rescue, the 23 battles, commander kills dropping treasury keys.
+    - Keynote chapter 34:20 "Conquerors of Wraeclast League Mechanics"; written recaps of the keynote report
+      23 campaign battles and ~70 new league points of interest.
+    - Treasuries hold gold, equipment and the new crafting material (official notes: treasury rooms of conquered castles; see p10-reforging-fractured-mods).
+    - Some recruits cost Gold; troops also need Supplies to fight.
+  tags: [conquerors, league-mechanic, campaign, varric, varek, battles, treasury, army]
+
+- id: yt-conquerors-supplies-guaranteed
+  title: "Conquerors: Supplies are guaranteed in every campaign area"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.youtube.com/watch?v=3bHSA-VQuGY"
+      kind: youtube
+      date: "2026-11-24"
+    - url: "https://butwhytho.net/2026/12/conquerors-of-wraeclast-league-poe2/"
+      kind: other
+  summary: "Supplies (the single army resource) are found in small caches in every campaign area, so you don't need to farm for them while levelling. Official 1.0.0: 'In each area throughout the campaign you will find small caches of supplies. Kill the monsters guarding them, grab them, and return to Varric.'"
+  details: |
+    - The caches are guarded by monsters (official). The interview details below are not in official 1.0.0 notes.
+    - Rogers said early prototypes had wood/iron/sawmill resources; they were collapsed into one resource, "supplies".
+    - Talkative Tri's Munich recap also lists "Conquerors Guaranteed Rewards" (https://www.youtube.com/watch?v=v_Zel7yKoI4, 1:01).
+    - Rogers (SlashingCreeps interview) also warned the league is a significant gold sink — budget gold accordingly.
+  tags: [conquerors, supplies, campaign, gold, resources]
+
+- id: yt-conquerors-troop-placement
+  title: "Conquerors battles: troop placement matters, green squares are a safe default"
+  category: league
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=NWWufgcyHzk"
+      kind: youtube
+      date: "2026-11-26"
+    - url: "https://butwhytho.net/2026/12/conquerors-of-wraeclast-league-poe2/"
+      kind: other
+    - url: "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+      kind: guide
+  summary: "When you pick up a troop the game highlights advantageous squares; dropping units on the green squares is enough to start, while smarter placement means fewer losses, faster missions and more loot. Unit counters exist (e.g. Knights vs Undead, Shields vs Archers)."
+  details: |
+    - Talkative Tri chapters: "Trooop Placement Matter?" (9:03), "Troop Types" (9:56), "Troop Upgrades" (10:34).
+    - Enemies in battles target minions/troops by priority rather than always the player.
+    - Your own action-combat still matters: you can mostly ignore tactics and just fight.
+    - In a party only one player controls the siege plan; the others fight.
+    - Official 1.0.0 notes only say each unit has strengths and weaknesses ("choose your troops carefully") and that you support your army by pushing into the enemy back line and killing their strongest fighters; green squares, counters and party control are not in official 1.0.0 notes.
+  tags: [conquerors, battles, troops, placement, tactics, party]
+
+- id: yt-conquerors-armies-not-tradable
+  title: "Conquerors: armies cannot be traded; factions locked per account per league"
+  category: league
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=qqzLoWM4EtM"
+      kind: youtube
+      date: "2026-11-28"
+    - url: "https://slashingcreeps.com/en/path-of-exile-2/interview-jonathan-rogers-1-0/"
+      kind: other
+    - url: "https://www.youtube.com/watch?v=3bHSA-VQuGY"
+      kind: youtube
+      date: "2026-11-24"
+  summary: "Rogers: armies are not tradable, and a faction choice is bound to the account for the whole league because all your characters share one castle — choose the faction once and deliberately."
+  details: |
+    - Faction lock: Dreamcore Munich interview chapter "Factions League Bound" (29:42); Scorpius recap chapter
+      "Faction Choice is Shared" (https://www.youtube.com/watch?v=wPoKVQjXj34, 13:05).
+    - Talkative Tri also lists "Different Factions on Same Account" (v_Zel7yKoI4, 14:36).
+    - A system prevents castles from flipping faction every few minutes.
+    - You can do league events during the campaign but skipping them loses many drops.
+    - Not in official 1.0.0 notes (tradability and the per-account faction lock are interview statements only).
+  tags: [conquerors, factions, trade, armies, castle, account]
+
+- id: yt-conquerors-factions-stronghold
+  title: "Conquerors endgame: three factions and your own Stronghold"
+  category: league
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=yul3Bt_irNY"
+      kind: youtube
+      date: "2026-11-10"
+    - url: "https://www.youtube.com/watch?v=UHqbdqzlMWY"
+      kind: youtube
+      date: "2026-12-05"
+    - url: "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+      kind: guide
+  summary: "After the campaign Varric lets you build a castle as one of three factions: Karui (Island Stronghold), Ezomyte (River Keep) or Maraketh (Desert Rampart). Each has 20+ buildings/upgrades that produce units and cost Supplies."
+  details: |
+    - Official 1.0.0 notes confirm only: in the endgame you establish a stronghold with Varric and "choose between three factions, each with its own style of fortress and unique troops to recruit". Faction names, building counts and Supplies costs are not in official 1.0.0 notes.
+    - Faction determines the castle's look and troop roster; more buildings speed up automatic troop production.
+    - Lazy Exile's video sorts all 10 1.0 classes into the three factions (flavour, not a mechanic).
+    - Nova Gaming (gEc8HhNiASs, 06:41) covers "Story, factions and your Stronghold".
+  tags: [conquerors, factions, karui, ezomyte, maraketh, stronghold, castle]
+
+- id: yt-conquerors-commanders
+  title: "Conquerors: Independent Commanders run maps for you (up to 3)"
+  category: league
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=gEc8HhNiASs"
+      kind: youtube
+      date: "2026-12-06"
+    - url: "https://www.youtube.com/watch?v=NWWufgcyHzk"
+      kind: youtube
+      date: "2026-11-26"
+    - url: "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+      kind: guide
+  summary: "Commanders (e.g. High Justiciar Athela, found during sieges) take units plus a Waystone and run the map in real time, also while you're offline; you get all item drops but the commander keeps the gold. Endgame cap is three commanders."
+  details: |
+    - Run time depends on map difficulty and distance; up to three tablets can affect the loot (Maxroll recap).
+    - Commanders can reportedly also do towers or run Breach/Delirium tablets (keynote recaps).
+    - Talkative Tri chapters: "Commanders in Castles" (2:29), "Commander Income" (6:28).
+    - Rogers (SlashingCreeps): commanders are the path for players with little time.
+    - Official 1.0.0 notes confirm: a new real-time endgame system lets you delegate Atlas progression to your own commanders; "Assign your commander with troops and Waystones, and they'll send their army to clear maps and collect the rewards." Not in official 1.0.0 notes: the cap of 3, offline running, the gold split, Athela, tablets/towers.
+  tags: [conquerors, commanders, athela, waystone, idle, offline, mapping]
+
+- id: yt-conquerors-castles-hunting-grounds
+  title: "Conquerors: 100 shared castles, sieges and Hunting Grounds"
+  category: league
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=NWWufgcyHzk"
+      kind: youtube
+      date: "2026-11-26"
+    - url: "https://www.youtube.com/watch?v=gEc8HhNiASs"
+      kind: youtube
+      date: "2026-12-06"
+    - url: "https://outputlag.com/news/path-of-exile-2-1-0-league-pits-factions-against-each-other-for-100-shared-castles/"
+      kind: other
+  summary: "Over 100 castles (official 1.0.0 notes) sit on a single Atlas shared by all players; factions compete for them by clearing the surrounding area and winning a large siege (not direct PvP). Holders get an item-rarity bonus (smaller one for the rest of the faction) and access to the castle's Hunting Grounds maps with special modifiers."
+  details: |
+    - Talkative Tri chapters: "Castle Sieges", "Special Castle Items", "Personally Capturing Castles BIG REWARDS" (3:34),
+      "Hunting Grounds Special Modifiers" (4:33), "Hunting Grounds Juicing" (5:08), "Castles Generate What?" (5:50).
+    - Maxroll's recap: special maps near held castles can be e.g. "Vampire Wisp" or monster-merging variants;
+      taking more castles raises the difficulty penalty.
+    - Hardcore has its own castle handling (Talkative Tri 7qPa48pyU6U, 15:05 "HC Castles").
+    - Nova Gaming (12:01) explains how to take part in the castle war "without living in the game".
+    - Official 1.0.0 notes confirm: available to everyone who completed the endgame storyline; team up with your faction; "over 100 castles to siege"; capturing a castle from another faction gives increased item rarity and access to special maps with rewarding modifiers; any castle held by your faction is a launch point for exploring the Atlas. Not in official 1.0.0 notes: the 'Hunting Grounds' name, the smaller faction-wide bonus, the difficulty penalty.
+  tags: [conquerors, castles, siege, hunting-grounds, rarity, factions, endgame]
+
+# ---------------------------------------------------------------------------
+# 1.0 crafting (Treasury / Reforging)
+# ---------------------------------------------------------------------------
+- id: yt-forgemark-reforging-basics
+  title: "Reforging: Crimson Iron Forgemarks a mod, Reforging rerolls it and fractures it"
+  category: crafting
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=jz54CmwietQ"
+      kind: youtube
+      date: "2026-11-06"
+    - url: "https://www.youtube.com/watch?v=gEc8HhNiASs"
+      kind: youtube
+      date: "2026-12-06"
+    - url: "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+      kind: guide
+    - url: "https://maxroll.gg/poe2/news/everything-new-in-path-of-exile-2-1-0"
+      kind: guide
+  summary: "League crafting (videos): Crimson Iron marks a chosen modifier as Forgemarked; a bench then replaces every Forgemarked mod with a new random one and makes it Fractured (unchangeable forever). Fractured items cannot be Forgemarked again. Only the core effect is in the official 1.0.0 notes; the Forgemark/Crimson Iron mechanics are not in official 1.0.0 notes."
+  details: |
+    - Official 1.0.0 notes: castle treasury rooms "often" contain "a new type of crafting material that lets you reforge your gear, replacing unwanted modifiers with random fractured modifiers which are then locked onto the item even when doing other crafts." No material names, no bench named for it.
+    - Bench name: the videos say "Reforging Bench"; 1.0.0 renames the Reforging Bench to the **Forgemaster's Bench** (general change, not linked to the league material in the notes).
+    - Materials come only from Treasuries (videos: battle-commander treasuries; official notes: treasury rooms of conquered castles).
+    - Nova Gaming (15:27) stresses "the one mistake that locks an item forever": because the result is fractured,
+      a bad reforge outcome is permanent — only Forgemark mods you are willing to lose, on bases you can afford to brick.
+    - Spud the King covers it as "Crafting Gamechanger - REFORGING BENCH" (9:30).
+  item_targets: ["any rare"]
+  steps:
+    - "Obtain Crimson Iron (and optionally a Bloodvial) from a battle commander Treasury"
+    - "Apply Crimson Iron to the modifier(s) you want rerolled -> they become Forgemarked"
+    - "Use the bench (videos: Reforging Bench, renamed Forgemaster's Bench in 1.0.0): each Forgemarked mod becomes a new mod and is Fractured"
+    - "The item can no longer be Forgemarked; finish it with normal currency afterwards"
+  cost_estimate: "Unknown pre-launch (1.0); Treasury-only materials."
+  tags: [crafting, reforging, forgemark, crimson-iron, fractured, treasury, conquerors]
+
+- id: yt-bloodvials-targeted-reforge
+  title: "Bloodvials (Infused Blood) force the reforged mod into a specific group"
+  category: crafting
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=gEc8HhNiASs"
+      kind: youtube
+      date: "2026-12-06"
+    - url: "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+      kind: guide
+    - url: "https://maxroll.gg/poe2/news/everything-new-in-path-of-exile-2-1-0"
+      kind: guide
+  summary: "Adding a Bloodvial to a reforge makes the new modifier come from that vial's mod group instead of a random one (example shown: Bloodvial of Rithva). Vials carry build-specific mods, e.g. for Shadow: chaos skills applying Engulfed in Darkness, or Stealth strikes applying Corrupted Blood."
+  details: |
+    - Nova Gaming chapter 15:27 "Treasury crafting: Forgemarks and Bloodvials".
+    - Recaps of the Munich interviews (late Nov) reportedly confirmed skill-specific modifiers on blood vials.
+    - Since output is still fractured, Bloodvial reforges are the way to lock a build-defining mod.
+    - Not in official 1.0.0 notes (no Bloodvial / Infused Blood item is named there).
+  item_targets: ["any rare"]
+  steps:
+    - "Forgemark the mod slot to replace (Crimson Iron)"
+    - "Add the Bloodvial matching the mod group you want"
+    - "Reforge: the new fractured mod is drawn from the vial's group"
+  cost_estimate: "Unknown pre-launch (1.0)."
+  tags: [crafting, bloodvial, infused-blood, reforging, rithva, deterministic, conquerors]
+
+- id: yt-1-0-support-gem-recut
+  title: "Skill and support gems can be reshaped at the Hooded One for gold"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.youtube.com/watch?v=3bHSA-VQuGY"
+      kind: youtube
+      date: "2026-11-24"
+    - url: "https://www.youtube.com/watch?v=wPoKVQjXj34"
+      kind: youtube
+      date: "2026-11-24"
+  summary: "Official 1.0.0: 'The Hooded One can now reshape your skill and support gems in exchange for gold, turning them into an uncut gem of the matching type and level. Gems that cannot be crafted using an uncut gem cannot be reshaped.' (Rogers had announced 'recutting' in Munich.)"
+  details: |
+    - Scorpius chapter 4:27 "Support Gems RECUTTABLE?"; Talkative Tri chapter 4:11 "Support Gem Recutting".
+    - Rogers (SlashingCreeps interview): gold can be spent to change gems, useful in the campaign.
+    - Gold cost per gem is not in the notes. Also new: crafting a higher-tier support while a Skill tab is selected upgrades the socketed gem in place.
+  steps: ["Bring the skill or support gem to the Hooded One", "Pay gold: it becomes an uncut gem of the same type and level", "Cut the uncut gem into the gem you want"]
+  cost_estimate: "Gold (amount not in the 1.0.0 notes)."
+  tags: [support-gems, recut, hooded-one, gems, crafting]
+
+# ---------------------------------------------------------------------------
+# 1.0 classes
+# ---------------------------------------------------------------------------
+- id: yt-shadow-class-overview
+  title: "Shadow class: Stealth, traps, Shades, Darkness and Eclipse"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=2uuVhj8fRbA"
+      kind: youtube
+      date: "2026-11-11"
+    - url: "https://www.youtube.com/watch?v=yul3Bt_irNY"
+      kind: youtube
+      date: "2026-11-10"
+    - url: "https://www.youtube.com/watch?v=e9-IgmB8glc"
+      kind: youtube
+      date: "2026-11-22"
+  summary: "Shadow (dagger/trap class): Stealth makes you invisible to monsters until close; its cooldown resets on each kill, enabling chained ambushes. Traps laid while hidden detonate in sequence when you leave Stealth. Shades are decoys that copy your attacks; Darkness is a resource that powers Stealth strikes; Eclipse turns every attack into a Stealth strike."
+  details: |
+    - From the ExileCon main-stage gameplay (ZiggyD + Jonathan Rogers) as described in the upload: 8 trap types
+      (impale, poison, fire, ice variants).
+    - Keynote chapters 6:00 Shadow trailer, 7:28 "New Shadow Mechanics Demo".
+    - Official design talk "Developing the Duelist and Shadow" (Kevin Readen, James Woodmansey) focuses on Stealth and Stances.
+    - Rogers named Shadow his favourite new class (Spicysushi interview fBEZsNLmSpg, 36:45).
+    - Official 1.0.0 notes confirm: Shadow uses "daggers, traps, and shades"; new skills incl. Eclipse, Shroud, Cloak of Darkness, Duplicity and 8 traps; keystone Embrace the Night (Nightguard). The Stealth cooldown reset, Darkness resource and trap detonation order are not in official 1.0.0 notes. Trap names: Cluster, Concussive, Electrocution, Fire, Freezing, Null, Poison, Weaver's Trap.
+  tags: [shadow, class, stealth, traps, shades, darkness, eclipse, daggers]
+
+- id: yt-shadow-ascendancy-names
+  title: "Shadow ascendancies: Assassin and Infiltrator"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.youtube.com/watch?v=2uuVhj8fRbA"
+      kind: youtube
+      date: "2026-11-11"
+    - url: "https://www.youtube.com/watch?v=UHqbdqzlMWY"
+      kind: youtube
+      date: "2026-12-05"
+  summary: "The Shadow launches with two ascendancies, The Assassin and The Infiltrator (official 1.0.0 notes: 'New Ascendancy: The Assassin', 'New Ascendancy: The Infiltrator')."
+  details: |
+    - The node details below come from GGG's showcase recap, not from the 1.0.0 notes (not in official 1.0.0 notes).
+    - Infiltrator nodes (from the GGG showcase of 2 Dec, recapped in writing by poe-vault): Expert Planning
+      (+30% cooldown recovery, non-instant skills get another cooldown use), Stolen Sight (blind synergy),
+      Perfect Crime (20% of hit damage redirected to nearest Shade), heist "Targets" (Maligaro's Workshop,
+      The Lord's Labyrinth dart traps, Cadigan's Forge runic ward), and The Grand Heist (pick one of three; Izaro's Prototype
+      totem makes Hazards detonate on every pulse).
+    - Lazy Exile has an "Eclipse Assassin" league-starter theorycraft (https://youtu.be/z4gVkM42IRA).
+  conflicts: "Resolved by the official 1.0.0 notes: Assassin and Infiltrator. Maxroll's early recap named the second ascendancy 'Saboteur'; the machine-translated 1.0 patch-notes mirror said 'Assassin and Stalker' — a translation artefact."
+  tags: [shadow, ascendancy, assassin, infiltrator, stalker, expert-planning, grand-heist]
+
+- id: yt-duelist-class-overview
+  title: "Duelist: swords, Stances, Knight ascendancy with Squire"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=yul3Bt_irNY"
+      kind: youtube
+      date: "2026-11-10"
+    - url: "https://www.youtube.com/watch?v=8dGMXubPfAo"
+      kind: youtube
+      date: "2026-12-04"
+    - url: "https://www.youtube.com/watch?v=zPgp1jiA0Ao"
+      kind: youtube
+      date: "2026-12-04"
+  summary: "Duelist is a sword class (one sword, dual swords or two-hander) built around Stances: Ready Stance upgrades to Sand or Blood Stance. Ascendancies are Knight (Squire companion that uses equipped gear, War Banner, Mounted Charge) and Master at Arms. Both ascendancy names are in the official 1.0.0 notes; Stances and the Knight kit are not in official 1.0.0 notes."
+  details: |
+    - Official 1.0.0: "New Ascendancy: The Knight", "New Ascendancy: The Master at Arms"; 20+ One Hand and 20+ Two Hand Sword bases; Cleaving Stance and Defensive Stance supports.
+    - Keynote chapter 25:22 "New Duelist Mechanics Demo".
+    - Rogers discussed the Squire in the Destin roundtable (9:11) and Scorpius' Korean-stream recap
+      lists "Squire is too broken" (yD-2fZbh3XA, 3:55) as a topic.
+    - New weapon types can be used by other classes too (Scorpius recap, 4:23).
+  conflicts: "Resolved by the official 1.0.0 notes: both Knight and Master at Arms are listed as new ascendancies. One launch recap (worthplaying) and a GGG press release had said Master-at-Arms comes later; the machine-translated mirror's 'Weaponmaster' was a translation artefact."
+  tags: [duelist, class, swords, stances, knight, squire, master-at-arms]
+
+- id: yt-duelist-cyclone-league-starter
+  title: "Duelist Cyclone + Worldcutter levelling as a 1.0 league starter idea"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=8dGMXubPfAo"
+      kind: youtube
+      date: "2026-12-04"
+  summary: "ronarray plans to league-start a sword Cyclone Duelist: level with Worldcutter (strong bossing), then Cyclone with ground-effect synergies; leaning Master at Arms over Knight. Opinion/theorycraft — not in official 1.0.0 notes (Cyclone, Worldcutter and both ascendancies do exist there)."
+  details: |
+    - Name fix: the official 1.0.0 skill is "Worldcutter" (earlier text said "Swordcutter").
+    - Chapters cover a single item giving a large power boost (2:38), frenzy charge generation (6:37),
+      a no-ring variant (8:18), Stances (8:57), dual wield vs two-handed (10:22), Knight vs Master-at-Arms (11:01).
+    - Theorycraft from pre-patch-notes info; untested on live servers.
+  tags: [duelist, cyclone, worldcutter, swordcutter, league-starter, theorycraft, master-at-arms]
+
+- id: yt-class-choice-low-time
+  title: "Choosing a 1.0 class with little playtime"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=tpc3kYLVTns"
+      kind: youtube
+      date: "2026-12-06"
+  summary: "Nova Gaming rates all 10 classes / 26 ascendancies for ~45-minute sessions on four criteria: number of buttons, death frequency, gear dependence, and how hard it punishes lapses in focus."
+  details: |
+    - 1.0 class count stated: 10 classes, 26 ascendancies (Templar and Marauder still missing at launch).
+    - Useful framing for advice: low button count + low gear dependence + forgiving defences for casual players.
+    - Official 1.0.0 notes add two classes (Duelist, Shadow) with two ascendancies each; the totals (10 classes / 26 ascendancies) are not stated in official 1.0.0 notes.
+  tags: [class-choice, casual, ascendancy, beginner, league-start]
+
+- id: yt-league-starter-three-checks
+  title: "Three checks before picking a league-starter guide"
+  category: build
+  patch: "any"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=qTfUtPEg3mM"
+      kind: youtube
+      date: "2026-11-24"
+  summary: "Before committing to a build guide check (1) the buttons — how it actually feels to play, (2) the first real upgrade it needs and how realistic early gearing is, (3) the boss opener — how it starts fights when the boss moves or interrupts. Understand the progression, not just the finished character."
+  details: |
+    - Also: answer what could break the build (nerfs, missing item) before league start (chapter 9:08).
+  tags: [league-start, build-choice, guide, advice]
+
+# ---------------------------------------------------------------------------
+# 1.0 systems / balance (interviews)
+# ---------------------------------------------------------------------------
+- id: yt-1-0-atlas-tree-70-points
+  title: "1.0 Atlas passive tree shrinks: 75 points to complete (keynote said ~70)"
+  category: progression
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.youtube.com/watch?v=yul3Bt_irNY"
+      kind: youtube
+      date: "2026-11-10"
+    - url: "https://www.youtube.com/watch?v=fvawJKnsPGc"
+      kind: youtube
+      date: "2026-11-08"
+  summary: "Official 1.0.0: the Core Atlas Tree is rebuilt into far fewer nodes (some difficulty nodes became optional multi-choice) and fully allocating it takes 75 points (the keynote said ~70). Points come only from maps with Icons in the fortress or quest objectives, with many more available than needed; most players should finish it around their first fortress Pinnacle kill."
+  details: |
+    - Official: "Points for the Core Atlas Tree now only come from maps with Icons in the fortress or quest objectives." The old mechanics that completed fortress maps for you are removed.
+    - League Pinnacle Bosses give 3 points to their own league tree (was 6), Expedition excepted.
+    - Not in official 1.0.0 notes: "special maps give 1 point each", "~50 points by the first Pinnacle", quest teleports from hubs, and Interludes becoming endgame maps (the notes only say Interlude content "has been moved elsewhere in the game").
+    - Keynote chapter 1:01:18 "Endgame Changes"; Fubgun ExileCon summary chapters "Atlas Tree Changes" (3:02), "Quest Teleports" (3:27).
+  stage: early_endgame
+  checklist:
+    - "Collect Atlas points from icon maps in the fortress and quest objectives (75 needed for the full tree)"
+    - "Expect to finish the tree around the fortress Pinnacle kill (GGG's stated intent)"
+    - "Unlock league hubs and map from them directly (keynote; not in the notes)"
+  gear_targets: {}
+  tags: [atlas, passive-tree, endgame, pinnacle, progression]
+
+- id: yt-1-0-city-four-tablets-removed
+  title: "City maps no longer allow 4 tablet mods"
+  category: farming
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=wPoKVQjXj34"
+      kind: youtube
+      date: "2026-11-24"
+    - url: "https://www.youtube.com/watch?v=k_D9CoIxUgE"
+      kind: youtube
+      date: "2026-11-24"
+    - url: "https://www.youtube.com/watch?v=3bHSA-VQuGY"
+      kind: youtube
+      date: "2026-11-24"
+  summary: "Rogers (Munich) said the ability to stack four tablets/tablet mods in City biome maps is removed for 1.0 — 0.5.x city juicing strategies built on the 4th tablet will not carry over."
+  details: |
+    - Scorpius chapter 1:46 "City Maps 4th Tablet REMOVED"; Kondyss chapter 2:20 "City Biome (no more 4x tablets)";
+      Dreamcore chapter 42:30 "City Biomes in 1.0".
+    - Not in official 1.0.0 notes: the only City Biome line there is "Ancient Modifiers no longer appear in City Biomes".
+  stage: mid_endgame
+  loop: "n/a — rule change (not a farm)"
+  returns: "Reduces city-map juicing ceiling in 1.0"
+  risks: "Exact replacement behaviour unknown until patch notes"
+  tags: [city, tablets, juicing, atlas, nerf, farming, rule-change, "1.0"]
+
+- id: yt-1-0-poison-bleed-rework
+  title: "1.0 ailment changes: poison duration 4s, Bleed supports removed, Corrupted Blood reworked"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.youtube.com/watch?v=3bHSA-VQuGY"
+      kind: youtube
+      date: "2026-11-24"
+    - url: "https://www.youtube.com/watch?v=wPoKVQjXj34"
+      kind: youtube
+      date: "2026-11-24"
+    - url: "https://www.youtube.com/watch?v=fBEZsNLmSpg"
+      kind: youtube
+      date: "2026-12-03"
+  summary: "Official 1.0.0: base Poison duration 4 s (was 2 s; Rogers had guessed 6 s), Gas Clouds apply a single Necrotic Poison while the target stays inside, Bleed I-IV supports can no longer be obtained, and Corrupted Blood became a pool (up to half max Life) that doubles Life lost to damage."
+  details: |
+    - Also official: Bleeding base magnitude 30% of pre-mitigation physical hit damage per second (was 15%) and 8 s on monsters (was 5 s); Ignite base duration 5 s (was 4 s); Ignite I-III supports far weaker (30/40/50% more flammability, was 100/150/200%).
+    - Dreamcore chapter 9:49 "Poison & Gas Cloud Changes"; Scorpius 2:17 "Bleeding Support, Blind & Maim Changes", 3:24 "Big Poison changes".
+    - Spicysushi interview chapter 0:00-4:17 covers Ignite and Bleed reworks.
+    - Poison is shown on the life orb (ExileCon Q&A https://www.youtube.com/watch?v=1l_XWh5Weac).
+    - The 6 s figure was explicitly hedged by Rogers — the official value is 4 s.
+  tags: [poison, bleed, ignite, corrupted-blood, ailments, rework]
+
+- id: yt-1-0-supports-adapt-penetration-merge
+  title: "1.0 support gems adapt to the skill; elemental penetration merged"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.youtube.com/watch?v=yul3Bt_irNY"
+      kind: youtube
+      date: "2026-11-10"
+    - url: "https://www.youtube.com/watch?v=jz54CmwietQ"
+      kind: youtube
+      date: "2026-11-06"
+  summary: "Confirmed by the official 1.0.0 notes: triggered-effect supports deal Spell or Attack damage matching the supported skill (e.g. Living Lightning), Chain I-III's damage penalty no longer applies to the first hit, Cold/Fire/Lightning Penetration became one Elemental Penetration support, and Brutality gains % of damage as extra Physical with no chaos penalty (but 50% less Elemental)."
+  details: |
+    - Affected trigger supports (official): Accelerated Growth, Malignant Growth, Catalysing Elements, Electromagnetism, Fan the Flames I/II, Mana Flare, Living Lightning I/II, Static Shocks.
+    - Keynote chapter 56:34 "Support Gem Updates"; Spud the King 25:40 "Support GEM OVERHAUL".
+    - Rogers in later interviews: recommended supports should all be reasonable choices.
+  tags: [support-gems, penetration, chain, brutality, living-lightning, gems]
+
+- id: yt-1-0-crit-from-items
+  title: "1.0: critical chance almost only from items, not the passive tree"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.youtube.com/watch?v=lOP0IFfKK9g"
+      kind: youtube
+      date: "2026-11-07"
+    - url: "https://poe2.evergamer.com/every-announced-1-0-change"
+      kind: other
+  summary: "Official 1.0.0: 'Removed almost all sources of increased Critical Hit chance from the Passive Skill Tree' (replaced by conditional crit damage); jewels can no longer roll crit chance; gloves gain crit chance mods; martial weapon crit mods become local % increased. Crit chance now comes mainly from weapon bases and items."
+  details: |
+    - Destin roundtable chapter 27:01 "Major critical strike and passive tree changes"; first reported in a recap of Rogers' Thailand interview (P4wnyhof via evergamer).
+    - Jewel sockets moved from attribute highways to 63 sockets behind Notables (official; keynote recaps said ~60).
+    - See p10-crit-ecosystem-summary for all crit changes.
+  tags: [crit, critical-strike, passive-tree, jewels, rework]
+
+- id: yt-1-0-gemling-legionnaire-nerf
+  title: "Gemling Legionnaire is nerfed in 1.0"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.youtube.com/watch?v=yD-2fZbh3XA"
+      kind: youtube
+      date: "2026-11-19"
+    - url: "https://www.youtube.com/watch?v=Fcr_DWZsi7g"
+      kind: youtube
+      date: "2026-11-21"
+  summary: "In the Korean showcase interview Rogers confirmed significant Gemling Legionnaire nerfs; don't assume 0.5.5 Gemling league starters (Twisters, Grenades) keep their power."
+  details: |
+    - Scorpius chapter 0:43 "Gemling Legionnaire Nerfs & Changes"; full stream https://www.youtube.com/live/5llOU65TXbY.
+    - Same interview: Warrior overhaul (mobile melee attacks), Sorceress changes, Ranger might get Stealth.
+    - Official 1.0.0 notes confirm: Advanced Thaumaturgy quality bonuses rewritten for ~75 skills, mostly weaker (e.g. Twister 20% more Duration instead of Projectile Speed, Supercharged Slam 100% more stun buildup was 300%, Spark +3 projectiles was +4); Twister base damage 65-171% (was 80-232%); grenades consume 1 cooldown each. The Warrior/Sorceress/Ranger remarks are not in official 1.0.0 notes as stated.
+  tags: [gemling, legionnaire, mercenary, nerf, balance, league-start]
+
+- id: yt-1-0-endgame-ease-intentional
+  title: "Rogers: early 1.0 endgame ease is intentional; harder later"
+  category: progression
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=qqzLoWM4EtM"
+      kind: youtube
+      date: "2026-11-28"
+    - url: "https://slashingcreeps.com/en/path-of-exile-2/interview-jonathan-rogers-1-0/"
+      kind: other
+  summary: "Rogers said the relative ease of the endgame (vs PoE1) is deliberate so more than a few builds can do top activities; it will be made harder once the meta diversifies. He also said CoC-style chaos damage will be weaker, and a DPS meter is in development but not in yet (DoT issues)."
+  details: |
+    - Same interview: new leagues every ~4 months (Dec/Apr/Aug), no guild activities planned, all content solo-able,
+      no bulk stash sorting yet; parry needs no precise timing.
+    - Not in official 1.0.0 notes (interview statements).
+  stage: early_endgame
+  checklist: []
+  gear_targets: {}
+  tags: [endgame, difficulty, balance, dps-meter, leagues, interview]
+
+- id: yt-1-0-death-recap-qol
+  title: "1.0 QoL: Death Recap, pause with inventory, controller hot-swap, 6 charm slots"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.youtube.com/watch?v=1l_XWh5Weac"
+      kind: youtube
+      date: "2026-11-19"
+    - url: "https://www.youtube.com/watch?v=wNP6QbzRIQY"
+      kind: youtube
+      date: "2026-11-06"
+    - url: "https://www.youtube.com/watch?v=izk8UgMAtaQ"
+      kind: youtube
+      date: "2026-12-04"
+  summary: "Confirmed QoL (official 1.0.0 notes): a new Death Recap UI; while paused you can open and inspect your inventory, character and skill screens and hover buffs/debuffs; in-game switching between Mouse/Keyboard and Controller UI; up to six charm slots (was 3); couch co-op with two Path of Exile accounts."
+  details: |
+    - Correction: the notes say you can open and INSPECT the inventory while paused; changing gear while paused is not stated (it was in interview recaps). The Death Recap's exact contents (damage types/mitigation) are not described in the notes.
+    - Churchy chapter 03:52 "Death Summary"; official couch co-op video (izk8UgMAtaQ).
+    - ExileCon Q&A (Rogers, Mark Roberts, ZiggyD) is the source for charm slots, pause and hot-swap per recap trackers.
+  tags: [qol, death-recap, pause, controller, charms, co-op]
+
+- id: yt-1-0-performance
+  title: "1.0 performance: ~25% less CPU time, lower memory"
+  category: mechanic
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=yul3Bt_irNY"
+      kind: youtube
+      date: "2026-11-10"
+  summary: "Keynote claimed roughly 25% less CPU time than 0.5.5 and hundreds of MB less memory use, especially helping consoles."
+  details: |
+    - Keynote chapter 1:03:27 "Performance Improvements".
+    - Not in official 1.0.0 notes (they only list upscaler updates: FSR 4.1, DLSS 4.5, XeSS 3.0, Intel XeLL).
+  tags: [performance, cpu, memory, console]
+
+- id: yt-1-0-divination-cards-later
+  title: "Divination cards are not in 1.0 (planned later)"
+  category: league
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=3bHSA-VQuGY"
+      kind: youtube
+      date: "2026-11-24"
+  summary: "Asked in Munich, Rogers said divination cards were cut for workload reasons and will come later, not at 1.0."
+  details: |
+    - Dreamcore chapter 12:53 "Divination Cards"; German press recap (keyforsteam) reports the same answer.
+    - Not in official 1.0.0 notes (they neither add nor mention divination cards).
+  poe1_difference: "PoE1 has divination cards as a major loot/economy layer; PoE2 1.0 still lacks them."
+  tags: [divination-cards, missing-content, interview]
+
+# ---------------------------------------------------------------------------
+# 0.5.x farming / crafting / league start (live patch knowledge)
+# ---------------------------------------------------------------------------
+- id: yt-0-5-5-fubgun-currency-farms
+  title: "Fubgun: best currency farms in 0.5.5 (overview catalogue)"
+  category: economy
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=2IvZ4D9b5bs"
+      kind: youtube
+      date: "2026-09-08"
+  summary: "Fubgun's 0.5.5 overview names these as the top currency farms: Expedition, Abyss Omens, Breach Hiveblood, Delirium + Lineage boss rushing, Breach Rares, Ritual and Abyss Exiles."
+  details: |
+    - Only the farm list (from chapter titles) is available; atlas trees are on his Mobalytics atlas page
+      (https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats).
+    - Fubgun notes each strat has a dedicated 0.5 video on his channel.
+    - Catalogue, not a single farm: general advice is pick one mechanic, spec the atlas into it, use matching tablets,
+      sell outputs (omens, hiveblood, lineage gems). Prices shift during the league; no numbers in the description.
+    - Individual farms: see farm-* entries in farming/strategies.yaml (Expedition, Abyss, Breach, Delirium, Ritual).
+  tags: [catalog, farming, currency, expedition, abyss, breach, delirium, ritual, lineage, "0.5.5"]
+
+- id: yt-0-5-ronarray-three-farms
+  title: "ronarray: Ritual (starter), Expedition (investment), Abyss (strong build) farms"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=spCSg_X3xbE"
+      kind: youtube
+      date: "2026-06-02"
+    - url: "https://www.youtube.com/watch?v=k9Sqkyk-WhQ"
+      kind: youtube
+      date: "2026-06-04"
+  summary: "Ritual is the good starting farm when the build is still weak; Expedition needs some investment but often drops divine-value loot; Abyss needs a strong build but consistently yields Divines and Heart of the Well."
+  details: |
+    - Ritual targets: high-value omens (description names "Omen of Whitling" and "Sinister Exaltation" — likely
+      Omen of Whittling / Omen of Sinistral Exaltation; verify names on poe2db); use Head of the King efficiently.
+    - Video covers atlas tree, tablets, masters and tablet stats per strategy, plus general atlas priority (12:26).
+  stage: early_endgame
+  requirements: { min_dps: null, min_ehp: null, resists_capped: true, min_chaos_res: null, other: ["Abyss needs a strong build"] }
+  playstyle: mixed
+  investment: low
+  atlas_setup: "Spec the atlas into the chosen mechanic; mechanic-specific tablets"
+  loop: "Ritual early -> Expedition once you can invest -> Abyss once the build is strong"
+  returns: "Patch 0.5: omens (Ritual), divine-tier loot (Expedition), Divines + Heart of the Well (Abyss)"
+  risks: "Abyss unsafe for weak builds"
+  tags: [farming, ritual, expedition, abyss, omens, atlas, "0.5"]
+
+- id: yt-0-5-trial-of-chaos-cheap-farm
+  title: "Trial of Chaos as a near-free, stable early farm"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=_EiWsQvniAk"
+      kind: youtube
+      date: "2026-06-26"
+  summary: "ronarray recommends Trial of Chaos (Ultimatum) as a beginner-friendly, practically free farm that profits every run — good for a cheap build that needs currency for upgrades."
+  details: |
+    - Chapters warn about selling cores (4:42) and how to dispose of bad cores (5:22), and discuss whether to farm the Trialmaster boss (7:05).
+  stage: early_endgame
+  requirements: { min_dps: null, min_ehp: null, resists_capped: true, min_chaos_res: null, other: [] }
+  playstyle: mixed
+  investment: none
+  atlas_setup: "None required"
+  loop: "Run Trials of Chaos, sell good cores, dispose of bad ones; optionally fight the Trialmaster"
+  returns: "Patch 0.5: small but consistent profit"
+  risks: "Low ceiling"
+  tags: [farming, trial-of-chaos, ultimatum, cheap, beginner, "0.5"]
+
+- id: yt-0-5-farm-tierlist
+  title: "ronarray 0.5 farming tier list: strategy catalogue"
+  category: economy
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=LX1Mrfq04NY"
+      kind: youtube
+      date: "2026-06-14"
+  summary: "Catalogue of 0.5 farms ranked by ronarray: Wisp Strongboxes, Expedition logbook fishing, max Delirium Breach, Delirium emotions, Abyss chests, Arbiter bossing, boss rush, Essence farm, Expedition Aldur's, Trial of Sekhemas, Breach rings, Trial of Chaos, Atziri Temple rush, Ritual city farm, Temple snake, Catalyst Breach, Simulacrum, max Deli Abyss, tablet rush."
+  details: |
+    - Only names/order from the chapter list are available; the ranking tiers themselves are in the video (not transcribed).
+    - Catalogue, not a single farm: use the individual farm-* entries in farming/strategies.yaml for setups and requirements.
+  tags: [catalog, farming, tierlist, strongbox, delirium, breach, simulacrum, temple, "0.5"]
+
+- id: yt-0-5-atziri-king-in-the-mists
+  title: "Atziri Temple rush + King in the Mists: low-investment farm"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=Y_iPR8iHkuQ"
+      kind: youtube
+      date: "2026-06-23"
+  summary: "Combine building Temple charges and rushing Atziri with farming the King in the Mists from Ritual; low investment, guaranteed value per cycle, chances at Atziri uniques, From Nothing and the lineage support Atziri's Communion."
+  details: |
+    - Jazzarus pitches it as stable, mixing mapping, bossing and Temple to avoid burnout.
+  stage: mid_endgame
+  requirements: { min_dps: null, min_ehp: null, resists_capped: true, min_chaos_res: null, other: ["can kill Atziri and King in the Mists"] }
+  playstyle: bossing
+  investment: low
+  atlas_setup: "Ritual + Temple oriented"
+  loop: "Map to build Temple charges -> rush Atziri -> farm King in the Mists via Ritual -> repeat"
+  returns: "Patch 0.5: steady value + lineage gem / unique jackpots"
+  risks: "Boss-capable build required"
+  tags: [farming, atziri, temple, ritual, king-in-the-mists, lineage, "0.5"]
+
+- id: yt-0-5-crafting-one-essence-one-desecration
+  title: "0.5 crafting: one Essence + one Desecration per item"
+  category: crafting
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=FWD1SDNqIaU"
+      kind: youtube
+      date: "2026-06-01"
+  summary: "P4wnyhof: in 0.5 you can no longer slam multiple essences on an item — crafting is one Essence and one Desecration, which makes crafting more gambly but simpler."
+  details: |
+    - Video walks through weapon, divine-tier, armour and jewellery crafts.
+  item_targets: ["weapon", "body armour", "jewellery"]
+  steps:
+    - "Pick a good base"
+    - "Use one Essence for the guaranteed mod"
+    - "Use one Desecration for the second key mod"
+    - "Finish with normal currency"
+  cost_estimate: "Patch 0.5; varies"
+  tags: [crafting, essence, desecration, "0.5"]
+
+- id: yt-desecration-omens-steering
+  title: "Desecration crafting: steer the side and know the exclusive mods"
+  category: crafting
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.youtube.com/watch?v=releimiNXIY"
+      kind: youtube
+      date: "2025-09-02"
+  summary: "Desecration (Abyss) crafting can roll exclusive Amanamu, Kurgal and Ulaman mods; combine with omens to control which side (prefix/suffix) gets the desecrated mod and check mod chances before committing."
+  details: |
+    - Jellofacey chapters: Desecration exclusive mods (5:30), mod chances (9:10), Ulaman/Kurgal/Amanamu mods (10:00).
+    - Video predates 0.5 (made for 0.3 Abyss); exclusive mod lists may have changed.
+  steps:
+    - "Leave an open affix slot for the desecrated mod"
+    - "Optionally use a side-steering omen before desecrating (exact omen names: check poe2db; not captured from this video)"
+    - "Reveal the desecrated mod and pick the exclusive mod if useful"
+  cost_estimate: "Varies"
+  tags: [crafting, desecration, abyss, omens, amanamu, kurgal, ulaman]
+
+- id: yt-0-5-5-league-start-tierlist
+  title: "Fubgun 0.5.5 league-start tier list and criteria"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.youtube.com/watch?v=OB1xYZDZx2w"
+      kind: youtube
+      date: "2026-09-01"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: guide
+      date: "2026-09-02"
+  summary: "Criteria for a good league starter: works SSF/very low budget, can kill all pinnacles for <=10 divines, carries full Atlas progression, and doesn't need a 10-20 divine switch at level 90-95. S tier in 0.5.5: Grim Pillars Oracle, Ice Shot Deadeye, Twisters Gemling, Martial Artist Falling Thunder, Flameblast Oil Grenade, Tactician Galvanic, Poisonburst Chayula."
+  details: |
+    - Speed early: Ice Shot Deadeye or Grenades Gemling; tanky: Djinn Varashta or Bear Shaman; boss DPS: Spirit Walker or Oil Barrage Wyvern.
+    - The criteria are patch-independent and reusable for 1.0; the specific builds are 0.5.5 and Gemling is announced to be nerfed in 1.0.
+  tags: [league-start, tierlist, builds, ssf, criteria, "0.5.5"]

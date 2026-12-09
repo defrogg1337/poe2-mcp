@@ -1,0 +1,16 @@
+{
+  "build_id": "abc123",
+  "character": {"class": "Mercenary", "ascendancy": "Gemling Legionnaire", "level": 87,
+                "passivesUsed": 110, "ascendancyUsed": 6, "treeVersion": "0_5"},
+  "main_skill": {"name": "Ice Shot", "group": 3},
+  "stats": {
+    "FullDPS": 0, "CombinedDPS": 612345.6, "TotalDPS": 500000, "Speed": 2.1,
+    "Life": 4321, "EnergyShield": 120, "Spirit": 100, "SpiritUnreserved": -15,
+    "TotalEHP": 7654.3, "PhysicalMaximumHitTaken": 3100, "FireMaximumHitTaken": 9000,
+    "ColdMaximumHitTaken": 8800, "LightningMaximumHitTaken": 8700, "ChaosMaximumHitTaken": 2500,
+    "FireResist": 75, "FireResistOverCap": 12, "ColdResist": 75, "LightningResist": 68,
+    "ChaosResist": -9, "EffectiveMovementSpeedMod": 1.32
+  },
+  "source": "Path of Building PoE2 v0.0.0 (calculation)",
+  "confidence": "pob-calc"
+}

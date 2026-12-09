@@ -1,0 +1,14 @@
+[
+ {"kind": "Listing", "data": {"after": null, "dist": 1, "modhash": "", "children": [
+   {"kind": "t3", "data": {"subreddit": "PathOfExile2", "selftext": "Tested with a 100 phys skill: 80% skill conversion to fire, then Avatar of Fire converts 75% of the remaining 20 phys. Ended with 95 fire, 5 phys.", "title": "PSA: damage conversion in PoE2 is two-step, tested", "link_flair_text": "Discussion", "score": 1532, "num_comments": 214, "name": "t3_1nabc12", "id": "1nabc12", "author": "tester_one", "permalink": "/r/PathOfExile2/comments/1nabc12/psa_damage_conversion_in_poe2_is_twostep_tested/", "url": "https://www.reddit.com/r/PathOfExile2/comments/1nabc12/psa_damage_conversion_in_poe2_is_twostep_tested/", "created_utc": 1757600000.0}}
+ ], "before": null}},
+ {"kind": "Listing", "data": {"after": null, "dist": null, "modhash": "", "children": [
+   {"kind": "t1", "data": {"id": "nc1", "name": "t1_nc1", "parent_id": "t3_1nabc12", "author": "commenter_a", "body": "Matches the wiki: step 1 skill conversion, step 2 everything else.", "score": 410, "created_utc": 1757601000.0, "permalink": "/r/PathOfExile2/comments/1nabc12/psa/nc1/", "depth": 0,
+     "replies": {"kind": "Listing", "data": {"after": null, "children": [
+       {"kind": "t1", "data": {"id": "nc2", "name": "t1_nc2", "parent_id": "t1_nc1", "author": "commenter_b", "body": "And over-conversion is normalized to 100%.", "score": 95, "created_utc": 1757602000.0, "depth": 1, "replies": ""}},
+       {"kind": "more", "data": {"count": 4, "name": "t1_nc9", "id": "nc9", "parent_id": "t1_nc1", "depth": 1, "children": ["nc9"]}}
+     ]}}}},
+   {"kind": "t1", "data": {"id": "nc3", "name": "t1_nc3", "parent_id": "t3_1nabc12", "author": "[deleted]", "body": "[deleted]", "score": 50, "created_utc": 1757603000.0, "depth": 0, "replies": ""}},
+   {"kind": "t1", "data": {"id": "nc4", "name": "t1_nc4", "parent_id": "t3_1nabc12", "author": "low_score", "body": "first", "score": 1, "created_utc": 1757604000.0, "depth": 0, "replies": ""}}
+ ], "before": null}}
+]

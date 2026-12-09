@@ -1,0 +1,19 @@
+Item Class: Charms
+Rarity: Magic
+Thawing Ruby Charm of the Sentinel
+--------
+Lasts 3.00 Seconds
+Consumes 40 of 80 Charges on use
+Currently has 80 Charges
++25% to Fire Resistance
+--------
+Requires: Level 25
+--------
+Item Level: 60
+--------
+Used when you become Ignited (implicit)
+--------
+Recover 28 Life when Used
+10% increased Duration
+--------
+Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.

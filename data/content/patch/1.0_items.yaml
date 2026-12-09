@@ -1,0 +1,1964 @@
+# Path of Exile 2 — 1.0.0 items: unique items (new / reworked / rebalanced) and item-system changes
+# that 1.0_changes.yaml does not already cover. Owner: C3-items (round 4).
+# SOURCE: GGG's official notes "Content Update 1.0.0 — Path of Exile 2: Full Release",
+# https://pathofexile2.com/community/post/683 (local copy data/raw/patchnotes/1.0.0.official.md, incl. 8 Dec update).
+# Every "Official 1.0.0 notes" detail block quotes the notes' own lines; titles/summaries condense them.
+# Lines labelled "0.5 unique data (unique_info)" (slot / 0.5 base) come from the project's PoB-PoE2 0.5 unique list,
+# NOT from the notes. Headhunter is not repeated here (see p10-headhunter); runes, charms, quivers, jewels,
+# shields, fluxes, alloys, weapon bases, mod tiers are in 1.0_changes.yaml.
+# IMPORTANT for agents: the notes list the 66 NEW uniques by name only — see p10u-new-uniques-names-only.
+
+- id: p10u-new-uniques-names-only
+  title: "New 1.0 unique items (66): official notes give only their names — no slot, base or stats"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The official 1.0.0 notes add 66 new unique items (Abyssus, Aegis Aurora, Kaom's Roots, Seven-League Step, The Sands of Time, Zalatl's Ire, ... full list below) but state ONLY their names: no item class, base type, level, drop source or modifiers. unique_info (0.5 PoB data) does not know them. Do not guess what a new unique does from its name or from a PoE1 unique of the same name; say the stats are not published in the notes and check poe2db / the game after the 1.0 data refresh."
+  details: |
+    - Official list ('New Unique item: X'): Abyssus, Aegis Aurora, Agnar, Ancestral Commander, Ashcaller, Belmund's Bandolier, Belmund's Bane, Benevolence, Blue Tongue, Bonemeld, Conqueror's Demand, Cradle of Blood, Daresso's Defiance, Death's Hand, Domhan's Despair, Dreadroar, Duskblight, Edge of Confluence, Elysium, Ervig's Ruin, Fellflight, Fidelio, Gatecrasher, Graveturn Bell, Greentusk, Hand of the Lords, Hand of Weeping Black, Hiltless, Hinekora's Will, Iter Exilium, Kaom's Roots, Makoto, Nighthowl, Nightwalker, Oro's Sacrifice, Penance, Reach of Night, Redbeak, Reins of the Lord, Requiem, Riptide, Sable Edge, Screamcatcher, Seven-League Step, Shattered Moon, Shiversting, Siegebreaker, Solerai's Radiance, Sorrowshroud, Spinehail, Stalwart Ode, The Celestial Brace, The Flame of Hope, The Hallowed Monarch, The Honoured Dead, The Leviathan, The River, The Sands of Time, The Thaumic Draw, The Wanderer, The Watcher in the Dark, Torchoak Step, Vile Communion, Windripper, Winter's Bite, Zalatl's Ire.
+    - 8 Dec update renamed four before launch: Benevolence (previously Keeper's Oblation), Graveturn Bell (previously Dead Ringer), Sable Edge (previously Rod of Enervation), Vile Communion (previously Feast of Entropy).
+    - The only other line about any of them: 'The Sands of Time Unique Body Armour now has the Sand Blink Skill (previously Blink), which has 3 cooldown uses. This is a descriptive and visual change only.' — so The Sands of Time is a Body Armour granting Sand Blink.
+    - Name clash: 'Requiem' is a new unique, but Requiem is also the skill granted by The Last Lament crossbow (whose Requiem no longer has a mana cost, see p10u-the-last-lament). unique_info('Requiem') currently resolves to The Last Lament — that is not the new unique.
+    - Some names are also PoE1 uniques (e.g. Aegis Aurora, Kaom's Roots, Seven-League Step); PoE2 versions need not match PoE1 (general knowledge, not from the notes).
+    - Where they come from: the notes do not say. Endgame reward pools changed too (Twilight Reliquary +2259 foiled unique options; Corrupted Precursor Beacon +48 unique options) — see p10-new-items-bases-uniques.
+    - Tool status (2026-12-08): unique_info returns 'unknown unique' for these names; kb_search finds this entry by name.
+  aliases: ["Abyssus", "Aegis Aurora", "Agnar", "Ancestral Commander", "Ashcaller", "Belmund's Bandolier", "Belmund's Bane", "Benevolence", "Blue Tongue", "Bonemeld", "Conqueror's Demand", "Cradle of Blood", "Daresso's Defiance", "Death's Hand", "Domhan's Despair", "Dreadroar", "Duskblight", "Edge of Confluence", "Elysium", "Ervig's Ruin", "Fellflight", "Fidelio", "Gatecrasher", "Graveturn Bell", "Greentusk", "Hand of the Lords", "Hand of Weeping Black", "Hiltless", "Hinekora's Will", "Iter Exilium", "Kaom's Roots", "Makoto", "Nighthowl", "Nightwalker", "Oro's Sacrifice", "Penance", "Reach of Night", "Redbeak", "Reins of the Lord", "Requiem", "Riptide", "Sable Edge", "Screamcatcher", "Seven-League Step", "Shattered Moon", "Shiversting", "Siegebreaker", "Solerai's Radiance", "Sorrowshroud", "Spinehail", "Stalwart Ode", "The Celestial Brace", "The Flame of Hope", "The Hallowed Monarch", "The Honoured Dead", "The Leviathan", "The River", "The Sands of Time", "The Thaumic Draw", "The Wanderer", "The Watcher in the Dark", "Torchoak Step", "Vile Communion", "Windripper", "Winter's Bite", "Zalatl's Ire", "Keeper's Oblation", "Dead Ringer", "Rod of Enervation", "Feast of Entropy"]
+  tags: [unique, new-unique, new-items, unknown-stats]
+
+- id: p10u-aerisvanes-wings
+  title: "Aerisvane's Wings (1.0 reworked): renamed Pledge of Absolution; Deflection from missing Armour, self Armour Break, Divine Strikes"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Renamed Pledge of Absolution (8 Dec update). Loses Decimating Strike and +20-30 Intelligence. 80-120% increased Armour and Evasion (was 50-70%) and 8-14% increased Attack Speed (was 5-10%) — old copies can get these two values with a Divine Orb. Adds Deflection Rating equal to 100% of missing Armour, 80-100% increased Armour Break Duration, Break your own Armour by 1% of Physical damage you deal with Hits, Divine Strikes while your Armour is Fully Broken, and Hits against you Break Armour equal to 40-60% of Physical Damage."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Has been renamed to Pledge of Absolution.
+      - No longer has Decimating Strike or +20-30 to Intelligence.
+      - Now grants 80-120% increased Armour and Evasion (previously 50-70%), and 8-14% increased Attack Speed (previously 5-10%). Existing items can be updated to the new values with a Divine Orb.
+      - Now grants Gain Deflection Rating Equal to 100% of Missing Armour, 80-100% increased Armour Break Duration, and Break your Armour equal to 1% of Physical Damage you deal with Hits.
+      - It also now grants You have Divine Strikes while your Armour is Fully Broken, and Hits against you Break Armour equal to 40-60% of Physical Damage.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Gloves, base Burnished Gauntlets. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Aerisvane's Wings", "Pledge of Absolution"]
+  tags: [unique, rework, gloves, deflection, armour-break, divine-strikes, rename]
+
+- id: p10u-alphas-howl
+  title: "Alpha's Howl (1.0 reworked): Werewolf Pack skill, Packleader, +60 Spirit (was +100)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Grants the Werewolf Pack skill (summons a pack of Werewolf Companions that explode for Cold damage on death; they can be buffed by Lunar Blessing), the unique modifier Packleader, and +60 to Spirit (was +100). A Divine Orb gives old copies only the new, lower Spirit value; they do not get the other changes."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants the Werewolf Pack Skill. Activating this Skill summons a Pack of Werewolf Companions, which explode dealing Cold Damage on death. These Werewolves can be Buffed by Lunar Blessing.
+      - It also now has the unique modifier Packleader, and +60 to Spirit (previously +100). Existing items can receive the new, worse Spirit value with a Divine Orb, but will not receive the other changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Helmet, base Armoured Cap. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Alpha's Howl"]
+  tags: [unique, rework, helmet, spirit, companion, werewolf, skill-granting]
+
+- id: p10u-apron-of-emiran
+  title: "Apron of Emiran (1.0 reworked): 100-150% Evasion/ES, +50-60 Life and the Guillotine skill"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "100-150% increased Evasion and Energy Shield (was 30-50%; old copies can be buffed with a Divine Orb). New copies also get +50-60 Life and the Guillotine skill (drops the Executioner's Guillotine on enemies: massive bleeds and culling; kills with it grant the Executioner buff that makes Culling Strikes much more effective). Existing items do not get the Life or the skill."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants 100-150% Increased Evasion and Energy Shield (previously 30-50%), existing items can be buffed with a Divine Orb.
+      - In addition it now grants +50-60 Life, and the Guillotine Skill, allowing you to drop the Executioner's Guillotine from the sky on your unsuspecting foes, inflicting massive bleeds and culling enemies. Killing enemies with this skill allows you to gain the Executioner buff, making your culling strikes much more effective. Existing items will not be affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Hermit Garb. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Apron of Emiran"]
+  tags: [unique, rework, body-armour, guillotine, culling-strike, bleed, skill-granting]
+
+- id: p10u-ashrend
+  title: "Ashrend (1.0 reworked): grants the Oaksworn Flame skill"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now grants the Oaksworn Flame skill: creates Volcanic Oaksworn roots around you; standing over them grants a powerful Fire damage boost. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants the Oaksworn Flame Skill, which creates Volcanic Oaksworn roots around you. Standing over them grants a powerful Fire damage boost. Existing Items are not affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Pathfinder Coat. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Ashrend"]
+  tags: [unique, rework, body-armour, fire, oaksworn-flame, skill-granting]
+
+- id: p10u-beetlebite
+  title: "Beetlebite (1.0 reworked): Act 2 drop on Threaded Shoes (lvl 16), Beetle Swarm skill, no more Thorns"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "No longer drops from the King in the Mists; now drops in Act 2, on the Threaded Shoes base with level requirement 16 (was 52). 15-20% Movement Speed (was 20-30%; Divine Orb applies it to old copies). Loses 100% increased Thorns damage. Gains 50% chance to Knock Back Bleeding enemies, Adds 5-7 to 10-14 Physical Damage to Attacks, and the Beetle Swarm skill (beetles spawn around you and from nearby corpses, run at enemies and explode, breaking a lot of Armour)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - No longer drops from the King in the Mists, instead now dropping in Act 2.
+      - Is now found on the Threaded Shoes base item type, and has a level requirement of 16 (previously 52).
+      - Now grants 15-20% Movement Speed (previously 20-30%). Existing Items can be updated with a Divine Orb, if you want to move slower.
+      - No longer grants 100% increased Thorns damage.
+      - It now grants 50% chance to knockback bleeding enemies, and 5-7 to 10-14 Physical Damage to Attacks.
+      - It also now grants the Beetle Swarm Skill, which passively spawns beetles around you and even more from nearby corpses. The beetles run towards your enemies exploding and breaking significant amounts of Armour.
+    - Slot/base: Boots — 1.0 base Threaded Shoes (0.5: Velour Shoes). Slot and 0.5 base come from the 0.5 unique data (unique_info), not from the patch notes.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Beetlebite"]
+  tags: [unique, rework, boots, levelling, act-2, beetle-swarm, armour-break, skill-granting]
+
+- id: p10u-birth-of-fury
+  title: "Birth of Fury (1.0 reworked): Flamewalker skill, +40-60 Armour, 25% of Armour vs Fire, immune to Flammability"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Loses 'Drop Ignited Ground while moving'. Gains the Flamewalker skill (while active, leaves a trail of Ignited Ground with every step; Ignites it inflicts can Spread), +40-60 to Armour, +25% of Armour applies to Fire Damage, and Flammability cannot be inflicted on you. Per the notes these changes do not affect existing versions."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - No longer no longer grant Drop Ignited Ground while moving.
+      - Now grants the Flamewalker Skill. while active, stride forth with the glorious aid of Ngamahu leaving a trail of Ignited Ground with every step. Ignites inflicted by this skill are able to Spread.
+      - These Boots also now grant +40-60 to Armour, +25% of Armour applies to Fire Damage, and Flammability cannot be inflicted on you. These changes do not affect existing versions of this Unique.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Boots, base Stone Greaves. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Birth of Fury"]
+  tags: [unique, rework, boots, ignite, ignited-ground, flamewalker, skill-granting]
+
+- id: p10u-bloodbarrier
+  title: "Bloodbarrier (1.0 reworked): Corrupted Blood on Block = 200% of max Life; Parried enemies take 5% of their Corrupted Blood"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "'Inflict Corrupted Blood for 5 s on Block dealing 50% of your max Life per second' becomes 'Inflict Corrupted Blood equal to 200% of your maximum Life when you Block' — this applies to existing items. New copies also 'Deal Physical Damage equal to 5% of Target's Corrupted Blood when Inflicting Parried' (existing items do not get this)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - No longer has Inflict Corrupted Blood for 5 Seconds on Block, Dealing 50% of Your Maximum Life as Physical Damage Per Second. Now has Inflict Corrupted Blood Equal to 200% of Your Maximum Life when you Block. Existing items are affected by this change.
+      - Now has Deal Physical Damage Equal to 5% of Target's Corrupted Blood when Inflicting Parried. Existing items will not receive this change.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Shield, base Iron Buckler. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+    Corrupted Blood itself was reworked in 1.0 (see p10-corrupted-blood-rework).
+  aliases: ["Bloodbarrier"]
+  tags: [unique, rework, shield, buckler, corrupted-blood, parry, block]
+
+- id: p10u-blood-price
+  title: "Blood Price (1.0 reworked): Blood Magic, attack damage from Life cost, Life Reserved on enemies"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 80-100% increased Armour, +180-220 to maximum Life, Enemies in your Presence have at least 10% of Life Reserved, Attacks gain added Physical Damage equal to 25-33% of their Life Cost, and Blood Magic. Existing versions are unaffected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now provides 80-100% increased Armour, +180-220 to Maximum Life, and Enemies in your Presence have at least 10% of Life Reserved.
+      - It also now grants Attacks gain added Physical Damage equal to 25-33% of their Life Cost, and Blood Magic. Existing versions of this Unique are unaffected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Helmet, base Fierce Greathelm. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Blood Price"]
+  tags: [unique, rework, helmet, blood-magic, life-cost, skill-cost]
+
+- id: p10u-blue-flame-bracers
+  title: "Blue Flame Bracers (1.0 reworked): Frostflame skill: your Cold damage feeds Ignite; ignited enemies get Volatile Ice"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 120-160% increased Armour and Energy Shield, and your Cold Damage also contributes to Flammability and Ignite magnitudes; loses +20 maximum Energy Shield. Grants the Frostflame skill (enemies you Ignite are inflicted with Volatile Ice, taking Cold damage over the Ignite duration). Fire and Cold Resistance 20-30% each (was 10-15%; Divine Orb updates old copies' resistances)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grant 120-160% increased Armour and Energy Shield, and Your Cold Damage also contributes to Flammability and Ignite magnitudes.
+      - No longer provides +20 Maximum Energy Shield.
+      - Now grants the Frostflame Skill, which causes enemies you ignite to be inflicted with Volatile Ice, dealing Cold Damage to them over the duration of the ignite.
+      - They also now have 20-30% Fire Resistance (previously 10-15%) and 20-30% Cold Resistance (previously 10-15%). Existing items can be updated to the new Resistance values with a Divine Orb.
+    - Slot: not in the 0.5 unique data used by unique_info (the notes do not state its slot).
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Blue Flame Bracers"]
+  tags: [unique, rework, gloves, cold, ignite, frostflame, skill-granting]
+
+- id: p10u-briskwrap
+  title: "Briskwrap (1.0 reworked): Evasion/Dex/Cold res + Deflection; consumes corpses for flask and Frenzy charges"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 60-100% increased Evasion Rating, +20-30 Dexterity, +20-30% Cold Resistance, Deflection Rating equal to 20-30% of Evasion Rating; every 3 seconds Consumes a Corpse in your Presence, gaining +1-3 Life Flask charges, +1-3 Mana Flask charges and a 25% chance for a Frenzy Charge per corpse consumed. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - It now grants 60-100% Increased Evasion Rating, +20-30 to Dexterity, +20-30% to Cold Resistance, and Gain Deflection Rating equal to 20-30% of Evasion Rating.
+      - In addition, it now has Every 3 seconds, Consume a Corpse in your Presence, Gain +1-3 Life Flask Charges when you Consume a Corpse, Gain +1-3 Mana Flask Charges when you Consume a Corpse, and 25% Chance to gain a Frenzy Charge when you Consume a Corpse. Existing Items are not affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Rhoahide Coat. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Briskwrap"]
+  tags: [unique, rework, body-armour, deflection, frenzy-charge, corpse, flask]
+
+- id: p10u-byrnabas
+  title: "Byrnabas (1.0 reworked): Storm Caster tornado skill; Cold and Lightning variants; +1 Storm Skill limit"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Grants the Storm Caster skill (a Lightning or Cold Tornado periodically sweeps through enemies). Now has Cold and Lightning variants and grants +1 to Limit of Storm Skills; Cold variant 30-40% Cold Resistance, Lightning variant 30-40% Lightning Resistance."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants the Storm Caster Skill, which creates a Lightning Tornado or Cold Tornado periodically sweeping through enemies.
+      - Now has Cold and Lightning variants, and grants +1 to Limit of Storm Skills.
+      - The Cold variant grants 30-40% to Cold Resistance, while the Lightning variant grants 30-40% to Lightning Resistance.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Belt, base Wide Belt. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Byrnabas"]
+  tags: [unique, rework, belt, storm-skill, tornado, skill-granting]
+
+- id: p10u-candlemaker
+  title: "Candlemaker (1.0 reworked): 30-50% Fire Damage and the Candlemaker's Incinerate skill"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "30-50% increased Fire Damage (was 20-40%; Divine Orb updates old copies). Grants Candlemaker's Incinerate: a channelled torrent of Fire from your hand that Ignites enemies in front of you and grows stronger the longer you channel; consumes a Fire Infusion if possible for massively increased range and to apply Exposure. (This rework was missing from the first notes and added in the 8 Dec update.)"
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants 30-50% increased Fire Damage (previously 20-40%). Existing items can receive the new values with a Divine Orb.
+      - They also now grant the Candlemaker's Incinerate Skill. This Skill conjures a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to gain massively increased Range and apply Exposure.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Gloves, base Sombre Gloves. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Candlemaker"]
+  tags: [unique, rework, gloves, fire, incinerate, channelling, infusion, skill-granting]
+
+- id: p10u-deathblow
+  title: "Deathblow (1.0 reworked): Reaper's Touch: stacks from Rare/Unique kills give Culling Strike on Normal/Magic hits"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Gain 1 Reaper's Touch per Power of slain Rare or Unique enemies (max 100). When hitting a Normal or Magic target you lose 1 Reaper's Touch (if able) to give that hit Culling Strike with an infinite Culling Strike threshold. All Reaper's Touch is lost after 10 seconds without gaining any."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now have Gain 1 Reaper's Touch per Power of Slain Rare or Unique Enemies. You can have up to 100 Reaper's Touch, and you lose 1 Reaper's Touch if able when Hitting a Normal or Magic Target to give that Hit Culling Strike and infinite Culling Strike threshold. All Reaper's Touch is lost of you go 10 seconds without gaining any.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Gloves, base Doubled Gauntlets. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Deathblow"]
+  tags: [unique, rework, gloves, culling-strike, reapers-touch]
+
+- id: p10u-dustbloom
+  title: "Dustbloom (1.0 reworked): Fragile Regrowth (up to 10 stacks, recover Life/Mana when hit) and recovery-rate mods"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Grants the Fragile Regrowth buff (up to 10 stacks; when Hit, lose all stacks to recover 10% of max Life and Mana per stack over 4 s). Also 100-150% increased Evasion, 20-30% Cold Resistance, and 10-50% increased Recoup Speed, Life and Mana Regeneration Rate, Flask Recovery Rate and Energy Shield Recharge Rate. Existing items are unaffected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants the Fragile Regrowth Buff, which builds up to 10 stacks. WHen Hit, lose all stacks of Fragile Regrowth to recover 10% of your maximum Life and Mana per stack over 4 seconds.
+      - Now grants 100-150% Increased Evasion Rating, 20-30% to Cold Resistance, 10-50% Increased Recoup Speed, and 10-50% Increased Life and Mana Regeneration Rate.
+      - Also now grants 10-50% Increased Flask Recovery Rate, and 10-50% Increased Energy Shield Recharge Rate.
+      - Existing items are unaffected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Studded Vest. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Dustbloom"]
+  tags: [unique, rework, body-armour, recovery, recoup, regeneration]
+
+- id: p10u-everlasting-gaze
+  title: "Everlasting Gaze (1.0 reworked): Life regen, Zealot's Oath and the Blessing of Lunaris skill"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now Regenerate 4-6 Life per second and Zealot's Oath, plus the Blessing of Lunaris skill (costs Energy Shield to grant a Cold damage buff; hitting with Cold skills calls Moonbeams at enemies). Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants Regenerate 4-6 Life Per Second, and Zealot's Oath.
+      - Now grants the Blessing of Lunaris Skill, which costs Energy Shield to grant you a cold damage buff, and hitting enemies with Cold Skills calls down the aid of Lunaris sending Moonbeams at your foes.
+      - Existing Items will not be affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Azure Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Everlasting Gaze", "The Everlasting Gaze"]
+  tags: [unique, rework, amulet, zealots-oath, cold, energy-shield, skill-granting]
+
+- id: p10u-forgotten-warden
+  title: "Forgotten Warden (1.0 reworked): Evasion/ES lowered to 150-200%; Spirit Vessel minions trigger Slam/Warcry effects"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "150-200% increased Evasion and Energy Shield (was 200-300%; Divine Orb updates old copies). Spirit Vessel Minions can now trigger Slam and Warcry effects as if they were the player (notably Molten Fissures and Earthshatter)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now has 150-200% Increased Evasion and Energy Shield (previously 200-300%). Existing items can be updated using a Divine Orb.
+      - Spirit Vessel Minions can now trigger Slam and Warcry effects as if they were a player (notably for Molten Fissures and Earthshatter).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Primal Markings. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Forgotten Warden"]
+  tags: [unique, rework, body-armour, minion, spirit-vessel, slam, warcry]
+
+- id: p10u-gloomform
+  title: "Gloomform (1.0 reworked): Evasion+ES, Blind in Presence, double Evasion while Sprinting, Shadow Illusion skill"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Loses 'Creates a Smoke Cloud when Stationary'. Now 100-150% increased Evasion and Energy Shield (was Evasion only; this applies to existing copies). Adds Enemies in your Presence are Blinded, Double Evasion Rating while Sprinting, and the Shadow Illusion skill (dodge rolling creates a short-lived 1-Life Shade that explodes if destroyed by an enemy hit; the explosion also triggers if you are hit while Sprinting)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - No longer has Creates a Smoke Cloud when Stationary.
+      - Now provides 100-150% increased Evasion and Energy Shield (previously 100-150% increased Evasion Rating), this change affects existing versions of this Unique.
+      - Now grants Enemies in your Presence are Blinded.
+      - It also now grants Double Evasion Rating while Sprinting, and now grants the Shadow Illusion Skill. While active, this Skill creates a short-lived Shade whenever you dodge roll. Shades created this way have 1 Life, and Trigger an explosion if destroyed by an enemy Hit. The same explosion is also Triggered if you are Hit while Sprinting.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Waxed Jacket. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Gloomform"]
+  tags: [unique, rework, body-armour, blind, sprint, shade, skill-granting]
+
+- id: p10u-hinekoras-sight
+  title: "Hinekora's Sight (1.0 reworked): +500-1000 Accuracy/Evasion; Future-Past replaced by Inevitable Attack Critical Hits"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "+500-1000 Accuracy Rating and +500-1000 Evasion Rating (both were 300-600; Divine Orb upgrades old copies). No longer grants the Future-Past skill; now has Inevitable Attack Critical Hits — existing items do not get these two changes."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants +500-1000 Accuracy rating and +500-1000 Evasion Rating (both previously 300-600). Existing items can be upgraded with a Divine Orb.
+      - No longer grants the Future-Past Skill, and now has Inevitable Attack Critical Hits. Existing Items will not have these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Stellar Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Hinekora's Sight"]
+  tags: [unique, rework, amulet, accuracy, evasion, critical-hit]
+
+- id: p10u-icetomb
+  title: "Icetomb (1.0 reworked): Arctic Tomb skill, Armour/ES and Mana, +75% Cold res; Thorns removed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Loses Thorns damage equal to 10-18% of max Mana. Gains 120-160% increased Armour and Energy Shield, +60-100 max Mana and the Arctic Tomb skill (a frozen barrier up to 10 stages, each 10% more Armour; when you are hit it breaks in an icy blast around you) — not on existing items. +75% Cold Resistance (was 30-40%; old copies can get it with a Divine Orb)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - No longer grants Thorns Damage equal to 10-18% of your Maximum Mana.
+      - Now grants 120-160% Increased Armour And Energy Shield, and +60-100 Maximum Mana.
+      - Also now grants the Arctic Tomb Skill, which lets you shield yourself with a frozen barrier, for up to 10 Maximum stages. Each stage grants you 10% more Armour, and upon being hit the barrier is destroyed to deal an icy blast around you. Existing items are not affected by these changes.
+      - In addition it now grants +75% to Cold Resistance (previously 30-40%), existing items can receive this new value with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Mail Vestments. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Icetomb"]
+  tags: [unique, rework, body-armour, cold, arctic-tomb, skill-granting, thorns]
+
+- id: p10u-idle-hands
+  title: "Idle Hands (1.0 reworked): Idle Hands skill: Puppets cast your spells; 12% Skill Speed on Full Mana"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Grants the Idle Hands skill: Puppets of you periodically cast one of your Spells from your first valid weapon set (damaging, non-Channelling, non-Buff spells you could cast with no cooldown); each different spell they cast adds a stacking Skill Speed buff. 12% increased Skill Speed on Full Mana replaces 25% increased Attack Speed on Full Mana."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants the Idle Hands Skill. While active, your hands take on a mind of their own, periodically creating Puppets of yourself to cast one of your Spells from your first valid Weapon Set. For each different Spell your Puppets cast, gain a stacking Buff that increases your Skill Speed. Puppets can only cast damaging, non-Channelling, non-Buff Spells you could cast that have no cooldown.
+      - Now grants 12% increased Skill Speed when on Full Mana. It no longer grants 25% increased Attack Speed while on Full Mana.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Gloves, base Sectioned Bracers. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Idle Hands"]
+  tags: [unique, rework, gloves, spell, skill-speed, puppet, skill-granting]
+
+- id: p10u-igniferis
+  title: "Igniferis (1.0 reworked): periodic Life burst from regen changed; Warmth aura skill"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration (was 1 Life per 0.2) — affects existing copies. Grants the Warmth skill: a free Persistent Aura giving Life Regeneration, Life Recoup, Mana Recoup and Recoup Speed to you and nearby allies."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration (previously 1 life for every 0.2). This change affects existing versions of this Unique.
+      - Now grants the Warmth Skill which is a free Persistent Aura that grants Life Regeneration, Life Recoup, Mana Recoup and Recoup Speed to you and nearby allies.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Crimson Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Igniferis"]
+  tags: [unique, rework, amulet, regeneration, recoup, aura, skill-granting]
+
+- id: p10u-infernoclasp
+  title: "Infernoclasp (1.0 reworked): renamed Molten Tenet and obtainable again; Armour vs Fire, phys as extra fire"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Renamed Molten Tenet and can once again be obtained. Now +10-20 Strength, 25-50% Fire Resistance, Gain 10% of Physical Damage as Extra Fire Damage, 25-50% of Armour also applies to Fire Damage, Enemies in your Presence gain 10% of their Physical Damage as Extra Fire Damage, and 10% of Fire Damage prevented Recouped as Life. Existing versions are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Has been renamed to Molten Tenet, and can once again be obtained.
+      - Now grants +10-20 Strength, 25-50% to Fire Resistance, and Gain 10% of Physical Damage as Extra Fire Damage.
+      - It also now grants 25-50% of Armour also Applies to Fire Damage, Enemies in your Presence gain 10% of their Physical Damage as Extra Fire Damage, and 10% of Fire Damage prevented Recouped as Life.
+      - Existing versions of this Unique are not affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Belt, base Plate Belt. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Infernoclasp", "Molten Tenet"]
+  tags: [unique, rework, belt, fire, armour, rename]
+
+- id: p10u-keelhaul
+  title: "Keelhaul (1.0 reworked): flasks gain 1-2 charges/s with halved recovery; triggers Geyser on flask use"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Life and Mana Flasks gain 1-2 charges per second (was 0.25 each), with 50% reduced Life and Mana Flask Recovery Rate. Triggers the Geyser skill on a nearby enemy when you use a Flask (a water geyser dealing freezing Cold damage)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants Life Flasks gain 1-2 Charges Per Second (previously 0.25 charges per second), Mana Flasks gain charges 1-2 per second (previously 0.25 charges per second), 50% reduced Life Flask Recovery Rate, and 50% reduced Mana Flask Recovery Rate.
+      - It now has Trigger Geyser Skill on nearby enemy when using a Flask, this skill creates a geyser of water that hits enemies with freezing Cold Damage.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Belt, base Linen Belt. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Keelhaul"]
+  tags: [unique, rework, belt, flask, flask-charges, geyser, skill-granting]
+
+- id: p10u-kingsguard
+  title: "Kingsguard (1.0 reworked): renamed The Biting Gale; Deflect all Hits while you have Endurance Charges"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Renamed The Biting Gale. Now 70-100% increased Armour, +60-80 max Life, 10-15% to all Elemental Resistances, Deflect all Hits you take while you have Endurance Charges, -10% to amount of Damage Prevented by Deflection, and lose 1 Endurance Charge when you take damage from a Deflected hit."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Has been renamed to The Biting Gale.
+      - It now provides 70-100% increased Armour, +60-80 to Maximum Life, 10-15% to All Elemental Resistances, Deflect all Hits you take while you have Endurance Charges, -10% to Amount of Damage Prevented by Deflection, and Lose 1 Endurance Charge when you take Damage from a deflected Hit.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Full Plate. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+    Related: the Legacy of Kingsguard rune (Aldur's Legacy) has been disabled; existing runes unaffected (see p10-odur-legacy-runes).
+  aliases: ["Kingsguard", "The Biting Gale"]
+  tags: [unique, rework, body-armour, deflection, endurance-charge, rename]
+
+- id: p10u-lifesprig
+  title: "Lifesprig (1.0 reworked): spell-cast leech replaced by Life regen; 200 Mana spent -> Overgrown plant skill"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Loses 'Leeches 1% of maximum Life when you Cast a Spell'. Now 5-10 Life Regeneration per second if you've used a spell recently, and after spending 200 Mana your next Plant skill will be Overgrown."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - No longer has Leeches 1% of maximum Life when you Cast a Spell.
+      - Now grants (5-10) Life Regeneration per second if you've used a spell recently.
+      - Now grants After spending 200 Mana your next plant skill will be Overgrown.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Wand, base Attuned Wand. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Lifesprig"]
+  tags: [unique, rework, wand, plant, overgrown, regeneration]
+
+- id: p10u-ligurium-talisman
+  title: "Ligurium Talisman (1.0 reworked): Self Sacrifice skill (Life into Energy Shield); now a Vaal unique"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Grants the Self Sacrifice skill (sacrifice your Life to regenerate more of it back as Energy Shield; not on existing items) and is now a Vaal Unique item."
+  details: |
+    - Official 1.0.0 notes (Rebalanced + Reworked Unique item):
+      - Now has the Self Sacrifice Skill, which lets you sacrifice your life to regenerate more of that back as Energy Shield. This does not affect existing items.
+      - The Ligurium Talisman Unique Amulet is now a Vaal Unique item.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Lapis Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Ligurium Talisman"]
+  tags: [unique, rework, amulet, energy-shield, vaal, skill-granting]
+
+- id: p10u-nebuloch
+  title: "Nebuloch (1.0 reworked): consumes an Endurance Charge for 150% damage as extra Chaos; 40-75% crit"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Loses 'Attacks consume an Endurance Charge if able to Critically Hit'. Now consumes an Endurance Charge to gain 150% of damage as extra Chaos Damage, and has 40-75% increased Critical Hit Chance. Existing items are unaffected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - No longer has Attacks consume an Endurance Charge if able to Critically Hit.
+      - It now consumes an Endurance Charge to gain 150% of damage as extra Chaos Damage and also has 40-75% increased Critical Hit Chance. Existing items are unaffected by this change.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Mace, base Brigand Mace. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Nebuloch"]
+  tags: [unique, rework, mace, chaos, endurance-charge, critical-hit]
+
+- id: p10u-nightscale
+  title: "Nightscale (1.0 reworked): Siren's Scales skill; mana regen drawback removed; crit 30-40%"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Grants the Siren's Scales skill (persistent buff that drains Mana and reduces Physical and Cold damage taken). Loses 'Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently'. Now 100% increased Mana Regeneration Rate if you've dealt a Critical Hit recently (was 150%) and 30-40% increased Critical Hit Chance (was 30-50%; Divine Orb updates old copies)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants the Siren's Scales Skill, a persistent buff which, while active, drains mana and reduces physical and cold damage taken.
+      - It no longer has Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently.
+      - Now grants 100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently (previously 150%), and 30-40% increased Critical Hit Chance (previously 30-50%). A Divine Orb can be used to update the values on existing items, if you really wanted to.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Gloves, base Pauascale Gloves. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Nightscale"]
+  tags: [unique, rework, gloves, critical-hit, mana, skill-granting]
+
+- id: p10u-pragmatism
+  title: "Pragmatism (1.0 reworked): Maji Platemail, +1-3 Charm Slots, Charms can't be used -> Wildwood Empowerment bonuses"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now on the Maji Platemail base. 200-260% increased Armour and Evasion (was 200-300%), +17% Chaos Resistance (was -17%), +1-3 Charm Slots. Replaces 'Charms use no Charges' with 'Charms cannot be used' plus Wildwood Empowerment Bonuses based on your Charms (a buff tied to each equipped charm, with unique bonuses for Unique charms)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Is now found on the Maji Platemail base item type.
+      - Now has 200-260% Increased Armour and Evasion (previously 200-300%).
+      - Now has +17% to Chaos Resistance (previously -17% to Chaos Resistance).
+      - Now also has +1-3 Charm Slots.
+      - No longer has Charms use no Charges. It now has Charms cannot be used, and Grants Wildwood Empowerment Bonuses based on your Charms. Wildwood Empowerment Bonuses are buffs that are tied to each equipped charm which also includes unique bonuses for Unique charms.
+    - Slot/base: Body Armour — 1.0 base Maji Platemail (0.5: Explorer Armour). Slot and 0.5 base come from the 0.5 unique data (unique_info), not from the patch notes.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Pragmatism"]
+  tags: [unique, rework, body-armour, charm, charm-slots, wildwood]
+
+- id: p10u-oberns-bastion
+  title: "Obern's Bastion (1.0 reworked): Bastion of Light skill: stand still for Consecrated Ground and ailment/stun immunity"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Also grants the Bastion of Light skill: while stationary a Bastion of Light charges; when full it places Consecrated Ground at your feet and grants a buff with Life Regeneration, Movement Speed, Elemental Ailment Immunity and Light Stun Immunity."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now also grants the Bastion of Light Skill. While stationary a Bastion of Light starts to charge. When fully charged, Consecrated Ground is placed at your feet and grants the Bastion of Light Buff which provides Life Regeneration, Movement Speed, Elemental Ailment Immunity and Light Stun Immunity.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Boots, base Stacked Sabatons. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Obern's Bastion"]
+  tags: [unique, rework, boots, consecrated-ground, ailment-immunity, skill-granting]
+
+- id: p10u-pandemonius
+  title: "Pandemonius (1.0 reworked): Heart of Ice skill; Frozen enemies' elemental resistances inverted"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Grants the Heart of Ice skill (Chills enemies in your Presence), Hits against Frozen enemies treat Monster Elemental Resistance values as inverted, Blind Chilled enemies on Hit, and 50-100% Cold Resistance. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants the Heart of Ice Skill, which chills enemies in your Presence.
+      - Now grants Hits against Frozen Enemies treat Monster Elemental Resistances values as inverted, Blind Chilled enemies on Hit, and 50-100% to Cold Resistance.
+      - Existing items are not affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Lapis Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Pandemonius", "The Pandemonius"]
+  tags: [unique, rework, amulet, cold, freeze, chill, resistance, skill-granting]
+
+- id: p10u-powertread
+  title: "Powertread (1.0 reworked): Power Leylines skill and Power Charge remnants; crit-per-charge removed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 20% chance for Remnants to be Power Charge remnants and grants the Power Leylines skill (shows leylines on the ground that grant Power Charges while you stand on them). Loses 12% increased Critical Damage Bonus per Power Charge. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants 20% chance for Remnants to be Power Charge remnants instead.
+      - Now grants Power Leylines Skill, which allow you to see powerful leylines on the ground which grant you power charges for standing on them
+      - No longer grants 12% increased Critical Damage Bonus per Power Charge.
+      - Existing items will not be affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Boots, base Hunting Shoes. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Powertread"]
+  tags: [unique, rework, boots, power-charge, remnant, leyline, skill-granting]
+
+- id: p10u-quatls-molt
+  title: "Quatl's Molt (1.0 reworked): Serpent Bearer skill: Venom stored while sprinting, Necrotic Poison burst"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Grants the Serpent Bearer skill (stores Venom while you Sprint; when the sprint ends it triggers, damaging and applying Necrotic Poison to enemies around you). +17-31% Chaos Resistance (was 17-23%); old copies can reroll the resistance with a Divine Orb but cannot get the skill."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants the Serpent Bearer Skill. While active, this Skill stores Venom while you Sprint. When your sprint ends, this skill is Triggered to unleash the stored Venom to damage and apply Necrotic Poison to enemies around you.
+      - It also now grants +17-31% Chaos Resistance (previously +17-23%). Existing versions of this Unique can try to obtain better Chaos Resistance values with a Divine Orb, but cannot receive the new Skill.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Serpentscale Coat. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Quatl's Molt"]
+  tags: [unique, rework, body-armour, poison, necrotic-poison, sprint, skill-granting]
+
+- id: p10u-radiant-grief
+  title: "Radiant Grief (1.0 reworked): Radiance skill replaces the 200 base Fire ignite aura; Light Radius scales Ignite"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Loses 'Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage'; instead grants the Radiance skill (Ignites enemies in an area; scales with level and supports; Light Radius increases apply to its area). Also +25-35% Fire Resistance (was 15-25%; Divine Orb upgrades old copies), increases/reductions to Light Radius also apply to Ignite Magnitude, and +30-50 max Life. Its Runemastered Verisium upgrade no longer grants 30-50% increased Ignite Magnitude (existing items keep it)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants +25-35% to Fire Resistance (previously 15-25%), existing items can be upgraded with a Divine Orb.
+      - Now grants Increases and Reductions to Light Radius also apply to Ignite Magnitude, and +30-50 to Maximum Life.
+      - No longer has Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage.
+      - It now grants the Radiance Skill, which ignites enemies in an area, and increases to Light Radius also apply to Area of effect for the Radiance Skill. The goal of making this a skill is to allow the Ignite to scale with increased levels and the ability to socket supports.
+      - The Radiant Grief Runemastered Verisium Upgrade no longer grants 30-50% increased Ignite Magnitude. Existing items will not be affected by this change.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Helmet, base Lace Hood. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+    Rename: its Runeforged upgrade is now called Runemastered Lace Hood (previously Runeforged Lace Hood).
+  aliases: ["Radiant Grief"]
+  tags: [unique, rework, helmet, ignite, light-radius, radiance, skill-granting, runemastered]
+
+- id: p10u-rondel-of-fragility
+  title: "Rondel of Fragility (1.0 reworked): lower base values plus Empower Medallion skill that scales the amulet's own mods"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "10% increased Skill Speed (was 15-30%), 12-15% increased Critical Hit Chance (was 20-30%), 20-30% increased Damage (was 30-50%), -10% to all Elemental Resistances (was -30%). Grants the Empower Medallion skill: a stacking buff that increases the effect of this amulet's modifiers. Existing items can be updated with a Divine Orb."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants 10% increased Skill Speed (previously 15-30%), 12-15% increased Critical Hit Chance (previously 20-30%), 20-30% increased Damage (previously 30-50%), and -10% to all Elemental Resistances (previously -30%).
+      - Now grants the Empower Medallion Skill, which grants a stacking Buff that increases the effect of Modifiers on this Amulet.
+      - Existing items can be updated to the new values with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Lunar Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Rondel of Fragility"]
+  tags: [unique, rework, amulet, skill-speed, critical-hit, skill-granting]
+
+- id: p10u-serpents-egg
+  title: "Serpent's Egg (1.0 reworked): drops Incubating a new modifier that hatches after 1000 kills"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now drops Incubating a new modifier: after killing 1000 monsters while the amulet is equipped it hatches. Existing items cannot hatch. The notes do not say what the hatched modifier is."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Is now Incubating a New Modifier when dropped. After killing 1000 monsters while the amulet is equipped, it will hatch. Existing items will sadly remain unhatchable.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Gold Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Serpent's Egg"]
+  tags: [unique, rework, amulet, incubator]
+
+- id: p10u-surefooted-sigil
+  title: "Surefooted Sigil (1.0 reworked): +10-15 Dex; leap skills grant Agility (temporary sprint benefits) on landing"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "+10-15 Dexterity (was +5-15; Divine Orb updates old copies). Skills which leap into the air grant Agility when you land — a buff that temporarily grants you the benefits of sprinting."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants +10-15 Dexterity (previously +5-15), existing items can be updated with a Divine Orb.
+      - Now grants Skills which leap into the air grant Agility when you land. Agility is a buff which grants you the benefits of sprinting temporarily.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Jade Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Surefooted Sigil"]
+  tags: [unique, rework, amulet, leap, agility, sprint, dexterity]
+
+- id: p10u-stone-of-lazhwar
+  title: "Stone of Lazhwar (1.0 reworked): Block chance from max Mana, Mana Cost Efficiency; Focus requirement removed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 20-30% increased Mana Cost Efficiency, +5% chance to Block per 10% of maximum Mana you have, and lose 5% of maximum Mana when you Block. No longer has +15-25% chance to Block while holding a Focus. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants 20-30% increased Mana Cost Efficiency, +5% chance to Block per 10% of Maximum Mana you have, and Lose 5% of Maximum Mana when you block.
+      - It no longer has +15-25% chance to Block while holding a Focus.
+      - These changes do not affect existing items.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Lapis Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Stone of Lazhwar"]
+  tags: [unique, rework, amulet, block, mana]
+
+- id: p10u-trampletoe
+  title: "Trampletoe (1.0 reworked): overkill splash uses the killing hit's damage types; 20% Movement Speed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The 'deal 30% of Overkill damage to enemies within 2 metres' effect no longer scales with your damage modifiers (it is already scaled by the original Hit) and now deals damage of the overkilling hit's types instead of always Physical — affects existing items. Movement Speed 20% (was 15%; Divine Orb updates old copies)."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Deal 30% of Overkill damage to enemies within 2 metres of the enemy killed no longer scales with your damage modifiers (as it is already scaled by the original Hit).
+      - It now deals damage proportional to the damage dealt of the Overkilling Hit (instead of always dealing Physical damage), this affects existing items.
+      - Now provides 20% increased Movement Speed (previously 15%), existing versions of this Unique can be updated to the new value with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Boots, base Trimmed Greaves. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Trampletoe"]
+  tags: [unique, rework, boots, overkill, movement-speed]
+
+- id: p10u-the-dancing-mirage
+  title: "The Dancing Mirage (1.0 reworked): renamed Vow of Noama; Dancing Mirages skill (rewind teleport + 10 Tailwind)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Renamed Vow of Noama. Grants the Dancing Mirages skill: retrace your steps, teleporting to your past location and gaining 10 Tailwind stacks. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Has been renamed to Vow of Noama.
+      - Now grants the Dancing Mirages Skill, which lets you retrace your steps teleporting to your past location and gaining 10 Tailwind stacks. Existing Items will not be affected by this change.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Wayfarer Jacket. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+    The 8 Dec update line reads 'Vow of Noama: Has been renamed to Vow of Noama.' (a typo in the official notes; the main notes say The Dancing Mirage -> Vow of Noama).
+  aliases: ["The Dancing Mirage", "Vow of Noama"]
+  tags: [unique, rework, body-armour, tailwind, teleport, rename, skill-granting]
+
+- id: p10u-the-infinite-pursuit
+  title: "The Infinite Pursuit (1.0 reworked): Bonespear Field skill, Hazard crit, 15% Movement Speed; ailment drawback removed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Grants the Bonespear Field skill (stomp creating a field of bone spears that remain for a duration or explode when enemies touch them, damaging, Maiming and Impaling). 10-20% increased Hazard Critical Hit Chance, 50% increased Hazard Critical Damage Bonus, 15% Movement Speed (was 10%; Divine Orb updates old copies' Movement Speed). No longer increases your chance to be afflicted by ailments when hit, nor 25% Movement Speed while affected by an Ailment."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants the Bonespear Field Skill, which stomps the ground causing a field of bone spears to burst out of the ground in front of you. The spears remain for a duration, or explode when enemies touch them, damaging, Maiming and Impaling them.
+      - Now grant 10-20% increased Hazard Critical Hit Chance, 50% increased Hazard Critical Hit Damage Bonus and 15% Movement Speed (previously 10%). Existing versions of this Unique can be updated to the new Movement Speed value with a Divine Orb.
+      - The Boots no longer grant increased chance to be afflicted by ailments when hit, or 25% increased Movement Speed while affected by an Ailment.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Boots, base Bronze Greaves. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Infinite Pursuit"]
+  tags: [unique, rework, boots, hazard, impale, maim, skill-granting]
+
+- id: p10u-thunderstep
+  title: "Thunderstep (1.0 reworked): obtainable again; Thunderous Impact triggers when leap skills land"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Can once again be obtained. Now 80-100% increased Evasion, 15-25% Movement Speed, +10-15 Dexterity, +30-50% Lightning Resistance, and the Thunderous Impact skill, Triggered when skills which leap into the air land (a slam that deals attack damage not based on your weapon and leaves Shocked Ground). Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Can once again be obtained.
+      - They now have 80-100% increased Evasion Rating, 15-25% increased Movement Speed, +10-15 to Dexterity, and +30-50% Lightning Resistance.
+      - Now grants the Thunderous Impact Skill, and Skills which Leap into the air Trigger Thunderous Impact when you land. Thunderous Impact slams the ground with thunderous force, dealing attack damage which isn't based on your equipped weapon, and leaving Shocked Ground in the area. Existing items are not affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Boots, base Steeltoe Boots. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Thunderstep"]
+  tags: [unique, rework, boots, leap, shocked-ground, lightning, skill-granting]
+
+- id: p10u-tidebreaker
+  title: "Tidebreaker (1.0 reworked): 140-180% Physical; Anchor Drop after Heavy Stunning a Rare/Unique"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "140-180% increased Physical Damage (was 120-150%; Divine Orb updates old copies). Grants the Anchor Drop skill: after you Heavy Stun a Rare or Unique enemy, the Brine King drops a massive anchor on the target that slams after a short delay for immense damage and Crushes enemies."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now has 140-180% increased Physical Damage (previously 120-150%), existing items can be updated to the new values with a Divine Orb.
+      - It also now grants the Anchor Drop Skill which after Heavy Stunning a Rare or Unique enemy, causes you to receive the aid of the Brine King to send a massive Anchor that falls from the sky onto your target, Slamming into the ground after a short delay to deal immense damage and Crush your enemies.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Mace, base Pointed Maul. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Tidebreaker"]
+  tags: [unique, rework, mace, heavy-stun, crush, skill-granting]
+
+- id: p10u-titanrot-cataphract
+  title: "Titanrot Cataphract (1.0 reworked): Cannot be Light Stunned; Stone Ward skill turns prevented damage into Guard"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now Cannot be Light Stunned and grants the Stone Ward skill (builds stone when you prevent damage; when enough is built it forms armour granting Guard for a duration). Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants Cannot be Light Stunned, and the Stone Ward Skill, which builds up stone when you prevent damage, after building up enough, forms the stone into your own suit of armour, granting you guard for a duration. Existing items will not be affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Maraketh Cuirass. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Titanrot Cataphract"]
+  tags: [unique, rework, body-armour, guard, stun, skill-granting]
+
+- id: p10u-umbilicus-immortalis
+  title: "Umbilicus Immortalis (1.0 reworked): Rawhide Belt minion belt: Undead minions cannot be killed, Life Flask applies to minions"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now on the Rawhide Belt base. Loses its flask-duration/charges mods and 'Minions cannot Die while affected by a Life Flask'. Gains Minions have 20-30% increased max Life, Undead Minions Cannot be Killed, Undead Minions deal 5% less Damage per 5% of max Life missing, +20-30 Intelligence, Your Life Flask also applies to your Minions, and Life Flasks gain 0.5 charges per second. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - No longer has 30-40% reduced Flask Effect Duration, 20-30% increased Flask Charges gained, or Minions cannot Die while affected by a Life Flask.
+      - It now has Minions have 20-30% increased maximum Life, Undead Minions Cannot be Killed, and Undead Minions deal 5% less Damage per 5% of maximum Life they have missing.
+      - It also now has +20-30 to Intelligence, Your Life Flask also applies to your Minions, and Life Flasks gain 0.5 Charges per second.
+      - It is now found on the Rawhide Belt base item type.
+      - Existing items will not be affected by these changes.
+    - Slot/base: Belt — 1.0 base Rawhide Belt (0.5: Linen Belt). Slot and 0.5 base come from the 0.5 unique data (unique_info), not from the patch notes.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Umbilicus Immortalis"]
+  tags: [unique, rework, belt, minion, undead, flask]
+
+- id: p10u-windscream
+  title: "Windscream (1.0 reworked): 15-20% Movement Speed and Whispers of Doom"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "15-20% Movement Speed (was 10-20%; Divine Orb updates old copies) and now grants Whispers of Doom."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants 15-20% Movement Speed (previously 10-20%), and existing Items can be updated with a Divine Orb.
+      - Now grants Whispers of Doom.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Boots, base Feathered Sandals. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Windscream"]
+  tags: [unique, rework, boots, curse, whispers-of-doom, movement-speed]
+
+- id: p10u-xophs-blood
+  title: "Xoph's Blood (1.0 reworked): Avatar of Fire and 10-20% of non-Fire damage taken as Fire"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now grants Avatar of Fire and 10-20% of Non-Fire Damage taken as Fire Damage. Existing items do not get these changes."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Now grants Avatar of Fire and 10-20% of Non-Fire Damage is taken as Fire Damage. Existing items will not receive these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Amber Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Xoph's Blood"]
+  tags: [unique, rework, amulet, fire, avatar-of-fire]
+
+- id: p10u-zerphis-serape
+  title: "Zerphi's Serape (1.0 reworked): Torment Jacket (lvl 65); Soul Eater and Life regeneration that can Overflow"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now on the Torment Jacket base, level requirement 65. 210-270% increased Evasion and Energy Shield, Life Regeneration can Overflow maximum Life, -50 to 0% less Life Regeneration Rate, lose 1% of Life per second while you have a Soul, 2-4% increased Life Regeneration Rate per Soul, and Soul Eater. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Reworked Unique item):
+      - Is now found on the Torment Jacket base item type, with a level requirement of 65.
+      - Now grants 210-270% Increased Evasion and Energy Shield, Life Regeneration can Overflow Maximum Life, and -50 to 0% less Life Regeneration Rate.
+      - It also now grants Lose 1% of Life per second while you have a Soul, 2-4% Increased Life Regeneration Rate per Soul, and Soul Eater.
+      - Existing Items will not be affected by these changes.
+    - Slot/base: Body Armour — 1.0 base Torment Jacket (0.5: Scalper's Jacket). Slot and 0.5 base come from the 0.5 unique data (unique_info), not from the patch notes.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Zerphi's Serape"]
+  tags: [unique, rework, body-armour, soul-eater, regeneration, overflow]
+
+- id: p10u-adonias-ego
+  title: "Adonia's Ego (1.0 rebalanced): Pinnacle of Power base duration 12 s"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The Pinnacle of Power skill now has a base duration of 12 seconds (was 5 seconds per Power Charge consumed)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - The Pinnacle of Power skill now has a base duration of 12 seconds (previously 5 seconds per power charge consumed).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Wand, base Siphoning Wand. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Adonia's Ego"]
+  tags: [unique, rebalance, wand, power-charge, pinnacle-of-power]
+
+- id: p10u-ab-aeterno
+  title: "Ab Aeterno (1.0 rebalanced): 30% Movement Speed; Runemastered base improved"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 30% Movement Speed (was 15-30%; Divine Orb updates old copies). Its Runemastered base type has also been improved (no numbers given)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grant 30% Movement Speed (previously 15-30%). Existing versions of this Unique can be updated to the new value with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Boots, base Grand Cuisses. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Ab Aeterno"]
+  tags: [unique, rebalance, boots, movement-speed, runemastered]
+
+- id: p10u-arakaalis-gift
+  title: "Arakaali's Gift (1.0 rebalanced): Recover Life = 40-60% of Mana Flask recovery"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now Recover Life equal to 40-60% of the Mana Flask's Recovery Amount when used (was 15-20%; Divine Orb updates old copies)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants Recover Life equal to 40-60% of Mana Flask's Recovery Amount when used (previously 15-20%). Existing versions of this Unique can be updated using a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Charm, base Antidote Charm. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Arakaali's Gift"]
+  tags: [unique, rebalance, charm, flask, life-recovery]
+
+- id: p10u-atziris-acuity
+  title: "Atziri's Acuity (1.0 rebalanced): mutated bleed-chance mod replaced by 30-50% Bleed magnitude"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Can no longer have the Chance to Bleed on Hit Mutated Modifier; it is replaced by a Mutated Modifier with 30-50% increased Magnitude of Bleeding you inflict."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Can no longer have the Chance to Bleed on Hit Mutated Modifier, this has been replaced with a Mutated Modifier that provides 30-50% increased Magnitude of Bleeding you inflict.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Gloves, base Moulded Mitts. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Atziri's Acuity"]
+  tags: [unique, rebalance, gloves, bleed, mutated]
+
+- id: p10u-atziris-contempt
+  title: "Atziri's Contempt (1.0 rebalanced): Shattering Spite 0.45 s Added Attack Time"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Shattering Spite (granted by this spear) now has 0.45 seconds Added Attack Time (was 0.35 seconds Total Attack Time)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Shattering Spite, granted by the Atziri's Contempt Unique Spear: Now has 0.45 seconds Added Attack Time (previously 0.35 seconds Total Attack Time).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Spear, base Pronged Spear. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Atziri's Contempt"]
+  tags: [unique, rebalance, spear, attack-time, shattering-spite]
+
+- id: p10u-atziris-rule
+  title: "Atziri's Rule (1.0 rebalanced): Mirror of Refraction no longer creates extra projectiles from shattered Mirrors"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The Mirror of Refraction skill can no longer create additional Projectiles from shattering Mirrors."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - The Mirror of Refraction skill can no longer create additional Projectiles from shattering Mirrors.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Staff, base Reflecting Staff. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Atziri's Rule"]
+  tags: [unique, rebalance, staff, projectile, mirror-of-refraction]
+
+- id: p10u-blackflame
+  title: "Blackflame (1.0 rebalanced): Withered now increases Fire Hit damage taken only"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Withered you inflict now increases Fire Hit Damage taken (was all Fire Damage taken)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has Withered you inflict also increased Fire Hit Damage Taken (previously all Fire Damage Taken).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Ring, base Amethyst Ring. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Blackflame"]
+  tags: [unique, rebalance, ring, withered, fire]
+
+- id: p10u-bristleboar
+  title: "Bristleboar (1.0 rebalanced): Rage-based Life regen; 30 Rage when Critically Hit"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Loses 3-5 Life Regenerated per second. Gains +15-20 to Maximum Rage and Rage grants 1 Life Regenerated per second. Gain 30 Rage when Critically Hit by an enemy (was 10; Divine Orb updates old copies)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - No longer grants 3-5 Life Regenerated Per Second.
+      - Now grants +15-20 to Maximum Rage, and Rage Grants 1 Life Regenerated Per second.
+      - Also now has Gain 30 Rage when Critically Hit by an enemy (previously +10), existing versions of this Unique can be updated to the new values with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Leather Vest. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Bristleboar"]
+  tags: [unique, rebalance, body-armour, rage, regeneration]
+
+- id: p10u-cadiros-gambit
+  title: "Cadiro's Gambit (1.0 rebalanced): Crescendo loses per-chain damage; Diamond Arrows crit becomes Lucky"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Crescendo Arrows still Chain 6 additional times but lose 'deal 60% increased Damage for each time they have Chained'. Diamond Arrows: Critical Hit Chance is Lucky with 60% increased Critical Damage Bonus (was: all hits with Diamond Arrows are Critical Hits)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has Crescendo Arrows Chain 6 additional times (previously Crescendo Arrows Chain 6 additional times, and deals 60% increased Damage for each time they have Chained).
+      - Now has Critical Hit Chance with Diamond Arrows is Lucky with 60% increased Critical Damage Bonus (previously All Hits with Diamond Arrows are Critical Hits with 60% increased Critical Damage Bonus).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Quiver, base Primed Quiver. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Cadiro's Gambit"]
+  tags: [unique, rebalance, quiver, bow, critical-hit, chain]
+
+- id: p10u-carnage-heart
+  title: "Carnage Heart (1.0 rebalanced): 25% Physical Attack Damage Leeched as Life; 50% damage while Leeching"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now grants 25% of Physical Attack Damage Leeched as Life and no longer 100-200% increased amount of Life Leeched (existing items not affected by this part). 'Gain 50% damage while leeching' (was 25-50%; Divine Orb updates old copies)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants 25% of Physical Attack Damage Leeched as Life, and no longer grants 100-200% increased amount of Life Leeched. Existing items will not be affected by these changes.
+      - Now grants gain 50% damage while leeching (previously 25-50%). A Divine Orb can be used on existing items to obtain the new value.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Amber Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Carnage Heart"]
+  tags: [unique, rebalance, amulet, leech, life-leech]
+
+- id: p10u-corona-of-the-red-sun
+  title: "Corona of the Red Sun (1.0 rebalanced): Accuracy removed; Armour, Life Leech vs Ignited enemies, Leech from Fire damage"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "No longer grants Accuracy Rating. Now 40-60% increased Armour, Leech 5-15% of Physical Attack Damage as Life against Ignited enemies, and Life Leech recovers based on Fire Damage as well as Physical. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - No longer grants Accuracy Rating.
+      - It now grants 40-60% increased Armour, Leech 5-15% of Physical Attack Damage as Life against Ignited Enemies, and Life Leech Recovers based on Fire Damage as well as Physical Damage. Existing items will not be affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Helmet, base Warrior Greathelm. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Corona of the Red Sun"]
+  tags: [unique, rebalance, helmet, leech, ignite, fire]
+
+- id: p10u-cowards-legacy
+  title: "Coward's Legacy (1.0 rebalanced): always on Low Life, Cursed with Despair, 5% Movement Speed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 5% increased Movement Speed, You are Cursed with Despair, and You count as on Low Life (was: while at 75% of max Life or below). Existing items are unaffected."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants 5% increased Movement Speed, You are Cursed with Despair, and You count as on Low Life (previously while at 75% of maximum Life or Below). Existing items are unaffected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Belt, base Mail Belt. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Coward's Legacy"]
+  tags: [unique, rebalance, belt, low-life, curse]
+
+- id: p10u-decree-of-loyalty
+  title: "Decree of Loyalty (1.0 rebalanced): Armour/ES lowered to 100-200%"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 100-200% increased Armour and Energy Shield (was 200-300%). The notes say nothing about Divine Orb or existing items."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has 100-200% Increased Armour and Energy Shield (previously 200-300%).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Ancient Mail. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Decree of Loyalty"]
+  tags: [unique, rebalance, body-armour, nerf]
+
+- id: p10u-doedres-tenure
+  title: "Doedre's Tenure (1.0 rebalanced): +0.1 s to Total Cast Time instead of reduced Cast Speed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 'Spells have +0.1 second to Total Cast Time' (was 15-25% reduced Cast Speed). Existing gloves are not affected."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has Spells have +0.1 second to Total Cast Time (previously 15-25% reduced cast speed). Existing versions of these Gloves will not be affected.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Gloves, base Stitched Gloves. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Doedre's Tenure"]
+  tags: [unique, rebalance, gloves, cast-speed, spell]
+
+- id: p10u-doryanis-prototype
+  title: "Doryani's Prototype (1.0 rebalanced): -20 to -40% Lightning Resistance; cultivated lightning res removed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now also has -20 to -40% Lightning Resistance (existing items unaffected) and can no longer gain the cultivated modifier that grants Lightning Resistance."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now also provides -20 to -40% Lightning Resistance. Existing items will be unaffected by this change.
+      - Can no longer gain the cultivated modifier that grants lightning resistance.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Scale Mail. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Doryani's Prototype"]
+  tags: [unique, rebalance, body-armour, lightning, resistance, vaal-cultivation]
+
+- id: p10u-edyrns-tusks
+  title: "Edyrn's Tusks (1.0 rebalanced): Possessed by Spirit of the Boar; no Heavy Stun while Sprinting; bleed chance removed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now Cannot be Heavy Stunned while Sprinting and Possessed by Spirit of the Boar. Loses 50% reduced Slowing Potency of Debuffs on You and 50% chance to inflict Bleeding on Hit. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants Cannot be Heavy Stunned While Sprinting, and Possessed by Spirit of the Boar.
+      - No longer has 50% reduced Slowing Potency of Debuffs on You.
+      - No longer grants 50% chance to inflict Bleeding on Hit.
+      - Existing Items are not affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Iron Cuirass. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Edyrn's Tusks"]
+  tags: [unique, rebalance, body-armour, bleed, sprint, azmeri-spirit]
+
+- id: p10u-empires-grasp
+  title: "Empire's Grasp (1.0 rebalanced): global Physical removed; Sunder on knocking back Fully Broken enemies"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "No longer grants 10-20% increased Global Physical Damage. Now Sundered Armour on Knocking Back enemies with Fully Broken Armour. Existing items do not get these changes."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - No longer grant 10-20% increased Global Physical Damage.
+      - Now grants Sundered Armour on Knocking back enemies with Fully Broken Armour. Existing Items will not have these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Gloves, base Titan Mitts. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Empire's Grasp"]
+  tags: [unique, rebalance, gloves, knockback, armour-break, sunder]
+
+- id: p10u-enfolding-dawn
+  title: "Enfolding Dawn (1.0 rebalanced): +10-20% all Elemental Resistances"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now +10-20% to all Elemental Resistances (was +5-15%; Divine Orb updates old copies)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants +10-20% All Elemental Resistances (previously +5-15%). Existing items can be buffed with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Pilgrim Vestments. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Enfolding Dawn"]
+  tags: [unique, rebalance, body-armour, resistance, buff]
+
+- id: p10u-ezomyte-peak
+  title: "Ezomyte Peak (1.0 rebalanced): +100-160 Stun Threshold, 15-25% Area of Effect"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now +100-160 to Stun Threshold and 15-25% increased Area of Effect (was 10-20%; Divine Orb gives old copies the new Area of Effect values)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants +100-160 to Stun Threshold, and 15-25% increased Area of Effect (previously 10-20%). A Divine Orb can be used on existing items to receive the new Area of Effect values.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Helmet, base Soldier Greathelm. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Ezomyte Peak"]
+  tags: [unique, rebalance, helmet, area-of-effect, stun-threshold]
+
+- id: p10u-foxshade
+  title: "Foxshade (1.0 rebalanced): 20% Movement Speed on Full Life, +80-120 Evasion"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 20% increased Movement Speed when on Full Life (was 10%) and +80-120 Evasion Rating (was +50-70). Divine Orb updates old copies."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants 20% increased Movement Speed when on Full Life (previously 10%), and +80-120 to Evasion Rating (previously +50-70). A Divine Orb can be used on existing items to update them to the new values.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Quilted Vest. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Foxshade"]
+  tags: [unique, rebalance, body-armour, movement-speed, evasion, levelling]
+
+- id: p10u-fury-of-the-king
+  title: "Fury of the King (1.0 rebalanced): Molten Crash 0.65 s Added Attack Time"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The Molten Crash skill now has 0.65 seconds Added Attack Time (was 0.55 seconds Total Attack Time)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - The Molten Crash skill now has 0.65 seconds Added Attack Time (previously 0.55 seconds Total Attack Time).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Talisman, base Ashbark Talisman. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Fury of the King"]
+  tags: [unique, rebalance, talisman, attack-time, molten-crash]
+
+- id: p10u-glowswarm
+  title: "Glowswarm (1.0 rebalanced): Mana Flasks gain 0.3-0.5 charges per second"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Mana Flasks gain 0.3-0.5 charges per second (was 0.17-0.25; Divine Orb upgrades old copies)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants Mana Flasks gain 0.3-0.5 Charges per second (previously 0.17-0.25). Existing items can be upgraded with a Divine Orb).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Ring, base Lazuli Ring. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Glowswarm"]
+  tags: [unique, rebalance, ring, flask, flask-charges, mana]
+
+- id: p10u-irongrasp
+  title: "Irongrasp (1.0 rebalanced): +100 Strength; now Knight Armour (level 45)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now +100 Strength (was +20-30; Divine Orb buffs old copies). Now on the Knight Armour base with level requirement 45 (existing items keep their old base)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants +100 Strength (previously +20-30). Existing items can be buffed with a Divine Orb.
+      - Is now found on the Knight Armour base item type, with a level requirement of 45. Existing items will be unaffected by this change.
+    - Slot/base: Body Armour — 1.0 base Knight Armour (0.5: Vagabond Armour). Slot and 0.5 base come from the 0.5 unique data (unique_info), not from the patch notes.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Irongrasp"]
+  tags: [unique, rebalance, body-armour, strength]
+
+- id: p10u-icefangs-orbit
+  title: "Icefang's Orbit (1.0 rebalanced): Poison chance replaced by 25-35% Poison Magnitude"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "No longer has 10-20% chance to Poison on Hit; now 25-35% increased Magnitude of Poison you inflict (Divine Orb updates old copies' magnitude value)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - No longer has 10-20% chance to Poison on Hit, and now has 25-35% increased Magnitude of Poison you inflict. Existing items can be updated to the new Poison Magnitude value with a Divine Orb.
+    - Slot: not in the 0.5 unique data used by unique_info (the notes do not state its slot).
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Icefang's Orbit"]
+  tags: [unique, rebalance, poison, ring]
+
+- id: p10u-immaculate-adherence
+  title: "Immaculate Adherence (1.0 rebalanced): Divinity regen 8% and harsher corrupted-item penalty"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Divinity Regeneration rate is now 8% of Base Divinity (was 25%), and 50% reduced maximum Divinity per Corrupted Item equipped (was 20%)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Divinity Regeneration rate is now 8% of Base Divinity (previously 25%), and now grants 50% reduced maximum Divinity per Corrupted Item Equipped (previously 20%).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Solar Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Immaculate Adherence"]
+  tags: [unique, rebalance, amulet, divinity, corrupted, nerf]
+
+- id: p10u-keeper-of-the-arc
+  title: "Keeper of the Arc (1.0 rebalanced): Runic Influx: hit/DoT damage reduction sliding 10-40% over 10 s"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Loses 'Take 40% less Damage from Hits or Take 40% less Damage, alternating every 5 seconds'. Now Runic Influx: 40% less Damage taken from Hits scaling down to 10% over 10 seconds and back up, and 10% less Damage over Time taken scaling up to 40% over 10 seconds and back down."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - No longer has Take 40% less Damage from Hits or Take 40% less Damage, alternating every 5 seconds.
+      - It now provides Runic Influx, which grants 40% less Damage taken from Hits, scaling down to 10% over 10 seconds, at which point it will then scale back up to 40%. It also grants 10% less Damage taken from Damage over Time, scaling up to 40% over 10 seconds, at which point it will then scale back down.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Helmet, base Spiritbone Crown. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Keeper of the Arc"]
+  tags: [unique, rebalance, helmet, damage-reduction, runic-influx]
+
+- id: p10u-killjoy
+  title: "Killjoy (1.0 rebalanced): Buckled Wraps (lvl 45), Life on kill, higher Evasion/ES and Life"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now on the Buckled Wraps base, level requirement 45 (was 16), with Gain 25-35 Life per enemy killed (these do not affect existing items). 70-100% increased Evasion and Energy Shield (was 30-60%) and +60-90 max Life (was 30-50); Divine Orb updates old copies' values."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Are now found on the Buckled Wraps base type, have a level requirement of 45 (previously 16), and now have Gain 25-35 Life per enemy killed, these changes do not affect existing items.
+      - They now have 70-100% increased Evasion and Energy Shield (previously 30-60%), now have 60-90 to Maximum Life (previously 30-50). Existing items can be updated to these new values with a Divine Orb.
+    - Slot/base: Gloves — 1.0 base Buckled Wraps (0.5: Linen Wraps). Slot and 0.5 base come from the 0.5 unique data (unique_info), not from the patch notes.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Killjoy"]
+  tags: [unique, rebalance, gloves, life-on-kill]
+
+- id: p10u-legionstride
+  title: "Legionstride (1.0 rebalanced): Movement Speed and 100% Block chance while Sprinting"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 20% increased Movement Speed while Sprinting and 100% increased Block chance while Sprinting. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants 20% increased Movement Speed while Sprinting, and 100% increased Block chance while Sprinting. Existing items are not affected by these changes.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Boots, base Rough Greaves. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Legionstride"]
+  tags: [unique, rebalance, boots, sprint, block]
+
+- id: p10u-the-last-lament
+  title: "The Last Lament (1.0 rebalanced): Requiem skill no longer costs mana"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The Requiem skill granted by The Last Lament no longer has a mana cost. Do not confuse with 'Requiem', a separate New Unique item listed in the 1.0 notes."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Requiem no longer has a mana cost.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Crossbow, base Desolate Crossbow. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Last Lament"]
+  tags: [unique, rebalance, crossbow, requiem, skill-cost]
+
+- id: p10u-liminal-coil
+  title: "Liminal Coil (1.0 rebalanced): Coiling Bolts base crit 9%"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The Coiling Bolts skill now has a base Critical Hit Chance of 9% (was 7%)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - The Coiling Bolts skill Now has a base Critical Hit Chance of 9% (previously 7%).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Wand, base Twisted Wand. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Liminal Coil"]
+  tags: [unique, rebalance, wand, critical-hit, coiling-bolts]
+
+- id: p10u-meginords-girdle
+  title: "Meginord's Girdle (1.0 rebalanced): level 40, 30-45% Cold res, Glory and Rage from Life Flasks"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Level requirement 40 (existing items unaffected). 30-45% Cold Resistance (was +10-15%; Divine Orb upgrades old copies). New copies also gain 10 Glory per second during Life Flasks and 5-30 Rage when a Life Flask ends if you have at least 200 Strength."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has a level requirement of 40, this does not affect existing items.
+      - Now grants 30-45% to Cold Resistance (previously +10-15%), existing items can be upgraded with a Divine Orb.
+      - Now grants Gain 10 Glory per second during Life Flasks, and Gain 5-30 Rage when a Life Flask Ends if you have at least 200 Strength. Existing items will not have these modifiers.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Belt, base Rawhide Belt. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Meginord's Girdle"]
+  tags: [unique, rebalance, belt, glory, rage, flask]
+
+- id: p10u-melting-maelstrom
+  title: "Melting Maelstrom (1.0 rebalanced): only one Flask Effect instance active at a time"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Can now only have one instance of the Flask Effect active at a time (was unlimited)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Can now only have one instance of the Flask Effect active at a time (previously unlimited).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Flask, base Ultimate Mana Flask. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Melting Maelstrom"]
+  tags: [unique, rebalance, flask, nerf]
+
+- id: p10u-midnight-braid
+  title: "Midnight Braid (1.0 rebalanced): Linen Belt, Arcane Surge on Mana Flask, +10-15% all ele res"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now on the Linen Belt base and grants Gain Arcane Surge on using a Mana Flask (existing items not affected by these). +10-15% to all Elemental Resistances (was +5-10; Divine Orb upgrades old copies)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Is now found on the Linen Belt base item type, and grants Gain Arcane Surge on using a Mana Flask. Existing Items will not be affected by these changes.
+      - Now grants +10-15% to all Elemental Resistances (previously +5-10), existing Items can be upgraded with a Divine Orb.
+    - Slot/base: Belt — 1.0 base Linen Belt (0.5: Rawhide Belt). Slot and 0.5 base come from the 0.5 unique data (unique_info), not from the patch notes.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Midnight Braid"]
+  tags: [unique, rebalance, belt, arcane-surge, flask, resistance]
+
+- id: p10u-myris-uxor
+  title: "Myris Uxor (1.0 rebalanced): Executioner buff replaces flat Culling Strike threshold"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now grants the Executioner buff (100% increased Culling Strike threshold plus damage against enemies on Low Life) instead of a flat 100% increased Culling Strike threshold. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants the Executioner Buff, which grants 100% increased Culling Strike Threshold as well as damage against enemies on low life.
+      - It no longer grants 100% increased Culling Strike Threshold. These changes do not affect existing items.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Helmet, base Covert Hood. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Myris Uxor"]
+  tags: [unique, rebalance, helmet, culling-strike, executioner]
+
+- id: p10u-nightfall
+  title: "Nightfall (1.0 rebalanced): Soaring Midnight base cost 0; Embrace the Fall 1.5 s base attack time"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Soaring Midnight now has a base cost of 0, so it can scale with base costs from other sources (Embrace the Fall is not affected by this). Embrace the Fall now has 1.5 seconds Base Attack Time (was 0.6 s Base and 0.6 s Total Attack Time)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - The Soaring Midnight skill now has a base cost of 0, meaning it can scale with base costs from other sources. Embrace the Fall is not affected by this change.
+      - Embrace the Fall from the Soaring Midnight skill now has 1.5 seconds Base Attack Time (previously 0.6 seconds Base Attack Time and 0.6 seconds Total Attack Time).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Shield, base Fortress Tower Shield. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Nightfall"]
+  tags: [unique, rebalance, shield, tower-shield, attack-time, soaring-midnight]
+
+- id: p10u-olroths-resolve
+  title: "Olroth's Resolve (1.0 rebalanced): Runic Ward converted into Guard when the effect ends"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Loses Regenerate 2.5-5% of max Runic Ward per second during effect and Gain Guard equal to current Runic Ward on end. Now loses 50% of current Runic Ward when the effect ends to gain 200% of that amount as Guard for 10 seconds."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - No longer has Renegerate 2.5-5% of maximum Runic Ward per second during Effect, or Gain Guard equal to Current Runic Ward for 10 seconds when Effect ends.
+      - Now has Lose 50% of Current Runic Ward when effect ends to gain 200% of that amount as Guard for 10 seconds.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Flask, base Ultimate Life Flask. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Olroth's Resolve"]
+  tags: [unique, rebalance, flask, runic-ward, guard]
+
+- id: p10u-redemption
+  title: "Redemption (1.0 rebalanced): Explosive Rhythm every 1-2 Grenade uses"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Gain 1 Explosive Rhythm every 1-2 times you use a Grenade skill (was every 2-3 times; Divine Orb updates old copies)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has Gain 1 Explosive Rhythm every 1-2 times you use a Grenade Skill (previously every 2-3 times you use a Grenade Skill). Existing items can be updated to the new values with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Crossbow, base Trarthan Cannon. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Redemption"]
+  tags: [unique, rebalance, crossbow, grenade]
+
+- id: p10u-redflare-conduit
+  title: "Redflare Conduit (1.0 rebalanced): Evasion/ES and +3 max Power Charges; drawback can't be cultivated away"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 80-100% increased Evasion and Energy Shield and +3 Maximum Power Charges (existing items unaffected). A Vaal Cultivation Orb can no longer remove the modifier that makes you lose all Power Charges on reaching maximum."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants 80-100% increased Evasion and Energy Shield, and +3 Maximum Power Charges. Existing items are not affected by these changes.
+      - A Vaal Cultivation Orb can no longer remove the modifier that causes you to lose all power charges on reaching maximum power charges.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Anchorite Garb. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Redflare Conduit"]
+  tags: [unique, rebalance, body-armour, power-charge, vaal-cultivation]
+
+- id: p10u-revered-resin
+  title: "Revered Resin (1.0 rebalanced): Life Flasks gain 0.3-0.5 charges per second"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Life Flasks gain 0.3-0.5 charges per second (was 0.17-0.25; Divine Orb upgrades old copies)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants Life Flasks gain 0.3-0.5 Charges per second (previously 0.17-0.25). Existing items can be upgraded with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Amulet, base Amber Amulet. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Revered Resin"]
+  tags: [unique, rebalance, amulet, flask, flask-charges]
+
+- id: p10u-the-knight-errant
+  title: "The Knight-errant (1.0 rebalanced): Iron Reflexes replaced by Valour (1% more Armour/Evasion per metre, max 40%)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "No longer grants Iron Reflexes. Grants 1 Valour for every metre travelled; Valour takes the place of Rage and grants 1% more Armour and Evasion up to 40%. It also now has (notes' wording) 'Alternating every 5 seconds: 100% increased Armour, 100% increased Evasion Rating, and +30-50 to Stun and Ailment Threshold'."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - No longer grant Iron Reflexes.
+      - It now grants 1 Valour for every metre travelled.
+      - Valour takes the place of Rage and grants 1% more Armour and Evasion up to a maximum of 40%. It also now has Alternating every 5 seconds: 100% increased Armour, 100% increased Evasion Rating, and +30-50 to Stun and Ailment Threshold.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Boots, base Mail Sabatons. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Knight-errant"]
+  tags: [unique, rebalance, boots, valour, armour, evasion, iron-reflexes]
+
+- id: p10u-rathpith-globe
+  title: "Rathpith Globe (1.0 rebalanced): spell crit/damage per 100 Life changed; Vaal Cultivation pool reworked"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Non-Channelling skills: 1% increased Spell Critical Hit Chance per 100 max Life (was 3%) and 7% increased Spell Damage per 100 max Life (was 6%); wording clarified as spell crit/spell damage (not a functional change). Vaal Cultivation Orb pool: adds DoT/Decay and Minion per-100-Life options, removes the per-100-Mana spell options; the life-cost, spell crit and spell damage lines now count as one modifier."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants Non-Channelling Skills have 1% increased Spell Critical Hit Chance per 100 Maximum Life (previously 3%) and Non-Channelling Skills deal 7% increased Spell Damage per 100 Maximum Life (previously 6%). The descriptions have been updated to clarify it provides increased Spell Critical Hit Chance and increased Spell Damage, this is not a functional change.
+      - The following modifiers have been added to the Vaal Cultivation Orb pool: Lose 4% of maximum Life per second, 7% increased Damage over Time per 100 maximum Life, 3% increased Decay inflicted per 100 maximum Life. Lose 4% of maximum Life per second, Minions have 2% increased Critical Hit Chance per 100 of your maximum Life, Minions deal 7% increased Damage per 100 of your maximum Life.
+      - The following modifiers have been removed from the Vaal Cultivation Orb Pool: Non-Channelling Spells have 3% increased Spell Critical Hit Chance per 100 maximum Mana, and Non-Channelling Spells deal 6% increased Damage per 100 maximum Mana.
+      - The following modifiers now count as one modifier: Non-Channelling Spells cost an additional 7% of your maximum Life, Non-channelling Skills have 1% increased Spell Critical Hit Chance per 100 maximum Life, Non-Channelling Skills deal 7% increased Spell Damage per 100 maximum Life.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Focii, base Sacred Focus. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Rathpith Globe"]
+  tags: [unique, rebalance, focus, spell, critical-hit, vaal-cultivation]
+
+- id: p10u-reverie
+  title: "Reverie (1.0 rebalanced): 60-70% less Life Flask Recovery; Rite of Restoration shows its Limit"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 60-70% less Life Flask Recovery (was 40-60%; Divine Orb updates old copies). The Rite of Restoration skill now lists its Limit (which could already be increased but was not described)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has 60-70% less Life Flask Recovery (previously 40-60%). Existing items can be updated using a Divine Orb.
+      - The Rite of Restoration Skill now lists its Limit, which could previously be increased but was not described.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Shaman Mantle. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Reverie"]
+  tags: [unique, rebalance, body-armour, flask, rite-of-restoration]
+
+- id: p10u-runeseekers-call
+  title: "Runeseeker's Call (1.0 rebalanced): socketed Rune effect 100% (was 200%); The Stars Answer reworked"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 100% increased Effect of Socketed Runes (was 200%). The Stars Answer: Small Stars 11% base crit (was 8), Large Stars 14% (was 12%); at gem level 20 Small Stars deal 245-368 Physical and 245-368 Cold (was 240-361 each), Large Stars 394-592 Physical and 394-592 Cold (was 601-902), both with less growth per level; base area 1 m (was 0.8) and 1.7 m (was 1.4)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has 100% increased Effect of Socketed Runes (previously 200%).
+      - The Stars Answer: Small Stars now have a base Critical Hit Chance of 11% (previously 8), and Large Stars now have a base Critical Hit Chance of 14% (previously 12%). Small Stars now deal 245 to 368 Physical Damage and 245 to 368 Cold Damage at gem level 20 (previously both 240 to 361), but now have less Skill growth per level. The Large Stars now deal 394 to 592 Physical Damage and 394 to 592 Cold Damage at gem level 20 (previously both 601 to 902), but now have less Skill growth per level. The Small Stars now have a base Area of Effect of 1 metre (previously 0.8), and the Large Stars have a base Area of Effect of 1.7 metres (previously 1.4).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Wand, base Runic Fork. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+    Related: the Legacy of Runeseeker's Call rune now grants 65% increased effect of socketed runes for Wands (was 75%) — see p10-odur-legacy-runes.
+  aliases: ["Runeseeker's Call"]
+  tags: [unique, rebalance, wand, rune, the-stars-answer, nerf]
+
+- id: p10u-ryslathas-coil
+  title: "Ryslatha's Coil (1.0 rebalanced): 30% less minimum Physical Attack Damage"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 30% less Minimum Physical Attack Damage (was 30-40%; Divine Orb updates old copies)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has 30% Less Minimum Physical Attack Damage (previously 30-40%). Existing items can be updated using a Divine Orb, if you really felt like it.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Belt, base Ornate Belt. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Ryslatha's Coil"]
+  tags: [unique, rebalance, belt, physical]
+
+- id: p10u-seed-of-cataclysm
+  title: "Seed of Cataclysm (1.0 rebalanced): Spell crit chance 25-40%"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 25-40% increased Critical Hit Chance for Spells (was 30-50%; Divine Orb gives old copies the new values)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants 25-40% increased Critical Hit Chance for Spells (previously 30-50%). A Divine Orb can be used to receive the new values on existing items.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Ring, base Lazuli Ring. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Seed of Cataclysm"]
+  tags: [unique, rebalance, ring, critical-hit, spell, nerf]
+
+- id: p10u-tangletongue
+  title: "Tangletongue (1.0 rebalanced): +4-6% to Critical Hit Chance"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now +4-6% to Critical Hit Chance (was +5-8%)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants +4-6% to Critical Hit Chance (previously +5-8%).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Spear, base Forked Spear. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Tangletongue"]
+  tags: [unique, rebalance, spear, critical-hit, nerf]
+
+- id: p10u-the-adorned
+  title: "The Adorned (1.0 rebalanced): corrupted magic/rare jewel effect ranges tightened (13-127% / 3-29%)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now 13-127% increased effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels (was 0-150%) and 3-29% for Corrupted Rare Jewels (was 0-75%). Divine Orb updates old copies."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has 13-127% Increased Effect of Jewel Socket Passive Skills Containing Corrupted Magic Jewels (previously 0-150%).
+      - Now has 3-29% Increased Effect of Jewel Socket Passive Skills Containing Corrupted Rare Jewels (previously 0-75%).
+      - Existing items can be updated with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Jewel, base Diamond. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Adorned"]
+  tags: [unique, rebalance, jewel, corrupted]
+
+- id: p10u-the-auspex
+  title: "The Auspex (1.0 rebalanced): Mist Raven targets cullable enemies more reliably"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The Mist Raven now far more reliably targets cullable enemies over non-cullable ones."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - The Mist Raven now far more reliably targets cullable enemies over non-cullable ones.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Exquisite Vest. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Auspex"]
+  tags: [unique, rebalance, body-armour, culling-strike, minion]
+
+- id: p10u-the-belly-of-the-beast
+  title: "The Belly of the Beast (1.0 rebalanced): Life recovered from Flasks can Overflow"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now also provides 'Life Recovered from Flasks can Overflow'. Existing items are unaffected."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now also provides Life Recovered from Flasks can Overflow. Existing items will be unaffected by this change.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Explorer Armour. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Belly of the Beast", "Belly of the Beast"]
+  tags: [unique, rebalance, body-armour, flask, overflow]
+
+- id: p10u-the-brass-dome
+  title: "The Brass Dome (1.0 rebalanced): drawback now -10 to -5% max Elemental Resistances"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now -10 to -5% to all Maximum Elemental Resistances (was -5 to -1%; Divine Orb updates old copies)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now has -10 to -5% to all Maximum Elemental Resistances (previously -5 to -1%). Existing versions of this Unique can be updated to the new values with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Body Armour, base Champion Cuirass. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Brass Dome"]
+  tags: [unique, rebalance, body-armour, resistance, nerf]
+
+- id: p10u-the-ordained
+  title: "The Ordained (1.0 rebalanced): lower crit and Physical; Righteous Descent 2.5 s Added Attack Time, leap supports"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now +3-7% to base Critical Hit Chance (was +5-8%) and 100-150% increased Physical Damage (was 150-250%). Righteous Descent can now correctly use Supports for skills that leap into the air, and has 2.5 seconds Added Attack Time (was 2 s Total Attack Time)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants +3-7% to base Critical Hit Chance (previously +5-8%).
+      - Now has 100-150% Increased Physical Damage (previously 150-250%).
+      - The Righteous Descent skill can now correctly use Supports that benefit Skills that leap into the air. Now has 2.5 seconds Added Attack Time (previously 2 seconds Total Attack Time).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Spear, base Grand Spear. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Ordained"]
+  tags: [unique, rebalance, spear, critical-hit, righteous-descent, nerf]
+
+- id: p10u-the-sentry
+  title: "The Sentry (1.0 rebalanced): Accuracy removed; Ignites tick faster per recent Ignite; +20-30% Fire res"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "No longer grants Accuracy Rating. Now 'your Ignites deal Damage 10% faster per Ignite you have inflicted recently, up to a maximum of 200%' (existing items unaffected) and +20-30% Fire Resistance (was 20%; Divine Orb gives old copies the new value)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - No longer grants Accuracy Rating. It now grants your ignites deal Damage 10% faster per Ignite you have inflicted recently, up to a maximum of 200%. Existing items are unaffected by these changes.
+      - It also now grants +20-30% Fire Resistance (previously 20%), existing items can receive the new values with a Divine Orb.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Warstaff, base Gothic Quarterstaff. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Sentry"]
+  tags: [unique, rebalance, quarterstaff, ignite, fire]
+
+- id: p10u-the-taming
+  title: "The Taming (1.0 rebalanced): Wind skills get 25-50% chances per ground type; works with triggered skills"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Wind skills that can be boosted by Elemental Ground Surfaces now have a 25-50% chance each to count as boosted by Ignited, Shocked and Chilled Ground (was: always all three). Bug fix: The Taming can now apply its extra elemental damage to triggered skills."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - No longer has Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Ignited, Shocked, and Chilled Ground.
+      - It now instead has Wind Skills which can be boosted by Elemental Ground Surfaces have a: 25-50% chance to count as being boosted by Ignited Ground, 25-50% chance to count as being boosted by Shocked Ground, and 25-50% chance to count as being boosted by Chilled Ground.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Ring, base Prismatic Ring. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Taming"]
+  tags: [unique, rebalance, ring, wind, elemental-ground, nerf]
+
+- id: p10u-the-unborn-lich
+  title: "The Unborn Lich (1.0 rebalanced): Desecrated prefix Pin buildup; His Foul Emergence / His Grave Command changes"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Its Prefix Desecrated Modifier gives 40-50% increased Pin Buildup instead of 20-30% chance to inflict Bleeding. His Foul Emergence: 2.4 s Base Cast Time (was 1 s base plus +1 s Total Cast Time). His Grave Command: the bound Undead Minion gains more damage per Undead Minion you control, and monsters bound to the created Soul Crystals count as Undead Minions."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - The Prefix Desecrated Modifier no longer grants 20-30% chance to inflict Bleeding on Hit now, instead now providing 40-50% increased Pin Buildup.
+      - The His Foul Emergence Skill no longer has +1 second to Total Cast Time. It now has 2.4 seconds Base Cast Time (previously 1 second).
+      - The His Grave Command Skill now causes the bound Undead Minion to gain more Damage per Undead Minion you control. Monsters bound to the created Soul Crystals now count as Undead Minions.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Staff, base Ravenous Staff. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["The Unborn Lich"]
+  tags: [unique, rebalance, staff, minion, undead, pin, desecrated]
+
+- id: p10u-treefingers
+  title: "Treefingers (1.0 rebalanced): Ignore Strength requirements of main hand Weapon"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Now grants 'Ignore Strength requirements of main hand Weapon'. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Now grants "Ignore Strength requirements of main hand Weapon". Existing items will not be affected by this change.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Gloves, base Riveted Mitts. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Treefingers"]
+  tags: [unique, rebalance, gloves, strength, attribute-requirements]
+
+- id: p10u-twisted-empyrean
+  title: "Twisted Empyrean (1.0 rebalanced): Starborn Onslaught 1.5 s Added Attack Time; full Fire-to-Cold conversion fixed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Starborn Onslaught now has 1.5 seconds Added Attack Time (was 1.2 s Total Attack Time). Bug fix: it now fully converts mace skill Fire damage to Cold (it only partially converted before)."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - The Starborn Onslaught skill now has 1.5 seconds Added Attack Time (previously 1.2 seconds Total Attack Time).
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Mace, base Aberrant Sledge. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Twisted Empyrean"]
+  tags: [unique, rebalance, mace, conversion, cold, attack-time]
+
+- id: p10u-venopuncture
+  title: "Venopuncture (1.0 rebalanced): Bleed chance replaced by 'Bleeding enemies you kill with Hits Shatter'"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "No longer has 10-20% chance to inflict Bleeding on Hit; instead Bleeding enemies you Kill with Hits Shatter. Existing items are not affected."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - No longer has 10-20% chance to inflict bleeding on Hit.
+      - It instead now has Bleeding Enemies you Kill with Hits Shatter. Existing items are not affected by this change.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): Ring, base Iron Ring. The 1.0 notes do not change the base unless stated above.
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Venopuncture"]
+  tags: [unique, rebalance, ring, bleed, shatter]
+
+- id: p10u-spirit-sceptres-reduced-spirit
+  title: "Guiding Palm sceptres, Palm of the Dreamer, Sacred Flame (1.0 rebalanced): reduced Spirit"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Guiding Palm of the Eye, Guiding Palm of the Heart, Guiding Palm of the Mind and Sacred Flame now have 50% reduced Spirit; Palm of the Dreamer now has 100% reduced Spirit. Existing items are not affected by these changes."
+  details: |
+    - Official 1.0.0 notes (Rebalanced Unique item):
+      - Guiding Palm of the Eye: Now has 50% reduced Spirit. Existing items are not affected by this change.
+      - Guiding Palm of the Heart: Now has 50% reduced Spirit. Existing items are not affected by this change.
+      - Guiding Palm of the Mind: Now has 50% reduced Spirit. Existing items are not affected by this change.
+      - Palm of the Dreamer: Now has 100% reduced Spirit. Existing items are not affected by this change.
+      - Sacred Flame: Now has 50% reduced Spirit. Existing items are not affected by this change.
+    - Slot (0.5 unique data, unique_info — not from the patch notes): all five are Sceptres (Shrine Sceptre base).
+    - unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Guiding Palm of the Eye", "Guiding Palm of the Heart", "Guiding Palm of the Mind", "Palm of the Dreamer", "Sacred Flame"]
+  tags: [unique, rebalance, sceptre, spirit, nerf]
+
+- id: p10u-runemastered-bases-improved
+  title: "Runemastered bases of Ab Aeterno, Solus Ipse and Sine Aequo improved (no numbers given)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official: 'The Runemastered base types for Ab Aeterno, Solus Ipse, and Sine Aequo have all been improved.' The notes give no values. Separately, Radiant Grief's Runeforged upgrade is now called Runemastered Lace Hood and its Runemastered Verisium upgrade lost 30-50% increased Ignite Magnitude (see p10u-radiant-grief)."
+  details: |
+    - 0.5 unique data (unique_info, not the notes): Ab Aeterno = Boots (Grand Cuisses), Solus Ipse = Helmet (Grand Visage), Sine Aequo = Gloves (Grand Manchettes).
+    - How much better the Runemastered bases are is not stated; do not quote numbers until 1.0 data exists.
+  aliases: ["Ab Aeterno", "Solus Ipse", "Sine Aequo"]
+  tags: [unique, runemastered, verisium, base-type]
+
+- id: p10u-splinter-of-lorrata
+  title: "Splinter of Lorrata (1.0): Poison you inflict is Necrotic instead of stacking infinitely"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official: 'The Splinter of Lorrata Unique Spear now causes Poison you inflict to be Necrotic, instead of allowing Poison to stack infinitely.'"
+  details: |
+    - Necrotic Poison and the 1.0 poison changes: see p10-poison-changes.
+    - 0.5 unique data (unique_info): Spear, base Hardwood Spear. unique_info still serves the 0.5 (PoB 0.5.x) text of this unique until 1.0 game data is imported: trust these 1.0 lines over it.
+  aliases: ["Splinter of Lorrata"]
+  tags: [unique, rebalance, spear, poison, necrotic-poison]
+
+- id: p10u-strugglescream-corrupt-rare
+  title: "Strugglescream (1.0): can be Corrupted into a Rare"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official: 'The Strugglescream Unique Amulet now has a chance to be Corrupted into a Rare.' The notes give no chance or details of the Rare outcome."
+  details: |
+    - 0.5 unique data (unique_info): Amulet, base Stellar Amulet.
+  aliases: ["Strugglescream"]
+  tags: [unique, amulet, corruption, vaal-orb]
+
+- id: p10u-unique-text-and-bug-fixes
+  title: "Unique text clarifications and bug fixes in 1.0 (Raven's Flock, Black Insignia, Hrimnor's Hymn, Twisted Empyrean, The Taming)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Description-only: The Raven's Flock now shows how many Ravens can join your Flock; The Black Insignia no longer mentions losing all Tailwind when Hit (default Tailwind behaviour); The Sands of Time's Blink is now Sand Blink (3 cooldown uses, visual/descriptive only). Bug fixes: Hrimnor's Hymn extra Aftershock now stacks with other additional-Aftershock chances; Twisted Empyrean fully converts mace Fire to Cold; The Taming applies its extra elemental damage to triggered skills; Serpent's Lesson has its unique 3D model."
+  details: |
+    - Official (Unique Items, after the list): 'The Raven's Flock Unique Staff now describes the number of Ravens that can join your Flock.' / 'The Black Insignia Unique Helmet no longer mentions that you lose all Tailwind when Hit. This is purely a descriptional change, as this is the default behaviour of Tailwind.' / 'The Sands of Time Unique Body Armour now has the Sand Blink Skill (previously Blink), which has 3 cooldown uses. This is a descriptive and visual change only.'
+    - Official (Bug Fixes — Items): Hrimnor's Hymn's additional Aftershock did not stack with stats granting a chance to cause an additional Aftershock (fixed); Twisted Empyrean only partially converted mace skill fire damage to cold (now fully); The Taming could not apply its extra elemental damage to triggered skills (fixed); Serpent's Lesson unique focus was missing its unique 3D model (fixed).
+  aliases: ["The Raven's Flock", "Raven's Flock", "The Black Insignia", "Black Insignia", "Hrimnor's Hymn", "Serpent's Lesson"]
+  tags: [unique, bug-fix, description, aftershock, tailwind]
+
+- id: p10i-quality-cap-50
+  title: "Item quality hard cap 50% (was 40%) — only quality on the item itself"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official 1.0.0: 'The hard cap on item quality is now 50% (previously 40%).' It only applies to quality on the item itself, not quality granted to the item by another source (the notes address this to Gemlings). Essence of the Breach now applies its +20% to Maximum Quality as a Fractured modifier."
+  details: |
+    - Full line: 'The hard cap on item quality is now 50% (previously 40%). Note for worried Gemlings: this cap only applies to quality on the item itself, not quality granted to the item by another source.'
+    - 'Essence of the Breach now applies +20% to Maximum Quality as a Fractured Modifier.' (also noted in p10-fracturing-orb-fracturable).
+    - The notes give only the ceiling; they do not list which 1.0 sources raise quality above the normal currency limit.
+    - Also listed in passing in p10-mod-tier-changes-jewellery; this entry exists so 'quality cap' questions find it.
+  aliases: ["quality cap", "max quality"]
+  tags: [quality, quality-cap, essence, breach, crafting, gemling]
+
+- id: p10i-medveds-tending-soul-mods
+  title: "Medved's Tending: Body Armour Soul modifiers now 1-15% (was 1-20%)"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official: 'The Soul Modifiers available on Body Armours with Medved's Tending socketed now grant 1–15% increased Life, Mana or Spirit (previously 1–20%).'"
+  details: |
+    - Applies to the Soul modifiers available on Body Armours with Medved's Tending socketed. The notes do not say whether existing items change.
+  aliases: ["Medved's Tending"]
+  tags: [socketable, body-armour, life, spirit, crafting, nerf]
+
+- id: p10i-desecrated-mod-changes
+  title: "Desecrated mods: Wand bleed-magnitude prefix becomes 74-89% DoT; Incision mod removed"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official: the Desecrated Wand prefix with 27-38% increased Magnitude of Bleeding is replaced by one with 74-89% increased Damage over Time; the Desecrated 'chance to inflict Incision on Hit with Attacks' modifier can no longer roll; chance to inflict Bleeding can no longer roll from Desecration outcomes (or Mace Corruption outcomes)."
+  details: |
+    - 'The Desecrated Wand Prefix Modifier providing 27-38% increased Magnitude of Bleeding you inflict has been replaced with a Modifier that provides 74-89% increased Damage Over Time.'
+    - 'The chance to inflict Incision on Hit with Attacks Desecrated Modifier can no longer roll.'
+    - Bleed chance removal list (jewels, radius jewels, Mace Corruption outcomes, Desecration outcomes): see p10-jewel-mod-pool-changes. Desecrated mods cannot be Fractured: see p10-fracturing-orb-fracturable. The Unborn Lich's desecrated prefix: p10u-the-unborn-lich.
+  tags: [desecrated, desecration, wand, bleed, incision, crafting]
+
+- id: p10i-item-bug-fixes
+  title: "Item bug fixes in 1.0: Sanctification range 78-122%, corruption no longer rerolls unscalable stats, crossbow reload mods"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official bug fixes: Sanctification now modifies values to 78-122% of each modifier (was wrongly 80-120%); corrupting an item can no longer reroll the values of unscalable stats; increased Reload Speed modifiers on crossbows were giving twice the intended benefit (fixed, so they are effectively halved); the Belt mod 'increased Lightning Damage if you've collected a Lightning Infusion in the past 8 seconds' now works; Idol of Yeena's plant Overgrow now works with Entangle roots and Briarpatch Thorny Ground."
+  details: |
+    - Source: 'Bug Fixes — Items' in the official 1.0.0 notes.
+    - Unique-specific fixes (Twisted Empyrean, The Taming, Hrimnor's Hymn, Serpent's Lesson): see p10u-unique-text-and-bug-fixes.
+    - Crafting advice relying on corrupting to reroll unscalable values, or on the 80-120% Sanctification band, is outdated.
+  tags: [sanctification, corruption, crossbow, reload-speed, bug-fix, crafting, idol]

@@ -1,0 +1,44 @@
+# Official patch notes the knowledge base indexes. `uv run python -m poe2mcp.kb bootstrap`
+# fetches the missing ones into data/raw/patchnotes/ (that folder is not in the repository:
+# the texts are GGG's). Newer notes are found by the patch watcher (kb_check_patches).
+#   forum <thread id> <file name>  pathofexile.com forum thread -> <file name>.md
+#   site <post id>                 pathofexile2.com community post -> <version>.official.md
+
+forum 3932540 0.5.0
+forum 3935437 0.5.0b
+forum 3949197 0.5.1
+forum 3960375 0.5.2
+forum 3968601 0.5.3
+forum 3975218 0.5.4
+forum 3980516 0.5.4b
+forum 3985152 0.5.4c
+forum 3987607 0.5.4d
+forum 3991222 0.5.4e
+forum 3991721 0.5.4e-maintenance
+forum 3994125 0.5.4e-hotfix
+forum 3994580 0.5.4e-restart
+forum 3996513 0.5.4f
+forum 3996590 0.5.4f-hotfix
+forum 4000864 0.5.5
+forum 4000871 0.5.5-forbidden-rites-announcement
+forum 4001250 0.5.5-hotfix1
+forum 4001277 0.5.5-hotfix2
+forum 4001313 0.5.5-hotfix3
+forum 4001331 0.5.5-hotfix4
+forum 4001365 0.5.5-hotfix5
+forum 4001428 0.5.5-hotfix6
+forum 4002255 0.5.5-hotfix7
+forum 4002328 0.5.5-hotfix8
+forum 4002365 0.5.5-hotfix9
+forum 4002822 0.5.5-hotfix10
+forum 4004106 0.5.5b
+forum 4006357 0.5.5c
+forum 4008534 0.5.5d
+forum 4009785 0.5.5e
+forum 4012026 0.5.5e-hotfix1
+forum 4012719 0.5.5f
+forum 4013539 0.5.5f-hotfix
+forum 4013657 0.5.5f-restart
+forum 4016665 0.5.5h
+forum 4023015 0.5.5h-restart
+site 683

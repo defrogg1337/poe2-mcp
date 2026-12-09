@@ -1,0 +1,17 @@
+- id: sc-p10-campaign-acts-5-6
+  title: "Six-act campaign: Acts 5 and 6 added, Interludes removed"
+  category: league
+  patch: "1.0"
+  confidence: likely
+  sources: [{url: "https://example.com/mirror", kind: other, date: "2026-12-07"}]
+  summary: Interludes removed.
+  tags: [campaign, act5, act6, interlude, quest, breaking]
+
+- id: sc-p10-pinnacle-atlas-points
+  title: League pinnacle bosses grant 3 Atlas points (was 6)
+  category: farming
+  patch: "1.0"
+  confidence: likely
+  sources: [{url: "https://example.com/mirror", kind: other, date: "2026-12-07"}]
+  summary: Fewer atlas points from pinnacles.
+  tags: [atlas, pinnacle, atlas-points, endgame, breaking]

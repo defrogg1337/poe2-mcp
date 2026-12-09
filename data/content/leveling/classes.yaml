@@ -1,0 +1,349 @@
+# Per-class campaign leveling plans for PoE2.
+# Researched 2026-12-08. Source per class: ONE maxroll.gg leveling guide written for 0.5.5 (single source ->
+# confidence unverified, per CONTENT_SCHEMA). Gem-by-level tables, tree planners and ascendancy orders on
+# maxroll are interactive embeds; only what the page text states is recorded here.
+# "1.0 notes" lines were re-checked on 2026-12-08 against GGG's official 1.0.0 notes
+# (https://pathofexile2.com/community/post/683, data/raw/patchnotes/1.0.0.official.md); lines that only the
+# unofficial mirror had are marked "not in official 1.0.0 notes". The 1.0 passive tree was overhauled (free
+# reset for all characters), so 0.5 tree paths are directions, not routes.
+# Duelist and Shadow (new in 1.0) have no published leveling guide as of 2026-12-08.
+
+- id: lvl-class-1-0-caveats
+  title: "Leveling in 1.0: what invalidates 0.5 class leveling guides"
+  category: leveling
+  patch: "1.0"
+  confidence: verified
+  stage: campaign
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+  summary: "1.0 overhauls the passive tree (free reset), removes almost all increased crit chance, most max-charge nodes and the Blind/Daze/Impale/Armour Break/Bleed/Poison sources from the tree, buffs flask passives ~2-2.5x, moves jewel sockets behind notables, and makes totems' skill costs paid by the player (official 1.0.0 notes). Skill picks from 0.5 guides still work as a starting point; tree routes and notable names must be re-checked."
+  details: |
+    - Tree (official): new keystones Emergency Aid and Trarthan Ingenuity (Duelist/Mercenary), Arcane Archery (Ranger/Huntress),
+      Withering Disintegration and Indomitable Will (Witch/Sorceress), Embrace the Night (Shadow/Monk, no Spirit);
+      +140 Duelist, +166 Shadow, +31 Huntress, +22 Fissure (Warrior), +37 Totem (Warrior/Druid), +23 Mana Flask
+      (Witch/Sorceress) passives. (The mirror's "Withered Collapse"/"Unyielding Will" were translation artefacts.)
+    - Flask passives: mana flask recovery mostly 25% (was 10%), life recovery from flasks 20% (was 10%), flask
+      charges/s 0.25 (was 0.1) - mana problems while leveling are easier to fix from the tree.
+    - Campaign experience adjusted so you are less often underlevelled; Arcane Surge lasts 8 s; poison 4 s base.
+    - Not in official 1.0.0 notes: "Monk start: first two small passives give 10% attack damage (was 4% skill speed)".
+    - Totems now make the player pay the skill cost and share your cooldowns (affects Shockwave Totem / spell totem leveling).
+    - Mace skills: attack-speed penalties replaced with Added Attack Time (2H maces generally faster).
+    - Crossbow grenades consume 1 cooldown per grenade fired; Banners no longer share a limit (100 Glory to use).
+    - Charm slots max 6 (was 3).
+    - Ascendancies (official notes): Infernalist, Blood Mage, Acolyte of Chayula reworked; Mercenary ascendancies
+      changed; Duelist gets The Knight and The Master at Arms, Shadow The Assassin and The Infiltrator (the press
+      release had said Master of Arms 'at a later date'). Multi-choice ascendancy nodes must be re-selected.
+  tags: [leveling, "1.0", passive-tree, respec, class, caveat, totem, flask, crit]
+
+- id: lvl-class-warrior
+  title: "Warrior leveling (0.5.5): Boneshatter + Perfect Strike, maces"
+  category: leveling
+  patch: "0.5"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/boneshatter-titan-leveling-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Act 1: Rolling Slam to prime stun, Boneshatter for clear, Mace Strike / Shockwave Totem for single target, Perfect Strike as the campaign boss skill; Infernal Cry before Earthquake. Later Leap Slam (Crater) replaces Rolling Slam; Earthshatter + warcries and Hammer of the Gods for bosses. Spirit: Herald of Ash."
+  details: |
+    - Supports named: Leap Slam - Brink + Overpower (keep gem low level); Perfect Strike - Window of Opportunity
+      (or Fire Infusion if you cannot time it); Lifetap on Infernal Cry with a spare socket.
+    - Tree: only enough Int/Dex for gear, rest into Strength towards Giant's Blood; Polymathy / reduced attribute
+      requirement nodes. Ascendancy (Titan): Stone Skin first, then respec into Colossal Capacity + Hulking Form,
+      then Mysterious Lineage.
+    - Gear: two-handed mace, upgrade ~every 10 levels, Iron Runes; armour body; shield after Giant's Blood.
+      Leveling uniques mentioned: Thrillsteel, The Surrender, Trampletoe.
+    - Pitfalls (guide): never allocate Crushing Impacts; do not level Leap Slam, Infernal Cry or Seismic Cry
+      (mana/priming); fix mana with one Mana Leech roll on rings/gloves; animation-cancel slams with dodge roll.
+    - 1.0 notes: Boneshatter attack speed 100% base (was 60%) + 0.45 s added time, stunning grants Endurance
+      Charges; Earthquake/Earthshatter/Volcanic Fissure get the Added Attack Time change; Infernal Cry Combust uses
+      weapon damage; Shockwave Totem mana cost -70% but totem skill costs are now paid by you.
+  tags: [leveling, warrior, titan, boneshatter, perfect-strike, rolling-slam, mace, shockwave-totem, herald-of-ash, class-guide]
+
+- id: lvl-class-sorceress
+  title: "Sorceress leveling (0.5.5): Spark/Flame Wall start, Ice Nova + Snap, Frost Darts"
+  category: leveling
+  patch: "0.5"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/cold-snap-frostbolt-stormweaver-leveling-guide"
+      kind: guide
+      date: "2026-09-03"
+  summary: "Levels 1-3: Spark, Flame Wall, Frost Bomb. From level 3 (Ice Nova + Frost Darts engraved): Ice Nova -> Snap for clear, Frost Darts + Frost Bomb for single target, Frost Wall for bosses; Cast on Elemental Ailment + Comet near campaign end; Sigil of Power (Chiming Staff) and Mana Drain (wand) on weapon set 2."
+  details: |
+    - Tree: Affliction Enforcer, Climate Change, Inescapable Cold; Shattered Crystal temporary; Alternating Current
+      after the 2nd ascendancy; Overexposure / Master of Hexes on weapon set 2, Exploit the Elements on set 1;
+      Ingenuity (+Int) for attributes. Stormweaver order: Constant Gale -> respec to Strike Twice + Shaper of Storms
+      -> Constant Gale again -> Refracted Infusion.
+    - Gear: wand/focus/staff with +cold or +all spell skill levels; life, res, move speed; cast speed rings/amulet;
+      ES from Act 4.
+    - Pitfalls: cold skills are mana-hungry - best mana flask with increased amount recovered; avoid high Str/Dex
+      items; cast Frost Wall beside enemies, not on them; Comet needs 300 energy.
+    - Endgame switch: on getting Snakepit swap Ice Nova for Frostbolt (Frostbolt Cast on Crit Comet guide).
+    - Supports per skill are in the guide's embed only (not recorded).
+    - 1.0 notes: 23 Mana Flask passives and Physical Spell/Pin passives added in the Witch/Sorceress area.
+  tags: [leveling, sorceress, stormweaver, ice-nova, snap, frost-darts, frost-bomb, frost-wall, spark, flame-wall, comet, class-guide]
+
+- id: lvl-class-witch-essence-drain
+  title: "Witch leveling (0.5.5): Chaos Bolt + Flame Wall, then Essence Drain + Contagion"
+  category: leveling
+  patch: "0.5"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/essence-drain-lich-leveling-build-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Lv2: Chaos Bolt (single target), Flame Wall (clear), Unearth; Clearfell Skeletal Sniper; Mud Burrow Contagion; Red Vale Essence Drain. From lv6 Essence Drain + Contagion is the main clear and boss combo (stack Wither with Chaos Bolt). Lv22 Temporal Chains, lv25 Sigil of Power (Chiming Staff set 2), lv31 Dark Effigy + Despair, Act 3 Blasphemy."
+  details: |
+    - Supports: Fire Attunement on Skeletal Sniper; Zenith I (Contagion, then Essence Drain); lv6 Essence Drain
+      Chain I + Zenith I (+Swift Affliction I for bosses); end of Act 1 Chaos Bolt Unleash, Contagion Rapid Casting I
+      + Magnified Area I, Withering Presence Prolonged Duration I; Temporal Chains Slow Potency; Act 3 jeweller
+      socket: Swift Affliction II on Essence Drain (Considered Casting instead of Chain on bosses); Dark Effigy
+      Withering Touch + Poison II; Despair Decaying Hex + Heightened Curse.
+    - Spirit: Withering Presence (Act 1); swap it for Blasphemy + Temporal Chains in Act 3; re-enable after the
+      +40 Spirit (0.5: Lythara, Interlude 3).
+    - Tree: Eldritch Empowerment first, then Energy Shield Delay, Melding, Dampening Shield, then Void and
+      Whispers of Doom (needed for two curses). Ascend after Balbala or at 27+ before the Dreadnought.
+    - Gear: Withered Wand for Chaos Bolt (+chaos/spell levels), any wand after lv31; focus; ES armour; Iron Runes.
+    - Pitfalls: cast Essence Drain at 90%+ mana (Zenith); keep Wither stacks up; refresh Effigy/Despair in time.
+    - 1.0 notes (official): Essence Drain 16.5-454.8 chaos DPS at gem 3-20 (was 19.3-443.5) - slightly weaker early,
+      stronger later; Dark Effigy mana cost -70%; Contagion spreads each poison to one enemy and inflicts Decay;
+      Withered now raises all DoT taken (5% per stack, 10 max); new keystone Withering Disintegration; 12 Decay
+      passives and the new Soul Extraction skill (chaos, removes Decay for big damage).
+  tags: [leveling, witch, lich, essence-drain, contagion, chaos-bolt, flame-wall, withering-presence, blasphemy, curse, class-guide]
+
+- id: lvl-class-witch-infernalist-minions
+  title: "Witch Infernalist minion leveling (0.5.5): Skeletal Sniper + Volcano + Raging Spirits"
+  category: leveling
+  patch: "0.5"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide"
+      kind: guide
+      date: "2026-12-06"
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "Act 1: Skeletal Sniper + Volcano first (Sniper command gas arrow on ignited enemies = boss damage), Contagion briefly, Frost Bomb for exposure; after King in the Mists use the Uncut Spirit Gem on Raging Spirits (Sorceress tab; summoned by casting Volcano, activate in Skills panel). Act 2 Elemental Weakness; end of Act 3 Bind Spectre a bomb-casting Vaal Guard; later Pain Offering and Skeletal Clerics."
+  details: |
+    - Supports: Skeletal Sniper Multishot I (first support) + Fire Attunement, then Last Gasp; Volcano Ignite I;
+      Contagion Unleash; Raging Spirits Last Gasp + Fire Attunement; first lvl-2 uncut supports Minion Splash I +
+      Infernal Legion I; Hellhound Loyalty + Fire Exposure. Jeweller's Orbs: 1st on Sniper/Arsonist, 2nd on Raging Spirits.
+    - Spirit: do not spend Spirit on more Skeletal Warriors (2 free from the Rattling Sceptre). Vaal Guard spectre
+      (bomb caster) costs 50 Spirit - three monsters share the name; bind the one casting bombs.
+    - Swap Snipers for Skeletal Arsonists only with Enfolding Dawn or once you can field 4-6 Arsonists.
+    - Campaign notables (in order): Emboldening Lead, Open Mind (mana), Growing Swarm, Restless Dead, Crystalline
+      Flesh, Profane Commander, Relentless Fallen, Lord of Horrors, Right Hand of Darkness, Splintering Force.
+      Ascendancy (0.5.5): Loyal Hellhound, Altered Flesh, Beidat's Will, Beidat's Hand.
+    - Gear: +minion levels on sceptre/helmet/amulet (a random +minion sceptre beats a Rattling Sceptre without it);
+      Spirit on body armour/amulet; mana fixes Arcane Surge on Volcano, Efficiency I on Elemental Weakness.
+    - The guide's 'Act 5-6' step (Skeletal Clerics) was written for 0.5.5 and means the post-Act-4 campaign.
+    - Endgame switch at early mapping: drop Volcano/Raging Spirits for Sniper + lvl 7 Sniper's Mark, add Reaver and
+      Storm Mage, Refutation instead of Frost Bomb.
+    - 1.0 notes (breaks the ascendancy part): Hellhound no longer a Companion, gets an explode command; Loyal Pack
+      (+2 hounds) added; Beidat's Gaze/Hand/Will reserve 33% life (was 25%); Altered Flesh 15% phys taken as fire
+      (was 20% as chaos); Pyromantic Pact is now a skill; Bringer of Flame, Grinning Immolation, Seething Body
+      removed; new Infernal Covenant (Beidat/Ghorr/K'Tash) and Vassal of K'Tash (Summon Demon Magus). Volcano
+      eruption 129-194 at gem 20 (was 121-181) and +1/+2 limit at gem 10/20; Spectres deal much less spell damage
+      (bug fix); Skeletal Sniper Gas Arrow command cooldown 4 s. See p10-infernalist-changes.
+  conflicts: "maxroll page updated 2026-12-06 still tags 0.5.5 and has no 1.0 changelog entry; its ascendancy order predates the 1.0 Infernalist rework."
+  tags: [leveling, witch, infernalist, minion, skeletal-sniper, volcano, raging-spirits, spectre, vaal-guard, hellhound, class-guide]
+
+- id: lvl-class-ranger
+  title: "Ranger leveling (0.5.5): Lightning Arrow + Lightning Rod"
+  category: leveling
+  patch: "0.5"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/lightning-arrow-deadeye-leveling-build-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Lv2: Lightning Arrow (clear) + Lightning Rod (single target), Clearfell Frost Bomb; lv6 Freezing Salvo; Freythorn Herald of Thunder; lv14 Barrage; lv22 Voltaic Mark; Azak Bog Wind Dancer; lv41 Tornado Shot. Bows: Warden (11) -> Dualstring (28, extra arrow) -> Twin (54) -> Gemini (78)."
+  details: |
+    - End of Act 1 links: Lightning Arrow + Chain I + Rapid Attacks I; Lightning Rod + Elemental Armament I +
+      Multishot I; Herald of Thunder + Elemental Armament I + Concentrated Area. Lv14 Barrage + Rapid Casting I;
+      lv22 Voltaic Mark + Lightning Attunement + Prolonged Duration I; Act 3 jeweller socket on Lightning Rod
+      (Concentrated Area); lv41 Tornado Shot + Overabundance I + Maim; Wind Dancer + Blind I.
+    - Optional lv31 Tame Beast + Meat Shield (replaces Wind Dancer).
+    - Tree: damage first (by lv13), then Harness the Elements, Catalysis, Maiming Strike, Escape Velocity,
+      Acceleration. Ascend at 27+ before the Dreadnought if unsure.
+    - Gear: bow with increased physical or flat elemental; flat elemental to attacks on bow > quiver > rings > gloves;
+      storm/glacial/desert runes early, Iron later.
+    - Pitfalls: the move-speed tree variant needs a bow between Warden and Dualstring - farm to ~22 before the Trial and
+      Act 2 bosses; Zalmarath's hitbox is bad for Lightning Rod; Mektul and Viper Napuatzi are hard.
+    - 1.0 notes (official): crit chance nodes mostly removed from the tree; +35 flask passives in the Huntress/Ranger
+      area; Lightning Arrow attack speed 100% of base (was 90%); new keystone Arcane Archery (wand with a bow).
+      Not in official 1.0.0 notes: "Acceleration notable 6% skill speed (was 10%)" (mirror only).
+  tags: [leveling, ranger, deadeye, lightning-arrow, lightning-rod, bow, herald-of-thunder, wind-dancer, tornado-shot, class-guide]
+
+- id: lvl-class-huntress
+  title: "Huntress leveling (0.5.5): physical spear, Rake + Spearfield"
+  category: leveling
+  patch: "0.5"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/spear-huntress-leveling-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Early Act 1: Explosive Spear, Whirling Slash, Parry, Disengage; Rake at the first level-3 uncut gem (~lv6) - only with a physical spear; Pounce, Spearfield; Freythorn Herald of Blood; Act 2 Thunderous Leap, Blood Hunt; Act 3 Bloodhound's Mark, Tame Beast, Wind Dancer. Clear with Rake at max range; bosses Rake bleed + Spearfield."
+  details: |
+    - Supports: Explosive Spear Overabundance (first uncut support); Spear Stab Pursuit; Spearfield Rage I (end of
+      Act 1), Incision (Act 4), Bleed IV + Concentrated Area for bosses; Pounce Mark of Siphoning; Thunderous Leap
+      Rage III / Holy Descent / Knockback; Herald of Blood Magnified Area I/II or Blind I; Wind Dancer Maim +
+      Blind II + Life Leech III; beast Loyalty + Last Gasp.
+    - Tree: raw damage + Strength/life until the 2nd ascendancy, then accuracy and crit; Deft Recovery if stunned a lot.
+      Amazon order: Predatory Instinct, Critical Strike, Penetrate (lv60+).
+    - Gear: physical spear (accuracy once crit nodes come); flat physical on rings/gloves; life/mana leech;
+      Topaz ring for Jamanra. Uniques mentioned: Horns of Bynden, Venopuncture, Bushwhack, Blackheart, Foxshade.
+    - Pitfalls: do not rush the pre-Rake phase; do not Parry inside big packs; Rake gains nothing from elemental
+      damage; keep Thunderous Leap low level (mana); beast Spirit cost is a percentage.
+    - 1.0 notes (official): Herald of Blood no longer grants chance to Aggravate Bleeding (now 10-29% bleed
+      magnitude) - so Bushwhack-style 'aggravated bleed' plans need another source; Bleed I-IV and Incision
+      supports are no longer obtainable; bleed base magnitude 30% (was 15%); Rake lost 100% more bleed magnitude;
+      crit nodes mostly removed from the tree; +31 Huntress passives; many spear skills 50% move penalty (was 70%).
+      Not in official 1.0.0 notes: "spear small passives 12% (was 10%)" (mirror only).
+  tags: [leveling, huntress, amazon, spear, rake, spearfield, bleed, herald-of-blood, parry, class-guide]
+
+- id: lvl-class-mercenary
+  title: "Mercenary leveling (0.5.5): Fragmentation Rounds start, Explosive + Gas Grenade"
+  category: leveling
+  patch: "0.5"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/grenade-mercenary-leveling-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "First levels: Fragmentation Rounds (Crossbow Shot as mana backup); Clearfell uncut gem -> Frost Bomb (works until ~area 20, then Oil Grenade). Main clear and bossing: Explosive Grenade + Gas Grenade; Flash Grenade for stun/emergencies; Cluster Grenade when available. Weapon set 2: Pounce with a talisman + Mark of Siphoning (mana)."
+  details: |
+    - Supports: Explosive Grenade Multishot I + Short Fuse I or Deliberation; Flash Grenade Magnified Area I or
+      Concentrated Area (later Life Leech III); Cluster Grenade Concentrated Area + Deliberation.
+    - Spirit: Time of Need (beginner) or Herald of Ash (clear) / Attrition (bossing), both at 60+ Spirit; supports
+      Vitality I + Clarity I or Herbalism II.
+    - Tree: rush grenade + grenade-cooldown clusters, then Suppressing Fire, Right Where We Want Them (Act 3),
+      Fearful Paralysis; Iron Reflexes, Polish That Gear, Polymathy. Travel attributes: Strength if unsure.
+      Witchhunter order: Zealous Inquisition, Obsessive Rituals + Ceremonial Ablution, Pitiless Killer.
+    - Gear: always the highest crossbow base with added-damage runes; bombard crossbows (extra grenades) at 33 and
+      59; Red Vale has a guaranteed Tense Crossbow for the Rust King. Spend currency on crossbow > jewellery > gloves.
+    - Pitfalls: 'your DPS is 0 if you cannot fire your skill' - mana flask first, mana on kill, Mark of Siphoning II,
+      leech; deaths come from walking in without Flash/Oil first.
+    - 1.0 notes (Mercenary reworked per GGG): each grenade fired uses 1 cooldown use, extra grenades fire in quick
+      succession; Explosive Grenade / Cluster Grenade consume 5 Heat (was 15); Gas Grenade cooldown uses scale to 6
+      at gem 20 and damage up; Mortar Cannon cost -50%; poison clouds no longer detonate on ignited enemies;
+      Witchhunter Sorcery Ward capped at 5,000; Tense Crossbow needs level 5.
+  tags: [leveling, mercenary, witchhunter, tactician, grenade, explosive-grenade, gas-grenade, crossbow, fragmentation-rounds, class-guide]
+
+- id: lvl-class-monk
+  title: "Monk leveling (0.5.5): Glacial Cascade + Frozen Locus, freeze and shatter"
+  category: leveling
+  patch: "0.5"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/glacial-cascade-monk-leveling-build-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Lv2: Glacial Cascade (clear and single target); Clearfell Frost Bomb; after The Devourer Frozen Locus (Quarterstaff Strike as backup); lv6 Pounce (talisman, weapon set 2); Freythorn Herald of Ice; lv22 Freezing Mark + Wave of Frost; lv31 Hand of Chayula; Azak Bog Herald of Thunder. Bosses: freeze with Wave of Frost, consume with Glacial Cascade's large spike."
+  details: |
+    - Supports: Glacial Cascade Concentrated Area, then Rage I; Frozen Locus Ice Bite I + Elemental Armament I (end
+      of Act 1); Herald of Ice Magnified Area I; Wave of Frost Deep Freeze + Ice Bite I.
+    - Tree: rush Hollow Palm Technique by lv13 (no quarterstaff needed after that unless it clearly adds damage),
+      then efficient damage nodes. Ascend at 27+ before the Dreadnought if unsure.
+    - Gear: Wrapped Quarterstaff (2) -> Long Quarterstaff (4) -> optional Gothic (11); flat elemental to attacks on
+      staff > gloves > rings; +melee skill levels on gloves.
+    - Pitfalls: only Glacial Cascade's large spike shatters the Locus and consumes freeze; hard bosses Mektul,
+      Viper Napuatzi, Azmadi; do not dodge roll into packs.
+    - Endgame switch: Whirling Assault Martial Artist.
+    - 1.0 notes (official): Glacial Cascade final burst consumes Freeze for 250% more damage at gem 1 up to 345% at
+      gem 20 vs all enemies (was 250% non-unique / 425% unique - weaker on bosses), 80% base attack speed; Frozen
+      Locus quality 20% more cold damage; Freeze can be consumed 3 times on Uniques; Shadow tree area now borders
+      the Monk. Not in official 1.0.0 notes: "Monk start small passives now 10% attack damage" (mirror only).
+  tags: [leveling, monk, invoker, glacial-cascade, frozen-locus, freeze, herald-of-ice, quarterstaff, hollow-palm, class-guide]
+
+- id: lvl-class-druid
+  title: "Druid leveling (0.5.5): Volcano, Bear Maul/Furious Slam, then Fury of the Mountain + Rampage"
+  category: leveling
+  patch: "0.5"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/the-shapeshift-druid-leveling-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "First gem Volcano; Act 1 Bear Maul + Furious Slam, Werewolf Pounce, Frost Bomb, Flame Wall, Shockwave Totem; from Act 2 Fury of the Mountain replaces Maul (clear + Rage); Act 3 Rampage replaces Furious Slam as burst. Spirit: Savage Fury first, Herald of Ash at 100 Spirit."
+  details: |
+    - Supports: Volcano Overabundance I + Prolonged Duration I; Pounce Mark of Siphoning; Shockwave Totem
+      Overabundance II + Urgent Totems III; Fury of the Mountain Kaom's Madness as soon as you get it.
+    - Tree: rush Bestial Rage then Mystical Rage; Lasting Incantations / Wasting Casts on the staff set; Splitting
+      Ground on the talisman set (drop after Kaom's Madness); Sturdy Mind for mana. Shaman nodes mentioned:
+      Turning of the Seasons, Bringer of the Apocalypse, Druidic Champion, Reactive Growth.
+    - Gear: staff with +fire skill levels / fire and spell damage; talisman with highest physical/fire DPS + attack
+      speed; mana leech from Act 3; cold res charm for the Act 1 boss.
+    - Pitfalls: +skill levels on a low-DPS talisman causes mana problems (fix: mana flask, leech, weapon DPS);
+      Str and Int needs stay high; returning to human form ends Savage Fury.
+    - 1.0 notes: Fury of the Mountain base mana cost -25%; Shockwave Totem mana -70% but totem costs are now paid by
+      you; Ferocious Roar armour break -~30%; +37 Totem passives (Warrior/Druid) and Recoup passives in the Druid area.
+  tags: [leveling, druid, shaman, oracle, shapeshift, bear, volcano, fury-of-the-mountain, rampage, savage-fury, class-guide]
+
+- id: lvl-class-duelist
+  title: "Duelist leveling (1.0, new class): no sourced leveling route yet"
+  category: leveling
+  patch: "1.0"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://poe2db.tw/us/Duelist"
+      kind: poe2db
+  summary: "Duelist (Str/Dex, swords) is new in 1.0 with two ascendancies, The Knight and The Master at Arms (official 1.0.0 notes). No leveling guide existed on 2026-12-08: do not invent a gem-by-level plan; use the general campaign rules (one strong clear skill + one boss skill, weapon upgrades every ~10 levels, res and move speed first)."
+  details: |
+    - Tree (official): 140 new Duelist passives in the Duelist/Mercenary area; keystones Emergency Aid (your
+      Companions use your Life Flasks at Low Life) and Trarthan Ingenuity (grenades with any main-hand martial weapon)
+      south-east of the start; Dance with Death keystone moved to the Duelist area (Parry-based Heavy Stun).
+    - Official new Duelist skills include Cyclone, Worldcutter, Rain of Steel, Echoing Strikes, Arcane Parry, Engage,
+      Perforate, Skewer; 20+ One Hand and 20+ Two Hand Sword bases. Stance rules (Ready/Sand/Blood) are not in official
+      1.0.0 notes (see arch-duelist-sword-stances).
+    - Knight: Squire companion with its own gear, War Banners, Mounted Charge (see arch-knight).
+    - Attack-build leveling rules that apply (maxroll general guide): weapon damage first, 2-socket weapon with Iron
+      runes, flat added damage on rings/gloves, Leap Slam on a spare mace for movement if needed.
+  conflicts: "Resolved by the official 1.0.0 notes: Knight and Master at Arms are both new ascendancies. The press release had said Master of Arms 'at a later date'; the mirror's 'Weaponmaster' was a translation artefact."
+  tags: [leveling, duelist, knight, master-at-arms, sword, new-class, "1.0", class-guide]
+
+- id: lvl-class-shadow
+  title: "Shadow leveling (1.0, new class): no sourced leveling route yet"
+  category: leveling
+  patch: "1.0"
+  confidence: unverified
+  stage: campaign
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://poe2db.tw/us/Shadow"
+      kind: poe2db
+  summary: "Shadow (daggers, traps, shades) is new in 1.0 with The Assassin and The Infiltrator (official 1.0.0 notes). No leveling guide existed on 2026-12-08: do not invent a gem-by-level plan. Known tree facts: 166 new passives in the Shadow/Monk area; keystone Embrace the Night removes Spirit (avoid it while leveling if you plan Spirit buffs)."
+  details: |
+    - Dagger, trap and stealth skills (names confirmed in the official notes): see arch-shadow-stealth-dagger and arch-shadow-traps.
+    - Embrace the Night (official): no Spirit; base max Nightguard 100 + 10 per level; damage is Reserved from Nightguard first (reservation lasts 5 s).
+    - 1.0 Snipe "Does not break Stealth until released" (official; relevant if a Shadow uses bows).
+  conflicts: "Resolved by the official 1.0.0 notes: the second ascendancy is The Infiltrator. The unofficial mirror's 'Stalker' was a translation artefact."
+  tags: [leveling, shadow, assassin, infiltrator, dagger, trap, stealth, new-class, "1.0", class-guide]

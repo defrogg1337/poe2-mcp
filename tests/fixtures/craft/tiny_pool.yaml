@@ -1,0 +1,32 @@
+# Tiny hand-checkable mod pool for craft engine tests. Weights are invented, not game data.
+# Prefix total (ilvl 80) = 100+300+600+400 = 1400; suffix total = 200+800+1000+500 = 2500.
+bases:
+  - {id: "Test/Ring", name: "Test Ring", item_class: "Ring", tags: [ring, default]}
+  - {id: "Test/Jewel", name: "Test Ruby", item_class: "Jewel", tags: [jewel, default]}
+  - {id: "Test/Gloves", name: "Test Gloves", item_class: "Gloves", tags: [gloves, default]}
+mods:
+  - {id: LifeT1, name: "Fecund", affix: prefix, groups: [IncreasedLife], level: 60, tier: 1, tags: [life],
+     text: "+(90-100) to maximum Life", weights: {ring: 100, jewel: 100, gloves: 100},
+     confidence: estimated}
+  - {id: LifeT2, name: "Rotund", affix: prefix, groups: [IncreasedLife], level: 20, tier: 2, tags: [life],
+     text: "+(40-60) to maximum Life", weights: {ring: 300, jewel: 300, gloves: 300},
+     confidence: estimated}
+  - {id: ManaT1, name: "Mazarine", affix: prefix, groups: [IncreasedMana], level: 1, tier: 1, tags: [mana],
+     text: "+(30-40) to maximum Mana", weights: {ring: 600, jewel: 600, gloves: 600}}
+  - {id: PhysT1, name: "Glinting", affix: prefix, groups: [AddedPhys], level: 40, tier: 1, tags: [attack, physical],
+     text: "Adds (5-8) to (10-14) Physical Damage to Attacks", weights: {ring: 400, jewel: 400, gloves: 400}}
+  - {id: FireResT1, name: "of the Volcano", affix: suffix, groups: [FireResistance], level: 50, tier: 1,
+     tags: [elemental, fire, resistance], text: "+(31-35)% to Fire Resistance",
+     weights: {ring: 200, jewel: 200, gloves: 200}}
+  - {id: FireResT2, name: "of the Drake", affix: suffix, groups: [FireResistance], level: 10, tier: 2,
+     tags: [elemental, fire, resistance], text: "+(16-20)% to Fire Resistance",
+     weights: {ring: 800, jewel: 800, gloves: 800}}
+  - {id: ColdResT1, name: "of the Seal", affix: suffix, groups: [ColdResistance], level: 1, tier: 1,
+     tags: [elemental, cold, resistance], text: "+(10-15)% to Cold Resistance",
+     weights: {ring: 1000, jewel: 1000, gloves: 1000}}
+  - {id: StrT1, name: "of the Brute", affix: suffix, groups: [Strength], level: 20, tier: 1, tags: [attribute],
+     text: "+(5-8) to Strength", weights: {ring: 500, jewel: 500, gloves: 500}}
+# Essence-only mods (never rolled; granted by essences, looked up by text).
+essence_mods:
+  - {id: EssManaPct, name: "Essences", affix: prefix, groups: [MaximumManaIncreasePercent], level: 72,
+     text: "(4-6)% increased maximum Mana"}

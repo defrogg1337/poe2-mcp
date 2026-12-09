@@ -1,0 +1,1597 @@
+{
+ "data": {
+  "author": {
+   "uuid": "3c35bde4-bc83-4e3d-a78d-bcec8055cb0a",
+   "name": "Stacey_GGG#0000",
+   "staff": true,
+   "avatar": "https://web.poecdn.com/gen/image/WzAsMSx7ImlkIjo1NzIsInNpemUiOiJhdmF0YXIifV0/a41a076c1e/Avatar.webp",
+   "customAvatar": false
+  },
+  "identityTheme": "staff",
+  "commentStatus": "open",
+  "commentCount": 532,
+  "content": {
+   "type": "doc",
+   "content": [
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 1,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Content Update 1.0.0 — Path of Exile 2: Full Release",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "With the launch of Full Release, character creation for the Early Access Leagues has closed. All of your characters and items obtained in Early Access can still be accessed, but we highly encourage you to take part in the new Conquerors of Wraeclast or Standard Leagues.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 2,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "The Complete Six-Act Campaign",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "The full release update adds Acts 5 and 6, the final chapters in the Path of Exile 2 storyline. Return to an Oriath ravaged by countless disasters, make your way through the horrors that await and put an end to the Twilight Order and the Beast once and for all!",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "There are 24 distinct areas to explore in Acts 5 and 6 combined",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "18 new Unique Bosses and over 20 new Champion Rare encounters.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Added over 120 new base item types with new art in the style of Act 5 and 6",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "The Interludes have been removed. Content from the interludes has been moved elsewhere in the game.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "For more information check out ",
+           "type": "text"
+          },
+          {
+           "text": "pathofexile2.com/fullrelease",
+           "type": "text",
+           "marks": [
+            {
+             "type": "link",
+             "attrs": {
+              "rel": "noopener noreferrer nofollow",
+              "href": "https://pathofexile2.com/fullrelease",
+              "class": null,
+              "title": null,
+              "target": "_blank"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 2,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Conquerors of Wraeclast League",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "In the Conquerors of Wraeclast Challenge League, join Varric and his mercenaries and conquer Wraeclast!",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Explore the new endgame storyline and prevent the awakening of the ancient Blood Lord. Rescue new allies, locate enemy fortifications, deploy your troops on the battlefield, and lead your army to victory.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Build your ranks by recruiting skilled warriors to stand against the enemy army. Each unit has its own strengths and weaknesses, so choose your troops carefully. Once the battle begins, support your army by pushing into the enemy's back line and taking down their strongest fighters!",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "In each area throughout the campaign you will find small caches of supplies. Kill the monsters guarding them, grab them, and return to Varric to make your next battle plan.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "As you progress through the Campaign, you'll discover over 70 new points of interest, offering opportunities to recruit troops and take on unique missions.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "In the endgame, join Varric in establishing a stronghold for your growing army. Choose between three factions, each with its own style of fortress and unique troops to recruit.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Conquer castles to uncover their treasury rooms. Alongside piles of gold and useful items, you'll often find a new type of crafting material that lets you reforge your gear, replacing unwanted modifiers with random fractured modifiers which are then locked onto the item even when doing other crafts.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Conquerors of Wraeclast also introduces a new real-time endgame system that lets you delegate your Atlas progression to your own commanders.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Assign your commander with troops and Waystones, and they'll send their army to clear maps and collect the rewards.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "That's not all, there's also a new global feature available to everyone who has completed the endgame storyline.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Team up with all the other players in your chosen faction to conquer Wraeclast! There are over 100 castles to siege across the league. Capture a castle from another faction to gain various benefits, including increased item rarity and access to special maps with rewarding modifiers. In addition, any castle held by your faction can serve as a launching point for exploring the Atlas.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "The new Conquerors of Wraeclast challenge league includes a new set of challenges in Path of Exile 2. Earn pieces of the Lordsworn Armour Set when you complete 2, 4, 6, and 8 challenges in Conquerors of Wraeclast. These challenge rewards are only obtainable in this league.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "From the 1st challenge onwards and for every challenge after that, you will receive pieces of the Conquerors of Wraeclast Totem decoration to display in your hideout. The Totem Pole permanently showcases how many of the Conquerors of Wraeclast challenges you completed during the league.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "With 1.0.0, there are Standard, Hardcore and Solo Self-Found variations of the Conquerors of Wraeclast challenge league available. They have the same core mechanics and items, and you can create private league versions of these leagues.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "The Hardcore variations of Conquerors of Wraeclast are parented to their Standard Conquerors of Wraeclast equivalent, meaning if you die in Hardcore Conquerors of Wraeclast you can continue on in the Standard Conquerors of Wraeclast League.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 2,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "New Platforms and Languages",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Added support for macOS, available for both the standalone Path of Exile client and Steam client.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Added Turkish language support to Path of Exile 2.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 2,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "New Class: The Duelist",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "The Duelist learned to wield a blade in the brutal arenas of Oriath. Raised in the slums, he entered the arena to seek vengeance and bring justice to the fighters who abused their power. A skilled swordsman, he relies on speed, precision, and well-timed strikes to overwhelm his opponents.",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Added a new playable character class, the Duelist.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Ascendancy: The Knight",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "textAlign": null
+     },
+     "content": [
+      {
+       "type": "image",
+       "attrs": {
+        "alt": null,
+        "src": "https://web.poecdn.com/public/news/2026-12-08/Knight1.png ",
+        "title": null,
+        "width": null,
+        "height": null
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "textAlign": null
+     },
+     "content": [
+      {
+       "type": "image",
+       "attrs": {
+        "alt": null,
+        "src": "https://web.poecdn.com/public/news/2026-12-08/Knight2.png ",
+        "title": null,
+        "width": null,
+        "height": null
+       }
+      }
+     ]
+    },
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Ascendancy: The Master at Arms",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Added over 20 One Hand Sword base item types",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "Added over 20 Two Hand Sword base item types",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Arcane Parry.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Blade Conduit.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Blade Plunge.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Bloodied Blade.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Charged Slash.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Cyclone.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Earthrend.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Echoing Strikes.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Engage.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Eviscerate.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Gladiator's Prowess.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Haemorrhage.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Intimidate.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Perforate.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Rain of Steel.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Rending Dash.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Sand Scour.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Sandblast.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Seething Metal.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Slicing Winds.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Shock and Awe.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Skewer.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "New Skill: Worldcutter.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 2,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Ascendancy Changes",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 3,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Oracle",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "The Harmony Within Ascendancy Passive Skill now also grants 50% increased Cost Efficiency of Skills used by Totems.",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "The Inevitable Critical Hits granted by the Forced Outcome Notable now have 50% less Critical Damage Bonus per missed Critical Hit (previously 30%).",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "textAlign": null
+         },
+         "content": [
+          {
+           "text": "The First Sting Notable Passive Skill revealed by The Unseen Path now grants 50% chance to Poison against non-Poisoned enemies (previously 30%), and now grants 30% increased Magnitude of Poison you inflict on targets that are not poisoned (previously 80%).",
+           "type": "text"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "attrs": {
+      "id": null,
+      "level": 3,
+      "textAlign": null
+     },
+     "content": [
+      {
+       "text": "Tactician",
+       "type": "text",
+       "marks": [
+        {
+         "type": "bold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "spoiler",
+     "content": [
+      {
+       "type": "paragraph",
+       "attrs": {
+        "textAlign": null
+       },
+       "content": [
+        {
+         "text": "Unique Items",
+         "type": "text",
+         "marks": [
+          {
+           "type": "bold"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bulletList",
+       "content": [
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "New Unique item: Benevolence. ",
+             "type": "text"
+            },
+            {
+             "text": "(previously Keeper's Oblation)",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "New Unique item: Graveturn Bell. ",
+             "type": "text"
+            },
+            {
+             "text": "(previously Dead Ringer)",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "New Unique item: Sable Edge. ",
+             "type": "text"
+            },
+            {
+             "text": "(previously Rod of Enervation)",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "New Unique item: Vile Communion. ",
+             "type": "text"
+            },
+            {
+             "text": "(previously Feast of Entropy)",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "Aerisvane's Wings: Has been renamed to Pledge of Absolution.",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "Vow of Noama: Has been renamed to Vow of Noama.",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "Added missing \"Reworked Unique item: Candlemaker.\"",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "attrs": {
+        "textAlign": null
+       },
+       "content": [
+        {
+         "text": "Gemling Legionnaire",
+         "type": "text",
+         "marks": [
+          {
+           "type": "bold"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bulletList",
+       "content": [
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "(NEW)",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            },
+            {
+             "text": " Arc: Projectiles deal 2% more Damage with Hits for each remaining Chain (previously 3%).",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "Snap: Now has 20% more Area of Effect (previously 100% increased Cooldown Recovery Rate).",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "attrs": {
+        "textAlign": null
+       },
+       "content": [
+        {
+         "text": "Acolyte of Chayula",
+         "type": "text",
+         "marks": [
+          {
+           "type": "bold"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bulletList",
+       "content": [
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "(NEW) ",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            },
+            {
+             "text": "Added a new Ascendancy Passive Skill, Herald of the Dreamer. This grants the Herald of Chayula Reservation Skill, which makes non-Herald Attack Hits inflict Decay, and creates explosions of Chaos Damage when Consuming Decay via Killing Blows on afflicted enemies. Also grants the Active Skill Dreamer's Wrath, which can be used to cause these Herald explosions on living targets that have Decay.",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "attrs": {
+        "textAlign": null
+       },
+       "content": [
+        {
+         "text": "Occult Skill Changes ",
+         "type": "text",
+         "marks": [
+          {
+           "type": "bold"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bulletList",
+       "content": [
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "Contagion: Now spreads each Poison affecting the killed target to one enemy in range, rather than spreading each of them to all enemies. The poisons will each be spread to a different enemy if possible. Spreading behaviour for other Chaos damage over time debuffs is unchanged. Now has Inflicts 1-47 Decay per second at Gem levels 1 to 20.",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "attrs": {
+        "textAlign": null
+       },
+       "content": [
+        {
+         "text": "Bug Fixes — Skill Gems",
+         "type": "text",
+         "marks": [
+          {
+           "type": "bold"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bulletList",
+       "content": [
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "textAlign": null
+           },
+           "content": [
+            {
+             "text": "(NEW) ",
+             "type": "text",
+             "marks": [
+              {
+               "type": "italic"
+              }
+             ]
+            },
+            {
+             "text": "Fixed a bug where Supercharged Slam was gaining stages three times as fast as intended.",
+             "type": "text"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "id": 683,
+  "locale": "en_US",
+  "title": "Content Update 1.0.0 — Path of Exile 2: Full Release",
+  "type": "patch_notes",
+  "createTime": "2026-12-08T01:14:23+00:00",
+  "pinned": false,
+  "slug": null,
+  "votable": false,
+  "tags": [
+   {
+    "drillDownTags": [],
+    "id": "patch-notes",
+    "title": "Patch Notes",
+    "description": "Patch notes for Path of Exile 2 updates",
+    "colour": null
+   }
+  ],
+  "relatedLanguages": [],
+  "voteCount": 0
+ },
+ "meta": {}
+}

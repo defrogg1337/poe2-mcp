@@ -1,0 +1,1379 @@
+# PoE2 endgame + campaign bosses. Category: boss. Schema: docs/CONTENT_SCHEMA.md
+# Written 2026-12-08 against live patch 0.5.5. PoE1 bosses (Sirus, Maven, Uber Elder, Shaper...) do NOT exist in PoE2.
+# Build-requirement numbers: GGG publishes no gear gates. Where numbers appear they are community heuristics
+# (Switchblade Gaming, 0.5.2) and are labelled as such; otherwise null.
+
+- id: boss-arbiter-of-divinity
+  title: "Arbiter of Divinity (Fortress apex pinnacle, 0.5)"
+  aliases: ["Arbiter of Divinity", "Divinity", "AoD", "Divine Arbiter", "Fortress Arbiter", "new Arbiter", "Origin Core boss", "apex pinnacle", "Арбитр божественности", "Арбитр Божества", "Божественный арбитр", "Новый арбитр", "Арбитр крепости"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://www.pathofexile.com/forum/view-thread/4000864"
+      kind: patchnotes
+      date: "2026-09-03"
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://maxroll.gg/poe2/resources/atlas-of-worlds-and-mapping"
+      kind: guide
+      date: "2026-05-28"
+    - url: "https://mmohuts.com/news/path-of-exile-2-shares-two-week-stats-for-return-of-the-ancients"
+      kind: other
+      date: "2026-06-15"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "New 0.5 pinnacle and the hardest fight on the Atlas. Combine Origin Spark (Phyx, Patriarch Halls) + Origin Cradle (Phya, Matriarch Halls) into an Origin Core and use it at the Origin Tower. Since 0.5.5 he resists Lightning and is weak to Fire; a non-quest Origin Core kill completes the whole Precursor Fortress."
+  details: |
+    **Access (0.5):**
+    - Fortress storyline ('Origins of Divinity'): your first Precursor Tower raises a Fortress; Gateway maps -> Citadel maps.
+    - Patch 0.5.0: 'Added two new Citadel maps with two new bosses that drop keys to the new Pinnacle Boss'.
+    - Maxroll: go to the Origin Tower in the centre of your walled Atlas area, combine Origin Spark + Origin Cradle into an Origin Core,
+      take the outside elevator up. Spark/Cradle come from the Patriarch/Matriarch fights (smooth orange beams on the Atlas).
+    - Every pinnacle has a Quest version (deterministic) and a harder repeatable 'Infinite Farm' version (0.5.0).
+    - The first (quest) encounter is a weaker version meant to teach mechanics (Maxroll atlas guide).
+
+    **Atlas-point shortcut:**
+    - 0.5.0: killing him 5 times completes Fortress sections (each kill activates an 'Ancient Mechanism').
+    - 0.5.5: a kill with the NON-quest Origin Core completes the entire Precursor Fortress for the map owner; the quest Origin Core
+      no longer completes a section.
+
+    **Resistances:** 0.5.5 removed All Elemental Resistances -> now Lightning Resistance + Fire Vulnerability. Fire damage is favoured.
+
+    **Lethality:** GGG two-week 0.5 stats (via MMOHuts): defeated 1,249,367 times, killed players 2,789,506 times.
+
+    **Mechanics:** no authoritative ability list read. Community guides: two phases, phase 2 harder (Switchblade: starts at ~40% HP);
+    damage is mostly Fire + Lightning -> overcap Lightning resistance.
+
+    **Build numbers (community heuristic, Switchblade 0.5.2, NOT official):** 6,000+ life or ~12,000 ES, 1M+ sustained DPS,
+    Lightning res 87%+ (i.e. max res raised), Fire/Cold 75%, 2+ defensive layers.
+  tags: [arbiter, divinity, fortress, origin-core, origin-tower, pinnacle, apex, atlas-points, 0.5]
+  life_notes:
+    - "recovers his life pool when it is nearly depleted and starts a wingless phase (poe2wiki): the kill needs up to ~2x the life value"
+  life:
+    - monster: "The Arbiter of Divinity"
+      variant: "quest"
+      level: 79
+      where: "The Origin Tower"
+      value: 7135009
+      method: "explicit"
+      formula: "24852(Base Stat) * 9.9(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/The_Origin_Tower"
+      patch: "0.5.5"
+    - monster: "The Arbiter of Divinity"
+      variant: "regular"
+      level: 82
+      value: 9461668
+      method: "computed"
+      formula: "32956(DefaultMonsterStats life L82) * 9.9(ArbiterofDivinity_) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/The_Arbiter_of_Divinity"
+      patch: "0.5.5"
+  notable_hits:
+    - monster: "The Arbiter of Divinity"
+      name: "GSAoDP2_StormBlinkBolt"
+      damage_type: "lightning"
+      approx_damage: 1793
+      level: 82
+      unavoidable: true
+      method: "computed"
+      formula: "poe2db 860-2,580 at L79 * 0.98(MonsterUnique8) * 0.65(MonsterUnique5) * damage L82/L79"
+      source: "https://poe2db.tw/us/The_Arbiter_of_Divinity"
+  tier: pinnacle
+  entry: "Origin Core (= Origin Spark from Phyx, Patriarch Halls + Origin Cradle from Phya, Matriarch Halls) used at the Origin Tower inside the Precursor Fortress. Quest and repeatable (Infinite Farm) versions."
+  requirements:
+    min_dps: 1000000
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other:
+      - "min_dps is a community heuristic (Switchblade Gaming, 0.5.2), GGG publishes no gear gates"
+      - "community: 6000+ life or ~12000 ES; lightning res above 75% (87%+ suggested)"
+      - "min_ehp null: no source gives an EHP or max-hit figure (checked maxroll, timesaver, switchblade, poe-vault 2026-12-08)"
+      - "chaos res: no source"
+  dangerous_mechanics:
+    - "Lightning-heavy damage (boss resists lightning, deals fire+lightning): overcap lightning res, community guides cite 87%+"
+    - "Phase 2 (community: ~40% HP) is much harder than phase 1: keep flasks/cooldowns for it"
+    - "Full ability list not verified from an authoritative source"
+  drops:
+    - "Decree of Loyalty, Decree of Acuity (common)"
+    - "Decree of Flight, Opportunity (uncommon)"
+    - "The Ordained (rare), Immaculate Adherence (very rare)"
+    - "Possible extras: Her Declaration, Seraph's Heart (very rare), global Lineage gems"
+    - "Lineage Support 'Arbiter's Reach' added in 0.5.0 (source of drop not confirmed)"
+
+- id: boss-arbiter-of-ash
+  title: "Arbiter of Ash (Burning Monolith, now inside the Fortress)"
+  aliases: ["Arbiter", "Arbiter of Ash", "Ash", "AoA", "Uber Arbiter", "Burning Monolith boss", "Арбитр", "Арбитр пепла", "Пепельный арбитр", "Убер арбитр", "Горящий монолит"]
+  category: boss
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://www.pathofexile.com/forum/view-thread/4000864"
+      kind: patchnotes
+      date: "2026-09-03"
+    - url: "https://poe2db.tw/us/The_Arbiter_of_Ash"
+      kind: poe2db
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://maxroll.gg/poe2/resources/pinnacle-bosses"
+      kind: guide
+      date: "2025-09-11"
+    - url: "https://mmohuts.com/news/path-of-exile-2-shares-two-week-stats-for-return-of-the-ancients"
+      kind: other
+      date: "2026-06-15"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "Original PoE2 pinnacle. Insert Ancient + Faded + Weathered Crisis Fragment into the Burning Monolith, which 0.5 moved inside the Precursor Fortress (quest copies of the fragments sit in two Enigma chambers). Deadliest boss of 0.5's first two weeks; since 0.5.5 he resists Fire and is weak to Cold."
+  details: |
+    **Access:** Crisis Fragments from the three Citadel bosses (see boss-crisis-citadel-bosses) -> Burning Monolith.
+    0.5.0: 'The Burning Monolith along with Arbiter of Ash has been moved into the Fortress' and 'Quest versions of the Crisis
+    fragments have been added to two Enigma chambers inside the Fortress'. Killing him opens the central part of the Fortress (Maxroll).
+
+    **Uber / difficulty:** pre-0.5 'Uber Arbiter' was opened with Primary/Secondary/Tertiary Calamity Fragments; 0.5.0 made those
+    unobtainable and replaced the model with Quest vs repeatable versions. Maxroll: the uber version raises the chance of his rare /
+    very rare uniques.
+
+    **Stats (poe2db, before map modifiers):** level 74 (quest) / 82 (regular, poe2wiki); 147,381 is poe2db's per-monster number
+    before the Unique rarity factor (x29) - in-fight life is ~4.27M at L74 (poe2db Burning Monolith page), ~9.5M at L82 (see `life`);
+    Fire 45% / Cold -15% base on poe2db, but 0.5.5 patch
+    notes: 'no longer has All Elemental Resistances, they instead now have Fire Resistance and Cold Vulnerability'. Fire builds suffer.
+
+    **Lethality:** 3,516,457 players slain in the first two weeks of 0.5 - the highest number GGG published (via MMOHuts).
+
+    **Unavoidable skills (poe2db flags 'cannot be avoided by dodge roll, evade or block'):** Flame Seed Donut Nuke (18k-27k base fire),
+    Bullet Hell channel (high variant 18k-27k fire), Chasm Burst, Offscreen Slam, Big Ol Chasm Slash. These must be out-positioned,
+    not rolled through. Dash slashes and Sword Cleave CAN be dodge-rolled.
+  tags: [arbiter, ash, burning-monolith, crisis-fragment, fortress, pinnacle, fire, 0.5]
+  life_notes:
+    - "heals to full during the phase transition (poe2wiki, 0.4.0; phase 2 starts below 50% life): the kill needs ~1.5-2x the life value"
+    - "briefly immune during the phase transition (poe2wiki)"
+  life:
+    - monster: "The Arbiter of Ash"
+      variant: "quest"
+      level: 74
+      where: "The Burning Monolith"
+      value: 4274058
+      method: "explicit"
+      formula: "14887(Base Stat) * 9.9(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/The_Burning_Monolith"
+      patch: "0.5.5"
+    - monster: "The Arbiter of Ash"
+      variant: "regular"
+      level: 82
+      value: 9461668
+      method: "computed"
+      formula: "32956(DefaultMonsterStats life L82) * 9.9(DemonClawBoss) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/The_Arbiter_of_Ash"
+      patch: "0.5.5"
+  notable_hits:
+    - monster: "The Arbiter of Ash"
+      name: "GSDemonClawBossFlameSeedDonutNuke"
+      damage_type: "fire"
+      approx_damage: 22120
+      level: 82
+      unavoidable: true
+      method: "computed"
+      formula: "poe2db 18,307-27,461 at L74 * 0.98(MonsterUnique8) * 0.65(MonsterUnique5) * damage L82/L74"
+      source: "https://poe2db.tw/us/The_Arbiter_of_Ash"
+    - monster: "The Arbiter of Ash"
+      name: "GSDemonClawBossBulletHellDamageHigh"
+      damage_type: "fire"
+      approx_damage: 22120
+      level: 82
+      unavoidable: true
+      method: "computed"
+      formula: "poe2db 18,307-27,461 at L74 * 0.98(MonsterUnique8) * 0.65(MonsterUnique5) * damage L82/L74"
+      source: "https://poe2db.tw/us/The_Arbiter_of_Ash"
+  tier: pinnacle
+  entry: "Ancient + Faded + Weathered Crisis Fragment into the Burning Monolith (inside the Precursor Fortress since 0.5). Quest fragments in two Enigma chambers; repeatable fragments from Citadel bosses."
+  requirements:
+    min_dps: 1000000
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other:
+      - "min_dps is a community heuristic (Switchblade Gaming, 0.5.2), not official"
+      - "community: 5000+ life or ~10000 ES; fire res 75% mandatory, 80-85% recommended"
+      - "max hit: no published target; Switchblade only warns one un-dodged phase-2 combo can take 50%+ of the pool (base HP ~5M normal / ~22.6M uber per poe-vault)"
+      - "movement skill / high movement speed needed (community + Maxroll note for Citadel-tier slams)"
+      - "fire damage is resisted since 0.5.5; cold damage is favoured"
+  dangerous_mechanics:
+    - "Flame Seed Donut Nuke: huge fire AoE that cannot be dodge-rolled, evaded or blocked - leave the ring/zone instead"
+    - "Bullet Hell (channel): unavoidable fire barrage - break line / move out of coverage, overcap fire res"
+    - "Chasm Burst / Offscreen Slam / Big Ol Chasm Slash: unblockable, undodgeable physical-to-fire hits - step out of the telegraph"
+    - "Pulsing Ball: fires 59 extra projectiles in a circle - gaps between projectiles, do not stand at max range"
+  drops:
+    - "Morior Invictus (common), Ab Aeterno (uncommon), Sine Aequo (rare)"
+    - "Solus Ipse, Prism of Belief, Sacred Flame (very rare)"
+    - "Arbiter Reliquary Key"
+    - "Global lineage support gems, high-level uncut gems"
+
+- id: boss-crisis-citadel-bosses
+  title: "Citadel bosses: Stone Citadel Doryani, Copper Citadel Jamanra, Iron Citadel Count Geonor (Crisis Fragments)"
+  aliases: ["Citadel bosses", "Citadels", "Stone Citadel", "Copper Citadel", "Iron Citadel", "Citadel Doryani", "Citadel Jamanra", "Citadel Geonor", "Royal Thaumaturge", "Crisis Fragment bosses", "Цитадели", "Боссы цитаделей", "Каменная цитадель", "Медная цитадель", "Железная цитадель"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/bosses/the-stone-citadel-doryani-royal-thaumaturge-boss-guide"
+      kind: guide
+      date: "2025-04-07"
+    - url: "https://maxroll.gg/poe2/resources/pinnacle-bosses"
+      kind: guide
+      date: "2025-09-11"
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://www.pathofexile.com/forum/view-thread/4000864"
+      kind: patchnotes
+      date: "2026-09-03"
+    - url: "https://senseos.gg/guides/path-of-exile-2/poe2-pinnacle-bosses/"
+      kind: guide
+      date: "2026-10-27"
+  summary: "Uber versions of the Act 1-3 final bosses guard the three Citadels; each drops one Crisis Fragment (more with high Waystone drop chance) for the Arbiter of Ash. In 0.5 quest copies of the fragments also exist in Fortress Enigma chambers."
+  details: |
+    - Stone Citadel - Doryani, Royal Thaumaturge; Copper Citadel - Jamanra; Iron Citadel - Count Geonor.
+    - One fragment guaranteed per kill; harder encounters can drop 2-4; Waystone drop chance raises the count (Maxroll).
+    - Citadels still exist in 0.5.5 (bug fix: 'other Atlas nodes could appear underneath the Stone Citadel').
+    - 0.5 two-week stats (senseos citing GGG): Count Geonor (Western Enigma) killed players 1,284,693 times - top-5 deadliest.
+    - Doryani Citadel version: Doryani's Fist slam is much larger than in Act 3 -> need high movement speed or Blink.
+    - Mechanics otherwise mirror the campaign fights (see boss-campaign-count-geonor, boss-campaign-jamanra, boss-campaign-doryani).
+  conflicts: "Maxroll's two pages disagree on fragment mapping: pinnacle page = Doryani->Ancient, Jamanra->Faded, Geonor->Weathered; Doryani guide = Doryani->Weathered, Geonor->Ancient. Jamanra->Faded in both."
+  tags: [citadel, crisis-fragment, doryani, jamanra, geonor, stone-citadel, copper-citadel, iron-citadel, enigma]
+  tier: citadel
+  entry: "Find the Stone/Copper/Iron Citadel on the Atlas (rare nodes; Stone Citadel often near multiple Vaal pyramids). 0.5: quest Crisis fragments in two Fortress Enigma chambers."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other:
+      - "no source gives DPS/EHP numbers; null"
+      - "Doryani Citadel: high movement speed or Blink for the enlarged Fist slam (Maxroll)"
+  dangerous_mechanics:
+    - "Doryani's Fist (Citadel): follows and slams a much larger area - run in a circle at arena edge, roll as it slows"
+    - "Doryani Ascension of the Vaal: rotating lasers - pre-position on the right side before they turn"
+    - "Geonor Blood Burst / Avalanche - see campaign entry; uber versions hit far harder"
+  drops:
+    - "Ancient / Faded / Weathered Crisis Fragment (1 guaranteed, up to 2-4 on harder kills)"
+
+- id: boss-fortress-phya-phyx
+  title: "Phya and Phyx - Matriarch/Patriarch Halls (keys for Arbiter of Divinity)"
+  aliases: ["Phya", "Phyx", "Halls", "Hall bosses", "Matriarch", "Patriarch", "Matriarch Halls", "Patriarch Halls", "Sentinel of the Cradle", "Sentinel of the Spark", "Фия", "Фикс", "Фия и Фикс", "Матриарх", "Патриарх", "Залы Матриарха", "Залы Патриарха"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://poe2db.tw/us/The_Matriarch_Halls"
+      kind: poe2db
+    - url: "https://poe2db.tw/us/The_Patriarch_Halls"
+      kind: poe2db
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+  summary: "The two new 0.5 Fortress Citadel bosses: Phya, Sentinel of the Cradle (Matriarch Halls) drops the Origin Cradle; Phyx, Sentinel of the Spark (Patriarch Halls) drops the Origin Spark. Combined they make the Origin Core for Arbiter of Divinity."
+  details: |
+    - Patch 0.5.0: 'Added two new Citadel maps with two new bosses that drop keys to the new Pinnacle Boss'.
+    - poe2db: both areas level 65; both bosses level 65, 1,155,778 life each (area pages; includes the Unique x29 rarity factor, no map modifiers).
+      Phya: Fire -30 / Cold 30 / Lightning 0 / Chaos 0, plus ~10k ES. Phyx: Fire 30 / Cold -30.
+      -> hit Phya with fire, Phyx with cold.
+    - On the Atlas they are marked by smooth orange beams (Maxroll).
+    - 0.5.5 fixed a bug in Phya's Gravity Well phase (patch notes summary) - Gravity Well is a named phase.
+    - Item-to-boss pairing (Phya->Cradle, Phyx->Spark) follows the bosses' titles and Maxroll; GGG notes do not name them.
+  tags: [fortress, citadel, phya, phyx, origin-spark, origin-cradle, matriarch, patriarch, 0.5]
+  life:
+    - monster: "Phya, Sentinel of the Cradle"
+      variant: "area"
+      level: 65
+      where: "The Matriarch Halls"
+      value: 1155778
+      method: "explicit"
+      formula: "6555(Base Stat) * 6.08(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/The_Matriarch_Halls"
+      patch: "0.5.5"
+    - monster: "Phyx, Sentinel of the Spark"
+      variant: "area"
+      level: 65
+      where: "The Patriarch Halls"
+      value: 1155778
+      method: "explicit"
+      formula: "6555(Base Stat) * 6.08(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/The_Patriarch_Halls"
+      patch: "0.5.5"
+  notable_hits:
+    - monster: "Phya, Sentinel of the Cradle"
+      name: "GSGeneticsScientistFemaleGravitySlamImpact"
+      damage_type: "physical"
+      approx_damage: 4002
+      level: 65
+      unavoidable: true
+      method: "computed"
+      formula: "poe2db 4,189-6,283 at L65 * 0.98(MonsterUnique8) * 0.65(MonsterUnique5)"
+      source: "https://poe2db.tw/us/Phya%2C_Sentinel_of_the_Cradle"
+  tier: citadel
+  entry: "Matriarch Halls / Patriarch Halls Citadel maps inside the Precursor Fortress (orange beams on Atlas)."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["no source gives DPS/EHP numbers; 1.16M life each at level 65 per poe2db area pages (before map modifiers)"]
+  dangerous_mechanics:
+    - "Phya Gravity Well phase (named in 0.5.5 fixes); exact behaviour not verified"
+  drops:
+    - "Origin Cradle (Phya)"
+    - "Origin Spark (Phyx)"
+
+- id: boss-xesht-we-that-are-one
+  title: "Xesht, We That Are One (Breach pinnacle)"
+  aliases: ["Xesht", "We That Are One", "Breach pinnacle", "Breach boss", "Ксешт", "Кшешт", "Мы едины", "Босс бреча", "Пинакл бреча", "Босс разлома"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/breach"
+      kind: guide
+      date: "2026-05-12"
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "Breach pinnacle combining Xoph, Esh and Tul. In 0.5 the key comes from defeating the Breachlords Tul and Esh in Breach Fortresses; difficulty goes up to level 4 via the Breach Atlas tree. Biggest killer is Crushing Fists below 50% HP."
+  details: |
+    - 0.5.0: 'Defeating Tul and Esh will give you a key to access the existing Breach Pinnacle boss.'
+    - Maxroll: four difficulty levels; higher = more HP/damage, enhanced abilities, better uniques. Beat him 4 times to unlock all Breach Atlas passives.
+    - Mechanics (Maxroll): Crushing Palm (watch shadow), Xoph meteor (go to opposite side of Xesht), Esh lightning shockwave (run out),
+      Tul freezing cold projectiles (low damage but freeze sets up kills), chaos attack (two purple orbs: roll well or hug him - he turns slowly),
+      Physical Barrage (long windup, get behind), Crawling Hands (burrows and tracks you, run until it expires), Crushing Fists (~5 hands, from 50%).
+  conflicts: "Maxroll loot sheet/Breach page (pre-rework wording) say Breach Splinters -> Breachstone -> Realmgate -> Twisted Domain; GGG 0.5.0 notes say the key comes from Tul and Esh. Follow the patch notes for 0.5."
+  tags: [breach, xesht, pinnacle, tul, esh, xoph, breachstone]
+  life:
+    - monster: "Xesht, We That Are One"
+      variant: "quest"
+      level: 79
+      where: "Twisted Domain"
+      value: 10378195
+      method: "explicit"
+      formula: "24852(Base Stat) * 14.4(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/Twisted_Domain"
+      patch: "0.5.5"
+    - monster: "Xesht, We That Are One"
+      variant: "regular"
+      level: 82
+      value: 13762426
+      method: "computed"
+      formula: "32956(DefaultMonsterStats life L82) * 14.4(ItThatReturned) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/Xesht%2C_We_That_Are_One"
+      patch: "0.5.5"
+  notable_hits:
+    - monster: "Xesht, We That Are One"
+      name: "GSBreachBossPistolFlickSonicWave"
+      damage_type: "physical"
+      approx_damage: 2648
+      level: 82
+      unavoidable: true
+      method: "computed"
+      formula: "poe2db 2,540-3,810 at L79 * 0.98(MonsterUnique8) * 0.65(MonsterUnique5) * damage L82/L79"
+      source: "https://poe2db.tw/us/Xesht%2C_We_That_Are_One"
+    - monster: "Xesht, We That Are One"
+      name: "GSBreachBossMultiFlickImpact"
+      damage_type: "physical"
+      approx_damage: 1655
+      level: 82
+      unavoidable: true
+      method: "computed"
+      formula: "poe2db 1,588-2,382 at L79 * 0.98(MonsterUnique8) * 0.65(MonsterUnique5) * damage L82/L79"
+      source: "https://poe2db.tw/us/Xesht%2C_We_That_Are_One"
+  tier: pinnacle
+  entry: "0.5: key from defeating Tul and Esh in Breach Fortresses (Breach Domain). Older route: Breach Splinters -> Breachstone -> Realmgate."
+  requirements:
+    min_dps: 500000
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other:
+      - "min_dps community heuristic (Switchblade 0.5.2): 500K+, 4000+ life or ~8000 ES"
+      - "freeze protection helps (Tul projectiles freeze)"
+  dangerous_mechanics:
+    - "Crushing Fists (from 50% HP): ~5 hands slam in sequence - outrange or time single rolls, do not spam dodge"
+    - "Crawling Hands: burrows and tracks you, clap deals heavy damage - kite until it expires or roll after final attack"
+    - "Physical Barrage: long windup, heavy physical - get behind him"
+    - "Tul invocation: freezing projectiles - freeze leads to deaths from overlapping mechanics"
+  drops:
+    - "Beyond Reach (common), Choir of the Storm, The Pandemonius, Xoph's Blood (uncommon)"
+    - "Hand of Wisdom and Action, Skin of the Loyal, Controlled Metamorphosis (rare)"
+    - "Xesht Reliquary Key"
+    - "Very rare lineage supports: Xoph's Pyre, Tul's Stillness, Esh's Radiance, Uul-Netol's Embrace"
+
+- id: boss-tul-esh-vruun
+  title: "Breach 0.5 bosses: Tul and Esh (Breach Fortress), Vruun, Marshal of Xesht"
+  aliases: ["Tul", "Esh", "Vruun", "Tul and Esh", "Breachlords", "Breach Fortress bosses", "Тул", "Эш", "Врун", "Тул и Эш", "Лорды бреча", "Лорды разлома"]
+  category: boss
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://maxroll.gg/poe2/resources/breach"
+      kind: guide
+      date: "2026-05-12"
+  summary: "New in 0.5: Breachlords Tul and Esh are a boss pair in Breach Fortresses and drop the key to Xesht; Vruun, Marshal of Xesht appears in Stabilised Breaches. Each adds Lineage Supports."
+  details: |
+    - 0.5.0: 'Fortresses are a new area with a new pair of bosses, Tul and Esh.' / 'Added new Boss to Stabilised Breach: Vruun, Marshal of Xesht'.
+    - Breach Domain maps contain Breach Hives, Sky Hives and Sky Fortresses (0.5.0). Maxroll: a Breachstone reveals the domain.
+    - New Lineage Supports in 0.5.0 named after them: Tul's Avalanche, Esh's Prowess, Vruun's Inevitability, Vruun's Aftermath
+      (patch notes list them; exact drop source not confirmed).
+    - Mechanics not documented in sources read.
+  tags: [breach, tul, esh, vruun, breach-fortress, key, lineage]
+  tier: map_boss
+  entry: "Tul and Esh: Breach Fortress in a Breach Domain. Vruun: closes a Stabilised Breach."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["no numbers in sources"]
+  dangerous_mechanics:
+    - "Not documented in sources read (unverified)"
+  drops:
+    - "Key to Xesht (Tul and Esh)"
+    - "Possibly lineage supports Tul's Avalanche / Esh's Prowess / Vruun's Inevitability / Vruun's Aftermath (drop source unconfirmed)"
+
+- id: boss-king-in-the-mists
+  title: "The King in the Mists (Ritual, gate to the Bodach)"
+  aliases: ["King", "the King", "King in the Mists", "KitM", "Ritual boss", "Король", "Король туманов", "Король в тумане", "Король в туманах", "Босс ритуала"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/ritual"
+      kind: guide
+      date: "2026-06-05"
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://maxroll.gg/poe2/getting-started/act-1-boss-guide"
+      kind: guide
+      date: "2025-04-07"
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Ritual"
+      kind: wiki
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "Ritual boss reached with An Audience with the King (offer unspent Ritual Tribute). In 0.5 he always drops The Head of the King, which starts the Rite of the Nameless chain toward the Bodach pinnacle. Omen/unique loot below is from the Maxroll loot sheet (community)."
+  details: |
+    - Access: offer unspent Tribute ('Offer Tribute to the King') until you gain An Audience with the King (poe2wiki Ritual) -> opens the Crux of Nothingness (Maxroll 0.5).
+    - 0.5.0: 'Killing the King in the Mists now drops a new key, The Head of the King.' Head can be sold or used at Caer Tarth.
+    - Phase 2 'Wildwood Maze' at 25%: follow wisps to the portal; too slow = swarm catches you (Maxroll, community).
+    - Act 1 Freythorn version: since 0.5.0 no longer offers Ritual Altar rewards after kill.
+    - Removed from the drop list (outdated Maxroll loot table): Omen of Corruption (0.5.0: 'can no longer be obtained') and Omen of Greater Annulment (drop-disabled per poe2wiki Crafting).
+    - (community, unverified) Ritual circle colours (red/purple) are not confirmed by an authoritative source.
+  tags: [ritual, king-in-the-mists, audience-with-the-king, head-of-the-king, tribute, omen]
+  life:
+    - monster: "The King in the Mists"
+      variant: "low"
+      level: 78
+      value: 2514082
+      method: "computed"
+      formula: "23118(DefaultMonsterStats life L78) * 3.75(VoodooKingBoss2MAP) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/The_King_in_the_Mists"
+      patch: "0.5.5"
+    - monster: "The King in the Mists"
+      variant: "area"
+      level: 80
+      where: "Crux of Nothingness"
+      value: 3378319
+      method: "explicit"
+      formula: "31065(Base Stat) * 3.75(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/Crux_of_Nothingness"
+      patch: "0.5.5"
+    - monster: "The King in the Mists"
+      variant: "high"
+      level: 82
+      value: 3583965
+      method: "computed"
+      formula: "32956(DefaultMonsterStats life L82) * 3.75(VoodooKingBoss2MAP) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/The_King_in_the_Mists"
+      patch: "0.5.5"
+  tier: pinnacle
+  entry: "An Audience with the King (Ritual Tribute) -> Crux of Nothingness (older guides: Realmgate)."
+  requirements:
+    min_dps: 1000000
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other:
+      - "community heuristic (Switchblade 0.5.2) puts him in 'hard' tier: 1M+ DPS, 5000+ life or ~10000 ES"
+      - "deals physical + chaos (Maxroll act 1 guide) - chaos res helps but no number sourced"
+  dangerous_mechanics:
+    - "Ritual of Meditation circle: stand still, moving too much stuns you"
+    - "Ritual of Dance circle: keep moving, standing still stuns you"
+    - "Vine slam: red glow = cannot be evaded, leave the area"
+    - "Purple orb (phase 2): it flies to you and explodes - bait it, then run out of radius"
+    - "Wildwood Maze at 25%: follow the wisps to the exit portal quickly"
+  drops:
+    - "The Head of the King (guaranteed)"
+    - "(community, Maxroll loot sheet) Omen(s), e.g. Dextral/Sinistral Exaltation, Whittling"
+    - "(community, Maxroll loot sheet) Beetlebite, Ingenuity (common); The Burden of Shadows, From Nothing (rare); Pragmatism (very rare)"
+    - "(community, Maxroll loot sheet) Ritualistic Reliquary Key (extremely rare)"
+
+- id: boss-the-bodach
+  title: "The Bodach (Ritual pinnacle, 0.5)"
+  aliases: ["Bodach", "Ritual pinnacle", "Caer Tarth boss", "Бодах", "Бодач", "Пинакл ритуала"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/ritual"
+      kind: guide
+      date: "2026-06-05"
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://mmohuts.com/news/path-of-exile-2-shares-two-week-stats-for-return-of-the-ancients"
+      kind: other
+      date: "2026-06-15"
+  summary: "Ritual pinnacle at Caer Tarth. Quest version: place 5 effigy pieces from the Rite of the Nameless; repeatable: 5x Call of the Shadows (dropped by the final Ritual of each Rite map). Three phases; phase 2 is a darkness run."
+  details: |
+    - 0.5.0: 'Each map in the Rite of the Nameless awards one element of the key used to access the Ritual Pinnacle Boss' (GGG does not name him; Maxroll does).
+    - Rite: Head of the King on the Caer Tarth effigy -> pick a map -> chain of maps with guaranteed Rituals; pick open, uncompleted areas or the chain ends early.
+    - Quest effigy pieces: Tangled Torso, Frayed Cloth, Ragged Cloth, Brittle Arm, Mossy Arm.
+    - Ranked top-5 deadliest boss in the first two weeks of 0.5 (GGG stats via MMOHuts; senseos cites 1,519,439 players slain).
+  tags: [ritual, bodach, pinnacle, caer-tarth, call-of-the-shadows, rite-of-the-nameless]
+  life_notes:
+    - "his life is protected by darkness that acts as a life buffer (poe2wiki): an extra pool not in the life value"
+  life:
+    - monster: "The Bodach"
+      variant: "quest"
+      level: 79
+      where: "Caer Tarth"
+      value: 13116886
+      method: "explicit"
+      formula: "24852(Base Stat) * 18.2(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/Caer_Tarth"
+      patch: "0.5.5"
+    - monster: "The Bodach"
+      variant: "regular"
+      level: 82
+      value: 17394177
+      method: "computed"
+      formula: "32956(DefaultMonsterStats life L82) * 18.2(RitualWendigoBoss) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/The_Bodach"
+      patch: "0.5.5"
+  tier: pinnacle
+  entry: "Caer Tarth (west of Atlas start, near SW Wall). Quest: 5 effigy pieces. Repeatable: 5x Call of the Shadows."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["no source gives numbers for the Bodach; null"]
+  dangerous_mechanics:
+    - "Sweeping beam: charges then sweeps side to side - move out of its path"
+    - "Red balls: leave damaging dark ground - do not fight on it"
+    - "Phase 2 darkness run: follow the green wisp paths with Mhacha and Catha, dodge darkness and projectiles"
+    - "Transition circle: he teleports into a channelled circle and slams - leave it immediately"
+  drops:
+    - "Vestige of Darkness (very common), Forgotten Warden (common), Sylvan's Effigy (uncommon), Liminal Coil, Periphery (rare)"
+    - "Possible extras: Morrigan's Insight, Catha's Brilliance, Carved Mischief (rare), Carved Majesty (very rare), Carved Cunning / Carved Tenacity (extremely rare)"
+
+- id: boss-queen-in-the-mists
+  title: "The Queen in the Mists (Ritual, Atlas-node unlock)"
+  aliases: ["Queen", "Queen in the Mists", "Queen's Ritual", "Королева", "Королева туманов", "Королева в тумане", "Королева в туманах"]
+  category: boss
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://maxroll.gg/poe2/resources/ritual"
+      kind: guide
+      date: "2026-06-05"
+  summary: "0.5 Ritual boss unlocked by a specific Ritual Atlas node; drops three corrupted Idols. Mechanics not documented."
+  details: |
+    - 0.5.0: 'Added New Boss: The Queen in the Mists available after allocating a specific node on the Atlas Tree' (summary: drops three corrupted Idols).
+    - Maxroll Ritual page: 'Mysterious Rites' passive - Rituals have 8% chance to be the Queen's Ritual, guaranteeing one of Idol of the Sycophant / Martyr / Pharisee.
+    - Fight mechanics not found in any source read.
+  tags: [ritual, queen-in-the-mists, idol, atlas-node]
+  tier: map_boss
+  entry: "Allocate the Ritual Atlas node (Maxroll: 'Mysterious Rites', 8% Queen's Ritual chance)."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: null
+    min_chaos_res: null
+    other: ["no data"]
+  dangerous_mechanics: ["Not documented in sources read"]
+  drops:
+    - "Three corrupted Idols (patch notes); Idol of the Sycophant / Martyr / Pharisee (Maxroll)"
+
+- id: boss-simulacrum
+  title: "Simulacrum (Delirium 7-wave encounter, Kosis and Omniphobia)"
+  aliases: ["Simulacrum", "Sim", "Simu", "Kosis", "Omniphobia", "Delirium waves", "Симулякр", "Симулякрум", "Сим", "Косис", "Омнифобия", "Волны делириума"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://www.pathofexile.com/forum/view-thread/4000864"
+      kind: patchnotes
+      date: "2026-09-03"
+    - url: "https://maxroll.gg/poe2/resources/delirium"
+      kind: guide
+      date: "2026-06-06"
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "0.5 Simulacrum is a 7-wave Delirium encounter (was 15) reached via 100% Deliriousness on the Atlas or 300 Simulacrum Splinters. Wave 7 guarantees Raven's Reflection (key to Tangmazu). Kosis' belly beam is the main killer."
+  details: |
+    - 0.5.0: 'Simulacrum has been updated, and is now a 7-wave encounter.' / 'Completing a Simulacrum will now give you a key to face the new Delirium Pinnacle Boss'.
+    - Access: Trial of Madness fog spreads to 100% -> locked Simulacrum opens; or combine 300 Simulacrum Splinters and use on an area above 100% Delirium.
+    - Each wave has random negative modifiers. Distilled Emotions per completed wave.
+    - Omniphobia, Fear Manifest lost All Elemental Resistances in 0.5.5. Omniphobia has no own loot table (Maxroll).
+  tags: [delirium, simulacrum, kosis, omniphobia, splinters, raven-reflection, waves]
+  tier: pinnacle
+  entry: "Trial of Madness fog to 100% on an Atlas area, or 300 Simulacrum Splinters -> Simulacrum applied to an area above 100% Delirium."
+  requirements:
+    min_dps: 500000
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["community heuristic (Switchblade 0.5.2): 500K+ DPS, 4000+ life or ~8000 ES"]
+  dangerous_mechanics:
+    - "Kosis belly beam: channelled beam, lethal if not avoided - break line / move out early"
+    - "Omniphobia: closes distance for melee - keep distance or dodge"
+    - "Wave modifiers stack like map mods - you may leave between waves"
+  drops:
+    - "Raven's Reflection (guaranteed at wave 7, can drop 2)"
+    - "Assailum, Perfidy (common); Melting Maelstrom, Collapsing Horizon (rare); Strugglescream (very rare)"
+    - "Megalomaniac 2-mod (very rare) / 3-mod (extremely rare), Voices (extremely rare)"
+    - "Tangmazu's Reliquary Key (extremely rare)"
+
+- id: boss-tangmazu-raven-trickster
+  title: "Tangmazu, the Raven Trickster (Delirium pinnacle, 0.5)"
+  aliases: ["Tangmazu", "Raven", "Raven Trickster", "Delirium pinnacle", "Delirium boss", "Тангмазу", "Ворон", "Ворон-обманщик", "Пинакл делириума", "Босс делириума"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://maxroll.gg/poe2/resources/delirium"
+      kind: guide
+      date: "2026-06-06"
+    - url: "https://poe2db.tw/us/The_Raven_Trickster"
+      kind: poe2db
+    - url: "https://www.pathofexile.com/forum/view-thread/4000864"
+      kind: patchnotes
+      date: "2026-09-03"
+  summary: "New 0.5 Delirium pinnacle. Put Raven's Reflection (from Simulacrum wave 7) into the Mirror above Elder Madox at the Withered Willow. Mixed-element mirror beams; 0.5.5 removed his All Elemental Resistances."
+  details: |
+    - poe2db (base): level 79, 246,035 life + 24,603 ES before the Unique x29 rarity factor (in-fight ~7.1M life, see `life`), 0% all resistances.
+    - Skills (poe2db): Mirror Beams of every element incl. chaos, Refraction Beam (bounces), Frost Comet (2.1k-3.2k cold),
+      Storm Call, Volatile Flame Blast (lightning, cannot be dodged/evaded/blocked), Big Boy Beam + Pillar Fall (2.1k-3.2k physical),
+      Phase Change Blast (unavoidable), Redirecting Fireball, Frost Shards, Pillar Slam Burn ground.
+    - Needs balanced elemental + some chaos/physical mitigation: damage covers all five types.
+    - No phase-by-phase guide found in an authoritative source.
+  conflicts: "Maxroll Delirium page gives the Withered Willow both 'west' (loot sheet) and 'east' of Atlas start."
+  tags: [delirium, tangmazu, raven-trickster, pinnacle, withered-willow, raven-reflection]
+  life:
+    - monster: "The Raven Trickster"
+      variant: "quest"
+      level: 79
+      where: "The Withered Willow"
+      value: 7135009
+      method: "explicit"
+      formula: "24852(Base Stat) * 9.9(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/The_Withered_Willow"
+      patch: "0.5.5"
+    - monster: "The Raven Trickster"
+      variant: "regular"
+      level: 82
+      value: 9461668
+      method: "computed"
+      formula: "32956(DefaultMonsterStats life L82) * 9.9(TangmazuBoss) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/The_Raven_Trickster"
+      patch: "0.5.5"
+  notable_hits:
+    - monster: "The Raven Trickster"
+      name: "GSTangmazuVolatileFlameBlast"
+      damage_type: "lightning"
+      approx_damage: 2041
+      level: 82
+      unavoidable: true
+      method: "computed"
+      formula: "poe2db 1,958-2,937 at L79 * 0.98(MonsterUnique8) * 0.65(MonsterUnique5) * damage L82/L79"
+      source: "https://poe2db.tw/us/The_Raven_Trickster"
+  tier: pinnacle
+  entry: "Raven's Reflection (Simulacrum) into the Mirror above Elder Madox, Withered Willow."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["no source gives numbers; damage of all elements + chaos + physical (poe2db skills)"]
+  dangerous_mechanics:
+    - "Volatile Flame Blast (lightning area, 1.9k-2.9k base): cannot be dodge-rolled, evaded or blocked - leave the area"
+    - "Big Boy Beam / Pillar Fall: heavy physical area hits"
+    - "Mirror Beams / Refraction Beam: multi-element beams that bounce off mirrors - watch reflections, not only the boss"
+    - "Phase Change Blast: unavoidable, low damage - do not be at low life on transition"
+  drops:
+    - "Veilpiercer, Sadist's Mercy (common); The Auspex, Horror's Flight (uncommon, rare 'Raven-Touched' mod for emotion instilling)"
+    - "The Raven's Flock, Split Personality (rare)"
+    - "Tangmazu's Thurible, Trickster's Shard (rare), Raven-Touched Shard (very rare)"
+
+- id: boss-olroth-origin-of-the-fall
+  title: "Olroth, Origin of the Fall (Expedition, key to the Aberration)"
+  aliases: ["Olroth", "Expedition boss", "Origin of the Fall", "Олрот", "Олрот Начало Падения", "Босс экспедиции"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/bosses/olroth-origin-of-the-fall-boss-guide"
+      kind: guide
+      date: "2026-11-04"
+    - url: "https://poe2db.tw/us/Olroth%2C_Origin_of_the_Fall"
+      kind: poe2db
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "No longer the Expedition pinnacle: in 0.5 Olroth is one of four faction leaders (with Medved, Vorana, Uhtred) found via Logbooks on ocean islands; he always drops a Shattered Triskelion, the key to The Aberration. Cold damage and freeze are what kill."
+  details: |
+    - 0.5.0: 'Defeating Olroth will give you a key that you can use to access the new Pinnacle Boss for The Runes of Aldur.'
+    - Access (Maxroll): go SE on the Atlas to the ocean, Expedition questline to Obscure Island; afterwards Logbooks on ocean areas with
+      'Origin of the Fall' rumours; Olroth's Saga + Logbook guarantees him.
+    - poe2db (base): level 80, 109,349 life before the Unique x29 rarity factor (see `life`), Cold 45% resist; many skills convert physical to cold, sword-grab explosion has 200% increased freeze buildup.
+    - Phase 2: revives at ~70% HP after first 'kill'.
+    - 0.5.5: Runes of Aldur Expedition content moved to core (all leagues).
+  tags: [expedition, olroth, runes-of-aldur, triskelion, logbook, cold, freeze]
+  life_notes:
+    - "revives at ~70% life after the first 'kill' (Maxroll): the kill needs ~1.7x the life value"
+  life:
+    - monster: "Olroth, Origin of the Fall"
+      variant: "area"
+      level: 65
+      where: "Obscure Island"
+      value: 669134
+      method: "explicit"
+      formula: "6555(Base Stat) * 3.52(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/Obscure_Island"
+      patch: "0.5.5"
+    - monster: "Olroth, Origin of the Fall"
+      variant: "low"
+      level: 78
+      value: 2359885
+      method: "computed"
+      formula: "23118(DefaultMonsterStats life L78) * 3.52(Olroth) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/Olroth%2C_Origin_of_the_Fall"
+      patch: "0.5.5"
+  tier: map_boss
+  entry: "Expedition Logbook on an ocean area with 'Origin of the Fall' rumours (Olroth's Saga guarantees); quest version on Obscure Island."
+  requirements:
+    min_dps: 500000
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other:
+      - "community heuristic (Switchblade 0.5.2) 'mid' tier: 500K+ DPS, 4000+ life or ~8000 ES; cold res 75% mandatory, 80-82% if life below 5000"
+      - "ailment threshold / freeze protection strongly advised"
+  dangerous_mechanics:
+    - "Starfall Boomerang: thrown sword returns into a large cold explosion around him - melee roll past and stay clear; ranged sidestep"
+    - "Starfire Beam: huge beam through arena centre leaving chilled ground - listen for the 'Starfire' line"
+    - "Impale: charge then wide sweep - roll mid-charge"
+    - "Summon Reinforcements: skeletons from portals; kill fast for flask charges, avoid armoured mace skeleton slams"
+    - "Freeze buildup (sword grab explosion 200% increased freeze buildup) - freeze = death"
+  drops:
+    - "Shattered Triskelion (always; multiples with high Waystone drop chance)"
+    - "Keeper of the Arc, Olrovasara (common); Svalinn, Heroic Tragedy (rare); Olroth's Resolve (extremely rare)"
+    - "Olroth Reliquary Key (extremely rare)"
+    - "Uhtred's Exodus / Omen / Augury lineage gems (low chance)"
+
+- id: boss-the-aberration
+  title: "The Aberration (Expedition / Runes of Aldur pinnacle, 0.5)"
+  aliases: ["Aberration", "Expedition pinnacle", "Runes of Aldur pinnacle", "Triskelion boss", "Аберрация", "Абберация", "Пинакл экспедиции"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://maxroll.gg/poe2/bosses/olroth-origin-of-the-fall-boss-guide"
+      kind: guide
+      date: "2026-11-04"
+    - url: "https://poe2db.tw/us/The_Aberration"
+      kind: poe2db
+  summary: "Expedition pinnacle. Reforge Olroth's Shattered Triskelion into The Triskelion Reforged at the Verisium Bench/Forge, talk to Makoru at the Ruins of Kingsmarch, clear the Verisium Center and place the key. Drops Starlit Ores that reforge into uniques."
+  details: |
+    - poe2db (base): level 79, 246,035 life before the Unique x29 rarity factor (in-fight ~7.1M, see `life`), Fire 45% (others 0%).
+    - Mortar (physical area) cannot be dodged, evaded or blocked; Blade Damage breaks armour equal to 300% of physical damage dealt;
+      Combo Beam 2.1k-3.2k cold (dodgeable); Floating Beam lightning; Verisium Storm Impact physical area.
+    - Avoid fire-only builds (45% fire res base).
+  tags: [expedition, aberration, runes-of-aldur, pinnacle, triskelion, kingsmarch, verisium, starlit-ore]
+  life:
+    - monster: "The Aberration"
+      variant: "quest"
+      level: 79
+      where: "Ruins of Kingsmarch"
+      value: 7135009
+      method: "explicit"
+      formula: "24852(Base Stat) * 9.9(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/Ruins_of_Kingsmarch"
+      patch: "0.5.5"
+    - monster: "The Aberration"
+      variant: "regular"
+      level: 82
+      value: 9461668
+      method: "computed"
+      formula: "32956(DefaultMonsterStats life L82) * 9.9(CyclopsSpiderBoss) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/The_Aberration"
+      patch: "0.5.5"
+  tier: pinnacle
+  entry: "The Triskelion Reforged (Shattered Triskelion from Olroth, reforged at the Verisium Bench) -> Makoru, Ruins of Kingsmarch -> Verisium Center receptacle."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["no source gives numbers for the Aberration; armour break makes armour-based builds weaker here"]
+  dangerous_mechanics:
+    - "Mortar: physical area, cannot be dodged/evaded/blocked - keep moving out of impact markers"
+    - "Blade Damage: breaks armour (300% of physical damage dealt) - avoid face-tanking chained melee"
+    - "Combo Beam: 2.1k-3.2k base cold area - dodge-roll it"
+  drops:
+    - "Venerable Starlit Ore (-> Eyes of the Runefather), Warding Starlit Ore (-> Duality) (common)"
+    - "Veridical Starlit Ore (-> Eventide Petals), Revered Starlit Ore (-> The Unleashed) (uncommon)"
+    - "Twisted Empyrean (rare)"
+    - "Olroth's Conviction, Olroth's Hubris, Emergent Instinct/Protection/Vigour/Possibility (lineage extras)"
+
+- id: boss-vessel-of-kulemak
+  title: "Vessel of Kulemak (Abyss pinnacle)"
+  aliases: ["Kulemak", "Vessel", "Abyss pinnacle", "Abyss boss", "Well of Souls boss", "Кулемак", "Сосуд Кулемака", "Босс бездны", "Пинакл бездны"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://poe2db.tw/us/Vessel_of_Kulemak"
+      kind: poe2db
+    - url: "https://maxroll.gg/poe2/resources/endgame-activities"
+      kind: guide
+      date: "2026-05-29"
+    - url: "https://maxroll.gg/poe2/resources/abyss"
+      kind: guide
+    - url: "https://senseos.gg/guides/path-of-exile-2/poe2-pinnacle-bosses/"
+      kind: guide
+      date: "2026-10-27"
+    - url: "https://mmohuts.com/news/path-of-exile-2-shares-two-week-stats-for-return-of-the-ancients"
+      kind: other
+      date: "2026-06-15"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "Abyss pinnacle in the Well of Souls. Kill the Abyssal faction bosses in Abyssal Depths to get Kulemak's Invitation (always to map owner). Unique drops go to map owner since 0.5.2; The Master's Reach added in 0.5.4."
+  details: |
+    - 0.5.0: completing Atlas Abysses closes them and always gives an Abyssal Depths with a boss fight.
+    - Maxroll: defeat three Lightless bosses -> Kulemak's Invitation -> Well of Souls.
+    - poe2db (base): level 79, 64,615 life + 6,462 ES before the Unique x29 rarity factor (in-fight ~1.9M, see `life`), 0% resists. Teleport Slam cannot be dodge-rolled or blocked.
+      Cleave (cold) and Cleave Green (phys+cold) are dodgeable; Totem Laser and Mega Beam shock (lightning); Volatile Ground 735 phys/s.
+    - GGG 0.5 two-week stats (via MMOHuts): 909,001 kills.
+  tags: [abyss, kulemak, vessel, pinnacle, well-of-souls, invitation, lightless]
+  life:
+    - monster: "Vessel of Kulemak"
+      variant: "area"
+      level: 79
+      where: "The Well of Souls"
+      value: 1873841
+      method: "explicit"
+      formula: "24852(Base Stat) * 2.6(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/The_Well_of_Souls"
+      patch: "0.5.5"
+    - monster: "Vessel of Kulemak"
+      variant: "low"
+      level: 80
+      value: 2342301
+      method: "computed"
+      formula: "31065(DefaultMonsterStats life L80) * 2.6(KulemakBoss) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/Vessel_of_Kulemak"
+      patch: "0.5.5"
+    - monster: "Vessel of Kulemak"
+      variant: "high"
+      level: 82
+      value: 2484882
+      method: "computed"
+      formula: "32956(DefaultMonsterStats life L82) * 2.6(KulemakBoss) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/Vessel_of_Kulemak"
+      patch: "0.5.5"
+  tier: pinnacle
+  entry: "Kulemak's Invitation (from Abyssal faction/Lightless bosses e.g. Vandroth, Tasgul) -> Well of Souls."
+  requirements:
+    min_dps: 500000
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["community heuristic (Switchblade 0.5.2): 500K+ DPS, 4000+ life or ~8000 ES"]
+  dangerous_mechanics:
+    - "Teleport Slam: cannot be dodge-rolled or blocked - move off his landing spot"
+    - "Totem Laser / Mega Beam: lightning, shocks - shock amplifies the next hits"
+    - "Volatile Ground: 735 base physical per second - never fight on it"
+  drops:
+    - "The Master's Reach (0.5.4, once Liches fully empower the Vessel)"
+    - "Grip of Kulemak, The Unborn Lich, Darkness Enthroned, Undying Hate, Tecrod's Revenge"
+
+- id: boss-atziri-red-queen
+  title: "Atziri, the Red Queen (Fate of the Vaal / Temple of Atziri)"
+  aliases: ["Atziri", "Red Queen", "Vaal pinnacle", "Vaal Temple boss", "Атзири", "Азири", "Красная королева", "Королева Атзири"]
+  category: boss
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/endgame-activities"
+      kind: guide
+      date: "2026-05-29"
+    - url: "https://poe2db.tw/us/Atziri%2C_the_Red_Queen"
+      kind: poe2db
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+  summary: "PoE2's Atziri is the Vaal Temple pinnacle (not PoE1's Apex of Sacrifice). Reach the Royal Access Chamber by completing the Architect's chamber in Atziri's Temple (north-east of Atlas start in 0.5). Loot table not confirmed."
+  details: |
+    - 0.5.0: 'Atziri's Temple can now be found on the atlas to the north east of your starting location in the city of Lira Vaal.'
+    - Maxroll: Royal Access Chamber unlocked by completing the Architect's Chamber (Xipocado, the Royal Architect); killing her removes more rooms than normal.
+    - poe2db: Flameblast (25s cd, empowered variant), Blood Cannon (1.8k-2.8k physical), Storm Call, Blood Spear Pulse (50 extra projectiles in a circle), lightning ground, clones/cultists/blood cannons.
+    - 0.5.0 fixed party players not respawning after dying to Atziri/Xipocado.
+  poe1_difference: "PoE1 Atziri is fought via Sacrifice/Mortal fragments at the Apex of Sacrifice; PoE2 Atziri is inside the Fate of the Vaal temple. Do not apply PoE1 Atziri strategies or drops."
+  tags: [atziri, vaal, temple, fate-of-the-vaal, architect, xipocado, pinnacle]
+  life_notes:
+    - "phase one only: at 10% life she escapes and returns as Atziri, the Fell Serpent at full life (poe2wiki) - that second monster is not in the life value"
+    - "level from poe2wiki '75+' (lowest level); no poe2db area page lists her"
+  life:
+    - monster: "Atziri, the Red Queen"
+      variant: "low"
+      level: 75
+      value: 4004285
+      method: "computed"
+      formula: "18609(DefaultMonsterStats life L75) * 7.42(AtziriBossPhaseOne) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/Atziri%2C_the_Red_Queen"
+      patch: "0.5.5"
+  tier: pinnacle
+  entry: "Atziri's Temple (NE of Atlas start) -> complete Architect's Chamber -> Royal Access Chamber."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["no numbers in sources"]
+  dangerous_mechanics:
+    - "Flameblast (and empowered version): large fire nuke on 25s cooldown - leave the circle"
+    - "Blood Spear Pulse: ring of 50 projectiles - find gaps"
+    - "Clones and blood cannons add overlapping damage"
+  drops:
+    - "Not confirmed in sources read (poe2db shows no drop table for her main phase)"
+
+- id: boss-trialmaster
+  title: "The Trialmaster (Trial of Chaos pinnacle)"
+  aliases: ["Trialmaster", "Trial of Chaos boss", "Ultimatum boss", "Триалмастер", "Мастер испытаний", "Босс испытания хаоса"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://maxroll.gg/poe2/resources/endgame-activities"
+      kind: guide
+      date: "2026-05-29"
+    - url: "https://www.pathofexile.com/forum/view-thread/4000864"
+      kind: patchnotes
+      date: "2026-09-03"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "Ascendancy-trial pinnacle: run a 10-trial Inscribed Ultimatum (area level 75+) at the Temple of Chaos (Act 3), collect the three Fates from the round-10 bosses, then fight him. Cheapest pinnacle and a soul-core source."
+  details: |
+    - Boss rounds are 4, 7 and 10; each round-10 boss drops a Fate (Cowardly, Deadly, Victorious). Drag all three into the UI behind the large door.
+    - 0.5.5: Uxmal, the Beastlord arena redesigned; Trial of Chaos elites more dangerous and rewarding.
+  tags: [trial-of-chaos, trialmaster, ultimatum, fates, soul-core, ascendancy]
+  life:
+    - monster: "The Trialmaster"
+      variant: "area"
+      level: 38
+      where: "The Trial of Chaos"
+      value: 233595
+      method: "explicit"
+      formula: "1074(Base Stat) * 7.5(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/The_Trial_of_Chaos"
+      patch: "0.5.5"
+    - monster: "The Trialmaster"
+      variant: "regular"
+      level: 80
+      value: 6756638
+      method: "computed"
+      formula: "31065(DefaultMonsterStats life L80) * 7.5(TheTrialmaster_) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/The_Trialmaster"
+      patch: "0.5.5"
+  tier: pinnacle
+  entry: "Inscribed Ultimatum with 'Number of Trials: 10' (area level 75+) in the Temple of Chaos, Act 3 -> 3 Fates."
+  requirements:
+    min_dps: 200000
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["community heuristic (Switchblade 0.5.2) 'entry' tier: 200K+ DPS, 3000+ life or ~6000 ES"]
+  dangerous_mechanics:
+    - "Round modifiers you accept stack across 10 rounds - pick penalties your build ignores"
+    - "Trialmaster ability details not documented in sources read"
+  drops:
+    - "Glimpse of Chaos, Zerphi's Genesis (common); Mahuxotl's Machination (uncommon)"
+    - "Hateforge, The Adorned (very rare)"
+
+- id: boss-zarokh-the-temporal
+  title: "Zarokh, the Temporal (Trial of the Sekhemas final boss)"
+  aliases: ["Zarokh", "Temporal", "Sekhemas boss", "Trial of the Sekhemas boss", "Зарох", "Зарок", "Зарох Темпоральный", "Босс сехем"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet"
+      kind: guide
+      date: "2026-06-22"
+    - url: "https://maxroll.gg/poe2/resources/pinnacle-bosses"
+      kind: guide
+      date: "2025-09-11"
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "End boss of a 4-floor Trial of the Sekhemas (Djinn Barya 'Number of Trials: 4', area level 75+). The active unique Relic decides his guaranteed unique - e.g. The Last Flame (Honour set to 1, no-hit run) -> Temporalis."
+  details: |
+    - 0.5.0: 'The Sekhema's Resolve Unique Rings have been renamed to Safrin's Resolve, Zaida's Longevity, and Eshtera's Path.'
+    - Relic -> drop: The Burden of Leadership -> Safrin's Resolve / Zaida's Longevity / Eshtera's Path (ex-Sekhema's Resolve); The Changing Seasons -> Sandstorm Visage; The Last Flame -> Temporalis;
+      The Desperate Alliance -> Against the Darkness; The Peacemaker's Draught -> extra Barya.
+    - Keep a Golden Key for the Gold Grand Spectrum Cache after Zarokh.
+  tags: [sekhemas, zarokh, barya, relic, temporalis, honour, ascendancy]
+  life:
+    - monster: "Zarokh, the Temporal"
+      variant: "area"
+      level: 22
+      where: "Trial of the Sekhemas"
+      value: 66338
+      method: "explicit"
+      formula: "305(Base Stat) * 7.5(Monster Multiplier) * 29(MonsterUnique2) * 1(Map+MapBoss Multiplier)"
+      confidence: "verified"
+      source: "https://poe2db.tw/us/Trial_of_the_Sekhemas"
+      patch: "0.5.5"
+    - monster: "Zarokh, the Temporal"
+      variant: "low"
+      level: 78
+      value: 5028165
+      method: "computed"
+      formula: "23118(DefaultMonsterStats life L78) * 7.5(SilentSpiresApparition) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/Zarokh%2C_the_Temporal"
+      patch: "0.5.5"
+    - monster: "Zarokh, the Temporal"
+      variant: "high"
+      level: 80
+      value: 6756638
+      method: "computed"
+      formula: "31065(DefaultMonsterStats life L80) * 7.5(SilentSpiresApparition) * 29(Unique rarity) * 1(map multiplier, assumed)"
+      confidence: "likely"
+      source: "https://poe2db.tw/us/Zarokh%2C_the_Temporal"
+      patch: "0.5.5"
+  tier: pinnacle
+  entry: "Djinn Barya 'Number of Trials: 4' (area level 75+) in the Relic Altar, Trial of the Sekhemas (Act 2)."
+  requirements:
+    min_dps: 200000
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other:
+      - "community heuristic (Switchblade 0.5.2) 'entry' tier: 200K+ DPS, 3000+ life or ~6000 ES"
+      - "Honour, not life, is the real fail state; The Last Flame relic = cannot take a single hit"
+  dangerous_mechanics:
+    - "Honour damage over 4 floors - avoid hits, not just death"
+    - "The Last Flame relic: Honour set to 1 for the whole trial"
+  drops:
+    - "One unique per kill, relic-dependent: Safrin's Resolve / Zaida's Longevity / Eshtera's Path (renamed from Sekhema's Resolve in 0.5.0), Sandstorm Visage, Temporalis, Against the Darkness"
+    - "Lineage supports: Zarokh's Revolt, Varashta's Blessing, Zarokh's Refrain"
+
+- id: boss-uber-and-difficulty-model-0-5
+  title: "Uber bosses in 0.5: Quest vs Infinite Farm versions, Calamity Fragments removed"
+  aliases: ["uber", "ubers", "uber bosses", "uber pinnacles", "infinite farm", "max difficulty pinnacles", "убер", "уберы", "убер боссы"]
+  category: boss
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+    - url: "https://www.pathofexile.com/forum/view-thread/4000864"
+      kind: patchnotes
+      date: "2026-09-03"
+    - url: "https://maxroll.gg/poe2/resources/breach"
+      kind: guide
+      date: "2026-05-12"
+  summary: "PoE2 has no separate Shaper/Elder-style 'uber' bosses. Since 0.5 every pinnacle has a deterministic Quest version and a harder repeatable 'Infinite Farm' version; the old Uber Arbiter Calamity Fragments can no longer be obtained. League pinnacles additionally scale up to difficulty 4 via their Atlas trees."
+  details: |
+    - 0.5.0: 'There are now two versions of each pinnacle boss, the Quest version and the Infinite Farm version.'
+    - 0.5.0: Primary, Secondary and Tertiary Calamity Fragments can no longer be obtained.
+    - Breach (Maxroll): four Xesht difficulty levels; higher = more HP/damage, enhanced abilities, better uniques.
+    - Since 0.5.2 pinnacle unique drops go to the map owner (senseos summary of 0.5.2 notes - unverified).
+    - Citadel bosses (Doryani/Jamanra/Geonor) are 'uber' versions of campaign bosses (tier: citadel).
+  poe1_difference: "No Uber Elder / Uber Maven / Sirus / Shaper in PoE2. Do not recommend PoE1 uber fragments (Cosmic Fragment etc.)."
+  tags: [uber, quest-version, infinite-farm, calamity-fragment, difficulty, pinnacle]
+  tier: uber
+  entry: "Repeatable (non-quest) key of each pinnacle; league pinnacles: higher difficulty unlocked through their Atlas tree."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other:
+      - "varies by boss - see individual entries"
+      - "no 0.5 source publishes a max-hit or EHP target for uber / max-difficulty pinnacles (checked maxroll, timesaver, switchblade, poe-vault 2026-12-08); highest community pool heuristic is the Arbiter of Divinity one (6k life / 12k ES, Switchblade 0.5.2, not uber-specific)"
+  dangerous_mechanics:
+    - "Repeatable versions are explicitly 'more challenging' than quest versions - a quest kill does not prove farm readiness"
+  drops:
+    - "Higher difficulty raises chance of rare/very rare boss uniques (Maxroll, Arbiter of Ash / Xesht)"
+
+- id: boss-1-0-conquerors-of-wraeclast
+  title: "Bosses in 1.0 Conquerors of Wraeclast (Acts 5-6, 11 Dec 2026)"
+  aliases: ["1.0 bosses", "Act 5 bosses", "Act 6 bosses", "Conquerors bosses", "боссы пятого акта", "боссы шестого акта", "боссы завоевателей"]
+  category: boss
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917/page/1"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://senseos.gg/news/path-of-exile-2-1-0-everything-announced-shadow-conquerors/"
+      kind: other
+      date: "2026-11-07"
+  summary: "Official 1.0.0 notes: Acts 5 and 6 add 24 areas, 18 new Unique Bosses and 20+ new Champion Rare encounters; the campaign ends the Twilight Order and the Beast. The notes name no new pinnacle boss. League Pinnacle Bosses now give 3 Atlas points (was 6) and the Core Atlas Tree needs 75 points, earned only from icon maps in the fortress and quest objectives."
+  details: |
+    - Official: "Return to an Oriath ravaged by countless disasters ... put an end to the Twilight Order and the Beast once and for all!" The Conquerors league storyline is about preventing the awakening of the ancient Blood Lord (no boss fight described).
+    - Official Atlas intent: most players finish the 75-point tree at about the time they kill the Pinnacle boss of the fortress. The press release's "70 nodes" / "points from defeating powerful bosses" wording is superseded by the notes.
+    - Map/campaign bosses named in 1.0.0 bug fixes: Syvora, Daughter of the Deep (Rugosa), Caedron, the Hyena Lord (Wetlands), Brakkus, the Juggernaut (Pit), Benedictus, First Herald of Utopia (campaign).
+    - Not in official 1.0.0 notes (senseos keynote coverage): Act 5 Rat King (sewers), corrupted Twilight Order priests, ~50 Atlas points by the pinnacle.
+    - Re-verify all 0.5 boss keys/loot after 11 Dec 2026: Atlas tree rework may change unlock paths.
+  tags: [1.0, campaign, conquerors-of-wraeclast, act-5, act-6, oriath, atlas]
+  tier: map_boss
+  entry: "Campaign Acts 5-6 (unique bosses); no new pinnacle named in the 1.0.0 notes"
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: null
+    min_chaos_res: null
+    other: ["no data before release"]
+  dangerous_mechanics: ["Unknown"]
+  drops: ["Unknown"]
+
+- id: boss-campaign-count-geonor
+  title: "Campaign killer: Count Geonor (Act 1 final boss)"
+  aliases: ["Geonor", "Count Geonor", "Iron Count", "Act 1 final boss", "Campaign Geonor", "Геонор", "Граф Геонор", "Финальный босс первого акта"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/getting-started/act-1-boss-guide"
+      kind: guide
+      date: "2025-04-07"
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+  summary: "Act 1 wall for new players: frost walls, Blood Burst squares and a wolf form with freezing runes. Learn to roll THROUGH the Avalanche walls and to time rolls to his Freezing Gale speech."
+  details: |
+    - Also appears as the Iron Citadel boss (Crisis Fragment) in endgame.
+    - 0.5.0 fixed 'The Iron Count' sword impale skill not being used - the impale is now live.
+    - Brambleghast (Volatile Slam) and Lachlann of Endless Lament (Earthquake) in Act 1 can one-shot characters with no max life on gear (Maxroll).
+  tags: [campaign, act-1, geonor, iron-count, werewolf, freeze, deaths]
+  tier: map_boss
+  entry: "Act 1 campaign final area."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: false
+    min_chaos_res: null
+    other: ["Maxroll gives no stat targets; prioritise max life on gear in Act 1"]
+  dangerous_mechanics:
+    - "Avalanche: two frost walls then a slam that shatters them - dodge-roll through the walls"
+    - "Blood Burst: three spheres then a large square rupture - run past him (melee) or away (ranged) when spheres appear"
+    - "Counter Attack: wide spin if you stand behind him - roll past/away"
+    - "Freezing Gale: frost mist, he leaps after each line of dialogue - roll on his speech"
+    - "Impale: sword charge, then a sweep behind him if it misses - wait for the sweep"
+    - "Wolf form frost rune: stepping on it freezes you"
+  drops: ["Campaign drops; Iron Citadel version drops a Crisis Fragment"]
+
+- id: boss-campaign-jamanra
+  title: "Campaign killer: Jamanra, the Abomination (Act 2 final boss)"
+  aliases: ["Jamanra the Abomination", "Act 2 final boss", "Campaign Jamanra", "Джаманра Мерзость", "Джаманра второго акта", "Финальный босс второго акта"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/getting-started/act-2-boss-guide"
+      kind: guide
+      date: "2025-04-07"
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+  summary: "Act 2 final boss, lightning/fire/physical with overlapping projectiles below 50% and 25%. Hide behind Sekhema Asala's shield during Sandstorm. Since 0.5 he is in 'The Dreadnaught' (Dreadnaught Vanguard was removed)."
+  details: |
+    - Maxroll notes high DPS can cause mechanics to overlap and shrink safe zones.
+    - Other Act 2 resist checks (Maxroll): Azarian (fire res, shrinking arena), Rudja (fire), Rathbreaker (physical), Balbala (chaos - overlevel).
+    - Jamanra is also the Copper Citadel boss in endgame.
+  tags: [campaign, act-2, jamanra, sandstorm, dreadnaught, deaths]
+  tier: map_boss
+  entry: "Act 2 final area 'The Dreadnaught' (0.5)."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: false
+    min_chaos_res: null
+    other: ["no numeric targets in sources; bring fire + lightning res"]
+  dangerous_mechanics:
+    - "Beacon Toss: run past the boss when beacons are thrown"
+    - "Beacon Waltz: lightning wall chases you - keep moving"
+    - "Sandstorm: hide behind Sekhema Asala's shield and kill the rushing zombies"
+    - "Below 50%/25%: obsidian shards + turbine add projectiles - watch overlaps"
+  drops: ["Campaign drops; Copper Citadel version drops a Crisis Fragment"]
+
+- id: boss-campaign-viper-napuatzi
+  title: "Campaign killer: Viper Napuatzi (Act 3)"
+  aliases: ["Viper", "Napuatzi", "Viper Napuatzi", "Act 3 Viper", "Напуатци", "Гадюка Напуатци", "Гадюка"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/getting-started/act-3-boss-guide"
+      kind: guide
+      date: "2025-08-30"
+    - url: "https://th.pathofexile.com/forum/view-thread/3838744"
+      kind: other
+      date: "2025-09-03"
+    - url: "https://www.pathofexile.com/forum/view-thread/3932540"
+      kind: patchnotes
+      date: "2026-05-22"
+  summary: "Most-named 'hardest campaign boss' in a GGG-forum player thread. Her shield wall shrinks the arena; poison/chaos and lightning. 0.5 eased it: you now refill some flask charges when her soldiers constrict the arena."
+  details: |
+    - 0.5.0: 'You will now refill some Flask charges when Viper Napuatzi's soldiers constrict the size of her arena.'
+    - Killing her does not end the fight: clear remaining shield-wall stragglers.
+    - Bring chaos resistance / poison handling (Arakaali's Sting, Fury, puddles) - no numeric target in sources.
+  tags: [campaign, act-3, viper, napuatzi, poison, chaos, arena, deaths]
+  tier: map_boss
+  entry: "Act 3 campaign."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: false
+    min_chaos_res: null
+    other: ["no numeric chaos-res target in sources"]
+  dangerous_mechanics:
+    - "Serpent's Bite: unblockable line of serpents - dodge sideways as she starts"
+    - "Xopec's Spear: lightning spear, returns in a cone off the shield wall - dodge both throw and return"
+    - "Arakaali's Sting: guards stab then a wave sweeps the arena - run INTO the wave and roll through"
+    - "Meteor Shower (~75%): chaos meteors in a shrinking arena"
+    - "Shrinking arena after two spear phases: hits from both sides - kill fast"
+  drops: ["Campaign drops"]
+
+- id: boss-campaign-doryani
+  title: "Campaign killer: Doryani (Act 3 final boss)"
+  aliases: ["Act 3 final boss", "Campaign Doryani", "Act 3 Doryani", "Дориани третьего акта", "Финальный босс третьего акта"]
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/getting-started/act-3-boss-guide"
+      kind: guide
+      date: "2025-08-30"
+    - url: "https://maxroll.gg/poe2/bosses/the-stone-citadel-doryani-royal-thaumaturge-boss-guide"
+      kind: guide
+      date: "2025-04-07"
+  summary: "Three-phase Act 3 final boss (human, mech, flying). Deaths come from Doryani's Fist, Orbital Strike and the rotating Ascension of the Vaal lasers; stand inside the Static Blast circle."
+  details: |
+    - Phase 1: flamethrower, lightning arc, charged fireball. Phase 2 (mech, <50%): slams, frost laser, flamethrower. Phase 3: flying.
+    - Endgame Stone Citadel version has a much larger Fist slam (needs movement speed/Blink).
+  tags: [campaign, act-3, doryani, vaal, lasers, deaths]
+  tier: map_boss
+  entry: "Act 3 campaign final area."
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: false
+    min_chaos_res: null
+    other: ["no numeric targets; fire + lightning + cold damage across phases"]
+  dangerous_mechanics:
+    - "Doryani's Fist: follows and slows - keep moving, roll when it slows at the slam edge"
+    - "Orbital Strike: keep moving or roll when the laser finishes charging"
+    - "Static Blast: stand INSIDE the static circle"
+    - "Vaal Frost Laser: roll past him when the beam turns from blue to red"
+    - "Ascension of the Vaal: clockwise rotating lasers - start on the right side"
+    - "Burning Orb + Vaal Flameblast: orbs detonate - stay away from them"
+  drops: ["Campaign drops; Stone Citadel version drops a Crisis Fragment"]

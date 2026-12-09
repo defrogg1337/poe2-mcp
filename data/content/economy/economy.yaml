@@ -1,0 +1,335 @@
+# Economy / money-making entries (A28 audit gap), written 2026-12-08.
+# Rules: every number comes from a cited source; no price levels are given (prices change daily -
+# use currency_rates / price_check / trade tools for live numbers). Maxroll guides were written for
+# Early Access (0.1-0.5) and some UI details changed since (Alva -> Ange, premium tabs -> Merchant's Tabs);
+# those differences are noted in `conflicts`.
+
+- id: eco-league-start-money-basics
+  title: "League start money-making: filter, price check, list"
+  category: economy
+  patch: "any"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/currency-guide", kind: guide, date: "2026-05-25"}
+  summary: "Maxroll's currency guide: every money strategy rests on three basics - a loot filter that highlights valuable drops, knowing what is worth selling (price check once, not every item), and actually listing items. Most income comes from steady sales of ordinary drops, not from rare big drops."
+  details: |
+    - Loot filter first: less time judging loot on the ground = more monsters killed.
+    - Price check categories once to learn what is worth picking up; do not compulsively price check every rare.
+    - List items for sale instead of letting them sit in the stash ("one of the biggest mistakes beginners make").
+    - Guide's formula: income = time spent x efficiency. Pick content your build is good at (clear vs bossing).
+    - For live prices use the tools (currency_rates, price_check, trade_search) - this entry has no prices on purpose.
+  tags: [money making, league start, currency, profit, loot filter, selling, economy]
+
+- id: eco-what-to-pick-up-and-sell
+  title: "What to pick up and sell: stackables first"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/currency-guide", kind: guide, date: "2026-05-25"}
+    - {url: "https://www.poe2wiki.net/wiki/Currency_exchange_market", kind: wiki, date: "2026-09-04"}
+  summary: "Stackable items sell easily on the Currency Exchange: Waystones, Lesser/Greater/Perfect Jeweller's Orbs, Gemcutter's Prisms, Distilled Emotions, Essences, Expedition currency, Catalysts and similar. Price check each type once so you know what your maps actually drop."
+  details: |
+    - Maxroll "Easy Sales" list: Waystones, Lesser/Greater/Perfect Jeweller's Orbs, Gemcutter's Prisms, Distilled Emotions, Essences, Expedition Currency, Catalysts, Breachstones.
+    - The Currency Exchange lists currencies, Distilled Emotions, Catalysts, Expedition artifacts, Essences, Runes, Omens, Soul Cores and boss invitations (wiki).
+    - Rares: only pick up what your filter highlights (good bases, jewellery) - see eco-price-check-rares.
+    - Normal (white) items are more likely to drop as Gold anyway (wiki Gold).
+  conflicts: "The maxroll list dates from Early Access (written 2024-12-20, updated 2026-05-25); Breachstones were part of the 0.1-0.x Breach system - check they still exist in 1.0 before advising."
+  tags: [pick up, sell, loot, stackable, currency exchange, waystone, jeweller's orb, essence, catalyst, distilled emotion]
+
+- id: eco-price-check-stackables-exchange
+  title: "Price-checking stackables on the Currency Exchange"
+  category: economy
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Trading", kind: wiki, date: "2025-09-11"}
+    - {url: "https://maxroll.gg/poe2/resources/currency-guide", kind: guide, date: "2026-05-25"}
+  summary: "Open the Currency Exchange at Ange, put Exalted (or Divine) Orb in 'I Want' and your item in 'I Have': the Market Ratio shows what buyers pay now. Hold Alt while hovering the ratio to see competing orders and their stock."
+  details: |
+    - Placing an order costs Gold (per item type, see eco-exchange-gold-costs); filled orders are collected from the exchange window.
+    - Alt + hover on Market Ratio lists competing trades, often showing a slightly better price if you are willing to wait (wiki Trading).
+    - A ratio backed by stock 1 is usually one person's quick-sale order, not the market (maxroll flipping guide).
+    - The exchange draws items from inventory or stash.
+  conflicts: "Older guides say 'talk to Alva'; since 0.3 the exchange is at Ange (Act 4, or in your hideout)."
+  tags: [price check, currency exchange, market ratio, ange, exalted orb, divine orb, alt]
+
+- id: eco-price-check-rares
+  title: "Price-checking rares: search 1-3 mods at a time"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/currency-guide", kind: guide, date: "2026-05-25"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "On the trade site, set the base/category and the item's mods with a slightly lower minimum, then untick mods and search 1-3 at a time to find which combination gives the value. In 0.5+ Shift+Alt+click on an item fills the in-game trade search for you."
+  details: |
+    - Base matters: some bases (e.g. Ruby Ring vs Iron Ring) have a higher baseline value (maxroll).
+    - Mod ranges: e.g. 30% lightning resistance -> search min 25% (maxroll example).
+    - "No exact match" does not mean valuable - find the desired mod combination (example in the guide: high lightning res + high life mattered, the flat lightning damage did not).
+    - 0.5.0 notes: Shift+Alt click populates the trade market filters; for rares you can toggle each modifier to see its effect on price.
+    - Tool route: item_parse -> trade_search with stats [{stat, min}] (see tool docs for keys).
+  tags: [price check, rare, trade site, trade search, shift alt click, mods]
+
+- id: eco-dump-tab-selling
+  title: "Dump-tab selling vs per-item pricing"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/currency-guide", kind: guide, date: "2026-05-25"}
+    - {url: "https://www.poe2wiki.net/wiki/Asynchronous_trading", kind: wiki, date: "2026-07-13"}
+  summary: "Maxroll recommends listing many 'maybe' items at a fixed low price instead of carefully pricing each one: more listings = more sales, and repeated fast interest tells you an item was underpriced. Merchant's Tabs require a price per item (no tab-wide price), but remember the last price used."
+  details: |
+    - Guide advice: selling quickly at well under value beats never selling; if many buyers want an item fast, price check it properly and relist higher - but do not overcorrect.
+    - Merchant's Tab (async trade): items must be individually priced; the UI remembers the last price (wiki). Premium Stash Tab tab-wide pricing applies to whisper trade, not to Merchant's Tabs.
+    - Listings have a cooldown before an item can be removed or repriced; it refreshes when a player joins your hideout (wiki).
+  conflicts: "The guide's dump-tab method was written for premium stash tabs with a tab-wide price; with Merchant's Tabs each item needs its own price."
+  tags: [dump tab, selling, merchant's tab, pricing, async trade, premium stash tab]
+
+- id: eco-async-trade-gold-fee
+  title: "Asynchronous trade: buyer pays a gold fee, SSF cannot use it"
+  category: economy
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Asynchronous_trading", kind: wiki, date: "2026-07-13"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Items in a Merchant's Tab can be bought while you are offline: the buyer clicks Secure Item, travels to your hideout and buys from Ange. The buyer pays an extra Gold fee (seller pays nothing; the gold is not given to the seller). 0.5.0 raised the gold price of weapons for async trade by about 50%."
+  details: |
+    - Unlocked in Act 4 via Ange; needs a hideout (quest Hostile Takeover).
+    - Gold fee depends on item rarity tier, drop level and other factors; exact formula unknown (wiki).
+    - Earnings go to a remove-only Earnings tab at Ange; a notification appears on sale.
+    - Merchant's Tabs are not free (bought, or converted from Premium Stash Tabs bought before 2025-08-29) and cannot be accessed in Solo Self-Found.
+    - Up to 24 non-party, non-friend players can be in your hideout at once.
+    - Budget gold: a character buying many cheap items can run out of gold before currency.
+  tags: [async trade, merchant's tab, gold, fee, secure item, ange, ssf]
+
+- id: eco-exchange-gold-costs
+  title: "Currency Exchange gold costs eat margins on cheap bulk"
+  category: economy
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Currency_exchange_market", kind: wiki, date: "2026-09-04"}
+    - {url: "https://maxroll.gg/poe2/resources/flipping-with-the-currency-exchange", kind: guide, date: "2025-04-04"}
+  summary: "Each exchange order costs Gold that scales with quantity and item rarity. Wiki per-item purchase costs include Scroll of Wisdom 1, Transmutation 50, Regal/Exalted 120, Chaos/Vaal 160, Augmentation/Alchemy 200, Divine 800, Chance/Annulment/Artificer's 1000, Mirror 25000 gold."
+  details: |
+    - Also: Lesser/Greater/Perfect Jeweller's 200/600/1000, Transmutation Shard 4, Regal Shard 12, Artificer's Shard 100, Armourer's Scrap 250, Whetstone/Etcher 500, Glassblower's 750, Gemcutter's Prism 1000.
+    - Flipping and bulk buying need a gold reserve; the flipping guide warns the gold cost can be "incredibly high".
+    - Swapping Divine <-> Exalted via direct trade (trade site) avoids the exchange gold fee (eco-direct-trade-div-ex).
+  tags: [currency exchange, gold, fee, cost, bulk, flipping]
+
+- id: eco-exchange-basic-flip
+  title: "Basic Currency Exchange flipping: sell A for B, buy back A for less B"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/flipping-with-the-currency-exchange", kind: guide, date: "2025-04-04"}
+  summary: "Find an item where buyers and sellers sit at different ratios, then list on the opposite side of both: sell your Exalted at the high ratio and buy back at the low one. Adjust ratios until orders fill in minutes-to-hours, not instantly (too cheap) and not never (too greedy)."
+  details: |
+    - Steps (guide): research several ratios in your budget -> pick a market with real volume -> post both orders.
+    - Use Alt on the Market Ratio to see competing orders; orders with stock 1 are usually one-off quick sales.
+    - Only flip with currency you can leave locked up; flips need patience.
+    - Time-of-day swings exist but are volatile.
+    - Pay attention to the exchange gold cost per order (eco-exchange-gold-costs).
+  conflicts: "Guide written for Early Access 0.1 (updated 2025-04-04); its example ratios are old and must not be used as current prices."
+  tags: [flipping, currency exchange, arbitrage, profit, ratio, exalted orb]
+
+- id: eco-exchange-multi-flip
+  title: "Multi-exchange flipping: buy in Exalted, sell bulk for Divine"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/flipping-with-the-currency-exchange", kind: guide, date: "2025-04-04"}
+  summary: "Rule of thumb from the guide: buying in Exalted Orbs and selling in bulk for Divine Orbs often gives a bigger margin, because buyers pay extra for convenient bulk. The catch: fewer people buy large bulks, so Divine-priced bulk orders fill slowly."
+  details: |
+    - Pattern: sell A for B, sell B for C, convert C back to A at a better ratio than the start.
+    - Normalise every ratio through the current Divine:Exalted rate before comparing (use currency_rates for the live rate).
+    - Not true for every item ("most, not ALL").
+  conflicts: "Early Access guide; numbers in its example are historical."
+  tags: [flipping, bulk, divine orb, exalted orb, currency exchange, arbitrage]
+
+- id: eco-direct-trade-div-ex
+  title: "Swap Divine and Exalted via direct trade to save exchange gold"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/flipping-with-the-currency-exchange", kind: guide, date: "2025-04-04"}
+  summary: "Direct player trades have no exchange gold fee. Most bulk is impractical to trade directly, but Divine <-> Exalted swaps through the trade site are common and priced close to the exchange, so they are a cheap way to convert."
+  details: |
+    - Direct trade costs time (whispers, manual trades); worth it mainly for large, simple swaps.
+    - Check the live Divine:Exalted rate first (currency_rates; it compares poe.ninja with GGG's exchange history).
+  tags: [divine orb, exalted orb, direct trade, gold, currency exchange]
+
+- id: eco-reforge-3to1-flips
+  title: "3-to-1 Reforging Bench flips: known-outcome vs random"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/flipping-with-the-currency-exchange", kind: guide, date: "2025-04-04"}
+    - {url: "https://www.poe2wiki.net/wiki/Reforging_Bench", kind: wiki}
+  summary: "Bench recipes with a fixed outcome (3 Distilled Emotions -> 1 of the next tier, 3 Lesser Runes -> 1 regular, 3 regular -> 1 Greater, 3 Lesser Essences -> 1 regular of the same type) can be priced exactly: buy 3 inputs, compare with 1 output. Random-outcome recipes (e.g. 3 Soul Cores -> random Soul Core) are gambling and need very large samples."
+  details: |
+    - Compute: 3 x input price vs output price on the exchange (include gold fees).
+    - Random outputs: the guide suggests thousands of attempts before results become predictable - small samples can lose.
+    - Same-type essence and rune upgrades: see rcp-essence-upgrade-3to1 / rcp-rune-upgrade-3to1.
+  conflicts: "The guide (0.1 era) says essences reforge into a random essence; since 0.3 Lesser/regular essences tier up into the same type (wiki)."
+  tags: [reforging bench, 3 to 1, distilled emotion, rune, essence, soul core, flipping, profit]
+
+- id: eco-craft-for-profit-basics
+  title: "Craft-for-profit basics: test demand first, start small"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/currency-guide", kind: guide, date: "2026-05-25"}
+    - {url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2", kind: guide, date: "2026-06-18"}
+  summary: "Find a mod combination buyers want, prove there is demand with a few items, then scale. A simple example from Maxroll: buy a magic ring with one resistance and use an Essence to guarantee a second resistance. Use craft_plan for the expected cost and trade_search for the sell side."
+  details: |
+    - "Proof of concept": test demand before committing currency (applies to crafting, flipping and services).
+    - Base choice: you only need the item level of the best mod tier you target (e.g. ilvl 71 is enough for tier-2 resistances; tier 1 needs ilvl 81-82), and a slightly worse base type can cost much less (eco-ilvl-only-what-you-need).
+    - Rings and amulets are good for Greater/Perfect Transmutation and Augmentation because their mods are strong even at lower item levels (how-to-craft guide).
+    - Profit = sale price - (base + all currency used + gold fees); craft_plan gives a cost range, not a sale price.
+  tags: [craft for profit, crafting, profit, essence, ring, amulet, proof of concept]
+
+- id: eco-high-value-bases-tar
+  title: "Transmute-Augment-Regal good bases from the floor"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/currency-guide", kind: guide, date: "2026-05-25"}
+  summary: "In higher waystone tiers, quickly Transmute -> Augment -> Regal the high-value bases your filter highlights to create more sellable rares. Maxroll's rule of thumb: bases below the 'Expert' prefix are not worth it, except jewellery; do not Regal if the first two magic mods are bad."
+  details: |
+    - Cheap per attempt, pays off over a large sample (guide).
+    - Requires a filter that hides low-value bases so you do not waste currency.
+  tags: [transmutation, augmentation, regal, base, expert, jewellery, crafting, profit]
+
+- id: eco-ilvl-only-what-you-need
+  title: "Buy only the item level you need"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2", kind: guide, date: "2026-06-18"}
+  summary: "Item level only caps which mod tiers can roll. If tier-2 resistances are enough, an ilvl 71 base is enough; tier 1 needs ilvl 81-82 and those bases cost much more. Slightly weaker base types (example: ilvl 82 Vaal Greaves vs Tasalian Greaves) can be far cheaper."
+  details: |
+    - Item level is separate from the level requirement (e.g. a Plate Belt: req. 25, can be ilvl 80).
+    - Spend the saved currency on more crafting attempts instead.
+    - Check tiers with mods_for_base (ilvl per tier).
+  tags: [item level, ilvl, base, crafting, buying, budget]
+
+- id: eco-flipping-items-services
+  title: "Other income: flipping items and selling services"
+  category: economy
+  patch: "any"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/currency-guide", kind: guide, date: "2026-05-25"}
+  summary: "Item flipping = buy underpriced items and relist at market value (more capital -> more flips). Services = doing content others cannot: boss carries, Ascendancy trial completions, campaign carries, party slots in rewarding maps. Test demand before investing time or currency."
+  details: |
+    - Both depend on trade; not available in SSF.
+    - Party play changes loot (see hid-party-loot) and monster life.
+  tags: [flipping, services, carry, boss carry, trade, money making]
+
+- id: eco-gold-sources-uses
+  title: "Gold: account-bound, sources and sinks"
+  category: economy
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Gold", kind: wiki}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Gold is account-bound, shared by all characters in the same league, and cannot be traded. It pays for vendors, gambling, passive respecs, Currency Exchange orders and async-trade purchases. Dropped items can turn into gold - normal items far more often than higher rarities, and at most 50% of a unique monster's drops."
+  details: |
+    - Gold does not take inventory space and is picked up automatically in range.
+    - 0.5.0: Oswald pays 3,000 / 4,000 / 6,000 Gold for the three Priceless Idols in Act 3 (was 500/1,000/1,500).
+    - 0.5.0: legacy Expedition currency can be sold to vendors for Gold.
+    - In a party, gold is per member: each player gets the same amount (wiki Partying).
+  tags: [gold, vendor, respec, currency exchange, gambling, priceless idol]
+
+- id: eco-disenchant-vs-sell
+  title: "Sell for gold or disenchant for shards"
+  category: economy
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Vendor", kind: wiki}
+  summary: "The caster/trinket vendor disenchants magic items into a Transmutation Shard, rares into a Regal Shard (two if 6+ mods) and uniques into a Chance Shard; selling gives Gold instead. Sold items can be bought back, disenchanted ones cannot."
+  details: |
+    - Disenchant also splits basic currencies one tier down: Perfect -> 3 Greater, Greater -> 3 regular.
+    - Vendor stock refreshes partly on level-up.
+    - Choice is gold (respecs, exchange fees) vs crafting shards; in SSF shards are usually worth more.
+  tags: [disenchant, vendor, sell, gold, regal shard, transmutation shard, chance shard, buyback]
+
+- id: eco-trap-standard-vs-league-prices
+  title: "Price trap: Standard prices are not league prices"
+  category: economy
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/League", kind: wiki}
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Each league has its own economy; characters cannot trade across leagues. A new challenge league starts with an empty economy, so Standard (or old league) prices say nothing about launch-day prices. From 1.0 the old Early Access characters live in the Early Access Leagues (closed to new characters), whose economy is separate from the new Standard."
+  details: |
+    - Standard also holds legacy items and migrated stashes, which distorts its prices (wiki League).
+    - 1.0 (official 1.0.0 notes): character creation for the Early Access Leagues has closed; Conquerors of Wraeclast comes in Standard/Hardcore/SSF versions; HC deaths continue in Conquerors Standard.
+    - Tools: price_check / price_history default to the league they are asked for; while only Standard is open, treat their numbers as Standard-only. currency_rates adds a league_note when this applies.
+  tags: [price trap, standard, league, early access standard, legacy item, league start, economy]
+
+- id: eco-trap-standard-only-exchange-items
+  title: "Price trap: some omens are on the Exchange only in Standard"
+  category: economy
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Since 0.5.0, Omen of Corruption, Omen of Homogenising Coronation and Omen of Homogenising Exaltation appear on the Currency Exchange only in Standard leagues. A Standard exchange price for them does not exist in the challenge league - there they trade via other means, if at all."
+  details: |
+    - 0.5.0 also removed several old Expedition items from the exchange (Black Scythe / Broken Circle / Order / Sun Artifact, Exotic Coinage, Petition and Runic Splinter).
+    - 1.0 status of this rule is not stated in the official 1.0.0 notes.
+  tags: [price trap, omen of corruption, homogenising, currency exchange, standard]
+
+- id: eco-trap-thin-markets
+  title: "Price trap: thin markets and single-seller ratios"
+  category: economy
+  patch: "any"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/flipping-with-the-currency-exchange", kind: guide, date: "2025-04-04"}
+    - {url: "https://www.poe2wiki.net/wiki/Trading", kind: wiki, date: "2025-09-11"}
+  summary: "A ratio backed by a stock of 1, or an item that trades a few times a day, is not a market price. Check competing orders (Alt on the Market Ratio) and volume before selling or buying on that number."
+  details: |
+    - The project's price tools mark low-volume items as thin; treat a thin price as a rough guess, not a quote.
+    - Prices move fast in the first days of a league; re-check before large trades.
+  tags: [price trap, thin market, volume, currency exchange, price check]
+
+- id: eco-efficiency-time-in-hideout
+  title: "Efficiency: time in the hideout is lost income"
+  category: economy
+  patch: "any"
+  confidence: likely
+  sources:
+    - {url: "https://maxroll.gg/poe2/resources/currency-guide", kind: guide, date: "2026-05-25"}
+  summary: "Maxroll: 'your hideout is lava' - long price-checking, sorting and listing sessions cost more than they earn. Tailor the activity to the build (clear builds farm maps, strong single-target builds farm bosses), and do not optimise the fun out of the game."
+  details: |
+    - Mechanic focus: place Precursor Tablets for the mechanic you farm in Lost Towers and run your best waystones in their radius (guide).
+  tags: [efficiency, hideout, farming, money making, playstyle]
+
+- id: eco-1-0-castle-vaults
+  title: "1.0 Conquerors castles: treasury gold and a new reforging material"
+  category: economy
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official 1.0.0 notes: conquered castles' treasury rooms hold piles of gold, useful items and often a new crafting material that reforges gear (unwanted mods are replaced by random Fractured mods that stay locked). Its market value at launch is unknown."
+  details: |
+    - Capturing a castle from another faction also grants increased item rarity and access to special maps with rewarding modifiers; faction castles are launch points for the Atlas (official).
+    - Do not predict prices for the new material; check price tools after launch.
+  tags: [1.0, conquerors of wraeclast, castle, vault, treasury, fractured, reforge, league]

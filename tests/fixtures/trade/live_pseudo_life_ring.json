@@ -1,0 +1,604 @@
+{
+ "_note": "Real trade2 response, Standard, 2026-12-08: rings with pseudo_total_life >= 90 and cast speed >= 15 under 5 divine: 49 hits (explicit life >= 90 gave 40 in scenario S9). Pseudo filters work; S9's 0 came from the extra 70% total-res filter.",
+ "query": {
+  "query": {
+   "status": {
+    "option": "online"
+   },
+   "stats": [
+    {
+     "type": "and",
+     "filters": [
+      {
+       "id": "pseudo.pseudo_total_life",
+       "value": {
+        "min": 90
+       }
+      },
+      {
+       "id": "explicit.stat_2891184298",
+       "value": {
+        "min": 15
+       }
+      }
+     ]
+    }
+   ],
+   "filters": {
+    "type_filters": {
+     "filters": {
+      "category": {
+       "option": "accessory.ring"
+      }
+     }
+    },
+    "trade_filters": {
+     "filters": {
+      "price": {
+       "max": 5,
+       "option": "divine"
+      }
+     }
+    }
+   }
+  },
+  "sort": {
+   "price": "asc"
+  }
+ },
+ "search": {
+  "id": "H4sIAAAAAAAAA3VQ2wqDMAz9lzyLTJmg_soQKW2UQNeWNooi_fdVHcwxlpdcTnJykg0CC54CtBtYx2QNtGCNJoMQswNM2GMDXh0mSBgFGQykGf0JkEplF3BSNj9dz5aF7jUNmHpnoSfc6Z-UuJtbjNl7CBenSRLn-5a-rJuiqO9lU_8MFVWMXewue089_SW_hFIwjtavXzcJKTGEVM09mRFikgHshfpH4jzJU4FYoK2yD5Oi-fjObi_QSQIbPwEAAA",
+  "total": 49,
+  "inexact": false,
+  "result": [
+   "8ef070733445b164e2eef28c30e9508ecbd9a81009f704ab2eeb973a809ca975",
+   "dcdf8f99097f152746fb565d037579032e2c3425357458ffc1a7b6803acfd58d",
+   "643890a8d93135e435cc3b12e159c3509e7391bbd25952183ae6e6835c616ea5",
+   "fc4a0b73988b97cc07572c1a4305af67ee3dd15279db181a06cf31011a7b7dab",
+   "106f7a639252e844d1b2d2e233752a995758626d59c42dcd344af0210d6d0711",
+   "17705922e565035a50ed33f30e044377108285f43dbc43836dbb9c465cb5d164",
+   "f6b8d00533d10291fde15ef5a62e353244615b16c76f9345b808adb3c5edd76d",
+   "c94daa8b54d173493f56d90ba43150563474e956f29826b893f87cf5134c0850",
+   "422803279f84371bb09416432d3ab1795f1bfe5fd813b8fa2c174e75934d301f",
+   "f81b67eaed5d4534ca3aeb81ac15ddcd4b38b4ccf0bc2b9df35753b32f38cd52",
+   "3d8b87130e9bf3026f5d6f3dfe0fc15f9e0906fdf69cbe8ba68aa0eeab1a982a",
+   "caceda10786cb484fe3213b20853801398c3acbd5c1081bfbe216e6f967aa44c",
+   "48e9a7102a61edab356dd2ad6196bc36becfca880c81e8be362d9578296c0602",
+   "d695de65d466c2dc979fdf49fca5127e6f57baa412433e5199587f45f8618a33",
+   "7abd29e18847c97fce46d64392aa0b7c990fc728d72e74aac595744e937b899c",
+   "986e8bde4bb15741589100548c1db18921d8865251f239f6b31b2244d250c825",
+   "a2d3dd71851a756c423f2407335172e7d10f43592a91ad6cc52658189b0f2ae1",
+   "3972779c740e19e26e4de875d281d2f8bae0ce0b576966206109d92f874c10ff",
+   "0d541999e3902bf6aa33f52d5ea1b51d62c153d9164abf8e7376cda549337f2b",
+   "454328101d577db9c5379fc09beccd8e868fa899bee98a15396bfefd9049458d",
+   "a66ee24d8eb8331964763a530ee03467234ce904cda4345364ad29f9fcdf8ee5",
+   "dc0f8c2df37be36d2261c0a6250f831007b35e2e39dfb394fb0096f1e07f4659",
+   "4e9266b2fa6fb05e814205711b409be0ae88f942d5e78d7685757f27df3c6614",
+   "812129a0ce218a812b4b8c66d61db9ae28ce497110b414e532c41df8e06640b4",
+   "068d43c450ccbc436e6d7056c2af81f95baeda3d02d98425d8a6487184ba4e00",
+   "b86a4c18d1cd6dd22e9f971a711a095f61d54f8dc303d8a72398fb66a00f003f",
+   "b40cdd7233405cca40acad59abdb237481654d5a59abb0102590b3c104a12189",
+   "341ee76e51a25589ffc8fb7fe5e56696f268a02a0c320ede36b8e1f16b9e6c9c",
+   "99aaf8ce9614e45d61d321c12fd50ea6c0bf403c564f861734304b89d6b1ac18",
+   "59a1596bbe33545808d29d6666b7737091de6d0193360a52eb6664dca5b67825",
+   "ee7b07701aa272f66c313cd19b1d52cde819da97cc8c47ea65f14cacad52a2c7",
+   "f2ca362da49148428520f243139de90f63366a68b66d723ba0b0e8c93638033f",
+   "2c89a9b14151da8689afaa7f2c2fc4f8bca9337bf9bfebcbe162e5a82a8abf20",
+   "20e09ae5719de6d428d6b803474b7d0ba5257ba5f7088fa81057661f01479f8f",
+   "d1513597b5808384bd912f9685bf21d5e7d20c610111f9ecd7feb93f8f0c05b5",
+   "5daf707517bf78495b1bb93fb0ba128cbf0a79d0a4a9823d0eab046b12e9c4fc",
+   "e0feae9e37914eda1590798e0b2024d5dacabe1c5d82d50c4d6e919418df5eea",
+   "454aced14c26ee6da83e80501edc2c5defe83f7d9d35f3c2fae9b539409b61df",
+   "0017688e57188b5642f16d8ced0b51715e223e6b685900d8fb0bbfafcb106898",
+   "6a1315e0a06fbbcc812e0f6befb906d099795d28cf718b625201118037a7da4f",
+   "51882c89d1635f61581eed9cbc810a95a26c1ffa4ebb1085c80587fc3d14c7ab",
+   "0a5a157ebab558294558d989616bff60a7a9e87186e92ec0e8bd864382dabaa1",
+   "370ea6ea0ed542a70cf56bcb0eb479ff143f66351f99d2eb1cabf986a0ac569d",
+   "c8dd640a7c787cef920f820ebc5020372efe340868cd36287bdedd4fee2907ed",
+   "bf1970bf5c763363f02066fbdb55c00c18d7629025942004c3e664e6f3536f07",
+   "8be1289077465211a4dea00e3a0dc0b610cd440d7a9e8f372103194eb2f62368",
+   "4f8c91e209ac402921e56fce73211f2bbc6db223069ebd4410737973a446d2f5",
+   "5a9dc3195aa6430141bf272555e05ce8dca47ed3f3f98ea72cbeab922f5a23ff",
+   "ccb04d652cd9b9f223570ee29e2d61e560e4981e04ab5f08a3700e0b2fca5562"
+  ]
+ },
+ "fetch": {
+  "result": [
+   {
+    "id": "8ef070733445b164e2eef28c30e9508ecbd9a81009f704ab2eeb973a809ca975",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-01-14T19:35:07Z",
+     "stash": {
+      "name": "Breach Ring Sale",
+      "x": 3,
+      "y": 3
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#2001",
+      "online": {
+       "league": "Standard"
+      },
+      "lastCharacterName": "SellerChar1",
+      "language": "en_US",
+      "realm": "poe2"
+     }
+    },
+    "item": {
+     "realm": "poe2",
+     "verified": true,
+     "w": 1,
+     "h": 1,
+     "league": "Standard",
+     "id": "8ef070733445b164e2eef28c30e9508ecbd9a81009f704ab2eeb973a809ca975",
+     "name": "Golem Hold",
+     "typeLine": "Breach Ring",
+     "baseType": "Breach Ring",
+     "rarity": "Rare",
+     "ilvl": 82,
+     "identified": true,
+     "note": "~price 1 divine",
+     "properties": [
+      {
+       "name": "Ring",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "54",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      }
+     ],
+     "implicitMods": [
+      {
+       "description": "Maximum [Quality] is 50%",
+       "domain": "implicit",
+       "hash": "stat.implicit.stat_275498888",
+       "mods": [
+        {
+         "level": 50,
+         "magnitudes": [
+          {
+           "min": "40",
+           "max": "40"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "Adds 6 to 10 [Physical|Physical] Damage to [Attack|Attacks]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3032590688",
+       "mods": [
+        {
+         "name": "Honed",
+         "tier": "P6",
+         "level": 33,
+         "magnitudes": [
+          {
+           "min": "4",
+           "max": "6"
+          },
+          {
+           "min": "8",
+           "max": "11"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+221 to [Accuracy|Accuracy] Rating",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_803737631",
+       "mods": [
+        {
+         "name": "Steady",
+         "tier": "P3",
+         "level": 48,
+         "magnitudes": [
+          {
+           "min": "168",
+           "max": "236"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+93 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Rotund",
+         "tier": "P2",
+         "level": 46,
+         "magnitudes": [
+          {
+           "min": "85",
+           "max": "99"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "21% increased Cast Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2891184298",
+       "mods": [
+        {
+         "name": "of Sortilege",
+         "tier": "S0",
+         "level": 45,
+         "magnitudes": [
+          {
+           "min": "21",
+           "max": "24"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+25 to [Intelligence|Intelligence]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_328541901",
+       "mods": [
+        {
+         "name": "of the Sage",
+         "tier": "S3",
+         "level": 55,
+         "magnitudes": [
+          {
+           "min": "25",
+           "max": "27"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+15% to all [ElementalDamage|Elemental] [Resistances]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2901986750",
+       "mods": [
+        {
+         "name": "of the Rainbow",
+         "tier": "S1",
+         "level": 68,
+         "magnitudes": [
+          {
+           "min": "15",
+           "max": "16"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_3032590688",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_803737631",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_2891184298",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_328541901",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_2901986750",
+         [
+          2
+         ]
+        ]
+       ],
+       "implicit": [
+        [
+         "implicit.stat_275498888",
+         [
+          0
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "dcdf8f99097f152746fb565d037579032e2c3425357458ffc1a7b6803acfd58d",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2024-12-25T07:50:37Z",
+     "stash": {
+      "name": "sale-1",
+      "x": 10,
+      "y": 0
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#2002",
+      "online": {
+       "league": "Standard"
+      },
+      "lastCharacterName": "SellerChar2",
+      "language": "en_US",
+      "realm": "poe2"
+     }
+    },
+    "item": {
+     "realm": "poe2",
+     "verified": true,
+     "w": 1,
+     "h": 1,
+     "league": "Standard",
+     "id": "dcdf8f99097f152746fb565d037579032e2c3425357458ffc1a7b6803acfd58d",
+     "name": "Entropy Grasp",
+     "typeLine": "Iron Ring",
+     "baseType": "Iron Ring",
+     "rarity": "Rare",
+     "ilvl": 78,
+     "identified": true,
+     "note": "~price 1 divine",
+     "properties": [
+      {
+       "name": "Ring",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "52",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      }
+     ],
+     "implicitMods": [
+      {
+       "description": "Adds 1 to 4 [Physical|Physical] Damage to [Attack|Attacks]",
+       "domain": "implicit",
+       "hash": "stat.implicit.stat_3032590688",
+       "mods": [
+        {
+         "magnitudes": [
+          {
+           "min": "1",
+           "max": "1"
+          },
+          {
+           "min": "4",
+           "max": "4"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "Adds 6 to 16 [Physical|Physical] Damage to [Attack|Attacks]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3032590688",
+       "mods": [
+        {
+         "name": "Annealed",
+         "tier": "P4",
+         "level": 54,
+         "magnitudes": [
+          {
+           "min": "6",
+           "max": "10"
+          },
+          {
+           "min": "12",
+           "max": "17"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "24% increased [Fire] Damage",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3962278098",
+       "mods": [
+        {
+         "name": "Volcanic",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "23",
+           "max": "26"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+106 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Virile",
+         "tier": "P1",
+         "level": 54,
+         "magnitudes": [
+          {
+           "min": "100",
+           "max": "119"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "15% increased Cast Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2891184298",
+       "mods": [
+        {
+         "name": "of Nimbleness",
+         "tier": "S0",
+         "level": 15,
+         "magnitudes": [
+          {
+           "min": "13",
+           "max": "16"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+17% to [Resistances|Chaos Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2923486259",
+       "mods": [
+        {
+         "name": "of Expulsion",
+         "tier": "S3",
+         "level": 56,
+         "magnitudes": [
+          {
+           "min": "16",
+           "max": "19"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Gain 4 Mana per enemy killed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1368271171",
+       "mods": [
+        {
+         "name": "of Osmosis",
+         "tier": "S5",
+         "level": 12,
+         "magnitudes": [
+          {
+           "min": "4",
+           "max": "5"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_3032590688",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_3962278098",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_2891184298",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_2923486259",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_1368271171",
+         [
+          1
+         ]
+        ]
+       ],
+       "implicit": [
+        [
+         "implicit.stat_3032590688",
+         [
+          0
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

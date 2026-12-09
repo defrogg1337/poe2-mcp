@@ -1,0 +1,12 @@
+# Fixture: a guide entry on the same topic as the trap (must rank below the trap).
+- id: build-conversion-guide
+  title: "Damage conversion build guide"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://example.com/conversion-guide", kind: guide, date: "2026-06-18"}
+  summary: "Damage conversion build: convert physical damage to fire damage and stack fire modifiers."
+  details: |
+    - Damage conversion turns physical damage into fire damage before increased and more modifiers.
+  tags: [conversion, damage conversion, build]

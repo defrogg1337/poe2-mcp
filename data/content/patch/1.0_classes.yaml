@@ -1,0 +1,544 @@
+# Path of Exile 2 — 1.0.0: classes and ascendancies (new Duelist and Shadow, every Ascendancy change).
+# Source: GGG's official notes "Content Update 1.0.0 — Path of Exile 2: Full Release"
+# https://pathofexile2.com/community/post/683 (incl. the 8 Dec update), local copy data/raw/patchnotes/1.0.0.official.md.
+# Sections used: "New Class: The Duelist", "New Class: The Shadow", "Other New Skills", "Ascendancy Changes",
+# plus the class-related lines of "Passive Skill Tree Changes", "Support Gem Changes", "Item Changes" and
+# "Bug Fixes — Ascendancy Classes".
+# Rule: `verified` = the line is in the official notes. The notes give ONLY the names of the four new
+# Ascendancies (Knight, Master at Arms, Assassin, Infiltrator) and the names of the new skills — no node text and
+# no skill descriptions. Pre-release info (GGG showcases, poe2db) lives in builds/archetypes.yaml (arch-knight,
+# arch-infiltrator, ...), marked unverified; it is only pointed to here, never restated as fact.
+# One entry per Ascendancy that has a subsection under "Ascendancy Changes". Class of each Ascendancy is given in
+# the title for search (Warrior / Ranger / Huntress / Mercenary / Monk / Sorceress / Witch / Druid).
+
+# ---------------------------------------------------------------- NEW CLASS: DUELIST
+- id: p10c-duelist-class
+  title: "Duelist class (new in 1.0)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The Duelist is a new playable class in 1.0: a swordsman relying on speed, precision and well-timed strikes. Ascendancies: The Knight and The Master at Arms. Adds 20+ One Hand Sword and 20+ Two Hand Sword bases, 23 new skills, and 140 Duelist-themed passives in the Duelist/Mercenary section of the tree."
+  details: |
+    Official 1.0.0 notes ("New Class: The Duelist"):
+    - Flavour: learned the blade in the arenas of Oriath, raised in the slums; "relies on speed, precision, and well-timed strikes".
+    - New Ascendancies: **The Knight** (p10c-knight) and **The Master at Arms** (p10c-master-at-arms). No node text for either is in the notes.
+    - Weapon types: over 20 **One Hand Sword** and over 20 **Two Hand Sword** base item types.
+    - 23 new skills (names only, no descriptions in the notes): see p10c-duelist-skills.
+    Related lines elsewhere in the official notes:
+    - Passive tree: 140 new Duelist-themed Passive Skills in the **Duelist and Mercenary** section (the two classes share a start area). Free passive refund for existing characters; the 1.0 tree JSON was to be published "shortly before release".
+    - New Keystones south-east of the Duelist/Mercenary start: **Emergency Aid** ("Your Companions use your Life Flasks when reaching Low Life") and **Trarthan Ingenuity** ("You can use Grenade Skills with any Main Hand Martial Weapon and Grenade Skills require consuming 10 Mana Flask charges").
+    - **Dance with Death** keystone was reworked and **moved to the Duelist area** — it is now a Parry keystone (p10c-dance-with-death).
+    - Parry (all classes): now scales with gem level, 65-171% damage at levels 1-20 (was 65% flat), gains Added Physical Damage from the shield's Armour and Evasion; Targes now grant Parry instead of Raise Shield.
+    - New supports whose names reference stances/parry/blades (no class lock is stated): Cleaving Stance, Defensive Stance, Shattering Parry, Sharpened Blades, Wind Blades, Galvanising Blades I/II.
+    - Items: 16 new Jewel modifiers and 14 new Time-Lost Jewel modifiers "relating to Duelist, Shadow and Warrior"; Swords (with Daggers and Traps) added as Corrupted Precursor Beacon reward options.
+    - Not in the official notes: Stance rules (Ready/Sand/Blood), Squire, banners — see arch-duelist-sword-stances / arch-knight (unverified, pre-release).
+  conflicts: "The machine-translated 1.0 mirror called the second Ascendancy 'Weaponmaster'; the official name is The Master at Arms."
+  tags: [duelist, class, new-class, "1.0", sword, one-hand-sword, two-hand-sword, knight, master-at-arms, weaponmaster, mercenary, emergency-aid, trarthan-ingenuity, dance-with-death, parry, keystone, ascendancy]
+
+- id: p10c-duelist-skills
+  title: "Duelist new skills (1.0)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "23 new skills listed under 'New Class: The Duelist': Arcane Parry, Blade Conduit, Blade Plunge, Bloodied Blade, Charged Slash, Cyclone, Earthrend, Echoing Strikes, Engage, Eviscerate, Gladiator's Prowess, Haemorrhage, Intimidate, Perforate, Rain of Steel, Rending Dash, Sand Scour, Sandblast, Seething Metal, Slicing Winds, Shock and Awe, Skewer, Worldcutter."
+  details: |
+    - The notes give only the names ("New Skill: X"); damage, tags, costs and weapon requirements are not in the notes — use gem_info once 1.0 game data is loaded.
+    - Cyclone is a returning PoE1 name; do not assume PoE1 behaviour.
+    - Other new skills of 1.0 that are not Duelist skills: p10c-other-new-skills (Blood Rage is a Spear skill, not a sword skill).
+  tags: [duelist, skills, skill, new-skill, sword, "1.0", cyclone, worldcutter, arcane-parry]
+
+- id: p10c-knight
+  title: "Knight ascendancy (Duelist, new in 1.0)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official 1.0.0: 'New Ascendancy: The Knight' — one of the two Duelist Ascendancies (the other is The Master at Arms). The notes contain no Knight node names, numbers or granted skills."
+  details: |
+    - Official text is only the line "New Ascendancy: The Knight" under "New Class: The Duelist".
+    - Node names/values are not in the patch notes; they come with the 1.0 passive tree data. Check `passive_info(ascendancy="Knight")` after `data_refresh` once 1.0 data exists, and say "not published yet" otherwise.
+    - Pre-release showcase info (Squire companion with its own gear, War Banners themed on Wraeclast's empires, Mounted Charge; poe2db skill names Summon Squire, Liberator's Chariot, Honourbound Blade, Maraketh/Karui/Vaal/Ezomyte Standard) is NOT in the official notes — see arch-knight (unverified).
+    - Class-wide Duelist changes: p10c-duelist-class.
+  tags: [knight, duelist, ascendancy, new-ascendancy, "1.0", nodes]
+
+- id: p10c-master-at-arms
+  title: "Master at Arms ascendancy (Duelist, new in 1.0)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official 1.0.0: 'New Ascendancy: The Master at Arms' — the second Duelist Ascendancy, available at 1.0 launch (an earlier press release had said 'at a later date'). The notes contain no node names, numbers or granted skills."
+  details: |
+    - Official text is only the line "New Ascendancy: The Master at Arms" under "New Class: The Duelist".
+    - Spelling: official "Master at Arms" (press release "Master of Arms", poe2db "Master-at-Arms", unofficial mirror "Weaponmaster").
+    - Nodes are not in the patch notes: check `passive_info(ascendancy="Master at Arms")` once 1.0 tree data is loaded; otherwise say they are not published. See arch-master-at-arms.
+    - Class-wide Duelist changes: p10c-duelist-class.
+  conflicts: "GGG press release (2026-11-12) said Master of Arms would arrive later; the official 1.0.0 notes (2026-12-08) list it as a new Ascendancy."
+  tags: [master-at-arms, "master at arms", weaponmaster, master-of-arms, duelist, ascendancy, new-ascendancy, "1.0", nodes]
+
+- id: p10c-dance-with-death
+  title: "Dance with Death keystone reworked into a Parry keystone (Duelist area)"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Dance with Death was reworked and moved to the Duelist area of the tree: Parry hits Heavily Stun enemies unless you have Danced with Death; Heavily Stunning with Parry grants Danced with Death (2 s per Monster Power); hits taken while using Parry Heavily Stun you unless Parry started in the last 0.5 s; using Parry causes 20% Heavy Stun buildup on you."
+  details: |
+    Official keystone text (1.0.0):
+    - "Hits with Parry Heavily Stun Enemies unless you have Danced with Death"
+    - "Gain Danced with Death when you Heavily Stun with Parry for 2 seconds per Monster Power"
+    - "Hits taken while using Parry Heavily Stun you, unless you started using Parry in the past 0.5 seconds"
+    - "Using Parry causes 20% Heavy Stun buildup on you"
+    Related: Parry scales with gem level (65-171% damage at 1-20), takes Added Physical Damage from shield Armour + Evasion; Targes grant Parry. New support Shattering Parry; Duelist skill Arcane Parry (no description in notes).
+  tags: [dance-with-death, keystone, parry, heavy-stun, duelist, "1.0", breaking]
+
+# ---------------------------------------------------------------- NEW CLASS: SHADOW
+- id: p10c-shadow-class
+  title: "Shadow class (new in 1.0)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The Shadow is a new playable class in 1.0 that uses daggers, traps and shades. Ascendancies: The Assassin and The Infiltrator. Adds 20+ Dagger and 20+ Trap base types, 29 new skills, 166 Shadow-themed passives in the Shadow/Monk section, and the Embrace the Night keystone (Nightguard)."
+  details: |
+    Official 1.0.0 notes ("New Class: The Shadow"):
+    - Flavour: "lurks unseen, using daggers, traps, and shades"; descendant of the Perandus lineage, owes a debt to the dark god Prospero.
+    - New Ascendancies: **The Assassin** (p10c-assassin) and **The Infiltrator** (p10c-infiltrator). No node text for either is in the notes.
+    - Weapon/item types: over 20 **Dagger** and over 20 **Trap** base item types (Traps are an item type).
+    - 29 new skills (names only): see p10c-shadow-skills.
+    Related lines elsewhere in the official notes:
+    - Passive tree: 166 new Shadow-themed Passive Skills in the **Shadow and Monk** section. New keystone north-east of the Shadow/Monk start: **Embrace the Night** (p10c-embrace-the-night).
+    - Traps: throwing a Trap is an attack that does not hit, so many hit-based supports no longer socket into the throw (they still support the trap's triggered skill if possible). Hazards only trigger while armed, and their duration only ticks while armed. Supports Multitrap and Planned Fuse are new (see p10-trap-skills).
+    - Shade-related supports (new): Beguiling Shades, Resilient Shades I, Resilient Shades II, Volatile Shades; also new: Conceal. Other Shades in the notes: p10c-shades.
+    - Items: 16 new Jewel and 14 new Time-Lost Jewel modifiers "relating to Duelist, Shadow and Warrior"; Daggers and Traps added as Corrupted Precursor Beacon reward options.
+    - Not in the official notes: Stealth rules, Assassin/Infiltrator kits — see arch-assassin / arch-infiltrator / arch-shadow-stealth-dagger / arch-shadow-traps (unverified, pre-release).
+  conflicts: "The machine-translated 1.0 mirror called the second Ascendancy 'Stalker' (an early infographic: 'Saboteur'); the official name is The Infiltrator."
+  tags: [shadow, class, new-class, "1.0", dagger, trap, shades, assassin, infiltrator, stalker, saboteur, monk, embrace-the-night, nightguard, perandus, prospero, ascendancy]
+
+- id: p10c-shadow-skills
+  title: "Shadow new skills (1.0)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "29 new skills listed under 'New Class: The Shadow': Blade of Night, Blade Vortex, Cloak of Darkness, Cluster Trap, Cobra Lash, Concussive Trap, Contingency Plan, Detonate, Duplicity, Eclipse, Electrocution Trap, Ethereal Knives, Fire Trap, Freezing Trap, Grim Bargain, Jagged Edge, Nightmare, Null Trap, Pestilent Volley, Poison Trap, Scrap Collector, Shadow Assault, Shadow Extraction, Shroud, Viper's Bite, Viper Strike, Weaver's Trap, Whirling Blades, Whispers of the Damned."
+  details: |
+    - Names only: the notes give no descriptions, damage or tags for these skills.
+    - The 8 trap skills are the Cluster, Concussive, Electrocution, Fire, Freezing, Null, Poison and Weaver's Trap (trap rules: p10-trap-skills).
+    - Several are returning PoE1 names (Blade Vortex, Ethereal Knives, Whirling Blades, Viper Strike, Cobra Lash, Fire/Freezing Trap): do not assume PoE1 behaviour.
+    - Look up numbers with gem_info once 1.0 game data is loaded.
+  tags: [shadow, skills, skill, new-skill, dagger, trap, "1.0", blade-vortex, detonate]
+
+- id: p10c-assassin
+  title: "Assassin ascendancy (Shadow, new in 1.0)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official 1.0.0: 'New Ascendancy: The Assassin' — one of the two Shadow Ascendancies (the other is The Infiltrator). The notes contain no Assassin node names, numbers or granted skills."
+  details: |
+    - Official text is only the line "New Ascendancy: The Assassin" under "New Class: The Shadow".
+    - Do not assume PoE1 Assassin nodes (Elusive, crit/poison wheels) exist.
+    - Nodes are not in the patch notes: check `passive_info(ascendancy="Assassin")` once 1.0 tree data is loaded; otherwise say they are not published. Pre-release theme (kill before being seen) is in arch-assassin (unverified).
+    - Class-wide Shadow changes: p10c-shadow-class.
+  tags: [assassin, shadow, ascendancy, new-ascendancy, "1.0", nodes]
+
+- id: p10c-infiltrator
+  title: "Infiltrator ascendancy (Shadow, new in 1.0)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official 1.0.0: 'New Ascendancy: The Infiltrator' — the second Shadow Ascendancy (the unofficial mirror's 'Stalker'). The notes contain no Infiltrator node names, numbers or granted skills."
+  details: |
+    - Official text is only the line "New Ascendancy: The Infiltrator" under "New Class: The Shadow".
+    - Nodes are not in the patch notes: check `passive_info(ascendancy="Infiltrator")` once 1.0 tree data is loaded; otherwise say they are not published.
+    - Pre-release GGG/poe2db info (poison+chaos, Shades, poison dart traps, mechanical Totems, Kalguuran-enhanced armour; poe2db labels Scapegoat, Dart Traps, Nightmare) is NOT in the official notes — see arch-infiltrator (unverified). Of those names only Nightmare appears in the official notes, as a Shadow skill.
+    - Class-wide Shadow changes: p10c-shadow-class.
+  conflicts: "Mirror 'Stalker' and early infographic 'Saboteur' are superseded: the official name is The Infiltrator."
+  tags: [infiltrator, stalker, saboteur, shadow, ascendancy, new-ascendancy, "1.0", nodes]
+
+- id: p10c-embrace-the-night
+  title: "Embrace the Night keystone and Nightguard (Shadow/Monk area)"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "New 1.0 keystone north-east of the Shadow/Monk start: you have no Spirit; base maximum Nightguard is 100, +10 per level; damage taken is Reserved from Nightguard before Life or Energy Shield, and that reservation lasts 5 seconds."
+  details: |
+    Official text: "You have no Spirit, Base Maximum Nightguard is 100, +10 to Maximum Nightguard per level, Damage taken is Reserved from Nightguard before being taken from Life or Energy Shield, and Nightguard Reservation lasts for 5 seconds."
+    - Cost: no Spirit at all, so no Spirit-reserving buffs/persistent skills/companions.
+    - The notes give no other Nightguard sources or recovery rules.
+  tags: [embrace-the-night, nightguard, keystone, shadow, monk, spirit, defence, "1.0"]
+
+- id: p10c-shades
+  title: "Shades in 1.0: Shadow theme, Shade supports, Gloomform's Shadow Illusion, Void Illusion"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Shades are a Shadow theme in 1.0 ('daggers, traps, and shades'). The notes add Shade supports (Beguiling Shades, Resilient Shades I/II, Volatile Shades), make Gloomform grant Shadow Illusion (a 1-Life Shade on dodge roll that explodes when destroyed by a hit) and turn Chayula's Void Illusion into a Shade."
+  details: |
+    - Gloomform (reworked unique): grants the Shadow Illusion skill — while active, creates a short-lived Shade whenever you dodge roll; these Shades have 1 Life and trigger an explosion if destroyed by an enemy Hit; the same explosion triggers if you are Hit while Sprinting. Also Double Evasion Rating while Sprinting, enemies in your Presence are Blinded.
+    - Acolyte of Chayula: the Void Illusion illusion is now a Shade, behaviour otherwise unchanged.
+    - New supports: Beguiling Shades, Resilient Shades I, Resilient Shades II, Volatile Shades (no texts in the notes).
+    - No general Shade rules (life, limit, scaling) are in the notes.
+  tags: [shades, shade, shadow, gloomform, shadow-illusion, void-illusion, support, "1.0"]
+
+# ---------------------------------------------------------------- OTHER NEW SKILLS
+- id: p10c-other-new-skills
+  title: "Other new 1.0 skills: Molten Forge (Mace), Blood Rage (Spear), Spirits of Solerai, Soul Extraction, Soul Rend"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Besides the Duelist and Shadow skills, 1.0 adds Molten Forge (Mace), Blood Rage (Spear), Spirits of Solerai (Sorceress Persistent skill), Soul Extraction (Occult) and Soul Rend (on the new Rending Staff base); Soul Extraction and Soul Rend remove Decay for massively increased damage."
+  details: |
+    - "New Mace Skill: Molten Forge." / "New Spear Skill: Blood Rage." / "New Sorceress Persistent Skill: Spirits of Solerai" — names only.
+    - Soul Extraction: "Tear the souls of enemies in front of you, dealing Chaos Damage. Removes Decay on the enemy to do massively increased Damage."
+    - Soul Rend: available on a new base item, **Rending Staff**; removes Decay on targets to deal massively increased damage, similarly to Soul Extraction.
+    - Decay: a new Debuff applied by certain Chaos skills (Contagion, Essence Drain, Profane Ritual), removed by skills that interact with it. Contagion inflicts 1-47 Decay per second at gem levels 1-20 (8 Dec update).
+  tags: [skill, new-skill, "1.0", molten-forge, mace, blood-rage, spear, spirits-of-solerai, sorceress, soul-extraction, soul-rend, rending-staff, decay, occult, chaos]
+
+# ---------------------------------------------------------------- ASCENDANCY CHANGES (existing classes)
+- id: p10c-ascendancy-multichoice-reselect
+  title: "Multi-choice Ascendancy nodes now shown as a list: existing characters must reselect"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Official 1.0.0: existing multi-choice nodes on Ascendancy Classes display as a list instead of radial options, and existing characters with these nodes need to reselect their choices."
+  details: |
+    - Applies to every Ascendancy with a multi-choice node. New multi-choice nodes in 1.0: Infernalist **Infernal Covenant** (3 Covenants) and Acolyte of Chayula **Unravelling** (now 4 options).
+    - Ascendancies with their own subsection under "Ascendancy Changes": Warbringer, Smith of Kitava, Titan, Oracle, Tactician, Witch Hunter, Gemling Legionnaire, Deadeye, Pathfinder, Spirit Walker, Ritualist, Blood Mage, Infernalist, Lich, Abyssal Lich, Disciple of Varashta, Acolyte of Chayula, Martial Artist, Invoker (one p10c-asc-* entry each).
+    - No subsection (no listed balance change) for Stormweaver, Chronomancer (one bug fix only), Amazon, Shaman.
+  tags: [ascendancy, multi-choice, reselect, respec, "1.0", breaking]
+
+- id: p10c-asc-warbringer
+  title: "Warbringer (Warrior) 1.0: Turtle Charm, Wooden Wall, Ancestral Spirits effects, block nodes 8%"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Warbringer 1.0: Turtle Charm takes 15% of damage from Blocked Hits (was 20%); Wooden Wall takes 30% of hit damage from your nearest Totem's Life (was 20%); each Ancestral Spirit from Answered Call gains an effect; small block passives 8% (was 6%)."
+  details: |
+    - Turtle Charm: take 15% of Damage from Blocked Hits (previously 20%) — buff.
+    - Wooden Wall: 30% of Damage from Hits taken from your nearest Totem's Life before you (previously 20%).
+    - Answered Call -> Ancestral Spirits now have additional effects:
+      - Ancestral Jadecaster: enemies it pins take 20% increased Physical damage.
+      - Ancestral Jade Hulk: also grants 25% Surpassing chance for slams to cause Aftershocks to allies buffed by its warcry.
+      - Ancestral Warhorn: allies it buffs deal splash damage with Strikes.
+      - Ancestral Spirit Turtle: you gain an Endurance Charge every 6 seconds while inside its aura.
+    - Small Passive Skills with increased Block Chance: 8% (previously 6%).
+    - Bug fixes: Ancestral Spirit Turtle aura now scales with area of effect modifiers; buffs from Ancestral Spirits minions now scale duration with skill effect duration modifiers.
+  tags: [warbringer, warrior, ascendancy, "1.0", turtle-charm, wooden-wall, answered-call, ancestral-spirits, block, totem, buff]
+
+- id: p10c-asc-smith-of-kitava
+  title: "Smith of Kitava (Warrior) 1.0: Heat of the Forge 20-400% damage, manifested weapons 50% more damage"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Smith of Kitava 1.0: the Fire Spell on Hit skill from Heat of the Forge grants socketed skills 20-400% increased Damage at levels 1-20, quality 0-30% increased Energy gained (was 0-15%); Manifest Weapon weapons (Living Weapon) deal 50% more damage."
+  details: |
+    - Heat of the Forge -> Fire Spell on Hit: socketed skills get 20–400% increased Damage at levels 1-20; Quality now 0-30% increased Energy gained (previously 0-15%).
+    - Living Weapon -> Manifest Weapon: manifested weapons "have been forged anew, and now deal 50% more damage".
+  tags: [smith-of-kitava, warrior, ascendancy, "1.0", heat-of-the-forge, fire-spell-on-hit, living-weapon, manifest-weapon, buff]
+
+- id: p10c-asc-titan
+  title: "Titan (Warrior) 1.0: Earthbreaker 35% Surpassing Aftershock chance"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Titan 1.0: Earthbreaker grants 35% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock (was 25%). All Slam Aftershock chance sources are now Surpassing."
+  details: |
+    - Earthbreaker: 35% Surpassing chance (previously 25%) for self-used Slams to cause an additional Aftershock.
+    - Tree-wide (Passive Skill Tree Changes): all sources of Slam Aftershock chance are now Surpassing and their amounts were increased; 22 new Fissure-themed passives in the Warrior section.
+  tags: [titan, warrior, ascendancy, "1.0", earthbreaker, aftershock, slam, surpassing, buff]
+
+- id: p10c-asc-oracle
+  title: "Oracle (Druid) 1.0: Harmony Within totem cost efficiency, Forced Outcome nerf, First Sting poison"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Oracle 1.0: Harmony Within also grants 50% increased Cost Efficiency of skills used by Totems; Forced Outcome's Inevitable Critical Hits have 50% less Critical Damage Bonus per missed crit (was 30%); First Sting: 50% Poison chance vs non-poisoned (was 30%) but 30% Poison magnitude vs non-poisoned (was 80%)."
+  details: |
+    - Harmony Within: now also 50% increased Cost Efficiency of Skills used by Totems (totems: the player now pays skill costs in 1.0).
+    - Forced Outcome (Notable): Inevitable Critical Hits now have 50% less Critical Damage Bonus per missed Critical Hit (previously 30%) — nerf.
+    - First Sting (revealed by The Unseen Path): 50% chance to Poison non-Poisoned enemies (previously 30%); 30% increased Poison Magnitude on targets that are not poisoned (previously 80%).
+    - Bug fix: Align Fate no longer shows misleading info in its advanced description.
+  tags: [oracle, druid, ascendancy, "1.0", harmony-within, forced-outcome, first-sting, unseen-path, totem, poison, crit, nerf]
+
+- id: p10c-asc-tactician
+  title: "Tactician (Mercenary) 1.0: Whoever Pays Best stores double Glory; unlimited banners now standard"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Tactician 1.0: Whoever Pays Best now lets skills store up to double their maximum Glory; it no longer grants 'no limit to the number of Banners' because that is now standard behaviour."
+  details: |
+    - Whoever Pays Best: "Skills can store up to double their maximum Glory"; the unlimited-banners line was removed (standard behaviour in 1.0).
+    - General banner rules in 1.0 (p10-banner-rework): 1 of each type, 100 Glory, 10 s duration.
+    - Bug fix: the artillery squad from Unleash Hell could lose life.
+  tags: [tactician, mercenary, ascendancy, "1.0", whoever-pays-best, glory, banner, unleash-hell]
+
+- id: p10c-asc-witch-hunter
+  title: "Witch Hunter (Mercenary) 1.0: Sorcery Ward barrier capped at 5,000 (was 32,000)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Witch Hunter 1.0: Sorcery Ward (Obsessive Rituals) Barrier can take Elemental Damage equal to 30% of your Armour and Evasion Rating, up to a maximum of 5,000 (previously 32,000) — a large nerf for high-defence builds."
+  details: |
+    - Obsessive Rituals -> Sorcery Ward: barrier = 30% of Armour + Evasion, cap 5,000 (was 32,000).
+    - Bug fix: Sorcery Ward could fail to update the maximum Barrier amount in rare circumstances.
+  tags: [witch-hunter, witchhunter, mercenary, ascendancy, "1.0", sorcery-ward, obsessive-rituals, barrier, nerf, breaking]
+
+- id: p10c-asc-gemling-legionnaire
+  title: "Gemling Legionnaire (Mercenary) 1.0: Advanced Thaumaturgy quality bonuses rewritten for ~75 skills"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Gemling Legionnaire 1.0: the extra Quality effects from Advanced Thaumaturgy (values at 20% quality) were changed for about 75 skills — most former radius/mana/charge bonuses become '20% more Area of Effect' or damage bonuses, and many values were lowered."
+  details: |
+    New value (previously) at 20 quality:
+    - Ancestral Warrior Totem 6% increased Attack Speed per Active Totem (50% increased Totem Life); Arc 2% more Hit damage per remaining Chain (3%); Arctic Armour 5% increased Armour per Stage (20%); Ball Lightning +10% chance to fire 8 extra projectiles in a circle (30% less Projectile Speed); Barrage 10% chance to not remove Charges (20%); Berserk +5 max Rage (+8).
+    - Bone Cage 20% more AoE (40% more Bleed magnitude); Boneshatter 20% more AoE (+2 m radius); Bonestorm 60% more Impale Magnitude (20% not remove Charges); Briarpatch 20% more AoE (+0.6 m); Cast on Critical buff 10% increased Crit Chance (20%); Cast on Dodge buff +0.5 m Dodge Roll distance (1 m); Charged Staff 10% not remove Charges (20%); Cluster Grenade gains 10% as Cold and 10% as Lightning (40% reduced Detonation Time); Conductive Runes 20% more AoE (+0.6 m); Contagion 20% more AoE (50%).
+    - Despair 20% more AoE (50% reduced mana cost); Detonate Living 20% more AoE (+0.4 m); Ember Fusillade 40% less Duration and 25% less Damage (40% reduced Duration, 20% less Cast Speed); Enfeeble 20% more AoE (50% reduced mana cost); Explosive Spear gain 25% as extra Fire (20% not remove Charges); Eye of Winter projectiles 20% chance to return (50%); Falling Thunder 20% increased Shock magnitude (20% not consume charge); Feral Invocation 20% increased Reservation Efficiency (40%); Flameblast 10% more ailment magnitude per Stage (40%); Flicker Strike 30% more damage vs Full Life enemies (20% not remove Charges).
+    - Freezing Mark buff +10% damage gained as Cold (50% reduced mana cost); Frostbolt +10% chance for 8 extra projectiles in a circle (40% more Projectile Speed); Frost Darts Forks 1 additional time (2); Frostflame Nova 40% increased damage vs Frozen (20%); Frost Wall 100% increased Ice Crystal Life (400%); Fury of the Mountain +3 Fissure Limit (20% more Attack Speed); Glacial Bolt 20% more AoE (+1 m); Glacial Cascade 20% more AoE (20% more Attack Speed); Glacial Lance gain 25% as extra Cold (20% not remove Charges); Hailstorm Rounds 40% more Freeze duration (Penetrates 60% Cold Res).
+    - Hammer of the Gods 20% chance to not consume Glory (50%); Hand of Chayula gains 20% as Chaos (50% reduced mana cost); Herald of Blood buff 20% increased Physical damage (15%); Ice Nova 20% not consume Infusions (40%); Ice Shot 20% reduced Movement Speed Penalty (40%); Infernal Cry 20% more AoE (+3 m); Leylines 20% more AoE (+1 m); Lightning Conduit +2 bolts if a Shocked enemy is in the area (+4); Lightning Rod +2 max Lightning Rods (20% more Attack Speed); Lightning Spear charge-consumption benefits 10% chance to be doubled (20%); Lightning Warp 20% more Cast Speed (40%).
+    - Lunar Assault 40% more Freeze duration (Penetrates 20% Cold Res); Mirage Archer (now Projected Mirage) 20% increased Reservation Efficiency (40%); Oil Barrage gain 25% as extra Lightning (20% not remove Charges); Perfect Strike 30% more damage vs Heavy Stunned (40% more Attack Speed); Rapid Shot 20% more Attack Speed (+30 max Heat); Rolling Slam 20% more AoE (Break Armour 40% of phys dealt); Shockchain Arrow 5% more Projectile Damage per remaining Chain (20% more Attack Speed); Skeletal Cleric minions take 20% reduced damage (40%); Skeletal Reaver Break Armour 15% of phys dealt (30%); Skeletal Storm Mage 20% increased Minion Cast Speed (30%).
+    - Skyfall 40% increased damage vs Frozen (20%); Snap 20% more AoE (100% increased Cooldown Recovery Rate); Spark +3 projectiles (+4); Spearfield +20 max active spears (20% more Attack Speed); Spiral Volley charge benefits 10% chance doubled (20%); Storm Wave 20% more AoE (+4 m); Sunder inflicts Sundered Armour on Fully Armour Broken targets, +10% additional increased Physical damage taken (20% more Attack Speed); Supercharged Slam 100% more Stun Buildup (300%); Tempest Bell destroyed after +5 Hits (+10); Thunderous Leap 20% chance for Aftershock (40%).
+    - Tornado +1 tornado limit (+2); Twister 20% more Duration (20% more Projectile Speed); Unearth 30% more Minion Attack Speed (50%); Voltaic Mark buff +10% damage gained as Lightning (50% reduced mana cost); Vulnerability 20% more AoE (50% reduced mana cost); Walking Calamity 20% not consume Glory (25%); Wave of Frost Frozen enemies take 20% increased damage (40%); Whirling Slash and Whirlwind Lance elemental whirlwinds gain +15% as the corresponding type (10% more Attack Speed / 50%); Wind Blast Break Armour 20% of phys dealt (40%); Wind Dancer 40% more damage per Stage (50%).
+    - Arc and Snap were added in the 8 Dec update of the notes.
+    - Bug fix: Alchemist's Boon flask attack speed now works with Advanced Thaumaturgy for flasks whose effects are not removed at full life.
+  tags: [gemling-legionnaire, gemling, mercenary, ascendancy, "1.0", advanced-thaumaturgy, quality, gem-quality, nerf, breaking]
+
+- id: p10c-asc-deadeye
+  title: "Deadeye (Ranger) 1.0: Gathering Winds text change only"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Deadeye 1.0: the only listed change is that Gathering Winds no longer mentions losing all Tailwind on Hit — purely descriptive, since that is default Tailwind behaviour. No balance change to Deadeye nodes is listed."
+  details: |
+    - Gathering Winds: description change only (losing all Tailwind on Hit is default Tailwind behaviour).
+    - Tree-wide Ranger/Huntress changes (35 new Flask passives, 31 Huntress-themed passives, Arcane Archery keystone) are in the passive tree section, not Ascendancy Changes.
+  tags: [deadeye, ranger, ascendancy, "1.0", gathering-winds, tailwind]
+
+- id: p10c-asc-pathfinder
+  title: "Pathfinder (Ranger) 1.0: Running Assault 40%, Sustainable Practices 60%, Concoction damage buffs"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Pathfinder 1.0: Running Assault 40% less movement speed penalty from using skills while moving (was 30%); Sustainable Practices 60% of Evasion also grants Elemental Damage Reduction (was 50%); Shattering, Fulminating, Explosive and Bleeding Concoction get higher Added Attack Damage effectiveness."
+  details: |
+    - Running Assault: 40% less Movement Speed Penalty from using Skills while moving (previously 30%).
+    - Sustainable Practices: 60% of Evasion Rating also grants Elemental Damage reduction (previously 50%).
+    - Shattering Concoction: 90-281% Added Attack Damage effectiveness (70-185%); 12% crit chance (11%); now 20% increased Freeze Duration; Quality now 30% increased Exposure Effect (was 20% increased Freeze Duration).
+    - Fulminating Concoction: 90-281% effectiveness (70-185%); 9% crit chance (8%); Quality 30% more Shock magnitude (was 40% more chance to Shock).
+    - Explosive Concoction: 17-25 Fire at gem level 1 (14-21) up to 461-691 at 20 (384-576); 100-408% effectiveness (70-185%); radius 2 m (1.8 m). Mini Flasks: 80-327% effectiveness (50-145%), radius 1.4 m (1.2 m).
+    - Bleeding Concoction: 70-218% effectiveness (70-185%).
+  tags: [pathfinder, ranger, ascendancy, "1.0", running-assault, sustainable-practices, concoction, shattering-concoction, fulminating-concoction, explosive-concoction, bleeding-concoction, flask, buff]
+
+- id: p10c-asc-spirit-walker
+  title: "Spirit Walker (Huntress) 1.0: tamed beasts changed, Vermin Lord and Siro added, Primal Bounty reworked"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Spirit Walker 1.0 (The Natural Order): five Unique tamed beasts lose Impale/Corrupted Blood for added Chaos or more Physical damage; new tameable The Vermin Lord and Siro, the Tortured Beast; Primal Bounty projectile speed lowered but adds extra Cold; two nodes renamed The Catha's Guidance and The Mórrigan's Balance."
+  details: |
+    - Tamed beasts (The Natural Order): Ashar, the Sand Mother / Akthi, the Final Sting / Karash, The Dune Dweller now deal added Chaos Damage instead of inflicting Impale; Chetza, the Feathered Plague / Scourge of the Skies now deal more Physical Damage instead of inflicting Corrupted Blood.
+    - New Unique Tamed Beast companions: **The Vermin Lord** and **Siro, the Tortured Beast**.
+    - Primal Bounty skill: Empowered Skills get 20-25% increased Projectile Speed at levels 1-20 (was 30-68%) and now also 5-8% of Damage as Extra Cold; Quality 20% increased Projectile Speed at 20% (was 30%).
+    - Primal Bounty with Olroth's Conviction (Lineage Support) and Mhacha's Gift: empowerments remaining are tracked separately per owl feather spent, instead of always removing the buff after three.
+    - Renamed: two nodes are now **The Catha's Guidance** and **The Mórrigan's Balance** (two aspects of the Goddess had been mixed up).
+  tags: [spirit-walker, huntress, ascendancy, "1.0", natural-order, tame-beast, companion, vermin-lord, siro, primal-bounty, olroths-conviction, mhachas-gift, catha, morrigan]
+
+- id: p10c-asc-ritualist
+  title: "Ritualist (Huntress) 1.0: Blood Boil reworked around Corrupted Blood"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Ritualist 1.0: Blood Boil (from Corrupted Lifeforce) reworked — each Blood Boil makes the target take 0.2-0.3% of its Corrupted Blood as Physical damage over 1 second, and Blood Boil pops on death inflict Corrupted Blood on nearby enemies equal to 2% of the slain target's maximum Life."
+  details: |
+    - Corrupted Lifeforce -> Blood Boil: per Blood Boil, targets take 0.2-0.3% of their Corrupted Blood as Physical Damage over 1 second; pops on death inflict Corrupted Blood on surrounding enemies = 2% of the slain target's max Life.
+    - Corrupted Blood itself was reworked in 1.0 (a stored pool, capped at half max Life, that doubles life lost when taking damage) — see p10-corrupted-blood-rework.
+  tags: [ritualist, huntress, ascendancy, "1.0", blood-boil, corrupted-lifeforce, corrupted-blood, rework, breaking]
+
+- id: p10c-asc-blood-mage
+  title: "Blood Mage (Witch) 1.0: Dominion of Blood (Dominate), Exsanguinate, Blood Reservoir, Gore Spike removed"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Blood Mage 1.0: new node Dominion of Blood grants Dominate (curses an area after a delay; slain monsters are briefly summoned under your control); Blood Barbs now grants Exsanguinate; Sanguine Tides now requires Vitality Siphon and grants Blood Reservoir; Gore Spike removed."
+  details: |
+    - New: **Dominion of Blood** -> Dominate skill: Curses all targets in an area after a short delay, summoning any slain monsters under your control for a short duration.
+    - Reworked: **Blood Barbs** -> Exsanguinate skill: expels your own blood as Chaining blood tendrils in a cone; enemies hit take Physical damage and get Corrupted Blood.
+    - Reworked: **Sanguine Tides** now requires Vitality Siphon and grants Blood Reservoir: while active, stores blood equal to a percentage of life recovered from Leech; using the skill expels the stored blood, damaging enemies around you for a short duration.
+    - Removed: **Gore Spike**.
+    - Mirror names (Blood Dominion, Crimson Ray, Blood Vessel, Bloodtide) were translation artefacts.
+  tags: [blood-mage, witch, ascendancy, "1.0", dominion-of-blood, dominate, blood-barbs, exsanguinate, sanguine-tides, blood-reservoir, vitality-siphon, gore-spike, corrupted-blood, leech, rework, breaking]
+
+- id: p10c-asc-infernalist
+  title: "Infernalist (Witch) 1.0: Pyromantic Pact skill, Hellhound command, Loyal Pack, Vassal of K'Tash, Infernal Covenant"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Infernalist 1.0: Pyromantic Pact becomes a skill (+5% damage as extra Fire); the Infernal Hound is no longer a Companion and gets a charge-and-explode Command; new nodes Loyal Pack (+2 hounds), Vassal of K'Tash (Demon Magus) and multi-choice Infernal Covenant; Beidat's nodes reserve 33% life; Altered Flesh 15% phys taken as Fire; three nodes removed."
+  details: |
+    - **Pyromantic Pact** reworked: grants the Pyromantic Pact Skill and 5% of Damage as Extra Fire. The skill makes Non-Channelling Spells cost additional Mana based on max Mana and deal extra Fire damage based on current Mana, both doubled while on High Mana.
+    - **Loyal Hellhound**: the Summoned Infernal Hound is no longer a Companion; it has a Command skill to charge a target and explode for Fire damage.
+    - New **Loyal Pack** (requires Loyal Hellhound): Summon 2 additional Infernal Hounds.
+    - New **Vassal of K'Tash**: Summon Demon Magus — a Reviving Demon Magus that casts socketed Spells.
+    - New multi-choice **Infernal Covenant** (area Buffs consuming a % of a resource): Covenant of Beidat (drains Mana, sacrifices all your Undead Minions on cast for Tribute of Beidat; more Spell Damage, Mana on Kill); Covenant of Ghorr (drains Life, spawns Withering Bloatflies every few seconds; more Damage over Time, Life on Kill); Covenant of K'Tash (drains ES and stops ES Recharge; more Minion Damage, ES on Kill; allied minions in it gain a Soul when any ally in it kills).
+    - Beidat's Gaze / Beidat's Hand / Beidat's Will: each reserves 33% of max Life (was 25%).
+    - Altered Flesh: 15% of Physical Damage taken as Fire (was 20% taken as Chaos).
+    - Removed: Bringer of Flame, Grinning Immolation, Seething Body.
+  tags: [infernalist, witch, ascendancy, "1.0", pyromantic-pact, hellhound, loyal-hellhound, loyal-pack, vassal-of-ktash, demon-magus, infernal-covenant, covenant, beidat, ghorr, ktash, altered-flesh, minion, rework, breaking]
+
+- id: p10c-asc-lich
+  title: "Lich (Witch) 1.0: Price of Power text clarified (no functional change)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Lich 1.0: Price of Power now reads 'Spells which do not already consume Power Charges consume a Power Charge if able to deal 40% more Damage' — it cannot add extra Power Charge consumption to spells that already consume them. GGG: not a functional change."
+  details: |
+    - Price of Power: wording only; no functional change per the notes.
+    - Tree-wide: sources of maximum Power Charges were removed from the passive tree except Notables that gave +2 (now +1).
+  tags: [lich, witch, ascendancy, "1.0", price-of-power, power-charge]
+
+- id: p10c-asc-abyssal-lich
+  title: "Abyssal Lich (Witch) 1.0: Umbral Well soul bonuses changed for all 8 skeleton types"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Abyssal Lich 1.0: Umbral Souls from Umbral Well now grant different bonuses per skeleton type (e.g. Warriors 10% increased Block chance, Frost Mages 10% damage gained as extra Cold, Reavers 20% increased Impale Magnitude)."
+  details: |
+    New bonus (previously):
+    - Skeletal Warriors: 10% increased Block chance (15% increased Attack Damage).
+    - Skeletal Snipers: 25% chance to Pierce (15% increased Projectile Speed).
+    - Skeletal Clerics: 15% increased maximum Energy Shield (30% increased ES Recharge Rate).
+    - Skeletal Arsonists: 20% increased Ignite Magnitude (15% increased Area of Effect).
+    - Skeletal Storm Mages: 20% increased Mana Regeneration Rate (25% increased Spell Damage).
+    - Skeletal Frost Mages: 10% of Damage Gained as Extra Cold (35% increased maximum ES).
+    - Skeletal Brutes: 25% increased Immobilisation buildup (60% increased Stun buildup).
+    - Skeletal Reavers: 20% increased Impale Magnitude (6% increased Skill Speed).
+  tags: [abyssal-lich, lich, witch, ascendancy, "1.0", umbral-well, umbral-souls, skeleton, minion]
+
+- id: p10c-asc-disciple-of-varashta
+  title: "Disciple of Varashta (Sorceress) 1.0: Kelari's Malediction scales with cooldown recovery; Ruzhan's Gambit rename"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Disciple of Varashta 1.0: Kelari's Malediction's beetle spawn frequency no longer scales down with Skill Effect Duration and now scales with Cooldown Recovery Speed; Ruzhan's Trap (node and skill) is renamed Ruzhan's Gambit."
+  details: |
+    - Kelari's Malediction: beetle spawning frequency scales with Cooldown Recovery Speed (no longer negatively with increased Skill Effect Duration).
+    - Ruzhan's Trap -> renamed **Ruzhan's Gambit** (node and granted skill).
+    - Bug fixes: modifiers to bonuses from specific items (e.g. Instruments of Power) now apply to bonuses from augments socketed in those items; Ruzhan's Brand can now be detonated by all Detonator skills.
+  tags: [disciple-of-varashta, varashta, sorceress, ascendancy, "1.0", kelaris-malediction, ruzhans-gambit, ruzhans-trap, instruments-of-power, cooldown-recovery]
+
+- id: p10c-asc-acolyte-of-chayula
+  title: "Acolyte of Chayula (Monk) 1.0: Keeper of the Flame companion, Shared Teachings, Herald of the Dreamer, Unravelling 4 options"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Acolyte of Chayula 1.0: new nodes Order of the Keepers (Keeper of the Flame companion using socketed Quarterstaff attacks), Shared Teachings (Dreamer's Path swap, Flame Training) and Herald of the Dreamer (Herald of Chayula + Dreamer's Wrath, Decay explosions); Unravelling now requires Waking Dream with 4 options; Chayula's Gift adds 20% phys taken as Chaos; Inner Turmoil removed."
+  details: |
+    - New **Order of the Keepers**: grants a Companion, a Keeper of the Flame, which uses socketed Quarterstaff Attacks.
+    - New **Shared Teachings**: grants Dreamer's Path — take the position of your Keeper of the Flame, exploding the body you left. Your or your Keepers' Melee Hits grant the other Flame Training (Extra Chaos damage with Attacks per stack).
+    - New **Herald of the Dreamer** (added in the 8 Dec update): grants Herald of Chayula (Reservation) — non-Herald Attack Hits inflict Decay; Killing Blows that consume Decay cause Chaos explosions — and the Active Skill Dreamer's Wrath to cause those explosions on living targets with Decay.
+    - **Unravelling** now requires Waking Dream and is multi-choice with 4 options: the old Unravelling effect, or Chaos Damage also contributes to Freeze Buildup / to Flammability and Ignite Magnitudes / to Shock Chance.
+    - **Chayula's Gift**: also 20% of Physical Damage taken as Chaos Damage.
+    - Removed: **Inner Turmoil**.
+    - Void Illusion (Grasp of the Void) is now a Shade, otherwise unchanged; bug fix: it now scales with Area Damage modifiers.
+    - Archon of Chayula now has the Sustained tag.
+  tags: [acolyte-of-chayula, chayula, monk, ascendancy, "1.0", order-of-the-keepers, keeper-of-the-flame, companion, shared-teachings, dreamers-path, flame-training, herald-of-the-dreamer, herald-of-chayula, dreamers-wrath, decay, unravelling, waking-dream, chayulas-gift, inner-turmoil, void-illusion, archon, rework, breaking]
+
+- id: p10c-asc-martial-artist
+  title: "Martial Artist (Monk) 1.0: Hollow Form blocks Power Charges, Fist of Stone glove mods lowered"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Martial Artist 1.0: Hollow Form (Hollow Form Technique) now says you cannot gain Power Charges while using it; Way of the Stone's Fist of Stone glove mods lowered (crit +2% from +3%, attack AoE 22% from 32%, faster ES recharge start 33% from 55%) and per-1-level mods become per 2 levels."
+  details: |
+    - Hollow Form: "You cannot gain Power Charges while using this Skill".
+    - Way of the Stone -> Fist of Stone Gloves modifiers: Base Critical Hit Chance up to +2% (was +3%); Area of Effect for Attacks up to 22% increased (was 32%); faster start of Energy Shield Recharge up to 33% (was 55%).
+    - Explicit and Implicit modifiers that were per 1 Player level are now per 2 Player Levels (e.g. +1 to Maximum Energy Shield per 2 Player Levels).
+    - Related: supports no longer assume attacks hit, so many supports no longer socket into Hollow Form itself (they still support skills socketed into it if possible).
+  tags: [martial-artist, monk, ascendancy, "1.0", hollow-form, way-of-the-stone, fist-of-stone, gloves, power-charge, nerf]
+
+- id: p10c-asc-invoker
+  title: "Invoker (Monk) 1.0: 15% extra Cold/Lightning, Unbound Avatar 50%, Elemental Expression now an attack"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Invoker 1.0: I am the Blizzard / I am the Thunder grant 15% damage as extra Cold / Lightning (was 10%); Unbound Avatar 50% more Elemental Damage (was 40%) and all damage contributes to Shock/Ignite/Chill/Freeze (no more ailment chance/buildup bonus); ...and Protect me from Harm 25% less Evasion (was 35%); Elemental Expression is now an attack."
+  details: |
+    - I am the Blizzard...: 15% of Damage as Extra Cold (was 10%). I am the Thunder...: 15% as Extra Lightning (was 10%).
+    - ...and I Shall Rage -> Unbound Avatar: 50% more Elemental Damage while Unbound (was 40%); all damage dealt contributes to Shock, Ignite, Chill and Freeze; no longer grants more chance or buildup for elemental ailments.
+    - ...and Protect me from Harm: 25% less Evasion Rating (was 35%) — smaller drawback.
+    - ...and Scatter Them to the Winds -> Elemental Expression is now an **attack**: Fiery Explosion 100% phys->Fire, 95–296% base damage at levels 1-20; Arcing Bolt 100% phys->Lightning, 85–265%; Icy Wave 100% phys->Cold, 75–234%.
+  tags: [invoker, monk, ascendancy, "1.0", i-am-the-blizzard, i-am-the-thunder, unbound-avatar, and-i-shall-rage, protect-me-from-harm, elemental-expression, scatter-them-to-the-winds, buff, breaking]
+
+- id: p10c-asc-unchanged
+  title: "Ascendancies with no 1.0 balance changes listed: Stormweaver, Chronomancer, Amazon, Shaman"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The official 1.0.0 'Ascendancy Changes' section has no subsection for Stormweaver, Chronomancer, Amazon or Shaman. Chronomancer only gets a bug fix (Temporal Rift had no effect at extreme cast speeds). Tree-wide changes (crit, charges, flasks, free respec) still affect them."
+  details: |
+    - Absence in the notes, not a guarantee: tree-wide, skill and support changes still apply (see p10-tree-crit-removed and the other p10-* entries).
+    - Chronomancer bug fix: Temporal Rift no longer has no effect when used with extreme cast speed values.
+    - All multi-choice Ascendancy nodes must be reselected on existing characters (p10c-ascendancy-multichoice-reselect).
+  tags: [ascendancy, "1.0", stormweaver, chronomancer, amazon, shaman, sorceress, huntress, druid, temporal-rift, unchanged]

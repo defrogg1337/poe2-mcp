@@ -1,0 +1,517 @@
+# Path of Exile 2 — 0.5.x "Return of the Ancients" (0.5.0, 2026-05-29) through 0.5.5h — key changes.
+# All sources are official threads on pathofexile.com (Early Access Patch Notes / Announcements forums),
+# read 2026-12-08. Raw texts: data/raw/patchnotes/0.5.*.md
+# Note: these describe the state of the game BEFORE 1.0; see 1.0_changes.yaml for what changed afterwards.
+
+# ---------------------------------------------------------------- 0.5.0 LEAGUE / CRAFTING
+- id: p05-runes-of-aldur-remnants
+  title: "Runes of Aldur league: Remnant crafting with Runic Recipes"
+  category: league
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Every area had a Remnant (2-10 slots) where Runeshapes in Runic Recipes craft a chosen item; more runeshapes add enemy waves with runic modifiers; Remnant monsters drop Verisium."
+  details: |
+    - Slots 2–10, higher counts rarer but allow rarer items.
+    - New NPC Farrow (4 campaign quests) unlocks crafting features.
+    - Expedition Remnants became Runes of Aldur Remnants.
+    - 0.5.5: Runes of Aldur (Farrow, Dannig, Expedition) moved to core (see p05-runes-of-aldur-core).
+    - league-only = the campaign Remnant in every area and Aldur's Saga; the league ended 2026-12-08 (p05-leagues-ended-2026-12-08). Endgame Expedition / Verisium Remnants stay core.
+  tags: [runes-of-aldur, remnant, verisium, farrow, league, crafting, expedition, league-only]
+
+- id: p05-runeforging-runic-ward
+  title: "Verisium Runeforging and the Runic Ward defence"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3968601", kind: patchnotes, date: "2026-06-19"}
+  summary: "Spend Verisium to add Runic Ward to armour: free below item level 55, above that trades some base defences for Ward. Runic Ward absorbs damage once you reach 1 Life and regenerates independently."
+  details: |
+    - Unlocked in Act 1 (Farrow). Unique Runeforging (Act 3) upgrades sub-55 uniques' base types (more damage / defences + Ward).
+    - 0.5.3: defences lost when runeforging high-level non-unique armour reduced ~20% (ward unchanged), existing items updated.
+    - 'Defences' keyword now explicitly means Armour/Evasion/ES (not Ward, res, block).
+    - Max Runic Ward adds to starting Honour in Trial of the Sekhemas.
+  tags: [runeforging, runic-ward, verisium, defence, crafting]
+
+- id: p05-alloys
+  title: "13 Alloy currencies: replace a mod with a crafted mod (like Perfect Essences)"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3960375", kind: patchnotes, date: "2026-06-12"}
+  summary: "Alloys (unlocked via Remnants after Farrow's Act 2 quest) add crafted modifiers by replacing an existing modifier. Runefather's/Runebinder's Alloy come from 8-slot inscriptions (0.5.2)."
+  details: |
+    - Transcendent Alloy: removed from Foci/Wands in 0.5.2, restored in 0.5.3 with lower values than Staves.
+    - Only 1 crafted modifier per item (see p05-crafted-desecrated-limits).
+    - 1.0 changes Celestial and Swift Alloy (see p10-alloy-changes).
+  tags: [alloy, crafting, crafted-mod, transcendent-alloy, runefather]
+
+- id: p05-runes-kalguuran-skills
+  title: "Remnant-crafted runes, fluxes and Kalguuran skills/supports"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Remnants craft 13 Ancient Runes, 13 Mythical early runes, 3 Fluxes (convert resistance element), 15 Meta runes, 15+ Runic Ward runes, 60+ runes from destroyed uniques, 23 Kalguuran skills and 7 Kalguuran supports."
+  details: |
+    - Unique-derived runes = Aldur's Legacy runes (1.0 official notes: cannot go back into the Unique they came from, and are Socket-Bound).
+    - Kalguuran skills include Bitter Dead, Grim Pillars, Leylines, Rain of Blades, Skyfall, Voltaic Barrier, Wardbound Minions.
+    - Kalguuran supports: Concussive Runes, Fist of Kalguur, Healing Runes, Runeforged Blades, Runic Extraction, Runic Infusion, Scouring Flame.
+    - 0.5.4: Thaumaturgic Fluxes count as Fluxes (exchange section).
+  tags: [rune, flux, kalguuran, remnant, crafting, skill]
+
+- id: p05-crafted-desecrated-limits
+  title: "1 crafted modifier per item (guaranteed); 1 Desecrated modifier separately"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "All crafted modifiers are guaranteed but an item can hold only 1 crafted modifier; Desecrated modifiers no longer count as crafted but are limited to 1 per item."
+  tags: [crafted-mod, desecrated, crafting, limit]
+
+- id: p05-currency-rarity-changes
+  title: "0.5.0 currency drop changes: Transmute/Aug much rarer, Divines more common"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Greater/Perfect currencies somewhat rarer; Transmutation and Augmentation significantly rarer; Greater Transmute/Augment min mod level 44 (was 55) and drop from Act 4; Divine Orbs more common."
+  tags: [currency, transmutation, augmentation, divine, greater, perfect, crafting]
+
+- id: p05-corruption-sanctify-multiply
+  title: "Corruption value outcome and Sanctify now multiply current values"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "The corruption outcome that pushes mod values beyond range, and Sanctifying, now multiply each modifier based on its current value instead of re-randomising."
+  details: |
+    - Omen of Corruption can no longer be obtained (0.5.0); only on Currency Exchange in Standard.
+  tags: [corruption, sanctify, crafting, vaal, omen-of-corruption]
+
+- id: p05-jeweller-on-granted-skills
+  title: "Jeweller's Orbs add sockets to item-granted skills"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Lesser/Greater/Perfect Jeweller's Orbs can be used on items that grant skills to increase the sockets of those skills; items with multiple skills affect all of them."
+  tags: [jeweller, socket, unique, granted-skill, crafting]
+
+- id: p05-essence-changes
+  title: "Essences: more in campaign, fewer of the Infinite; Perfect Essence of Battle nerf"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/4000864", kind: patchnotes, date: "2026-09-03"}
+  summary: "More Essences in the campaign with a much smaller share of Essence of the Infinite; Perfect Essence of Battle +3 attack skills on 2H/crossbow (was +5), +2 on 1H/bow (was +3); Hysteria on Foci 20-23% ES recharge (was 41-45%)."
+  details: |
+    - 0.5.5: Doryani's Refined Formula master option removed, replaced by Archaic Corruption (monsters released from Essences become Corrupted).
+  tags: [essence, crafting, perfect-essence, doryani]
+
+- id: p05-skill-level-mods-nerf
+  title: "+level to skills on weapons reduced (2H melee/projectile T1 +5, 1H +4)"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "+Level of all Melee/Projectile Skills: 2H T1 +5 (was +7), 1H T1 +4 (was +5); quiver +2 projectile skills now +1; +level of all gems on attack weapons only above level 18."
+  details: |
+    - Added Surpassing 'chance to fire an additional Arrow' quiver mods.
+  tags: [skill-level, weapon, quiver, modifiers, crafting]
+
+- id: p05-defence-scaling-items
+  title: "Armour/Evasion on items +33% at lvl 65 (15% at 80+), ES +8% at 65"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Armour and Evasion from items/mods increased ~33% at level 65 tapering to 15% at 80+; Energy Shield ~8% more at 65, unchanged at 80+. Base armour auto-updated, mods need Divine."
+  tags: [armour, evasion, energy-shield, defence, items]
+
+- id: p05-es-recharge-mods-nerf
+  title: "ES recharge mods nerfed and moved off Foci/Int body armours"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Faster start of ES Recharge suffix no longer rolls on Foci, Int body armours or Jewels; ES Recharge Rate suffixes: of Buffering 12-15% (was 36-40%), of Ardour 16-19% (was 41-45%), of Suffusion 20-23% (was 46-50%)."
+  details: |
+    - Arcane Raiment / Sacramental Robe implicit: 15–25% ES recharge rate (was 40–50% faster start).
+    - Rebirth Runes ES recharge on wands/staves 4/6/8% (was 12/15/18%), applies to existing items.
+  tags: [energy-shield, recharge, modifiers, crafting, nerf]
+
+- id: p05-runes-idols-buffs
+  title: "Rune and Idol rebalance (0.5.0)"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Body Rune armour +30/45/60 life (was 20/30/40); Desert/Glacial/Storm armour res +10/14/18% (was 10/12/14); attribute runes +6/9/12; all Idols socketable in Sceptres; Fox/Rabbit/Stag Idol limit 1."
+  details: |
+    - Fox Idol (Body Armour): other socketed idols also grant their Bonded mods (1.0 removes Fox's own bonded in body armour).
+    - Rabbit Idol: 12% rarity in body armour (was 5%).
+  tags: [rune, idol, socketable, crafting]
+
+# ---------------------------------------------------------------- 0.5.0 ENDGAME / ATLAS
+- id: p05-origins-of-divinity-atlas
+  title: "Origins of Divinity: Fortress maps grant Atlas points; 300+ node tree fully allocatable"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3949197", kind: patchnotes, date: "2026-06-05"}
+  summary: "Atlas points come only from maps inside the Precursor Fortress (risen after first tower); completing all fortress maps fully allocates the 300+ node Atlas tree, so there is no respec — multi-choice nodes swap freely."
+  details: |
+    - Atlas reset in 0.5.0; existing waystones/tablets kept.
+    - Alternative: kill Arbiter of Divinity 5 times to auto-complete fortress sections (0.5.5: non-quest Origin Core kill completes the whole fortress).
+    - 40+ Ancient Modifiers on maps outside the fortress; 3 Gateway maps; Burning Monolith/Arbiter of Ash moved into fortress.
+    - 0.5.1: Fortress Towers/Gateways/Enigma Chambers/Halls award more points (retroactive); +24 biome passives.
+  tags: [atlas, atlas-points, fortress, arbiter-of-divinity, endgame, farming, rule-change]
+
+- id: p05-masters-of-the-atlas
+  title: "Masters of the Atlas: Doryani, Hilda, Jado (12 nodes, pick 4)"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Ascendancy-like atlas masters: each has 12 nodes, 4 selectable at once, swappable any time; rows unlocked via missions. Doryani via corruption nexus, Hilda via her campsite (SW), Jado via an anomaly map."
+  tags: [atlas-master, doryani, hilda, jado, endgame, farming, rule-change]
+
+- id: p05-tablet-stacking
+  title: "Tablets of the same type stack; empty slots add random league content"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Multiple tablets of one type increase that content (bigger or more encounters). Each EMPTY tablet slot contributes random non-tablet league content; full slots = only your tablets' content."
+  details: |
+    - Orbs of Chance usable on Tablets. Tablets can't be used on maps that can't have extra content (Unique Maps).
+    - Exceptional Items, Fracturing Orbs, Basic & Overseer precursor tablets require Atlas specialisation.
+    - Base chance of Essences, Azmeri Spirits, Shrines, Strongboxes, Summoning Circles, Rogue Exiles lowered.
+  tags: [tablet, atlas, league-content, farming, fracturing, rule-change]
+
+- id: p05-waystone-modifiers
+  title: "Waystones must be identified; modifier bonuses now multiplicative; Monster Rarity stat"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Waystones must be identified to use. Waystone mods give Monster Effectiveness, Pack Size, Item Rarity, Monster Rarity or Waystone Drop Chance, multiplicative with Atlas tree. Prefixes = monster offence, suffixes = player/monster defence."
+  details: |
+    - Pack Size also gives chance for an extra Rare in rare packs. New stat Monster Rarity (magic/rare chance and rare mod count).
+    - Monster Effectiveness bonus to quantity/XP halved.
+    - Omen of Chaotic Rarity/Quantity/Monsters inverted: now PREVENT their type; new Omen of Chaotic Effectiveness; up to 3 omens together.
+    - Removed waystone mods: Baron's, Beastly, Brambled, Doryani's, Enervating, Faridun's, Hallowed, of Nemeses, Perennial's, Rusted, Sacrificial.
+  tags: [waystone, omen, chaos-orb, atlas, farming, rarity, rule-change]
+
+- id: p05-pinnacle-quest-versions
+  title: "Pinnacle bosses: quest version + repeatable farm version; Calamity fragments gone"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Every pinnacle has a deterministic quest version and a harder infinite-farm version; Primary/Secondary/Tertiary Calamity Fragments no longer obtainable. New pinnacle: Arbiter of Divinity."
+  details: |
+    - Each league mechanic has an Atlas quest line from intro to pinnacle.
+    - 1.0: pinnacle kills give 3 atlas points per mechanic (was 6).
+  tags: [pinnacle, boss, arbiter, atlas, farming, rule-change]
+
+- id: p05-delirium-rework
+  title: "Delirium rework: depth bar, Grand Mirrors, Trial of Madness, Liquid Emotion jewel crafting"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3968601", kind: patchnotes, date: "2026-06-19"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/4000864", kind: patchnotes, date: "2026-09-03"}
+  summary: "Hub Withered Willow; fog progress bar with mirror-shard encounters; Grand Mirrors lead to Trial of Madness fog banks (10-200% Deliriousness) and Simulacrum; Liquid Emotions craft jewel mods like Greater Essences; Potent/Ancient emotions craft special jewel mods and 16 new instillable notables."
+  details: |
+    - Loathsome Mire drops 2 amulet bases with two instilled notables at -1 prefix or -1 suffix.
+    - 0.5.3: Simulacrum 100%→200% deliriousness; fog scaling halved, multiple Delirium tablets restore it (3 tablets = old value).
+    - 0.5.5: Grand Mirror fog spreads to exactly 10 maps (was 8–14 / 10–16); packs don't scale past 100% Deliriousness.
+  tags: [delirium, liquid-emotion, jewel, simulacrum, grand-mirror, farming, crafting, rule-change]
+
+- id: p05-breach-genesis-tree
+  title: "Breach: Genesis Tree crafting (Wombgifts, Hiveblood), catalysts only from the tree"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3960375", kind: patchnotes, date: "2026-06-12"}
+  summary: "Genesis Tree consumes Wombgifts and Hiveblood to craft Rings (6 new bases), Amulets (4), Belts (4) and currency; caster/minion mods for rings/belts; Catalysts no longer drop from monsters; 12 new jewel catalysts; Breachstone from stacked splinters."
+  details: |
+    - Stabilised Breach at 100% bar (boss Vruun); Breach Domains with Hives, Sky Hives, Fortresses (Tul and Esh → key to Breach pinnacle).
+    - 0.5.2: Necrotic Catalyst / Refined Necrotic Catalyst (minion quality on rings/amulets) via Genesis Tree.
+    - Alternate-quality items can be salvaged for part of the catalysts.
+  tags: [breach, genesis-tree, wombgift, catalyst, ring, amulet, belt, crafting]
+
+- id: p05-ritual-rite-of-nameless
+  title: "Ritual: rewards only Uniques/Omens, Audience with the King, Rite of the Nameless"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/4000864", kind: patchnotes, date: "2026-09-03"}
+  summary: "Endgame Ritual reward screen offers only Uniques or Omens; unspent tribute buys an Audience with the King; Head of the King starts Rite of the Nameless (5-map chained ritual) for the Ritual pinnacle key; Queen in the Mists drops corrupted Idols."
+  details: |
+    - Hub Caer Tarth (west). Locusts point to next altar.
+    - 0.5.5: party members earn their own Tribute; multiple Ritual Tablets add an extra Altar; Royal Lenience notable.
+  tags: [ritual, omen, tribute, king-in-the-mists, farming, rule-change]
+
+- id: p05-fate-of-vaal-core
+  title: "Fate of the Vaal in core: Atziri's Temple, 4 Infuser types"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3975218", kind: patchnotes, date: "2026-06-25"}
+  summary: "Vaal Beacons in Act 3 and Interludes; Atziri's Temple in Lira Vaal (NE). Infusers split: Armourer's (armour), Blacksmith's (martial weapons), Arcanist's (wands/staves/sceptres), Catalysing (jewellery) — all need >= 20% quality."
+  details: |
+    - Snake strategy prevented; rooms upgradeable to Tier 4; stores 60 Energised Crystals, 6 Medallions.
+    - Vaal Cultivation Orb unique outcomes changed (e.g. Vertex now +3–5 Curse gem levels).
+    - 0.5.4: Atziri's Vault can drop 1 of 4 Orbs of Sacrifice — upgrade Corrupted Enchantments at cost of removing a random explicit mod (added to Currency Exchange in 0.5.4b).
+  tags: [vaal, atziri, temple, infuser, orb-of-sacrifice, corruption, crafting]
+
+- id: p05-abyss-changes
+  title: "Abyss: Atlas cracks, Abyss Omens only area level 65+, Desecrated currency sources"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3968601", kind: patchnotes, date: "2026-06-19"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/4000864", kind: patchnotes, date: "2026-09-03"}
+  summary: "Large Abyss cracks on the Atlas lead to Abyssal Depths bosses; Abyss Omens don't drop below area 65; 0.5.3: Tasgul, Vandroth and the final Large Abyssal Trove always drop Desecrated Currency; 0.5.5: Large Abyssal Ravines guarantee Abysses."
+  tags: [abyss, desecrated, omen, abyssal-depths, farming, rule-change]
+
+- id: p05-expedition-recombinator-removed
+  title: "Recombinator and Omen of Recombination removed; old Expedition vendors gone"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "The Recombinator is disabled and Omen of Recombination deleted on login; Rog/Gwennen/Dannig/Tujen hideout NPCs became doodads; logbooks became Ocean exploration with Grand Expeditions."
+  details: |
+    - Several expedition artifacts/coinage removed from Currency Exchange; '/reclaimexpeditioninventories' recovers items.
+    - Omen of Corruption, Omen of Homogenising Coronation/Exaltation on Currency Exchange only in Standard.
+  tags: [expedition, recombinator, omen, logbook, crafting, removed]
+
+- id: p05-leech-deflect-rules
+  title: "Leech: one instance per resource, 40,000 damage cap; new Deflect formula (cap 95%)"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Only the highest-rate Leech instance per resource applies at a time; hits count as at most 40,000 damage for Leech. Deflect chance = 150*(1 - A/(A + 0.12*D)), capped at 95%."
+  details: |
+    - A = attacker accuracy, D = defender Deflection Rating.
+    - Presence-ally modifiers (sceptres, Grip of Kulemak) no longer stack across party members (Leer Cast excepted).
+    - Melee splash applies once per damaging area. Archon buffs no longer inherently lost on attack (only Elemental Archon).
+    - Bleed on players no longer increased while moving.
+  tags: [leech, deflect, mechanic, formula, bleed, presence]
+
+- id: p05-culling-normal-35
+  title: "Culling Strike threshold vs Normal enemies 35% (was 30%)"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Culling Strike threshold for Normal enemies is 35% of their maximum life (previously 30%)."
+  tags: [culling, mechanic, monster]
+
+- id: p05-new-ascendancies
+  title: "0.5.0 ascendancies: Martial Artist (Monk) and Spirit Walker (Huntress)"
+  category: build
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Martial Artist uses runes socketed in his body, illusions and illusory bells, unarmed; Spirit Walker calls Stag/Owl/Bear spirits, can bind beasts in spirit or summon a spectral companion."
+  tags: [ascendancy, martial-artist, spirit-walker, monk, huntress]
+
+- id: p05-campaign-speedups
+  title: "Campaign replayability: Dreadnaught Vanguard removed, Act 3 reordered, less density"
+  category: league
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+  summary: "Hints for experienced players; Act 2 boss now in The Dreadnaught; Act 3 area order rearranged; Waterways levers became pressure pads; lower monster density in second half and Interludes."
+  tags: [campaign, speedrun, league-start, act2, act3]
+
+# ---------------------------------------------------------------- 0.5.1-0.5.4
+- id: p05-051-atlas-and-lineage
+  title: "0.5.1: +24 atlas passives, more fortress points, Atziri's Communion, 40 elemental passives"
+  category: build
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3949197", kind: patchnotes, date: "2026-06-05"}
+  summary: "Added 24 biome Atlas passives, more points from fortress content (retroactive), Delirium fog can't spread to atlas-point maps, new Lineage support Atziri's Communion and 40 Elemental passives near jewel sockets (Sorceress/Witch, Druid)."
+  details: |
+    - Empowering Infusion 35% spell dmg (was 30%); Principal Infusion 30% infusion duration; smalls 15% (was 12%).
+    - Tidal Rune waves no longer knock back.
+  tags: [atlas, lineage, passive-tree, infusion, 0.5.1]
+
+- id: p05-052-remnant-rewards
+  title: "0.5.2: better Remnant rewards T14+, Necrotic Catalyst, Delirium toughness halved"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3960375", kind: patchnotes, date: "2026-06-12"}
+  summary: "Remnant rewards in T14+ maps improved (fewer 3-slot inscriptions from T10); every logbook ocean section has a Grand Expedition; Unique enemy toughness in Delirium fog halved and normal/magic/rare increased damage halved."
+  details: |
+    - Partial Translations (Jado): random 0–40% increased tablet explicit effect (was 20% chance for double).
+    - On the Wind keystone for Azmeri Spirits.
+  tags: [remnant, delirium, expedition, catalyst, 0.5.2, rule-change]
+
+- id: p05-053-grand-expedition
+  title: "0.5.3: Grand Expedition chests rework, 15 explosives, runic rewards doubled"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3968601", kind: patchnotes, date: "2026-06-19"}
+  summary: "Grand Expedition remnant count scales with waystone tier (max T15+); basic weapon/armour chests removed in favour of currency/unique/waystone chests; 15 explosives (was 20); Runic modifier rewards mostly doubled; previously attempted maps -50% XP."
+  tags: [expedition, grand-expedition, chest, runic, farming, 0.5.3, rule-change]
+
+- id: p05-054-unique-skill-scaling
+  title: "0.5.4: skill-granting uniques scale with level; Expedition atlas tree; Liquid Verisium; Orb of Sacrifice"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3975218", kind: patchnotes, date: "2026-06-25"}
+  summary: "Uniques granting skills use the highest skill level you meet (e.g. Lifesprig usable at level 1); Expedition Atlas tree (points from Grand Expedition bosses); Liquid Verisium starts a random Remnant encounter; 4 Orbs of Sacrifice upgrade corrupted enchantments at cost of a random explicit."
+  details: |
+    - Sacred Flame and Eventide Petals gained level 55 requirements as a result.
+    - Remnants now pick a random rune slot to propagate.
+  tags: [unique, granted-skill, expedition, verisium, orb-of-sacrifice, corruption, 0.5.4]
+
+# ---------------------------------------------------------------- 0.5.5 FORBIDDEN RITES
+- id: p05-forbidden-rites-league
+  title: "0.5.5 Forbidden Rites event league: Ritual in every campaign area, boss-chain rituals"
+  category: league
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/4000864", kind: patchnotes, date: "2026-09-03"}
+  summary: "Campaign Rituals give levelling currency/gear; twice per Act (once per Interlude) Effigy clusters sit on boss fights and carry bosses forward into increasingly hard waves, ending in a unique-item tribute shop. Sacred Blooms add Viridian Wildwood to maps (league-only)."
+  details: |
+    - Started 2026-09-04 (patch 2026-09-03); ended with 0.5.5h restart on 2026-12-08 (characters migrated), see p05-leagues-ended-2026-12-08.
+    - League-only parts: campaign Rituals, boss Effigy clusters, Sacred Blooms / Viridian Wildwood ('Sacred Blooms can only be found in the Forbidden Rites League').
+  tags: [forbidden-rites, ritual, league, campaign, wildwood, 0.5.5, league-only]
+
+- id: p05-trial-of-chaos-rework
+  title: "0.5.5 Trial of Chaos: leave & resume, per-room reward chest, currency/soul-core rewards"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/4000864", kind: patchnotes, date: "2026-09-03"}
+  summary: "You can leave a Trial of Chaos and resume from the same room; each room ends with a reward chest; final rewards are only Currency and Soul Cores (no corrupted items); 10-trial Ultimatums can be continued twice for extra Trialmaster fragments with a double-or-nothing wager."
+  details: |
+    - Inherent level-based bonuses replace atlas bonuses (also Trial of the Sekhemas from area 65).
+    - Trialmaster no longer drops Magic Inscribed Ultimatums; modifiers show explicit values and lower difficulty.
+    - 17 new Soul Cores (Jiquani's/Atziri's); many soul cores get Limit 1 with bigger values (e.g. Soul Core of Ticaba 50% reduced crit dmg taken, Topotante 25% ele pen).
+  tags: [trial-of-chaos, ultimatum, soul-core, farming, 0.5.5, rule-change]
+
+- id: p05-soul-core-limits
+  title: "0.5.5 Soul Cores: many get 'Limit 1' and higher values"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/4000864", kind: patchnotes, date: "2026-09-03"}
+  summary: "Soul Cores of Jiquani, Opiloti, Puhuarte, Ticaba, Topotante, Tzamoto, Xopec, Zalatl now Limit 1 with buffed values (e.g. Puhuarte 40% ignite magnitude in weapon, +2% max fire res in gloves; Tzamoto 60% freeze buildup); attribute-conversion cores 40% (was 20%)."
+  details: |
+    - Chance-to-bleed/poison values replaced by magnitudes (Opiloti 40% bleed magnitude, Tacati 25% poison magnitude).
+  tags: [soul-core, socketable, limit, crafting, 0.5.5]
+
+- id: p05-runes-of-aldur-core
+  title: "0.5.5: Runes of Aldur/Expedition moved to core with Expedition Tablets"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/4000864", kind: patchnotes, date: "2026-09-03"}
+  summary: "Farrow, Dannig and Expedition are core (Standard too) from Act 4; Expedition Tablets: 1 = Expedition, 2 = +Verisium Remnant and 35% density, 3 = +Expedition, 4 = +Remnant and +35% density; Verisium Anvil unlocked via The Runeseeker (Act 4)."
+  details: |
+    - Aldur's Saga not obtainable outside Runes of Aldur; its mods can appear on Grand Expeditions.
+    - New Runeshape recipe giving 10 Chaos Orbs. Multiple Verisium Sentries can add runic mods to the same monster.
+  tags: [expedition, tablet, verisium, runes-of-aldur, core, farming, 0.5.5, rule-change]
+
+- id: p05-055-endgame-changes
+  title: "0.5.5 endgame: Arbiter kill completes fortress, boss resistances, Archaic corruption"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/4000864", kind: patchnotes, date: "2026-09-03"}
+  summary: "Non-quest Arbiter of Divinity kill completes the whole Precursor Fortress; Arbiters/Omniphobia/Raven Trickster lose all-elemental resistances; Corrupted Nexus retryable; Doryani's Refined Formula replaced by Archaic (Essence monsters become Corrupted)."
+  details: |
+    - Arbiter of Ash: fire res + cold vulnerability; Arbiter of Divinity: lightning res + fire vulnerability.
+    - Unstable Breach rares spawn in waves of 5; Azmeri spirit release now chance-based (1% per 2% empowerment, split between spirits).
+  tags: [atlas, arbiter, doryani, essence, corruption, breach, azmeri, 0.5.5, rule-change]
+
+- id: p05-055-hotfixes
+  title: "0.5.5b-0.5.5h hotfixes: tablet drop rates up, quest fixes, leagues ended 2026-12-08"
+  category: league
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/4004106", kind: patchnotes, date: "2026-09-11"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/4006357", kind: patchnotes, date: "2026-09-18"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/4008534", kind: patchnotes, date: "2026-09-28"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/4023015", kind: patchnotes, date: "2026-12-08"}
+  summary: "0.5.5b raised Expedition/Temple/Delirium Tablet drop rates and fixed natural Expedition spawns; 0.5.5c required presence at hall/enigma kills to pick up Origin/Crisis items; 0.5.5d fixed Azmeri release chance being additive; 0.5.5h restart ended Runes of Aldur and Forbidden Rites (migration)."
+  details: |
+    - 0.5.5c: Act 4 islands require turning in the Boat Charter; Balbala can identify items in Sekhemas.
+    - 0.5.5e: low-VRAM texture setting. 0.5.5f: supporter-pack support only. 0.5.5h: Atlas Delirium quest fix.
+    - League end itself: see p05-leagues-ended-2026-12-08.
+  tags: [hotfix, 0.5.5, tablet, migration]
+
+- id: p05-leagues-ended-2026-12-08
+  title: "0.5 leagues ended 2026-12-08: Runes of Aldur and Forbidden Rites closed (0.5.5h Restart)"
+  category: league
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/4023015", kind: patchnotes, date: "2026-12-08"}
+  summary: "GGG's 0.5.5h Restart notes (8 Dec 2026): 'This is the end of the Runes of Aldur and Forbidden Rites Leagues.' Characters and progress migrate to the permanent leagues (automatically over a few hours, or via the character-select migration options). League-only mechanics of 0.5 can no longer be played; 1.0 launches 2026-12-11."
+  details: |
+    - Source: thread '0.5.5h Restart', posted Dec 8, 2026 (raw copy: data/raw/patchnotes/0.5.5h-restart.md).
+    - Gone with the leagues: Runes of Aldur campaign Remnants and Aldur's Saga; Forbidden Rites campaign Rituals, boss Effigy clusters,
+      Sacred Blooms / Viridian Wildwood. Entries for them carry the tag league-only.
+    - Not gone: content moved to core in 0.5.5 (Farrow, Dannig, Expedition, Expedition Tablets, Verisium Anvil) stays in Standard (0.5.5 notes).
+  tags: [league-end, runes-of-aldur, forbidden-rites, migration, standard, 0.5.5h]

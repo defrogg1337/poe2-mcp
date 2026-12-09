@@ -1,0 +1,21 @@
+- id: sc-prog-first-maps-0-5
+  title: First maps (0.5)
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://example.com/prog", kind: guide}]
+  summary: 0.5 first maps.
+  tags: [first-maps]
+  stage: early_endgame
+  checklist: ["Do the 3rd ascendancy", "Cap resists"]
+
+- id: sc-prog-red-maps-0-5
+  title: Red maps (0.5)
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://example.com/prog2", kind: guide}]
+  summary: 0.5 red maps.
+  tags: [red-maps]
+  stage: mid_endgame
+  checklist: ["Park at T11"]

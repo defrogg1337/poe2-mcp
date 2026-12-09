@@ -1,0 +1,23 @@
+Item Class: Spears
+Rarity: Rare
+Brood Edge
+Jagged Spear
+--------
+Physical Damage: 33-61
+Elemental Damage: 39-62 (fire), 9-14 (cold)
+Critical Hit Chance: 8.70% (augmented)
+Attacks per Second: 1.74 (augmented)
+--------
+Requires: Level 59, 33 Str, 81 (unmet) Dex
+--------
+Item Level: 76
+--------
+Bleeding you inflict deals Damage 11% faster (implicit)
+--------
+Grants Skill: Spear Throw
+--------
+Adds 39 to 62 Fire Damage
+Adds 9 to 14 Cold Damage
++2.7% to Critical Hit Chance
+16% increased Attack Speed
++22 to Dexterity

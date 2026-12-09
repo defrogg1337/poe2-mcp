@@ -1,0 +1,150 @@
+# Hardcore and Solo Self-Found entries (A26 audit gap), written 2026-12-08.
+
+- id: hcssf-hardcore-death-rules
+  title: "Hardcore: what happens when you die"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/League", kind: wiki}
+    - {url: "https://www.poe2wiki.net/wiki/Character_death", kind: wiki, date: "2026-12-01"}
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "A Hardcore character that dies is moved permanently, with its inventory, to the softcore parent league (event leagues may void it instead). The move cannot be undone. Items in the HC stash and HC league progression stay in the HC league for your next character."
+  details: |
+    - 0.5.0 and 0.5.5: HC challenge leagues are parented to their Standard version; die in HC Runes of Aldur / Forbidden Rites -> continue in the softcore version.
+    - 1.0 (official 1.0.0 notes): "The Hardcore variations of Conquerors of Wraeclast are parented to their Standard Conquerors of Wraeclast equivalent" — die in HC, continue in Conquerors Standard.
+    - HC characters cannot be moved any other way than dying (wiki League).
+    - Map portals/respawns do not save an HC character: the first death migrates it.
+  tags: [hardcore, hc, death, permadeath, migration, softcore, league]
+  poe1_difference: "Same idea as PoE1 Hardcore."
+
+- id: hcssf-hc-same-mechanics
+  title: "Hardcore and SSF use the same game mechanics"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.pathofexile.com/forum/view-thread/3932540", kind: patchnotes, date: "2026-05-22"}
+    - {url: "https://www.poe2wiki.net/wiki/League", kind: wiki}
+  summary: "GGG: the Standard, Hardcore and Solo Self-Found versions of a challenge league 'have the same core mechanics and items'. HC only changes the death rule; SSF only removes parties and trading. SSF gives no extra rewards."
+  details: |
+    - Each mode combination has its own experience ladder; league challenges are shared across all modes (wiki League).
+    - So damage, defence, drop and crafting rules in this KB apply unchanged to HC and SSF.
+    - The official 1.0.0 notes repeat the same statement for Conquerors of Wraeclast (pathofexile2.com post 683).
+  tags: [hardcore, ssf, solo self-found, mechanics, league, ladder]
+
+- id: hcssf-hc-safety-nets
+  title: "Hardcore safety nets: pause, logout, checkpoint respawn"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Character_death", kind: wiki, date: "2026-12-01"}
+  summary: "If your client stops responding for more than 100 ms the server pauses the game; after 6 s you are disconnected. ESC pauses manually, and logging out also pauses. 'Respawn at checkpoint' from the ESC menu teleports you out but forfeits the current boss fight."
+  details: |
+    - After logging back in you appear at the last checkpoint or nearest waypoint.
+    - "#% chance to Avoid Death from Hits" (The Barrow Dweller, Corruption Endures) sets life to 1 instead of dying to a hit; it does not protect from damage over time or instant-death mechanics.
+    - Hinekora's Sight grants Future-Past: while you have Foresight, a hit restores life to full and briefly makes you immune to death (dodge roll does not avoid hits while it is up).
+    - Omen of Amelioration only reduces the softcore XP loss (10% -> 2.5%); it does not prevent an HC death.
+  tags: [hardcore, safety, pause, logout, disconnect, avoid death, future-past, checkpoint]
+
+- id: hcssf-hc-risk-checklist
+  title: "Hardcore risk checklist: what kills HC characters"
+  category: mechanic
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Resistance", kind: wiki, date: "2026-05-11"}
+    - {url: "https://www.poe2wiki.net/wiki/Character_death", kind: wiki, date: "2026-12-01"}
+    - {url: "https://maxroll.gg/poe2/resources/path-of-exile-2-survival-guide", kind: guide, date: "2026-05-18"}
+    - {url: "https://repoe-fork.github.io/poe2/", kind: other}
+  summary: "Derived from the KB's rules: keep elemental resistances at 75% with overcap (curses and map mods lower them), raise chaos resistance (no penalty, but 0% or negative is a common cause of death), skip waystone mods that cut max resistance or add crit/penetration, and learn boss attacks before fighting with greed. No source publishes an HC max-hit target for 0.5."
+  details: |
+    - Resistances: Elemental Weakness (gem curse -40% to -59%) and exposure apply to uncapped resistance, so overcap absorbs them; -max-res and penetration map mods are not absorbed (mech-waystone-mod-danger).
+    - Chaos: endgame guides aim for about 60%+ chaos res or Chaos Inoculation on ES builds (bmist-chaos-res-ignored).
+    - Survival guide: dodge the highest-damage telegraphed attacks ("one-shots which you cannot outgear"), use crowd control (stun, freeze, electrocute), wait for safe openings.
+    - Safety nets (pause/logout/checkpoint) are in hcssf-hc-safety-nets.
+    - Tool caveat: boss_readiness/build_gaps bars are softcore farm medians; for HC add margin and use PoB max-hit numbers when available.
+  tags: [hardcore, risk, resistance, chaos resistance, one-shot, map mods, defence, checklist]
+
+- id: hcssf-ssf-rules
+  title: "Solo Self-Found: rules and migration"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/League", kind: wiki}
+    - {url: "https://www.poe2wiki.net/wiki/Asynchronous_trading", kind: wiki, date: "2026-07-13"}
+  summary: "SSF characters cannot join parties, trade with players, or use trading interfaces such as asynchronous trade (Merchant's Tabs). SSF gives no extra rewards. You can migrate one character or the whole SSF league progress to the trade parent league at any time; this cannot be reversed."
+  details: |
+    - Migration added in 0.1.1 (League Migrations button on character select).
+    - Advice that needs trade (buying gear, flipping, selling services, trade_search) does not apply in SSF: craft, gamble and target-farm instead (hcssf-ssf-crafting-loop, hcssf-ssf-target-farming).
+    - For craft_plan in SSF pass the currencies you own (currencies=, prices=, allow_restart=false) so it does not plan with market prices.
+  tags: [ssf, solo self-found, trade, party, migration, rules]
+
+- id: hcssf-ssf-crafting-loop
+  title: "SSF gearing loop: vendors, salvage, disenchant, bench, gambler, essences"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Vendor", kind: wiki}
+    - {url: "https://www.poe2wiki.net/wiki/Salvage_Bench", kind: wiki, date: "2026-09-10"}
+    - {url: "https://www.poe2wiki.net/wiki/Reforging_Bench", kind: wiki}
+    - {url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2", kind: guide, date: "2026-06-18"}
+  summary: "Without trade, turn junk into crafting material and spend it on the best bases you find: salvage quality items for quality currency and socketed items for Artificer's Shards, disenchant magic/rare/unique items into Transmutation/Regal/Chance shards, use the Reforging Bench 3-to-1 recipes, gamble ilvl-capped bases for gold, and use Essences/omens to guarantee the mods you need."
+  details: |
+    - Salvage Bench (unlocked by handing Smithing Tools to Renly, Act 1): 1 quality currency per 5% quality (martial weapons -> Whetstones, wands/staves/sceptres -> Etchers, armour/off-hands -> Scraps, flasks/charms -> Baubles) and 1 Artificer's Shard per socket; jewellery and gems cannot be salvaged; socketed augments are lost.
+    - Disenchant (caster vendor): magic -> 1 Transmutation Shard, rare -> 1 Regal Shard (2 if 6+ mods), unique -> 1 Chance Shard; also splits Perfect -> 3 Greater, Greater -> 3 regular currency.
+    - Gambler: random base and rarity for gold; maximum item level per vendor (Finn 15, Risu 32, Alva 44, Tujen 53, Interludes 64, endgame Ange 82); campaign gamblers have limited purchases (+1 per unique monster killed in the act).
+    - Greater/Perfect Augmentation (and Transmutation) only roll mods above a minimum level (Greater: above level 44; Perfect: level 70+), so on a good ilvl base they guarantee a decent tier (how-to-craft guide).
+    - Check vendors every level-up (stock refreshes partly) for movement speed boots, +skill-level weapons/wands and resistances.
+    - Related KB entries: cm-ssf-reforge-rares, rcp-gambler-ilvl82-bases, rcp-essence-upgrade-3to1, rcp-rune-upgrade-3to1.
+  tags: [ssf, crafting, salvage, disenchant, reforging bench, gambler, essence, self-found, gearing]
+  item_targets: ["any equipment"]
+  steps:
+    - "Keep a filter that shows good bases and magic/normal jewellery."
+    - "Salvage quality/socketed gear, disenchant other magic/rare/unique items."
+    - "Upgrade promising bases: Transmute/Aug (Greater/Perfect on high-ilvl bases) -> Regal -> Exalt, or Essence for a guaranteed mod."
+    - "Use Reforging Bench 3-to-1 for essences/runes/catalysts you cannot use."
+    - "Gamble at the endgame gambler (Ange, ilvl 82) with spare gold for bases."
+  cost_estimate: "Only what you find; gold for gambling."
+
+- id: hcssf-ssf-campaign-priorities
+  title: "SSF campaign priorities"
+  category: progression
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Solo_Self_Found_Guide", kind: wiki}
+    - {url: "https://maxroll.gg/poe2/resources/path-of-exile-2-survival-guide", kind: guide, date: "2026-05-18"}
+  summary: "Community SSF guide (wiki): attack builds keep the best weapon possible, spell builds prioritise +spell skill levels; spend crafting currency early to be strong; check vendors every level; keep each resistance around your character level (30% at level 30); prioritise cold resistance in Act 1 and lightning in Act 2 for the final bosses; add +life gear when dying."
+  details: |
+    - Skip ascendancy trials for a few levels if they are not needed yet; collect all permanent campaign boosts (passive points, spirit, resistances).
+    - Survival guide: use Transmute/Aug/Regal/Exalt on promising drops, look for rings with resistances at the caster vendor, use charms and flasks, farm XP by re-running an earlier zone in a new instance (Ctrl+click the waypoint) if stuck.
+    - First-time SSF players: the wiki guide recommends softcore (not Hardcore) for the first run.
+  tags: [ssf, campaign, leveling, resistance, vendor, self-found]
+  stage: campaign
+  checklist:
+    - "Weapon (attacks) or +spell levels (casters) first."
+    - "Check vendors each level-up."
+    - "Resistances roughly equal to character level; Act 1 cold, Act 2 lightning."
+    - "Spend crafting currency on gear early."
+    - "Collect permanent campaign boosts."
+
+- id: hcssf-ssf-target-farming
+  title: "SSF target farming: which content gives what (0.5)"
+  category: economy
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Solo_Self_Found_Guide", kind: wiki}
+  summary: "Community SSF guide on the wiki (0.5): Ritual for omens and chosen uniques; Breach for catalysts, wombgifts, Breach rings and minion/caster jewellery; Delirium for amulet instilling and jewel emotions; Expedition for runes, alloys, fluxes, Masterwork Runes, exceptional bases and Greater Exalted Orbs; Trial of Chaos for Chaos Orbs and soul cores; Abyss for its crafting bones; Temple for Vaal currency and lineage supports."
+  details: |
+    - Sekhemas: jewels and time-lost jewels; rogue exiles: lots of rings/amulets/belts; cleansed maps and Summoning Circles: Fracturing Orbs.
+    - Biomes per the guide: swamp chaos/exalts, desert regals/alchs, mountain tablets/runes, grass perfect currencies, water currency, forest lineage supports.
+    - Endgame start: do the Fortress questline for Atlas points first (+1 tablet mod nodes, Irradiated tablets, Doryani for +1 revive).
+    - Gold: gamble amulets at Ange (the guide's tip for SSF).
+    - This list is 0.5-specific community advice (derived from two Reddit guides); 1.0 changes the Atlas and adds new content.
+  tags: [ssf, target farming, catalog, ritual, breach, delirium, expedition, abyss, atlas, self-found]

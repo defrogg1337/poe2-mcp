@@ -1,0 +1,917 @@
+# Crafting methods for Path of Exile 2 (written against live 0.5.5h, with 1.0 notes where known).
+# 1.0 info comes from poe2db "Version_1.0.0" (translated from Tencent/China patch notes, pre-official) -> treat as unverified.
+# Sources were read 2026-12-08.
+
+- id: cm-tiered-currency-min-mod-level
+  title: "Greater/Perfect currency: raise the floor, not the target"
+  category: crafting
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2"
+      kind: guide
+      date: "2026-06-18"
+    - url: "https://www.poe2wiki.net/wiki/Perfect_Exalted_Orb"
+      kind: wiki
+  summary: "Greater and Perfect versions of Transmutation/Augmentation/Regal/Exalted/Chaos only set a minimum modifier level; they do not choose which modifier rolls. Use them when every possible high-level outcome is acceptable."
+  details: |
+    - Greater Exalted / Greater Chaos: added modifier has min modifier level 35. Perfect Exalted / Perfect Chaos: min level 50.
+    - Greater/Perfect Augmentation (and Transmutation): much higher floors; maxroll states Perfect Augmentation = min level 70
+      (only top-2 resist tiers can roll). Greater floor is quoted as 44 (maxroll) vs 55 (older mobalytics 0.3 guide).
+    - If a modifier type has no tier at or above the floor, its highest valid tier can still roll (e.g. a mod whose top tier is level 48
+      can come from a Perfect Exalted Orb).
+    - Pointless on Jewels: jewel modifiers have no tiers.
+    - Best use: rings/amulets/boots where low tiers are what ruins the item (resists, life, movement speed).
+  tags: [greater exalted orb, perfect exalted orb, perfect chaos orb, modifier level, tiers, currency]
+  item_targets: ["ring", "amulet", "boots", "any rare"]
+  steps:
+    - "Check the item level is high enough for the top tiers you want (ilvl 81-82 for T1 on most mods)."
+    - "Use Greater/Perfect Transmutation + Greater/Perfect Augmentation on a Normal base to get high-tier magic mods."
+    - "Regal Orb (or Greater/Perfect Regal) to rare, then Perfect Exalted Orb for the remaining slots."
+  cost_estimate: "Perfect Exalted/Chaos are expensive (divine-range per few orbs in 0.5); Greater versions are cheap. Ratio varies by league."
+  conflicts: "Greater Augmentation floor: maxroll 0.5.2 says 44, mobalytics 0.3 guide says 55. Perfect Augmentation 70 in both."
+
+- id: cm-transmute-aug-regal-basic
+  title: "Budget rare: Transmutation -> Augmentation -> Regal -> Exalted on a high-ilvl base"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2"
+      kind: guide
+      date: "2026-06-18"
+  summary: "The baseline craft for any slot: Transmute a Normal base, Augment, keep only good magic items, Regal to rare, then Exalt the open slots. Stop and sell/disenchant failures early."
+  details: |
+    - Orb of Transmutation: Normal -> Magic (1 mod). Orb of Augmentation: adds 2nd mod (magic limit 1 prefix + 1 suffix).
+    - Regal Orb: Magic -> Rare, +1 mod. Exalted Orb: +1 mod on a rare (limit 3 prefixes + 3 suffixes; jewels 2+2).
+    - maxroll advice: don't Regal if the two magic mods are bad; buy several cheap magic bases with 1-2 good mods instead of one expensive base.
+    - Use only the ilvl you need (ilvl 71 for T2 resists, 81-82 for T1). Pick a cheaper base that is 'good enough' (e.g. Vaal Greaves over Tasalian Greaves).
+    - Failed magic items -> vendor disenchant for Transmutation Shards; failed rares -> Regal Shards (2 if 6 mods).
+  tags: [transmutation, augmentation, regal, exalted, budget, league start, base]
+  item_targets: ["any equipment", "jewel"]
+  steps:
+    - "Buy/loot several Normal or Magic bases of the right ilvl."
+    - "Orb of Transmutation -> Orb of Augmentation; discard items whose two mods are not useful."
+    - "Regal Orb on the best magic item."
+    - "Exalted Orb into remaining slots (Omen of Sinistral/Dextral Exaltation to choose the side)."
+    - "Disenchant the failures at the caster/trinket vendor for shards."
+  cost_estimate: "A few exalts per attempt in 0.5 economy; cheapest method."
+
+- id: cm-greater-essence-magic-base
+  title: "Greater Essence on a 2-mod magic base (guaranteed 3rd mod)"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Essence"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2"
+      kind: guide
+      date: "2026-06-18"
+    - url: "https://poe2db.tw/us/Essence"
+      kind: poe2db
+  summary: "Lesser/normal/Greater Essences turn a Magic item into a Rare with one guaranteed modifier. Roll the magic base first (e.g. movement speed boots, life+res), then essence it for the fixed 3rd mod."
+  details: |
+    - Only usable on Magic items; result is Rare with the essence mod + the existing magic mods.
+    - Examples (Greater): Essence of the Body = +(100-119) life on belt/body/helmet/shield, +(85-99) on amulet/boots/gloves;
+      Essence of Sorcery = (75-89)% spell damage on wand/focus, (149-188)% on staff; Essence of Haste = (23-25)% attack speed on melee weapons;
+      Essence of Seeking = +(3.11-3.8)% crit on martial weapons; Insulation/Thawing/Grounding/Ruin = resistances; Essence of Enhancement = % armour/eva/ES on armour.
+    - No essence guarantees movement speed (except Corrupted Essence of Hysteria on rares) -> roll MS on the magic boots first.
+    - 0.5: all crafted modifiers are guaranteed but an item can hold only 1 crafted modifier (essence/alloy/liquid emotion count as crafted).
+  tags: [essence, greater essence, magic, guaranteed mod, crafted modifier]
+  item_targets: ["boots", "gloves", "belt", "body armour", "wand", "staff", "weapon"]
+  steps:
+    - "Orb of Transmutation + Orb of Augmentation (Greater versions for high tiers) on a high-ilvl base until both magic mods are good."
+    - "Apply the matching Greater Essence (e.g. Greater Essence of the Body for life)."
+    - "Fill the remaining slots with Exalted Orbs + Sinistral/Dextral Exaltation omens."
+  cost_estimate: "Greater essences are cheap-to-mid; total low budget in 0.5."
+
+- id: cm-perfect-essence-replace
+  title: "Perfect Essence + Crystallisation omen: replace a bad mod with a fixed high-value mod"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Essence"
+      kind: wiki
+    - url: "https://poe2db.tw/us/Essence"
+      kind: poe2db
+    - url: "https://poe2db.tw/us/Omen"
+      kind: poe2db
+  summary: "Perfect (and Corrupted) Essences work on Rares: they remove a random modifier and add a guaranteed one. Activate Omen of Sinistral Crystallisation (removes a prefix) or Omen of Dextral Crystallisation (removes a suffix) to protect the other side."
+  details: |
+    Key Perfect Essence results (poe2db):
+    - Battle: +2 attack skill levels on 1H melee/bow, +3 on 2H melee/crossbow (nerfed in 0.5 from +3/+5).
+    - Sorcery: +3 spell skill levels on wand, +5 on staff.
+    - Abrasion/Flames/Ice/Electricity: gain (15-20)% (1H/bow) or (25-33)% (2H/crossbow) of damage as extra phys/fire/cold/lightning.
+    - Body: (8-10)% increased max life on body armour. Enhancement: (20-30)% global defences on amulet. Infinite: (7-10)% str/dex/int on amulet.
+    - Alacrity: mana cost efficiency on focus/wand/staff. Command: aura magnitudes on sceptre. Seeking: reduced crit damage taken on body.
+    - Insulation/Thawing/Grounding: (26-30)% of fire/cold/lightning damage taken recouped as life (belt/helmet/gloves).
+    - Only one crafted mod per item (0.5), so you cannot stack two Perfect Essence mods.
+  tags: [perfect essence, crystallisation, omen, rare, guaranteed mod, skill levels]
+  item_targets: ["weapon", "wand", "staff", "body armour", "amulet", "belt", "helmet", "gloves"]
+  steps:
+    - "Craft a rare with the good mods on the side you want to keep."
+    - "Activate Omen of Sinistral Crystallisation (remove a prefix) or Omen of Dextral Crystallisation (remove a suffix)."
+    - "Apply the Perfect Essence; the removed mod comes only from the chosen side."
+    - "Fill any opened slot with Exalted Orb + matching Exaltation omen."
+  cost_estimate: "Perfect essences of Battle/Sorcery are the expensive ones (several divines in 0.5); others are cheaper."
+
+- id: cm-corrupted-essence-hysteria
+  title: "Corrupted Essences: 30% MS on boots, +1 minion levels on helmet, Insanity belts"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://poe2db.tw/us/Essence"
+      kind: poe2db
+    - url: "https://www.poe2wiki.net/wiki/Essence"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/corruption-outcomes"
+      kind: guide
+      date: "2026-05-24"
+  summary: "Corrupted Essences (Hysteria, Delirium, Horror, Insanity, Abyss, Breach) act like Perfect Essences (remove 1 mod, add 1 fixed mod) and give mods that otherwise cannot be crafted. Obtained by Vaal-corrupting an imprisoned essence monster whose essences upgrade past Perfect."
+  details: |
+    - Hysteria: boots 30% movement speed; helmet +1 to level of all minion skills; gloves (25-29)% crit damage bonus; amulet (19-21)% damage taken recouped as life; shield (20-24)% block; quiver (43-50)% bow damage.
+    - Delirium: body armour allocates a random notable. Horror: gloves/boots 60% increased effect of socketed augments.
+    - Insanity: belt 'On Corruption, Item gains two Enchantments' -> then Vaal Orb the belt.
+    - Breach: jewellery +20% to maximum quality (stack with catalysts). 1.0 (official 1.0.0 notes): Essence of the Breach applies it as a Fractured modifier; item quality hard cap is now 50% (was 40%).
+    - Abyss: equipment gains Mark of the Abyssal Lord.
+    - Source: Vaal Orb on an essence monster can upgrade Perfect essences into a random Corrupted Essence. 1.0 (official 1.0.0 notes): Doryani's Archaic Corruption Atlas Master Option also has 13% chance when Corrupting Essences to Corrupt them an additional time.
+    - Item is NOT corrupted by applying the essence (the essence itself is the corrupted one) - confirmed by 1.0 description clarification.
+  tags: [corrupted essence, hysteria, insanity, horror, breach essence, movement speed, minion]
+  item_targets: ["boots", "helmet", "gloves", "belt", "amulet", "ring", "body armour"]
+  steps:
+    - "Finish the rare first; leave one mod you are willing to lose."
+    - "Activate Omen of Sinistral or Dextral Crystallisation to choose which side gets removed (omens affect Perfect and Corrupted essences)."
+    - "Apply the Corrupted Essence."
+  cost_estimate: "Hysteria (boots/helmet) is the pricey one; varies strongly per league."
+
+- id: cm-exaltation-omens
+  title: "Sinistral/Dextral/Greater Exaltation: controlled exalt slamming"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://poe2db.tw/us/Omen"
+      kind: poe2db
+  summary: "Omen of Sinistral Exaltation forces the next Exalted Orb to add a prefix, Omen of Dextral Exaltation a suffix; Omen of Greater Exaltation makes it add two mods."
+  details: |
+    - Activate the omen (right-click) before using the orb; it is consumed on the next valid use.
+    - Combine with Perfect Exalted Orb to also enforce min modifier level 50.
+    - (community, unverified) Greater + Sinistral/Dextral are said to combine into two mods of one side (needs 2 open slots on that side); omen stack size and behaviour of incompatible omen combinations are not confirmed in wiki/poe2db.
+  tags: [omen, sinistral exaltation, dextral exaltation, greater exaltation, exalted orb, prefix, suffix]
+  item_targets: ["any rare"]
+  steps:
+    - "Identify which side (prefix/suffix) still has open slots and which side has the mods you want."
+    - "Activate Omen of Sinistral Exaltation (prefix) or Omen of Dextral Exaltation (suffix), or Omen of Greater Exaltation for two mods."
+    - "Use Exalted Orb (or Greater/Perfect Exalted Orb)."
+  cost_estimate: "Side omens are mid-priced Ritual omens; Greater Exaltation is expensive."
+
+- id: cm-whittling-chaos
+  title: "Whittling Chaos: remove the lowest-level modifier"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2"
+      kind: guide
+      date: "2026-06-18"
+  summary: "Omen of Whittling makes the next Chaos Orb remove the item's lowest-level modifier (then add a random one). Use it to clean up a low-tier filler mod while keeping high-tier ones."
+  details: |
+    - Chaos Orb in PoE2 = remove 1 random explicit mod + add 1 random mod (not a full reroll like PoE1).
+    - Whittling picks the mod with the lowest modifier level, so it is deterministic about what leaves; what comes back is random.
+    - Combine with Greater/Perfect Chaos Orb to set a floor (35/50) on the replacement.
+    - Side-specific alternatives: Omen of Sinistral Erasure (Chaos removes a prefix), Omen of Dextral Erasure (removes a suffix).
+    - Note: an unrevealed/low desecrated mod or a low essence mod may be the lowest-level mod - check before using.
+  tags: [omen of whittling, chaos orb, erasure, reroll, perfect chaos orb]
+  item_targets: ["any rare"]
+  steps:
+    - "Confirm which mod has the lowest modifier level (Alt-hover shows tiers/levels)."
+    - "Activate Omen of Whittling."
+    - "Use Chaos Orb / Greater Chaos Orb / Perfect Chaos Orb."
+  cost_estimate: "Whittling is one of the pricier Ritual omens in 0.5."
+  poe1_difference: "PoE1 Chaos Orb rerolls the whole rare; PoE2 Chaos Orb swaps exactly one mod."
+
+- id: cm-annul-side-omens
+  title: "Sinistral/Dextral Annulment: targeted removal before re-slamming"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://poe2db.tw/us/Omen"
+      kind: poe2db
+  summary: "Orb of Annulment removes a random mod; Omen of Sinistral Annulment restricts it to prefixes, Omen of Dextral Annulment to suffixes. With only one bad mod on a side, the removal becomes deterministic."
+  details: |
+    - Classic finish: item has 3 great suffixes + 2 great prefixes + 1 bad prefix -> Sinistral Annulment + Annul removes the bad one -> Sinistral Exaltation + Exalted Orb.
+    - Omen of Greater Annulment (remove 2) is drop-disabled (poe2wiki Crafting).
+    - Annul cannot remove fractured mods.
+  tags: [orb of annulment, sinistral annulment, dextral annulment, omen, finishing]
+  item_targets: ["any rare"]
+  steps:
+    - "Make sure the targeted side contains only the mod(s) you are willing to lose."
+    - "Activate Omen of Sinistral Annulment (prefix) or Omen of Dextral Annulment (suffix)."
+    - "Use Orb of Annulment, then re-fill with an Exaltation omen + Exalted Orb."
+  cost_estimate: "Annulment ~1000 gold-equivalent tier currency; omens mid-priced."
+
+- id: cm-desecrate-well-of-souls
+  title: "Desecration: bones + Well of Souls (choose 1 of 3 mods)"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Desecrated_modifier"
+      kind: wiki
+    - url: "https://poe2db.tw/us/Abyss"
+      kind: poe2db
+    - url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2"
+      kind: guide
+      date: "2026-06-18"
+  summary: "A bone adds a hidden desecrated mod to a rare (Jawbone = weapon/quiver, Rib = armour, Collarbone = amulet/ring/belt, Cranium = jewel, Vertebrae = waystone). Reveal it at the Well of Souls and pick 1 of 3; at ilvl 65+ at least one option is an exclusive (Amanamu/Kurgal/Ulaman) mod."
+  details: |
+    - Tiers: Gnawed (max ilvl 64), Preserved (any), Ancient (min modifier level 40). Altered Collarbone can give otherworldly mods.
+    - On a rare with an open slot it adds; maxroll: on a full 6-mod rare a bone replaces a random mod.
+    - Limit 1 desecrated mod per item (0.5: no longer counts as the crafted mod, so you can have 1 crafted + 1 desecrated).
+    - Omen of Sinistral/Dextral Necromancy force prefix/suffix; Omen of the Liege (Amanamu), Omen of the Sovereign (Ulaman), Omen of the Blackblooded (Kurgal) force a lord's mod on weapons/jewellery.
+    - Omen of Abyssal Echoes: reroll the 3 offered options once.
+    - Armour slots (body/helm/gloves/boots) have no exclusive desecrated prefixes; sceptres have none at all.
+    - Well of Souls is in Act 2 and also on the Atlas.
+  tags: [desecration, preserved bone, well of souls, abyss, amanamu, kurgal, ulaman, necromancy, abyssal echoes]
+  item_targets: ["weapon", "quiver", "body armour", "helmet", "gloves", "boots", "amulet", "ring", "belt", "jewel", "waystone"]
+  steps:
+    - "Leave one slot open on the side you want (or accept a random replacement on a full item)."
+    - "Optional: activate Omen of Sinistral/Dextral Necromancy and/or Omen of the Liege/Sovereign/Blackblooded."
+    - "Apply the matching Preserved/Ancient bone."
+    - "Optional: activate Omen of Abyssal Echoes; reveal at the Well of Souls and pick the best of 3."
+  cost_estimate: "Preserved bones cheap; Ancient bones and lord omens mid-high in 0.5."
+
+- id: cm-omen-of-light-reset
+  title: "Omen of Light: strip a bad desecrated mod and try again"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2"
+      kind: guide
+      date: "2026-06-18"
+  summary: "Omen of Light makes the next Orb of Annulment remove the desecrated modifier specifically, freeing the desecration slot for another bone without touching the other mods."
+  details: |
+    - Desecration is a loop: bone -> reveal -> if bad, Omen of Light + Orb of Annulment -> bone again.
+    - Without the omen, Annul/Chaos remove a random mod, which may hit a good one.
+    - (community, unverified) Whether it also removes an unrevealed desecrated mod is not confirmed in the wiki.
+  tags: [omen of light, desecration, annulment, loop]
+  item_targets: ["any rare with desecrated mod"]
+  steps:
+    - "Activate Omen of Light."
+    - "Use Orb of Annulment - the desecrated mod is removed."
+    - "Re-apply a bone and reveal again at the Well of Souls."
+  cost_estimate: "One Omen of Light + one Annulment per loop iteration."
+
+- id: cm-putrefaction-gamble
+  title: "Omen of Putrefaction: 6 unrevealed desecrated mods (corrupts)"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://poe2db.tw/us/Abyss"
+      kind: poe2db
+    - url: "https://www.poe2wiki.net/wiki/Desecrated_modifier"
+      kind: wiki
+  summary: "With Omen of Putrefaction active, the next desecration replaces ALL modifiers with up to 6 unrevealed desecrated mods and corrupts the item. A high-variance gamble on cheap bases for exclusive-mod stacking."
+  details: |
+    - Exception to the 1-desecrated-mod limit.
+    - The item ends corrupted: no further normal crafting afterwards; reveal mods at the Well of Souls.
+    - Use only on a base whose existing mods you do not care about (high ilvl for exclusive options).
+  tags: [putrefaction, desecration, gamble, corrupted, abyss omen]
+  item_targets: ["weapon", "jewellery", "armour"]
+  steps:
+    - "Get a cheap high-ilvl rare of the target base."
+    - "Activate Omen of Putrefaction, apply the bone."
+    - "Reveal all mods at the Well of Souls."
+  cost_estimate: "Omen is an Abyss drop (areas 65+ since 0.5); gamble result value highly variable."
+
+- id: cm-fracture-strategy
+  title: "Fracturing Orb: lock one mod (0.5 desecrated-mod trick = 1/3; stops working in 1.0)"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Fracturing_Orb"
+      kind: wiki
+    - url: "https://poe2db.tw/Version_1.0.0"
+      kind: poe2db
+  summary: "0.5 only: Fracturing Orb fractures a random mod on a rare with at least 4 mods. Craft a 4-mod item with exactly 1 desirable mod + 1 desecrated mod: desecrated mods count toward the 4 but can never be fractured, so odds become 1/3 instead of 1/4. In 1.0 the trick no longer works (see conflicts)."
+  details: |
+    - Fractured mods cannot be removed, rerolled, divined, fluxed (0.5.1) or un-fractured by runeforging (0.5.1 fix).
+    - Fracturing Orbs drop from Cleansed monsters in area level 75+ after allocating the Hidden Scars atlas passive (0.5 specialisation).
+    - Cannot be used on uniques or already fractured items; fractured items cannot be Chance'd into uniques.
+    - Typical targets: high-tier % physical damage on a weapon, +skill levels, T1 spell damage, then craft the rest with Chaos/Exalt.
+    - 1.0 (unofficial translated notes, likely): Fracturing Orb needs at least 4 *fracturable* modifiers and Desecrated mods cannot be Fractured, so a Desecrated mod no longer counts toward the 4 — the 1/3 trick stops working.
+  conflicts: "Stops working in 1.0: per the official 1.0.0 notes (pathofexile2.com post 683), Fracturing Orb requires at least 4 Fracturable modifiers and Desecrated modifiers cannot be Fractured, so a Desecrated mod no longer counts toward the 4 (see p10-fracturing-orb-fracturable). Use this only on 0.5 realms."
+  tags: [fracturing orb, fracture, desecrated, base crafting, hidden scars]
+  item_targets: ["weapon", "wand", "staff", "any rare"]
+  steps:
+    - "Get a rare with exactly 4 mods where only the target mod is valuable (use Annul/Chaos to reach 4)."
+    - "Add a desecrated mod with a bone (counts toward the 4, cannot be fractured)."
+    - "Use Hinekora's Lock first if you want to preview the result."
+    - "Use Fracturing Orb; then Omen of Light + Annul to clear the desecration and continue crafting."
+  cost_estimate: "Fracturing Orb is high value (atlas-specialised drop); recipe often worth it only on mirror-tier bases."
+
+- id: cm-hinekoras-lock-preview
+  title: "Hinekora's Lock: preview any currency result before committing"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Hinekora%27s_Lock"
+      kind: wiki
+  summary: "Hinekora's Lock puts an item in a 'foreseeing' state: hovering any currency over it shows the exact outcome (different for Exalted vs Perfect Exalted, respects omens). Using the shown currency applies exactly that result; any other modification consumes the foresight."
+  details: |
+    - Works for any currency modification incl. sockets, quality, enchantments, Fracturing Orb, Vaal Orb outcomes.
+    - Does NOT preview non-currency outcomes (Well of Souls reveal, most Atziri's Temple benches) but those still consume the state.
+    - Cannot be used on gems, corrupted, sanctified, mirrored or unmodifiable items. State persists through trade.
+    - Trick (wiki): if the preview is bad, consume it cheaply - e.g. on amulets re-instil the liquid-emotion enchantment, which is the least destructive way to burn the preview.
+    - Since 0.3.0. The Exile's Pilfering Ring / Tracking Scroll of Crafting track Hinekora's Lock (0.5).
+  tags: [hinekora's lock, preview, foresee, high-end crafting]
+  item_targets: ["any non-corrupted item"]
+  steps:
+    - "Apply Hinekora's Lock to the item."
+    - "Hover candidate currencies (Exalted, Perfect Exalted, Chaos, Fracturing Orb, Vaal Orb...) with omens active to see each result."
+    - "Use the currency whose preview is good; if none is good, consume the state with the cheapest harmless modification."
+  cost_estimate: "Very expensive (divine+ tier); only for high-value items."
+
+- id: cm-sanctification
+  title: "Omen of Sanctification: final 0.78-1.22x roll on a finished rare"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+  summary: "With Omen of Sanctification active, the next Divine Orb on a Rare makes it Sanctified and multiplies explicit magnitudes by 0.78-1.22x (rounded up). Sanctified items cannot be further crafted with Hinekora's Lock and similar, so do it last."
+  details: |
+    - Gamble: can lower the item value. Combine with Hinekora's Lock first? Not possible after sanctification; Lock can preview the Divine+omen result if applied BEFORE (Lock respects Omen of Sanctification).
+    - Sanctified items can still be reforged at the Reforging Bench (wiki).
+    - Omen of the Blessed: Divine rerolls only implicits (useful for charms/belts/implicit bases).
+  tags: [sanctification, divine orb, omen of the blessed, finishing, gamble]
+  item_targets: ["finished rare"]
+  steps:
+    - "Finish all crafting (sockets, quality, runes)."
+    - "Optionally apply Hinekora's Lock, activate Omen of Sanctification, hover Divine Orb to preview."
+    - "Use Divine Orb."
+  cost_estimate: "Omen + 1 Divine; risk of losing value."
+
+- id: cm-catalyst-jewellery
+  title: "Catalysts + Omen of Catalysing Exaltation on rings/amulets"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Catalyst"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2"
+      kind: guide
+      date: "2026-06-18"
+  summary: "Catalysts add typed quality (up to 20%) to rings/amulets, boosting matching mods. Omen of Catalysing Exaltation consumes that quality on the next Exalted Orb to raise the chance of adding a mod of the same type - a way to steer slams."
+  details: |
+    - 0.5: catalysts only come from the Genesis Tree (Breach), no longer from monsters. 12 new jewel catalysts (Refined ...) add quality to jewels.
+    - 0.5.2: Necrotic Catalyst (minion mods) + Refined Necrotic Catalyst.
+    - Push quality further: Vaal Catalysing Infuser (+up to 10% more, may corrupt), Corrupted Essence of the Breach (+20% max quality on jewellery).
+    - 0.5: alternate-quality items can be salvaged to return part of the catalysts used.
+    - 3 catalysts of the same type reforge into 1 random catalyst (weighted).
+  tags: [catalyst, catalysing exaltation, quality, ring, amulet, jewel catalyst, breach]
+  item_targets: ["ring", "amulet", "jewel"]
+  steps:
+    - "Apply 20% of the catalyst type matching the mod you want (e.g. caster, attack, attribute, minion)."
+    - "Activate Omen of Catalysing Exaltation (+ optionally Sinistral/Dextral Exaltation)."
+    - "Use Exalted Orb; quality is consumed."
+    - "Re-apply catalysts at the end for the final quality bonus."
+  cost_estimate: "Catalysts cheap-mid; omen mid-high."
+
+- id: cm-liquid-emotion-jewels
+  title: "Liquid Emotions on jewels (0.5): essence-style crafted mod"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Liquid_emotion"
+      kind: wiki
+    - url: "https://poe2db.tw/Version_1.0.0"
+      kind: poe2db
+  summary: "Since 0.5 a Liquid Emotion used on a Rare jewel removes a random mod and adds a guaranteed crafted mod (like a Perfect Essence). Regular emotions work on regular jewels, Ancient emotions only on Time-Lost jewels; on Diamonds it can add any of the 3 options."
+  details: |
+    - Ancient Liquid Emotions drop only after allocating the atlas passive 'I know your childhood fears...' and cannot be upgraded at the Reforging Bench.
+    - Counts as the item's one crafted modifier.
+    - 1.0 (official 1.0.0 notes): Concentrated Liquid Fear / Ancient Concentrated Liquid Fear -> Critical Hit Damage on all jewels; Ancient Liquid Despair -> Ailment Magnitude on Emeralds, Skill Effect Duration on Sapphires; Ancient Potent Liquid Melancholy upgrades a Time-Lost jewel radius to Large with 25% reduced effect of Small Passives in radius; the +1 prefix/suffix allowed mods of Ancient Potent Liquid Contempt and Ancient Liquid Contempt are Fractured; all radius jewels 30% smaller. (The unofficial copy's "Liquid Sorrow" and plain "Potent Liquid Contempt" were wrong.)
+  tags: [liquid emotion, jewel, time-lost jewel, delirium, crafted modifier]
+  item_targets: ["jewel", "time-lost jewel", "diamond"]
+  steps:
+    - "Craft a 4-mod rare jewel (Transmute, Augment, Regal, Exalt)."
+    - "Apply the Liquid Emotion whose fixed mod you want (removes a random existing mod)."
+    - "Re-Exalt if the removal opened a slot you want refilled."
+  cost_estimate: "Low tiers cheap; Concentrated/Potent tiers expensive."
+
+- id: cm-jewel-basic-vaal
+  title: "Jewel crafting: 4-mod rare, then Vaal for a 5th mod"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/corruption-outcomes"
+      kind: guide
+      date: "2026-05-24"
+  summary: "Rare jewels hold 2 prefixes + 2 suffixes. Craft with Transmutation/Augmentation/Regal/Exalted (no tiers, so normal orbs only), then Vaal Orb: one outcome adds (or removes) an extra explicit mod beyond the limit."
+  details: |
+    - Do not use Greater/Perfect currency on jewels: jewel mods have no tiers.
+    - Vaal outcomes on rare jewels: nothing, reroll 1-3 mods, corrupted enchantment, add or remove a mod ignoring limits.
+    - Atziri's Temple Corruption Instiller / Architect's Orb can then add a 2nd enchantment (50% destroy).
+  tags: [jewel, vaal orb, corruption, emerald, ruby, sapphire]
+  item_targets: ["jewel"]
+  steps:
+    - "Transmute -> Augment -> Regal -> Exalt to 4 mods."
+    - "Optional: Liquid Emotion to fix one mod."
+    - "Vaal Orb (only on jewels you can afford to brick)."
+  cost_estimate: "Cheap per attempt; corruption is the lottery."
+
+- id: cm-diamond-jewel
+  title: "Diamond jewel: reforge Ruby + Emerald + Sapphire"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+      kind: guide
+  summary: "1 Ruby + 1 Emerald + 1 Sapphire of the same rarity at the Reforging Bench = 1 Diamond (combined mod pool). Time-Lost Ruby/Emerald/Sapphire = Time-Lost Diamond. Added in 0.5 (undocumented)."
+  details: |
+    - Liquid emotions on Diamonds can add any of the 3 jewel-type guaranteed mods.
+    - Output ilvl = lowest input ilvl.
+  tags: [diamond, jewel, reforging bench, time-lost diamond]
+  item_targets: ["jewel"]
+  steps:
+    - "Collect one magic or rare Ruby, Emerald and Sapphire (same rarity, identified, not corrupted)."
+    - "Put all three in the Reforging Bench."
+    - "Craft the resulting Diamond normally."
+  cost_estimate: "Free from failed jewels."
+
+- id: cm-weapon-phys-martial
+  title: "Physical martial weapon (2H/crossbow/spear/quarterstaff)"
+  category: crafting
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://poe2db.tw/us/Essence"
+      kind: poe2db
+    - url: "https://www.poe2wiki.net/wiki/Fracturing_Orb"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+  summary: "Chase % physical damage + flat physical prefixes on an ilvl 82 base, then finish with Perfect Essence of Battle (+3 attack levels on 2H/crossbow) or Perfect Essence of Abrasion (gain 25-33% as extra phys) as the single crafted mod; fracture the % phys mod on high-end bases."
+  details: |
+    - Magic phase: Greater/Perfect Transmutation + Augmentation for high-tier phys prefixes (Merciless % phys needs ilvl 82).
+    - Regal with Omen of Sinistral Exaltation follow-ups (Coronation omens are drop-disabled since 0.3).
+    - Suffixes: attack speed, crit (1.0: crit mods on martial weapons become LOCAL crit chance), +levels.
+    - Quality: Blacksmith's Whetstone to 20%, then Vaal Blacksmith's Infuser / Bronzeworks Masterwork Forge to go above 20% (risk of corruption).
+    - Corruption: Vaal Orb can add a rune socket on martial weapons.
+    - Archetype choice is the same for elemental attack: use Perfect Essence of Flames/Ice/Electricity instead of Abrasion.
+  tags: [weapon, physical, two-handed, crossbow, spear, perfect essence of battle, abrasion, attack]
+  item_targets: ["two hand mace", "crossbow", "spear", "quarterstaff", "bow", "one hand mace"]
+  steps:
+    - "Buy/loot ilvl 82 base (Expert base for higher base damage)."
+    - "Greater Transmutation -> Greater Augmentation until % phys + flat phys (or hybrid) magic."
+    - "Regal Orb; Omen of Sinistral Exaltation + Exalted Orb for the 3rd prefix."
+    - "Omen of Dextral Exaltation + Exalted Orb for attack speed/crit suffixes."
+    - "Omen of Dextral Crystallisation + Perfect Essence of Battle (suffix +levels) or Perfect Essence of Abrasion."
+    - "Quality to 20%+, Artificer's Orb for sockets, runes; optional Vaal Orb last."
+  cost_estimate: "Mid-budget: ~10-30 divines in 0.5 depending on tiers; budget version (no perfect essence) a few exalts."
+
+- id: cm-weapon-spell-wand-staff
+  title: "Spell caster weapon: wand/staff +levels and spell damage"
+  category: crafting
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://poe2db.tw/us/Essence"
+      kind: poe2db
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+  summary: "Greater Essence of Sorcery on a magic wand/staff gives guaranteed (75-89)%/(149-188)% spell damage; alternatively finish a rare with Perfect Essence of Sorcery (+3 spell levels on wand, +5 on staff). Only one of these crafted mods can exist."
+  details: |
+    - Pick the essence that the item lacks: if you rolled +levels naturally, use Greater Sorcery for spell damage; if you rolled spell damage, use Perfect Sorcery.
+    - Quality: Arcanist's Etcher; Vaal Orb on wands/staves can push quality to 23% (no socket outcome on caster weapons).
+    - Desecration: wands/staves have exclusive desecrated mods (0.5.3 added Amanamu's staff prefix: gain 40-50% damage as extra chaos).
+    - 1.0 (unverified): Iron Rune in wands/staves gives 25/40/50/60% spell damage.
+  tags: [wand, staff, spell, caster, essence of sorcery, perfect essence of sorcery, skill levels]
+  item_targets: ["wand", "staff", "focus"]
+  steps:
+    - "Transmute/Augment an ilvl 81+ wand or staff for a good element damage/+levels mod."
+    - "Greater Essence of Sorcery (spell damage) to rare, OR Regal then Perfect Essence of Sorcery later."
+    - "Exalt remaining slots with side omens (cast speed, crit for spells, +levels)."
+    - "Optional: Ancient/Preserved Jawbone for a desecrated mod (wand/staff exclusives)."
+  cost_estimate: "Greater Sorcery cheap; Perfect Sorcery expensive."
+
+- id: cm-minion-gear
+  title: "Minion gear: +minion levels helmet and sceptre/Necrotic catalyst jewellery"
+  category: crafting
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://poe2db.tw/us/Essence"
+      kind: poe2db
+    - url: "https://www.poe2wiki.net/wiki/Catalyst"
+      kind: wiki
+  summary: "Corrupted Essence of Hysteria on a rare helmet adds +1 to level of all minion skills; Perfect Essence of Command on a sceptre boosts aura magnitudes; Necrotic Catalyst (0.5.2) adds minion-mod quality to rings/amulets."
+  details: |
+    - Hysteria is a corrupted essence: acts like a Perfect Essence (replace 1 mod). Use Omen of Sinistral/Dextral Crystallisation to protect the side with life/ES.
+    - Catalysing Exaltation with Necrotic Catalyst quality steers exalts toward minion mods on jewellery.
+    - 1.0 (unverified): Kurgal staff suffix (0.5.3) grants +3-4 max Puppetmaster stacks; minion-oriented desecrated mods exist on weapons.
+  tags: [minion, helmet, sceptre, hysteria, necrotic catalyst, command]
+  item_targets: ["helmet", "sceptre", "ring", "amulet"]
+  steps:
+    - "Craft a rare ES/life helmet with an open or sacrificial mod."
+    - "Activate a Crystallisation omen for the side you can lose."
+    - "Apply Corrupted Essence of Hysteria for +1 minion skill levels."
+  cost_estimate: "Hysteria price-driven; mid-high."
+
+- id: cm-ele-res-flux
+  title: "Fluxes: convert resistances to the element you need"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2"
+      kind: guide
+      date: "2026-06-18"
+    - url: "https://poe2db.tw/Version_1.0.0"
+      kind: poe2db
+  summary: "In 0.5 Blazing/Chilling/Crackling/Void Flux replace ALL explicit resistance mods on an item with fire/cold/lightning/chaos. 1.0 CHANGES this: each Flux converts 1 random modifier and cannot create duplicates (unverified translation)."
+  details: |
+    - 0.5: Blazing -> fire, Chilling -> cold, Crackling -> lightning, Void -> chaos. Crafted from Runes of Aldur Remnants.
+    - 0.5.1 hotfix 8: fractured mods cannot be transformed by fluxes.
+    - Perfect Flux: upgrades granted skills of level <=19 on an item to level 20.
+    - Use to fix resist balance on otherwise finished gear instead of re-crafting.
+  tags: [flux, resistance, blazing flux, chilling flux, crackling flux, void flux, perfect flux]
+  item_targets: ["any armour", "jewellery"]
+  steps:
+    - "Check which resist mods are on the item (all of them change in 0.5)."
+    - "Apply the matching Flux."
+  cost_estimate: "Cheap-mid; league-dependent supply."
+  conflicts: "0.5 behaviour (all res mods) vs 1.0 translated notes (1 random modifier). Re-check after 1.0 official notes."
+
+- id: cm-alloys-runes-of-aldur
+  title: "Alloys (0.5 Runes of Aldur): Perfect-Essence-like guaranteed mods"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Alloy"
+      kind: wiki
+    - url: "https://poe2db.tw/us/Alloy"
+      kind: poe2db
+    - url: "https://maxroll.gg/poe2/resources/runes-of-aldur-overview"
+      kind: guide
+      date: "2026-06-08"
+    - url: "https://poe2db.tw/Version_1.0.0"
+      kind: poe2db
+  summary: "13 Alloys (Runic, Adaptive, Protective, Expansive, Swift, Cyclonic, Prismatic, Mystic, Sovereign, Celestial, Transcendent, The Runebinder's, The Runefather's) replace a random mod on a rare with a guaranteed one. They obey Omen of Sinistral/Dextral Crystallisation."
+  details: |
+    - Unlocked via Remnant encounters after Farrow's quest (Act 2) in Runes of Aldur league.
+    - Example: Expansive Alloy = mana cost efficiency on helmet / presence AoE on body armour.
+    - Counts as the item's single crafted modifier.
+    - 1.0 (unverified translated notes): Celestial Alloy on martial weapons now gives 5-8% increased crit chance; Swift Alloy on belts loses flask charge gain; Crystallisation omen text updated to mention Alloys -> Alloys appear to persist into 1.0.
+  tags: [alloy, runes of aldur, remnant, crystallisation, crafted modifier, league]
+  item_targets: ["helmet", "body armour", "belt", "weapon"]
+  steps:
+    - "Pick the Remnant recipe that yields the Alloy (Remnant encounter)."
+    - "Activate Omen of Sinistral/Dextral Crystallisation."
+    - "Apply the Alloy to the rare."
+  cost_estimate: "Depends on Remnant farming; Runefather's/Runebinder's rare."
+
+- id: cm-runeforging-verisium
+  title: "Runeforging at the Verisium Anvil: Runic Ward and upgraded low-level uniques"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Runeforging"
+      kind: wiki
+  summary: "Spend Verisium (and sometimes Exceptional Verisium/Crests) to change an armour base to a Runeforged variant with Runic Ward, or upgrade unique weapons/armours with level requirement <=55 to much stronger bases. Retains all mods."
+  details: |
+    - Bases req <=55: gain Runic Ward without losing defences; above 55: trade some defences for ward (0.5.3 reduced the loss ~20%).
+    - Some uniques can be runeforged twice (Runemastered); Grasping Mail three times (Runefather's).
+    - Starlit Ores runeforge into specific uniques at ilvl 84: Starlit Ore -> Serle's Grit; Revered -> The Unleashed; Venerable -> Eyes of the Runefather; Veridical -> Eventide Petals; Warding -> Duality; Shattered Triskelion -> The Triskelion Reforged.
+    - Not on corrupted/mirrored/sanctified items. Runeforging no longer un-fractures mods (0.5.1).
+    - 0.5.5: outside the league the Anvil unlocks via The Runeseeker quest in Act 4; Farrow can be placed in hideout.
+  tags: [runeforging, verisium, verisium anvil, runic ward, unique, starlit ore, farrow]
+  item_targets: ["body armour", "helmet", "gloves", "boots", "shield", "unique weapon", "unique armour"]
+  steps:
+    - "Unlock the Verisium Anvil (league: Farrow Act 1; core 0.5.5: The Runeseeker, Act 4)."
+    - "Finish normal crafting first (mods are retained)."
+    - "Runeforge the item, paying Verisium/Crests."
+  cost_estimate: "Verisium only; Exceptional Verisium for some uniques."
+
+- id: cm-waystone-upgrade
+  title: "Waystones: 3-to-1 tier upgrades and Chaotic omens"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+      kind: guide
+    - url: "https://poe2db.tw/us/Omen"
+      kind: poe2db
+    - url: "https://www.poe2wiki.net/wiki/Version_0.5.0"
+      kind: wiki
+  summary: "3 Waystones of the same tier (any rarity) reforge into 1 waystone one tier higher (max T15). Chaos Orb + Omen of Chaotic Rarity/Quantity/Monsters/Effectiveness rerolls waystone mods excluding that mod type (inverted in 0.5)."
+  details: |
+    - Output rarity: maxroll says it matches the lowest input rarity; wiki only says any rarity is allowed.
+    - maxroll tip: Transmute + Regal three T10s before reforging for a better chance at a 4+ mod T11 rare.
+    - 0.5 inverted Chaotic omens: they now PREVENT mods of their type. Omen of Chaotic Effectiveness (new 0.5) removes monster-effectiveness mods from the reroll. Up to three can be active.
+    - Vaal Orb on a T15 can give T16 (+1/-1 tier, all-prefix/all-suffix, add mods).
+    - Preserved Vertebrae adds a desecrated waystone mod.
+    - Doryani (Ziggurat Refuge) sells up to 10 waystones: T1 or one tier below your highest completed.
+  tags: [waystone, reforging bench, chaotic omens, vaal orb, tier 16, doryani, maps]
+  item_targets: ["waystone"]
+  steps:
+    - "Collect 3 same-tier waystones (identified, uncorrupted)."
+    - "Reforge for +1 tier."
+    - "Roll mods: Transmute/Augment/Regal/Exalt; reroll with Chaos Orb + Chaotic omens to avoid unwanted mod types."
+    - "Optionally Vaal at T15 for a T16 chance."
+  cost_estimate: "Low; mostly self-found."
+
+- id: cm-tablet-reforge
+  title: "Precursor Tablets: combine uses and reroll"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/corruption-outcomes"
+      kind: guide
+      date: "2026-05-24"
+  summary: "3 Tablets of the same type (at least magic) reforge into 1 tablet with rerolled affixes and uses = sum of inputs (max 10). Ancient Infuser corrupts a tablet: extra mod past limit, +up to 10 uses, reroll type, or destroy."
+  details: |
+    - Good use of surplus tablets with bad mods: consolidate into one high-use tablet.
+    - 0.5: Basic (Irradiated) and Overseer precursor tablets require atlas specialisation to drop.
+    - Ancient Infuser comes from Atziri's Temple benches.
+  tags: [tablet, precursor tablet, reforging bench, ancient infuser, atlas]
+  item_targets: ["tablet"]
+  steps:
+    - "Gather 3 same-type magic/rare tablets."
+    - "Reforge to one tablet with combined uses (cap 10)."
+    - "Optionally Ancient Infuser on a good tablet."
+  cost_estimate: "Free from surplus tablets."
+
+- id: cm-unique-reroll-reforge
+  title: "Reroll a unique's stats via 3x same unique at the Reforging Bench"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+      kind: guide
+  summary: "Three copies of the same (uncorrupted) unique reforge into a fresh roll of that unique - effectively a free Divine for cheap uniques. Uneconomical once one copy is worth more than ~half a Divine."
+  details: |
+    - Special cases: Portent Amulets roll a new random granted skill; Darkness Enthroned always returns 'as gloves' bonuses (n=5, unconfirmed); 3x The Unborn Lich -> new copy with unrevealed desecrated mods; Grip of Kulemak -> lowest tier with 0 desecrated mods.
+    - Output ilvl = lowest input ilvl. Items wider than 2 cells (e.g. Tapestry Relic, Incense Relic) cannot be reforged.
+  tags: [unique, reforging bench, reroll, divine, unborn lich]
+  item_targets: ["unique"]
+  steps:
+    - "Collect 3 identical uncorrupted uniques."
+    - "Reforge; repeat with the next three."
+  cost_estimate: "3x the cheapest copy price."
+
+- id: cm-chance-omen-ancients
+  title: "Orb of Chance with Omen of the Ancients / Omen of Chance"
+  category: crafting
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://poe2db.tw/us/Omen"
+      kind: poe2db
+  summary: "Orb of Chance on a Normal base either makes it a unique of that base or destroys it. Omen of the Ancients guarantees a unique but it can be any unique of the same item class; poe2db also lists an Omen of Chance that prevents the destruction."
+  details: |
+    - Chance-farming specific uniques (e.g. Headhunter base) = buy many normal bases from gambler/vendor.
+    - Fractured items cannot be Chanced into uniques.
+    - 1.0 (unverified): corrupting Headhunter can grant a special corrupted enchantment.
+  tags: [orb of chance, omen of the ancients, omen of chance, unique, chancing]
+  item_targets: ["normal base"]
+  steps:
+    - "Get Normal bases of the target unique's base type."
+    - "Optional: activate Omen of the Ancients (guaranteed unique of the class) or Omen of Chance (no destruction)."
+    - "Use Orb of Chance."
+  cost_estimate: "Orb of Chance ~1000 gold-tier currency; chance shards from disenchanting uniques."
+
+- id: cm-vaal-corrupt-strategy
+  title: "Vaal corruption strategy by slot"
+  category: crafting
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/corruption-outcomes"
+      kind: guide
+      date: "2026-05-24"
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+  summary: "Vaal Orb is final: finish quality, sockets, runes and augments first. Armour/martial weapons can gain an extra rune socket; wands/staves/flasks/charms/gems can gain quality to 23%; uniques can get 0.78-1.22x magnitudes; jewels can gain a 5th mod."
+  details: |
+    - Rings/amulets/belts/caster weapons cannot gain sockets.
+    - Uniques: magnitude multiplier usually best; enchantments better when the key mod does not scale.
+    - Gems: corrupt early for +1 socket/+1 level; add quality and sockets first.
+    - Omen of Corruption (no 'no change' outcome) is no longer obtainable since 0.5 (Standard only on exchange).
+    - Corrupted Essence of Insanity on a belt -> Vaal gives two enchantments.
+  tags: [vaal orb, corruption, sockets, enchantment, unique, gem]
+  item_targets: ["any"]
+  steps:
+    - "Finish all other crafting (quality, Artificer's Orb sockets, runes)."
+    - "Optionally Hinekora's Lock to preview the Vaal outcome."
+    - "Vaal Orb; for second enchant use Architect's Orb (50% destroy)."
+  cost_estimate: "Vaal Orb cheap; the item at risk is the real cost."
+
+- id: cm-double-corrupt-temple
+  title: "Twice-corrupted items: Architect's Orb, Crystallised Corruption, Vaal Cultivation Orb"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Atziri%27s_Temple"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+  summary: "Atziri's Temple devices (or their itemised forms) add a second corruption at 50% destroy risk: Corruption Instiller / Architect's Orb (2nd Vaal enchantment on equipment/jewels), Gem Corrupter / Crystallised Corruption (2nd gem outcome), Morphology Mechanism / Vaal Cultivation Orb (replace up to 2 mods on corrupted Vaal uniques)."
+  details: |
+    - Devices appear in Tier 3-4 rooms (Locus/Rapture of Corruption, Thaumaturge's Cathedral/Culmination, Apex of Oblation/Empyrean of Blood); the room destabilises after use.
+    - Only the temple owner can use benches; each can be taken as the currency item instead.
+    - Orb of Sacrifice: removes a random explicit mod and upgrades one Vaal enchantment.
+  tags: [architect's orb, crystallised corruption, vaal cultivation orb, atziri's temple, twice corrupted, orb of sacrifice]
+  item_targets: ["corrupted equipment", "jewel", "skill gem", "vaal unique"]
+  steps:
+    - "Vaal Orb the item and get a good first enchant."
+    - "Use Architect's Orb (or the temple Corruption Instiller) - 50% second enchant, 50% destroyed."
+  cost_estimate: "High risk; only on items whose loss you accept."
+
+- id: cm-quality-above-20
+  title: "Quality above 20%: Vaal Infusers and Masterwork Forge"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Crafting"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Atziri%27s_Temple"
+      kind: wiki
+  summary: "After 20% quality, Vaal Armourer's/Blacksmith's/Arcanist's/Catalysing Infuser add up to +10% more quality with a chance to corrupt each use. Atziri's Temple Forging Workbench 'greatly improves' quality; Masterwork Forge pushes above 20% (can be taken as an Infuser)."
+  details: |
+    - Quality currency amount gained per use depends on item level / uniques.
+    - Do it before any other irreversible step only if you accept the corruption risk (corruption locks the item).
+  tags: [quality, vaal infuser, masterwork forge, armourer's scrap, blacksmith's whetstone, arcanist's etcher]
+  item_targets: ["armour", "martial weapon", "caster weapon", "ring", "amulet"]
+  steps:
+    - "Bring quality to 20% with normal quality currency."
+    - "Use the matching Vaal Infuser until satisfied or corrupted."
+  cost_estimate: "Infusers come from Atziri's Temple; mid price."
+
+- id: cm-liquid-emotion-amulet-instill
+  title: "Instill an amulet notable with 3 Liquid Emotions (Decanter of Madness)"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Liquid_emotion"
+      kind: wiki
+  summary: "At The Withered Hollow, the Decanter of Madness bench (unlocked after killing 5 map bosses under a Delirium mirror) instills an amulet (or Raven-Touched item) with a notable passive chosen by the combination of 3 Liquid Emotions."
+  details: |
+    - Hold ALT on a notable to see its recipe; search 'CanInstill' on the passive tree.
+    - Re-instilling replaces the enchantment; cannot instill corrupted/mirrored/sanctified items.
+    - Distorted/Twisted Amulets drop with two instilled notables; re-instilling replaces both.
+    - Ancient Liquid Emotions cannot be used for instilling.
+    - Waystone instilling was removed in 0.4.
+    - 17 instill-exclusive passives exist (not on the tree).
+  tags: [liquid emotion, instill, amulet, anoint, delirium, decanter of madness]
+  item_targets: ["amulet"]
+  steps:
+    - "Unlock the Decanter of Madness in The Withered Hollow."
+    - "Find the notable's recipe via ALT-hover on the tree."
+    - "Place amulet + 3 Liquid Emotions in the correct order."
+  cost_estimate: "Depends on emotion tiers; top notables need Concentrated emotions."
+  poe1_difference: "Equivalent to PoE1 anointing with oils; PoE2 uses Liquid Emotions."
+
+- id: cm-gemcutting-uncut
+  title: "Gemcutting: Uncut Skill/Support/Spirit Gems"
+  category: crafting
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://poe2db.tw/us/Uncut_Skill_Gem"
+      kind: poe2db
+    - url: "https://www.poe2wiki.net/wiki/Currency_exchange_market"
+      kind: wiki
+    - url: "https://poe2db.tw/Version_1.0.0"
+      kind: poe2db
+  summary: "Right-click an Uncut Skill Gem to engrave any skill available at its level, or use it to level an existing skill gem up to the uncut gem's level. Uncut Support/Spirit gems work similarly. Uncut gems are tradable on the Currency Exchange (0.3+)."
+  details: |
+    - Skill gem sockets for supports grow with level: 2 at level 1, 3 at 10, 4 at 15, 5 at 20; Jeweller's Orbs add sockets (Lesser -> 3, Greater -> 4, Perfect -> 5).
+    - Atziri's Temple Gemcutting Workbench sets a skill gem to 3 support sockets (itemised as Lesser Jeweller's Orb); Gemcutting Mechanism adds big quality (itemised as Gemcutter's Prism).
+    - 1.0 (unverified): Gemcutting menu defaults to your equipped martial weapon type; crafting a higher-tier Support Gem upgrades the socketed one in place; 'Gem Reshaping' QoL added.
+  tags: [gemcutting, uncut skill gem, uncut support gem, uncut spirit gem, jeweller's orb, gem level]
+  item_targets: ["skill gem", "support gem"]
+  steps:
+    - "Use the highest-level Uncut Skill Gem you have for your main skill."
+    - "Buy/sell surplus uncut gems on the Currency Exchange."
+    - "Add sockets with Lesser/Greater/Perfect Jeweller's Orb; quality with Gemcutter's Prism."
+  cost_estimate: "Level 19-20 uncut gems are the expensive ones."
+  poe1_difference: "No gem XP-leveling vendor loop; gems are engraved from uncut gems and supports go into the skill gem itself, not item links."
+
+- id: cm-ssf-reforge-rares
+  title: "SSF base farming: reforge three 3-mod rares for a 4-mod unidentified rare"
+  category: crafting
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+      kind: guide
+    - url: "https://www.poe2wiki.net/wiki/Reforging_Bench"
+      kind: wiki
+  summary: "3 identified magic or rare items of the same base type and rarity reforge into a new random item of that base/rarity at the lowest input ilvl. maxroll: three 3-affix rares can return a 4-affix rare, saving an Exalted Orb; good for scarce bases in SSF."
+  details: |
+    - Inputs must be identified, same rarity (not Normal), same base type, not corrupted/mirrored.
+    - Downside: you lose the gold and Regal Shards you would have got by vendoring them.
+    - maxroll workflow: stash failed crafts by price tier, reforge unsold leftovers in batches.
+  tags: [reforging bench, ssf, base, rare, 3-to-1]
+  item_targets: ["any equipment"]
+  steps:
+    - "Collect 3 same-base, same-rarity identified items with similar ilvl."
+    - "Reforge; repeat."
+  cost_estimate: "Free (costs vendor value)."
+
+- id: cm-relic-reforge
+  title: "Sekhema relics: augment and reforge failures in threes"
+  category: crafting
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+      kind: guide
+    - url: "https://www.poe2wiki.net/wiki/Version_0.5.0"
+      kind: wiki
+  summary: "Relics for the Trial of the Sekhemas: Orb of Augmentation the magic relics, reforge 3 bad ones of the same type into a new relic, repeat. 0.5 added a Reforging Bench at the Trial of the Sekhemas entrance."
+  details: |
+    - Orb of Alchemy cannot be used on relics (they stay magic).
+    - Relics wider than 2 cells (Tapestry, Incense) cannot be reforged; maxroll reports 3-4 slot relics as buggy.
+  tags: [relic, trial of the sekhemas, reforging bench, augmentation]
+  item_targets: ["relic"]
+  steps:
+    - "Transmute/Augment relics."
+    - "Reforge three failures of the same relic type at the bench at the Trial entrance."
+  cost_estimate: "Cheap."
+
+- id: cm-conquerors-reforge-fracture-1-0
+  title: "1.0 Conquerors of Wraeclast 'Reforging': replace unwanted mods with fractured ones"
+  category: crafting
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://poe2db.tw/Version_1.0.0"
+      kind: poe2db
+    - url: "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      kind: poe2db
+  summary: "In the 1.0 league, castle treasury rooms often contain a new crafting material that 'reforges' equipment: it replaces modifiers you don't want with random Fractured modifiers that stay locked through further crafting (official 1.0.0 notes). Exact item names/rules are not in the notes."
+  details: |
+    - Official 1.0.0: "Conquer castles to uncover their treasury rooms. Alongside piles of gold and useful items, you'll often find a new type of crafting material that lets you reforge your gear, replacing unwanted modifiers with random fractured modifiers which are then locked onto the item even when doing other crafts."
+    - League currency names listed on poe2db (not in official 1.0.0 notes): Scarlet Hide, Crimson Iron, Vermilion Gold, Bloodvial of Komaki/Eldra/Rithva (functions not yet documented).
+    - Do not confuse with the Reforging Bench (3-to-1), which 1.0.0 renames to the **Forgemaster's Bench** (official; poe2db's translated "Master Smith's Bench" was wrong).
+  tags: [1.0, conquerors of wraeclast, reforging, fractured, castle, bloodvial, league]
+  item_targets: ["equipment"]
+  steps:
+    - "Conquer castles to open treasury rooms and collect the reforging material."
+    - "Apply to an item to convert unwanted mods into random fractured mods (details TBD at launch)."
+  cost_estimate: "Unknown until 1.0 launch (2026-12-11)."

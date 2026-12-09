@@ -1,0 +1,49 @@
+<!-- title: Damage conversion
+     source: https://www.poe2wiki.net/wiki/Damage_conversion
+     revision_timestamp: 2026-06-18T18:25:51Z
+     fetched: 2026-12-08
+     category: Category:Damage -->
+{{distinguish|Damage taken as}}
+{{Keyword infobox|Conversion}}
+
+'''Damage conversion''' is a [[conversion]] mechanic that changes a portion of the [[damage type]] of a [[hit]] into another damage type. The converted damage is only affected by modifiers to their new damage type.<ref>https://www.pathofexile.com/forum/view-thread/1203998/page/1#p10127678</ref>
+
+__TOC__
+
+==Mechanics==
+Conversion can exist in two forms:
+* Regular conversion: e.g. {{c|mod|#% of [Damage Type] '''Converted''' to [Damage Type]}}
+* Gain conversion: e.g. {{c|mod|Gain #% of [Damage Type] as '''Extra''' [Damage Type]}}
+
+===Regular conversion===
+Damage can be converted from any damage type to any other damage type, with no restrictions on order. Heft's {{c|mod|#% more Maximum Physical Damage}} does not apply to physical damage converted to fire damage. See {{il|Smithing Hammer}} and [[Receiving damage|damage order]].
+
+{{math|formula=
+DR(A, D_{raw}) = {A \over A + 10 * D_{raw} }
+}}
+
+{| class="wikitable"
+! Step !! Source
+|-
+| 1 || Skill conversion
+|-
+| 2 || {{il|Avatar of Fire}}
+|}
+
+==Skills==
+{{Drop enabled unique item table
+|where= items.stat_text LIKE "%damage conver%"
+|large=1
+}}
+
+==Version history==
+{{Version history table header}}
+{{Version history table row|0.2.0|
+* Fixed a bug with Heft Support and damage conversion.
+}}
+{{Version history table end}}
+
+==References==
+{{reflist}}
+
+[[Category:Damage]]

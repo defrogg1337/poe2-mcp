@@ -1,0 +1,91 @@
+Example Ice Shot Deadeye
+Example Author
+Ranger Deadeye End Game 1.0
+
+Build Overview
+Synthetic test guide (invented text, not a real guide). Ice Shot is the mapping skill and Snipe covers single targets until the gear allows a one-button setup.
+Leveling Guide: https://mobalytics.gg/poe-2/builds/example-ice-shot-deadeye-leveling-guide
+
+How it Plays
+Gear Progression:
+1) Start with the non-crit setup and cheap jewels.
+2) Move to crit once the bow and quiver are good enough.
+3) Unique upgrades come last; buy them when prices allow.
+
+How it Works
+Crafting Guide
+Bow: start from a high physical damage base, add flat cold damage, then fill the remaining affixes.
+Quiver: roll until two useful affixes, then improve the rest step by step.
+
+Skill Gems
+Ice Shot
+Elemental Armament II
+Ice Bite II
+Garukhan's Resolve
+Fork
+Rakiata's Flow
+Tornado Shot
+Prolonged Duration II
+Overabundance II
+Durability
+Blind II
+Freezing Mark
+Mark of Siphoning II
+Charged Mark
+Eternal Mark
+Prolonged Duration II
+Barrage
+Cooldown Recovery II
+Rapid Casting II
+Herald of Ice
+Magnified Area II
+Elemental Armament II
+Longshot II
+Cold Attunement
+Elemental Focus
+Ghost Dance
+Cooldown Recovery II
+Wind Dancer
+Knockback
+Blind II
+Maim
+Atziri's Communion
+Mana Remnants
+Remnant Potency III
+Harmonic Remnants II
+Khatal's Rejuvenation
+Dialla's Desire
+Mirage Archer
+Elemental Armament II
+Deliberation
+Rapid Attacks II
+Cooldown Recovery II
+Mirage Deadeye
+Elemental Armament II
+Rapid Attacks II
+Deliberation
+Cooldown Recovery II
+
+Equipment
+Headhunter
+Lavianga's Spirits
+Nascent Hope
+The Fall of the Axe
+Rite of Passage
+Cadiro's Gambit
+Heart of the Well
+Against the Darkness
+
+Passive Tree
+Invented tree notes: take attributes as needed, dexterity first; after 150 dex move to strength for life.
+Pick up evasion and energy shield hybrid nodes when the level allows.
+Ascendancy order:
+Projectile Proximity Specialisation -> Endless Munitions -> Gathering Winds -> Mirage Deadeye
+Weapon Set:
+Damage skills on weapon set 1, Freezing Mark on weapon set 2.
+
+Ascendancy
+Projectile Proximity Specialisation
+Endless Munitions
+Gathering Winds
+Mirage Deadeye

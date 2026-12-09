@@ -1,0 +1,755 @@
+{
+ "_note": "Real trade2 response, Standard, 2026-12-08: boots with pseudo_total_energy_shield >= 1 (997 hits). Shows the pseudo total counts local flat ES mods (+44/+55) but never the item's own ES (133/128), so pseudo ES >= 100 on boots is unreachable.",
+ "query": {
+  "query": {
+   "status": {
+    "option": "online"
+   },
+   "stats": [
+    {
+     "type": "and",
+     "filters": [
+      {
+       "id": "pseudo.pseudo_total_energy_shield",
+       "value": {
+        "min": 1
+       }
+      }
+     ]
+    }
+   ],
+   "filters": {
+    "type_filters": {
+     "filters": {
+      "category": {
+       "option": "armour.boots"
+      }
+     }
+    }
+   }
+  },
+  "sort": {
+   "price": "asc"
+  }
+ },
+ "search": {
+  "id": "H4sIAAAAAAAAA1WOTQoDIQyF75L1MNDtXKUMktZ0GnCMaCzI4N2rdWOzyc9H3nsXJEXNCbYLJCiLhw3EO_YEdfnBxu4XaAnUEHoLC7zYKcUB2LZzSJStrKMZFUVnyFM8iklvJtefPugydZ-Tm8mt1r3uk9SwMNM-jU9UOiSWv5gYT8lxfYi0jLXXF7NLz1vOAAAA",
+  "total": 997,
+  "inexact": false,
+  "result": [
+   "1c1e6e343e36b661f55929a19007db6230d06da9bd7013419e4aabcbb7d7af4d",
+   "c53bbd8c3222397449a2759d09e68ba6842424fac4f939b1d50f49715ac8a8f5",
+   "83a4eebc46876fbf1e63b2c182d38c0bb969c66a2a3a7690e0d0b29c8de0fad2",
+   "23b6b7690c4d42a9136325b05dfcc43627a11ea66ef86b0574d4bde99bd90a6d",
+   "99a04f39d13cfeea26bd7607ef135cd11e915cfe955744edc41e4d4a531bae13",
+   "50d8b138685c60957059206191adedfd97375ac705564cbfc814304afbbf07a0",
+   "266ffb6297ec63495fc6ed1cf094e859ecd832a95faf76f46d405021e3b31fa6",
+   "4beaed1587ab07282ca6d36778801a0a1527979db4985c74138bb93e53728739",
+   "86e8b0efc5ab6a9c22ffe1fcf7996f9bf83c60e564f42e29158dcb5ce137c305",
+   "fd22bc8589a81cbe146d19b590547d191835a5790e6fd676ca8fed4d808a0286",
+   "c00f4fd6681ee9cc0de3fd2a8165995a975a944102acd90f27d9a301b76d34db",
+   "563dcb92742f23c2009ad6804e64b0d7db5e01aadf28dc5e3527d86ac30cbbc5",
+   "ea68810899dedd0319f3113049e9f33ff19fdd037d9b378f735ec5d62b5b104d",
+   "8daa3ae409d0d5e3dc44ff88ff2b2eed2c923c3f6cecf8c7498c143f9d04fecf",
+   "5f009978ca8ce2006856027efe45719fb96b143972e1cdcac86abfef77c61907",
+   "3d2a98242b2186fa2e0209cff7868cc7a052f55a5d013e5af0fcb90b7fe719ac",
+   "59146052d27ae02c56cf71da53dd551624b92e2f2a108cf62a8b789b68805d32",
+   "2a46e996c3af20d7f13c98f7061072d224cb8cf5f2c2d2d514ed69503b3465d7",
+   "ce98401bdfa13e917e250d70136952b24cbebd60e2e68289a9f5cd9d1a0cf341",
+   "20bf5ad9cc99275042e80a08e95e87d72439bcd20b5468c16d382fe1237603bd",
+   "aee242f44999b4b899a66785cb657d7034fa978367bf1e0a0afe3b2f365a38d4",
+   "ce2c5cc9920ba43571cd1d7321846102f750af68167cdd4a25b9b68e652be4a2",
+   "17573d4dfa6ec179197b61dd82575a52ded965ac7f395f2fabca68fd46b02863",
+   "5440f39846d59d9c60da626d6e16b8c19694fe06bf8d0885aaf1ae35a11f4774",
+   "d4b5ef55e6d3b61ade18978bebb67060d3926c8d583db77133db7615f01bff01",
+   "01bea50ece3eb72ddfd3f98b79fdd5bbe29dab033725ebfde548fdf4ef259bba",
+   "88e34a508f8ae3e7b1d4f992a45342983a84e6f1f73c05c908b779f5ed9a76ac",
+   "74210faa162c5aac3665117e506033bd461163d3fd3f24ffabebb46452ea35b3",
+   "7f7b0b30877f78c7bc16994e88951e3bee12e278b2b7c2861ba2962c23c649d3",
+   "9a81186abd9ba5b5b6a83e6d4c94e9af8554105ace5b2fb2dcd786d5d3eb8391",
+   "9b54853f04f08175a5b1bbbe8c1ce869d2b445dd3a1d55cf3ef1d2498dc43c23",
+   "b2a6ec3c446189c260d2eb207eb0a6efded2b1da8d9e8d585293fca926247a01",
+   "c99ed068a128e3564edfaacd678115bd92d35afb6bfa79f293822bb0f0294cf4",
+   "79f53c88c61a0be1c8d54e137454439b137bc70af325fcbdcf38b13dd5383cc8",
+   "362eb9ea91adc1932e600ac5fea2623eb6d64e1e539598fa5b1622a05ae3b1c5",
+   "c5df5effe682fee0592b5d802ddfd22f89bca93e018560c7aee52143d42d3c9a",
+   "a0bf83678aa5b0e3858d3faebf69eb14c2a4cd00e41a5f2eb68cb6f2202bb6b9",
+   "9a205af0feebb0935ff38cfad13f833afeeea7caa9faa7c3967afffe132e60ed",
+   "67c95a325c0cee2de2c64033eac293c7cc744ccd86fb7ebeceedfe5a8a347fe9",
+   "d6f26661e5108368a7a5ef8db6b7d799f02572e766d9d91cdfe8645b74d0f035",
+   "31c5ac6877222f18373ff564944e652550a1913230fbae6bc31894fbc1e5ffe4",
+   "a95a2d9fdf41fb9591a68b83443e4e0442e4bb897a2cdd3e6237ceb50d1aa2f2",
+   "401a09a99f3323699889ec464e97e4ea545581b6c1d5b615350aadfe6523f2ea",
+   "0810271e941ba30559de1a5db03af356bae7d175b18a76c4ea1ae6aaa0ab7284",
+   "d4b9ecb649f308484bc2852242fdf689728bbccc1dcb6691a59613b591c69152",
+   "ead7ef8b28b9a3330427b184bf63b00005868d16f24e7c75009ea54106163810",
+   "4378906dc12edd34f486e4004f2616572166e290b85181b657d876e7f99e957c",
+   "36938bdf2ed9451f8efbdc181716a5eee4476acc7146dc7ab4f502dcbb5ad892",
+   "9d6f9670218922b38de9855437b8edfba81e685203796f19bfc53c8cdc665cee",
+   "35e3e1ea95460a8f75666158f0e7fd1c3850d6fbcab6db27e430170b3ed6269e",
+   "9501fac16f1fee3dad29f4ba92538f8684f08739e17f1318145afc505b7c9dfb",
+   "bea34fcea40d2919dd6d64ef40128b9571fb7bd474e37b615f4f943cf0b6d65c",
+   "eab9d2c833dd256e72dfce1742595a64f62e526753157210500662e4670be689",
+   "1270df80fd3c855463420ef3043eda9a76f85ef3a84e78c8a7b699feda55fdb6",
+   "32ca7d8803770bca7aafe6852d98ba2c826eabc76d7b163e5a4ee914699feaa3",
+   "b0b2464be048cfb87bfb7ee2e8ce0839985d286a7909027660aedc596e903eca",
+   "2a307cca5870ae57df2572d7dc9ace5584226ca63ac064f928b04f2c33a55eae",
+   "88c30ea1954601fd997b9a8a0288469c6e954a32e11f20dcdeb88ec717ee1061",
+   "1ef77b2b6683c2ad703adfdf306b9ba64c289d89694a6d2fe5942fcbe1b5345a",
+   "f49fa595eccfb2a79f64a04f692d76de8c69b29e9989651acadc75565b62e0f7",
+   "b7be0f1edf75693c9502f6339ccb27f37fe73e21438fe762a349a13a660f7d31",
+   "14b4943e07ecbd3003abb090b7660f29076a92d0a5b8c991ca2f3ee87c8ae01f",
+   "7595c999791e89c60538ef346bf4037b8591d76b041ee078f224f067d56c2c08",
+   "52996c6eb156898d039352c22ce05c91f15dd224153f530386b90753488bc23c",
+   "4fd3ab996bbabb18dffbfb4a166b694dba9c16cbdaa1201e910c2968d952c001",
+   "2efdff852e1610df5f9c92addfcb3c502fc5d4eeeed76313064e6be18948b3cf",
+   "d7448bc59dce51f16224ac0b53859c8b941716fd6288a4e00c1e796b69e52111",
+   "22d35868d158cadd443e6993456e610cdfac96187d64b42561cd1784cc66f5f3",
+   "d3a5892a06506a3a3e08f15aecd5b8d5698e099b778b2ed62ff1c4371552a842",
+   "b9e4491963334edfd1bf7e364ebb81e024373b5bb46a29adb25040855c0c38b2",
+   "d943dae3b721c0d50af2bdb65176fb04cb3a9fd37af5e9e3ce64a57d430e4e98",
+   "7ff29c416e0360cf43355e027d43ae1e956d3334943b72633c63595552ac174c",
+   "bf3ce6c348b414d1a8406680e8d55ac04ad008c91a1970c3fa314226824499a3",
+   "7cdc154c06d70e7b2a1c97ac3694a64242a559185776ae081a6a1aaa012e3e91",
+   "1e9e02c176d13d391bf60ea6ce11551027d752a0769acc088d5c4fabbba8349b",
+   "923b914b10636ca0df1b14251f607eba53f4cf983d8cb3ff12aa9bce455f6dc9",
+   "d3ba8b13b7cc13053f3e495c26e2f51d463cfdde3a3d66381658d43593d067de",
+   "bd2c5c6c894ae5a602afb294ee5dd6cade131038ddb71442a19f4af3f39686d5",
+   "3f5de1c7c216cec7bf27acdb545651afe1a1ef12ea64e02de77d2a63c0fa9a36",
+   "05ed97cd8d55ce3088fa689f96d3913aa29f0b7b4c8a88e76bb4c7f95e7535c2",
+   "1d9c1887273259bd81f45967229326fbcf0847bb935472c9715f64bbb97391dd",
+   "f34f910b363db3cfdbc4dc3875a09674c9a6851f8dca88221e7f36d209e81d7f",
+   "8cdfb24a3abafb6dcf10b163f8ca5800c4756e1cce5e5e0aec03afc78b1f3cb6",
+   "535db16c8cf8e543d7b3d78b34b05d398f79e1bdc72f6520175aee54ff8527c3",
+   "736cead24af32f66d1b2f4f12ee94d97c849f7df3805fdce2daa040c8df370d6",
+   "feaeac6094fa6048f991aba8dd2bf00ba320008483610b00b1ecd0338d26c22a",
+   "7c74f9e02e42de28734956dae8f7021776d0f02a4b8e91257165b5f425c73f9e",
+   "74e30710c4325a9ef7489ed0be6f10b526fec3a2d66cfdc37e00e9230f85146a",
+   "0b68bd39d259e395c735cc788bd60e73a7763a3f68c305a5824a7e5a083ece27",
+   "34649558c64c4f0f0aee2c919bda846538c03398d7109c19692b5028c75e08d3",
+   "0e12d0d7bbf5f86ffb4d40eae8c085dad54418a1bb3c2b904f2e003687ccaeab",
+   "736cf7d0802ec1c81e721d8bbbfe32353c2b47838b66229116c30b492b93e9d7",
+   "c3c20d7af0d9446063ffd33f7491e9df2039dbe77423637ff4c7f50ebca12180",
+   "ab5b80b0478202af98e87cab8b578bb401550c0487e5ac7ae73260ae6a785cb6",
+   "4ad41dfbb048584f78289c7cc9772eecdb6854da608e8f70517eb4de6b75e2fb",
+   "513cbe6bc54df1279ea3f4a2ddcacc5e6b405919e3a2085e9f71f7d98815c873",
+   "de61816d6db1c22e279502d36ef422de62539801fe811ac62f0be52e0ff88599",
+   "b12f04a2b60072ad6438a395260e390143cf085ba9d8e545cc02f5db4612c39b",
+   "3087fdc4ae4af3ac84ba809389dd435d0a23620a5af255cde873708f3feb0283",
+   "8a9215040ccd5357facd9498497f5d92f8a7c9ad34ee2c0c5216130424dc1993"
+  ]
+ },
+ "fetch": {
+  "result": [
+   {
+    "id": "1c1e6e343e36b661f55929a19007db6230d06da9bd7013419e4aabcbb7d7af4d",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-01-10T11:18:03Z",
+     "stash": {
+      "name": "~b/o 1 exalted",
+      "x": 2,
+      "y": 2
+     },
+     "price": {
+      "type": "~b/o",
+      "amount": 1,
+      "currency": "exalted"
+     },
+     "account": {
+      "name": "Seller#2001",
+      "online": {
+       "league": "Standard"
+      },
+      "lastCharacterName": "SellerChar1",
+      "language": "en_US",
+      "realm": "poe2"
+     }
+    },
+    "item": {
+     "realm": "poe2",
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "league": "Standard",
+     "id": "1c1e6e343e36b661f55929a19007db6230d06da9bd7013419e4aabcbb7d7af4d",
+     "name": "Corpse Tread",
+     "typeLine": "Bound Sandals",
+     "baseType": "Bound Sandals",
+     "rarity": "Rare",
+     "ilvl": 79,
+     "identified": true,
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "133",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "65",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "86",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "15% increased Movement Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2250533757",
+       "mods": [
+        {
+         "name": "Sprinter's",
+         "tier": "P5",
+         "level": 16,
+         "magnitudes": [
+          {
+           "min": "15",
+           "max": "15"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+44 to maximum [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4052037485",
+       "mods": [
+        {
+         "name": "Pulsing",
+         "tier": "P2",
+         "level": 46,
+         "magnitudes": [
+          {
+           "min": "42",
+           "max": "47"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "19% increased [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4015621042",
+       "mods": [
+        {
+         "name": "Gremlin's",
+         "tier": "P5",
+         "level": 19,
+         "magnitudes": [
+          {
+           "min": "14",
+           "max": "20"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+36 to [StunThreshold|Stun Threshold]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_915769802",
+       "mods": [
+        {
+         "name": "Gremlin's",
+         "tier": "P5",
+         "level": 19,
+         "magnitudes": [
+          {
+           "min": "14",
+           "max": "24"
+          }
+         ]
+        },
+        {
+         "name": "of Reinforced Skin",
+         "tier": "S10",
+         "level": 8,
+         "magnitudes": [
+          {
+           "min": "12",
+           "max": "29"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "es": 160,
+      "es_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_2250533757",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_4052037485",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_4015621042",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_915769802",
+         [
+          0,
+          3
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "c53bbd8c3222397449a2759d09e68ba6842424fac4f939b1d50f49715ac8a8f5",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2024-12-29T08:46:09Z",
+     "stash": {
+      "name": "15",
+      "x": 20,
+      "y": 9
+     },
+     "price": {
+      "type": "~b/o",
+      "amount": 1,
+      "currency": "exalted"
+     },
+     "account": {
+      "name": "Seller#2002",
+      "online": {
+       "league": "Standard"
+      },
+      "lastCharacterName": "SellerChar2",
+      "language": "en_US",
+      "realm": "poe2"
+     }
+    },
+    "item": {
+     "realm": "poe2",
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "league": "Standard",
+     "id": "c53bbd8c3222397449a2759d09e68ba6842424fac4f939b1d50f49715ac8a8f5",
+     "name": "Tempest Stride",
+     "typeLine": "Luxurious Slippers",
+     "baseType": "Luxurious Slippers",
+     "rarity": "Rare",
+     "ilvl": 81,
+     "identified": true,
+     "note": "~b/o 1 exalted",
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "128",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "70",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "93",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "+55 to maximum [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4052037485",
+       "mods": [
+        {
+         "name": "Blazing",
+         "tier": "P1",
+         "level": 54,
+         "magnitudes": [
+          {
+           "min": "48",
+           "max": "60"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+77 to maximum Mana",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1050105434",
+       "mods": [
+        {
+         "name": "Aqua",
+         "tier": "P4",
+         "level": 38,
+         "magnitudes": [
+          {
+           "min": "65",
+           "max": "79"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+18% to [Resistances|Chaos Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2923486259",
+       "mods": [
+        {
+         "name": "of Expulsion",
+         "tier": "S3",
+         "level": 56,
+         "magnitudes": [
+          {
+           "min": "16",
+           "max": "19"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "es": 154,
+      "es_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_4052037485",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_1050105434",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_2923486259",
+         [
+          1
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "83a4eebc46876fbf1e63b2c182d38c0bb969c66a2a3a7690e0d0b29c8de0fad2",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-08-29T01:26:26Z",
+     "stash": {
+      "name": "~price 1 exalted",
+      "x": 9,
+      "y": 0
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "exalted"
+     },
+     "account": {
+      "name": "Seller#2003",
+      "online": {
+       "league": "Standard"
+      },
+      "lastCharacterName": "SellerChar3",
+      "language": "en_US",
+      "realm": "poe2"
+     }
+    },
+    "item": {
+     "realm": "poe2",
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "league": "Standard",
+     "id": "83a4eebc46876fbf1e63b2c182d38c0bb969c66a2a3a7690e0d0b29c8de0fad2",
+     "name": "Apocalypse Dash",
+     "typeLine": "Bangled Sandals",
+     "baseType": "Bangled Sandals",
+     "rarity": "Rare",
+     "ilvl": 79,
+     "identified": true,
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "66",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "57",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "68",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "30% increased Movement Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2250533757",
+       "mods": [
+        {
+         "name": "Cheetah's",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "30",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+10 to maximum [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4052037485",
+       "mods": [
+        {
+         "name": "Shining",
+         "tier": "P7",
+         "magnitudes": [
+          {
+           "min": "10",
+           "max": "17"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+28 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Healthy",
+         "tier": "P8",
+         "level": 6,
+         "magnitudes": [
+          {
+           "min": "20",
+           "max": "29"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+25% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Thunderhead",
+         "tier": "S5",
+         "level": 37,
+         "magnitudes": [
+          {
+           "min": "21",
+           "max": "25"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "2.7 Life Regeneration per second",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3325883026",
+       "mods": [
+        {
+         "name": "of the Lizard",
+         "tier": "S7",
+         "level": 5,
+         "magnitudes": [
+          {
+           "min": "2.1",
+           "max": "3"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+263 to [StunThreshold|Stun Threshold]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_915769802",
+       "mods": [
+        {
+         "name": "of Obsidian Skin",
+         "tier": "S2",
+         "level": 72,
+         "magnitudes": [
+          {
+           "min": "254",
+           "max": "304"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "es": 79,
+      "es_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_2250533757",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_4052037485",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_3325883026",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_915769802",
+         [
+          2
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

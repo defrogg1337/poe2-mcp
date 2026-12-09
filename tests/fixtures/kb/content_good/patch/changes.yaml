@@ -1,0 +1,22 @@
+# Fixture: the same subject in two patches (1.0 must rank above 0.5 and supersede it).
+- id: fracturing-orb-rule-05
+  title: "Fracturing Orb requirement"
+  category: crafting
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Fracturing_Orb", kind: wiki}
+  summary: "Fracturing Orb needs a rare item with at least 4 modifiers."
+  details: "Fracturing Orb fractures one random modifier of a rare item with 4 or more modifiers."
+  tags: [fracturing orb, crafting]
+
+- id: fracturing-orb-rule-10
+  title: "Fracturing Orb requirement"
+  category: crafting
+  patch: "1.0"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Fracturing_Orb", kind: wiki}
+  summary: "Fracturing Orb needs a rare item with at least 4 fracturable modifiers."
+  details: "Fracturing Orb fractures one random modifier of a rare item with 4 or more fracturable modifiers."
+  tags: [fracturing orb, crafting]

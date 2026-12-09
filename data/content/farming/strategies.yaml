@@ -1,0 +1,929 @@
+# Farming strategies for PoE2 endgame (patch 0.5.x, plus known 1.0 info).
+# Researched 2026-12-08. Return figures are mostly seller-site / guide claims -> treat as rough.
+# General DPS/EHP baseline used where a mechanic-specific number is absent:
+#   timesaver.gg T15 guide (0.5.5): ~100k barely, ~200-500k comfortable T15, ~1M+ pinnacles; EHP ~3000+; 75% ele res.
+#   These are author estimates, GGG publishes no official thresholds.
+
+- id: farm-atlas-rush-fortress-points
+  title: "Atlas rush: Fortress objectives and Arbiter kills for Atlas points"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+    - url: "https://kami-labs.fr/en/path-of-exile-2/atlas-poe2-0-5-debloquer-tous-les-points/"
+      kind: guide
+      date: "2026-06-01"
+    - url: "https://gamesfuze.com/guides/poe-2-atlas-progression-guide-after-patch-0-5-early-path/"
+      kind: guide
+      date: "2026-06-02"
+    - url: "https://www.pathofexile.com/forum/view-thread/3999865"
+      kind: dev_post
+      date: "2026-08-27"
+  summary: "First thing to 'farm' after the campaign in 0.5 is Atlas points: path straight through Precursor Fortress objectives instead of clearing every map, then use repeat Arbiter of Divinity kills to auto-complete whole regions."
+  details: |
+    - Route (0.5): first map -> nearby Precursor Tower -> Fortress: Burning Monolith, Western/Eastern Gateways,
+      both Enigma Chambers (bosses drop Crisis Fragments) -> Arbiter of Ash -> Origin Tower ->
+      Patriarch Hall + Matriarch Hall (Origin Spark + Origin Cradle -> Origin Core) -> Arbiter of Divinity.
+    - Points: +1 per Fortress/city map, Precursor Towers +3 (kami-labs, gamesfuze) or +4 (domistae) each.
+    - Five Arbiter of Divinity kills unlock all regions (1 quest kill + 4 using Halls outside the city; ~8 Halls exist, 4+4).
+    - 0.5.5 change (official): a non-quest Origin Core / stronger Arbiter of Divinity completes the whole remaining Fortress for the map owner.
+    - 0.5.5c: you must be present when Enigma/Hall bosses die to receive Crisis Fragments / Spark / Cradle (matters in party).
+    - Do not clear all 100-150 city maps by hand; that is the most common time sink.
+  tags: [atlas, atlas-points, fortress, arbiter-of-divinity, arbiter-of-ash, league-start, progression]
+  conflicts: "Total Atlas points: 311 (kami-labs, gamesfuze, aoeah) vs 301 (timesaver atlas guide). Tower points: +3 vs +4."
+  stage: early_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["must kill Arbiter of Ash and Arbiter of Divinity (pinnacle-level fights; ~1M+ single-target suggested by timesaver for pinnacles)", "Patriarch/Matriarch Halls need T15 waystones"]
+  playstyle: mixed
+  investment: low
+  atlas_setup: "First points into waystone sustain / waystone drop nodes, then tablet unlocks; no league sub-tree needed yet."
+  loop: "Run highest-tier waystone on the shortest path to the next Fortress objective -> kill objective boss -> repeat; after first Arbiter of Divinity, farm Halls for Spark+Cradle and re-kill Arbiter until all 5 regions are complete."
+  returns: "0.5: full Atlas tree (all ~311 points) and access to the full strategy menu; currency is incidental. Hall keys sell (aoeah, 0.5: Origin Cradle ~3.5 div, Spark ~2.4 div; volatile)."
+  risks: "Rushing tiers under-geared leads to waystone loss and failed Arbiter attempts. Hilda master quest reported buggy in early 0.5."
+
+- id: farm-abyss-pits-and-exiles-basic
+  title: "Abyss basic route: pits, troves and Rogue Exiles (low gear)"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://conquestcapped.com/guides/path-of-exile-2/poe-2-abyss-guide/"
+      kind: guide
+      date: "2026-06-08"
+    - url: "https://timesaver.gg/blog/poe2-abyss-farming-guide"
+      kind: guide
+      date: "2026-08-23"
+  summary: "Seal Abyssal pits for troves and stack Rogue Exile spawns for Heart of the Well jewel chances; works on fresh characters and was made easier in 0.5.1."
+  details: |
+    - Abyss questline: clear an Abyssal Pit -> clear an Abyssal Depths -> kill Tasgul or Vandroth (Abyssal Commanders) in a level 79+ map -> Vessel of Kulemak (Black Cathedral).
+    - Kulemak's Invitation drops from Tasgul/Vandroth in 79+ Depths (not guaranteed), ~15-20 ex early league (conquestcapped).
+    - Heart of the Well (diamond jewel, 4 random Desecrated mods) drops from Lichborn enemies (Rogue Exiles near fissures via Atlas nodes).
+    - 0.5.1 lowered Elite Abyss monster damage/life, so the content is no longer heavily build-gated (timesaver).
+    - Atlas: Lightless Legions first (50% increased chance for Amanamu-loyal monsters, +25% monsters), then From Out of the Pit, Sprawling Rupture, Unholy Influence, Dark Bloodlines last.
+  tags: [abyss, rogue-exile, heart-of-the-well, kulemak, league-start, budget]
+  stage: early_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["any character that can clear maps (timesaver)", "no mechanic-specific DPS figure in sources"]
+  juice:   # map_clear / farm_advice clear verdict: what this farm puts in a map (from atlas_setup above)
+    mechanics: [abyss]
+    tablets: ["Abyss Tablet"]
+    nodes: ["Lightless Legions"]
+  playstyle: clear
+  investment: low
+  atlas_setup: "Abyss sub-tree: Lightless Legions -> From Out of the Pit -> Sprawling Rupture -> Unholy Influence -> Dark Bloodlines; Rogue Exile spawn nodes; cheap white Abyss tablets rerolled for one good mod."
+  loop: "Run maps with Abyss, close pits, kill exiles near fissures, loot troves, kill boss, next map. Bank Kulemak's Invitations or sell them."
+  returns: "0.5: Abyssal currency/bones, Heart of the Well jewels (unidentified ~3 div per aoeah, 0.5 launch pricing), Invitations. No per-hour figure in sources."
+  risks: "Low; Abyss cracks may fail to spawn (bug noted in aoeah). Prices volatile."
+
+- id: farm-abyss-amanamu-omens
+  title: "Abyss Amanamu omen farm (lure rares out of darkness)"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://conquestcapped.com/guides/path-of-exile-2/poe-2-abyss-guide/"
+      kind: guide
+      date: "2026-06-08"
+    - url: "https://timesaver.gg/blog/poe2-abyss-farming-guide"
+      kind: guide
+      date: "2026-08-23"
+    - url: "https://www.aoeah.com/news/4538--poe-2-05-best-atlas-tree--map-farming-strats-return-of-the-ancients--poe-2-runes-of-aldur-atlas-guide"
+      kind: guide
+      date: "2026-06-09"
+  summary: "Mid-league Abyss farm: bias Abysses to Amanamu-loyal monsters, pull rares out of their darkness cloud before killing them, and farm Omens (Omen of Light etc.) in juiced T15 maps."
+  details: |
+    - Factions: Amanamu (defensive pool, Omen of the Liege), Ulaman (offensive pool, Omen of the Sovereign), Kurgal (ailment pool, Omen of the Blackblooded).
+    - Key rule: kill Amanamu rares outside the darkness ('lure, then kill in the light').
+    - Requires six-mod, three-tablet T15 maps (conquestcapped).
+    - Timesaver: Omen of Light about one per two maps with a tuned Amanamu setup (unverified).
+    - aoeah alternative 'Ulaman route' prints currency chests and suits lighter gear; 'Amu' route needs high DPS.
+  tags: [abyss, amanamu, omens, omen-of-light, t15, juiced]
+  stage: mid_endgame
+  requirements:
+    min_dps: 200000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["DPS/EHP are the generic comfortable-T15 estimate (timesaver 0.5.5), not Abyss-specific", "minion builds find rare-pulling fiddly", "must handle six-mod T15 with 3 tablets"]
+  juice:   # map_clear / farm_advice clear verdict (details: six-mod, three-tablet T15)
+    mechanics: [abyss]
+    waystone_tier: 15
+    tablets: ["Abyss Tablet", "Abyss Tablet", "Abyss Tablet"]
+    nodes: ["Lightless Legions"]
+  playstyle: clear
+  investment: medium
+  atlas_setup: "Full Abyss sub-tree (Lightless Legions first); 3 Abyss tablets (Abyss + effectiveness/pack size/rares mods); with one Abyss tablet add a Precursor tablet."
+  loop: "Juice map -> clear each Abyss, pull Amanamu rares out of darkness -> kill boss -> sell omens/jewels via Currency Exchange."
+  returns: "0.5: Omens, Abyss jewels, Heart of the Well; uniques Darkness Enthroned, Grip of Kulemak. Claims of 400+ div in days are outliers (timesaver). 0.5.5 buffed 'of Champions' Abyss tablet to 2-3 extra rares."
+  risks: "Amanamu rares punish weak defences; omen prices fall over the league."
+
+- id: farm-abyss-rogue-exile-heart-of-the-well
+  title: "Abyss + Rogue Exile dual farm for Heart of the Well jewels"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.aoeah.com/news/4538--poe-2-05-best-atlas-tree--map-farming-strats-return-of-the-ancients--poe-2-runes-of-aldur-atlas-guide"
+      kind: guide
+      date: "2026-06-09"
+  summary: "Stack Rogue Exiles (Lichborn) and Abyss in corrupted 6-mod T15/T16 maps to farm Heart of the Well diamonds and ilvl 82 rare gear."
+  details: |
+    - Must-have nodes per aoeah: Overlord Domain, The Chosen Path, exile jewelry drop node, all tablet notables (+1 max mod on rare tablets), Abyss pits.
+    - Budget tablets (~40 ex per 10 maps): Abyss, Overseer, Irradiated (+1 area level). Expensive (~5-6 div per 10 maps): tablets adding extra exiles.
+    - Waystone: T15/T16, six mods, corrupted.
+    - Single seller-site source; the doubled 'as Extra' jewel values (17-90+ div) are launch-week prices.
+  tags: [abyss, rogue-exile, heart-of-the-well, jewels, t16, juiced]
+  stage: late_endgame
+  requirements:
+    min_dps: 200000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["generic T15 baseline (timesaver); corrupted T16 maps are harder than this baseline"]
+  juice:   # map_clear / farm_advice clear verdict (details: T15/T16 six-mod corrupted; budget tablets)
+    mechanics: [abyss]
+    waystone_tier: 16
+    tablets: ["Abyss Tablet", "Overseer Tablet", "Irradiated Tablet"]
+  playstyle: clear
+  investment: medium
+  atlas_setup: "Abyss + Rogue Exile nodes, all tablet notables; avoid the Abyss 'effect' node per aoeah. 0.5.5: Deadliest Hunt gives exiles +15% chance for equipped uniques."
+  loop: "Kill exiles, complete Abysses, kill boss, leave; pick up Matriarch/Patriarch calls on the way."
+  returns: "0.5 launch: unidentified Heart of the Well ~3 div each; double 'as Extra' rolls 17-90+ div (aoeah, unverified)."
+  risks: "Value declines as rare gear devalues during the league; corrupted maps can brick."
+
+- id: farm-abyssal-ravines
+  title: "Abyssal Ravines (0.5.5)"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/3999865"
+      kind: dev_post
+      date: "2026-08-27"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/patch-notes-0-5-5-path-of-exile-2-forbidden-rites/"
+      kind: other
+      date: "2026-09-03"
+  summary: "From 0.5.5 large Abyssal Ravines appear on the Atlas; every map along a ravine is guaranteed to contain Abysses, rewards rise as you push the Abyssal Legion back, and the final map guarantees an Abyssal boss."
+  details: |
+    - Official (0.5.5 announcement): maps along a ravine contain Abysses; rewards scale as you push; final map has a guaranteed Abyssal boss.
+    - 0.5.5 patch: Ghastly Relics (Abyss passive) now affects all Large Abyssal Chests from pits, not only the final one.
+    - Natural way to farm Abyss without spending Abyss tablets; combine with the Abyss sub-tree.
+  tags: [abyss, abyssal-ravine, 0.5.5, budget]
+  stage: mid_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["no numeric requirement published; final map has an Abyssal boss"]
+  juice:   # map_clear / farm_advice clear verdict
+    mechanics: [abyss]
+  playstyle: clear
+  investment: low
+  atlas_setup: "Abyss sub-tree; Ghastly Relics for pit chests."
+  loop: "Follow the ravine map by map, clearing Abysses, finish with the guaranteed Abyssal boss map."
+  returns: "0.5.5: Abyss rewards scaling along the ravine; no numeric value published."
+  risks: "Unknown; boss at the end scales with ravine progress."
+
+- id: farm-breach-catalyst-lavish
+  title: "Breach catalyst farm (Lavish Wombgifts)"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/breach-guide/"
+      kind: guide
+      date: "2026-06-13"
+    - url: "https://gamesfuze.com/guides/path-of-exile-2-best-farms-for-0-5-patch/"
+      kind: guide
+      date: "2026-06-01"
+  summary: "Most stable Breach income in 0.5: T15 maps with density tablets, kill rares fast to stabilise Breaches, hatch Lavish Wombgifts at the Genesis Tree for currency and catalysts."
+  details: |
+    - Breach timer: base bar always decays, kills fill an extension bar; at 100% the Breach Stabilises (Hiveborn waves, then Vruun, Marshal of Xesht).
+    - Rares give far more extension than normal monsters -> single-target on rares matters more than wide AoE.
+    - Nodes: Rising Pyre (+40% monster density in Breach maps, needs 2 Breachlords killed), Crumbling Walls (10%/3%/1% for 1/3/10 extra Breaches), Xesht's Madness (10% chance a catalyst drop becomes a stack of 10).
+    - Tablets: 3 slots on normal maps, 4 on City maps; Breach tablet + Irradiated Precursor + density tablets. Waystone 100-115% item rarity.
+    - Genesis Tree (Monastery of the Keepers): Lavish = currency/catalysts, Signet = rings, Ornate = amulets, Branded = belts.
+    - 0.5.5: Unstable Breach rares spawn in waves of 5; 'of the Invasion' tablet now 1-2 extra rares (was 1-3).
+  tags: [breach, catalyst, wombgift, genesis-tree, t15]
+  stage: mid_endgame
+  requirements:
+    min_dps: 200000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["DPS/EHP = generic T15 baseline (timesaver); Breach specifically needs fast single-target on rares to keep the timer", "picking loot mid-Breach costs timer"]
+  juice:   # map_clear / farm_advice clear verdict (summary: T15 + density tablets; atlas_setup: Rising Pyre)
+    mechanics: [breach]
+    waystone_tier: 15
+    tablets: ["Breach Tablet", "Irradiated Tablet"]
+    nodes: ["Rising Pyre"]
+  playstyle: clear
+  investment: medium
+  atlas_setup: "Breach sub-tree: Rising Pyre first, Crumbling Walls, Xesht's Madness; Breach + Irradiated Precursor + density tablets; 100-115% rarity waystones."
+  loop: "Open Breach -> kill rares to stabilise -> kill Vruun -> loot Hiveblood/splinters/Wombgift -> next map; periodically hatch Lavish Wombgifts at the Genesis Tree."
+  returns: "0.5: catalysts (River catalysts ~1 div per 3.5, switchblade, unsourced price); optimised Lavish setups reportedly >1 Wombgift per minute."
+  risks: "Timer collapse on slow builds; gamesfuze advises not to invest heavily into the Genesis Tree early."
+
+- id: farm-breach-signet-rings
+  title: "Breach ring farm (Signet Wombgifts, T16)"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/breach-guide/"
+      kind: guide
+      date: "2026-06-13"
+  summary: "Higher-ceiling Breach variant: run T16 maps for ilvl 82+ bases and hatch Signet Wombgifts for Breach rings."
+  details: |
+    - Same Breach node/tablet setup as the catalyst farm, but on T16 maps and with Signet Wombgifts.
+    - Breach rings have a higher quality cap than normal rings, which is what makes catalysts and rings valuable.
+    - Returns vary widely between sessions (single source).
+  tags: [breach, rings, wombgift, t16, high-variance]
+  stage: late_endgame
+  requirements:
+    min_dps: 500000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["500k is timesaver's upper 'comfortable/hard boss' band, chosen because T16 is above the T15 baseline; not Breach-specific"]
+  juice:   # map_clear / farm_advice clear verdict (same setup as the catalyst farm, on T16)
+    mechanics: [breach]
+    waystone_tier: 16
+    tablets: ["Breach Tablet"]
+    nodes: ["Rising Pyre"]
+  playstyle: clear
+  investment: high
+  atlas_setup: "Full Breach sub-tree; T16 waystones (T15 + Vaal Orb corruption)."
+  loop: "As catalyst farm; hatch Signet Wombgifts; sell or craft rings."
+  returns: "0.5: high variance, no figure in source."
+  risks: "Variance; T16 corruption can produce bad mods."
+
+- id: farm-breach-delirium-city
+  title: "Breach + Delirium on City maps (Grand Mirror procs)"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.aoeah.com/news/4538--poe-2-05-best-atlas-tree--map-farming-strats-return-of-the-ancients--poe-2-runes-of-aldur-atlas-guide"
+      kind: guide
+      date: "2026-06-09"
+  summary: "Expensive juiced farm: full Breach and Delirium trees, 3 rare Breach tablets + 1 unique Breach tablet, Delirium tablets for mirages, run on City maps for 20+ rares per Breach."
+  details: |
+    - Tablets: three rare Breach tablets (3 extra rares on stabilise), one unique Breach tablet (5 extra rares), three Delirium tablets for mirage spawns.
+    - Waystone: 6-8 mods, 40-50% item rarity, 15-25% monster effectiveness.
+    - Grand Mirage chance ~15-20% per map; proc maps 10+ div; non-proc ~3-4 div raw (roughly covers tablets that cost ~2-9 div each).
+    - 0.5.5 nerfed 'of the Invasion' tablet extra rares (1-3 -> 1-2) and changed Delirium spread (Recurring Nightmares), so launch numbers are outdated.
+  tags: [breach, delirium, city-maps, juiced, expensive]
+  conflicts: "aoeah calls +4 Delirium Spread mandatory; 0.5.5 removed the spread effect from Recurring Nightmares (now +30% Deliriousness in fog)."
+  stage: late_endgame
+  requirements:
+    min_dps: 500000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["source says needs a tanky, well-geared character", "ranged builds stay at max range", "DPS chosen from timesaver upper band, not mechanic-specific"]
+  juice:   # map_clear / farm_advice clear verdict (details: rare Breach tablets + Delirium tablets)
+    mechanics: [breach, delirium]
+    waystone_tier: 16
+    tablets: ["Breach Tablet", "Delirium Tablet"]
+  playstyle: clear
+  investment: high
+  atlas_setup: "Full Breach tree (Shape the Change, Power in Rares, Breeding Program) + full Delirium tree; City biome nodes."
+  loop: "Find Grand Mirage, apply Delirium to City maps, clear breaches from edges inward, kill boss."
+  returns: "0.5 launch (aoeah): proc maps 10+ div, non-proc maps ~break-even. Unverified, pre-0.5.5 numbers."
+  risks: "High tablet cost per map; dangerous for squishy builds."
+
+- id: farm-xesht-breachstone
+  title: "Xesht (Breach pinnacle) via Breachstones"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.switchbladegaming.com/path-of-exile-2/breach-guide/"
+      kind: guide
+      date: "2026-06-13"
+    - url: "https://www.aoeah.com/news/4538--poe-2-05-best-atlas-tree--map-farming-strats-return-of-the-ancients--poe-2-runes-of-aldur-atlas-guide"
+      kind: guide
+      date: "2026-06-09"
+  summary: "Combine Breach Splinters into Breachstones and use them at the Realmgate to fight Xesht; higher tiers unlock Lineage Support gems and Controlled Metamorphosis."
+  details: |
+    - Xesht has four difficulty tiers; at 50% HP 'Crushing Fists' (five hands slam in sequence), dodge by moving.
+    - Splinter farm variant: Frantic Invasion node (+40% splinters, Breach monsters deal 20% more damage).
+    - Switchblade recommends starting at tier 1-2; tier 4 under-geared = death cycles.
+    - Breachstone ~44 ex in aoeah boss-rush section (0.5 launch price).
+  tags: [breach, xesht, pinnacle, breachstone, lineage-gems]
+  stage: pinnacle
+  requirements:
+    min_dps: 1000000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["1M is timesaver's generic pinnacle estimate, not Xesht-specific", "mobility for Crushing Fists"]
+  playstyle: bossing
+  investment: medium
+  atlas_setup: "Breach sub-tree; Frantic Invasion if farming splinters."
+  loop: "Farm or buy splinters -> craft Breachstone -> Realmgate -> kill Xesht at the highest tier you can do deathless."
+  returns: "0.5: Lineage Support gems at higher tiers, Controlled Metamorphosis; no per-run value in sources."
+  risks: "Controlled Metamorphosis has large resistance penalties; deaths waste the stone."
+
+- id: farm-ritual-omens-standard
+  title: "Ritual altars: Omen and unique farming"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://boostmatch.gg/blog/poe-2/articles/poe2-050-ritual-guide-tribute-king-mists"
+      kind: guide
+      date: "2026-05-28"
+    - url: "https://gamesfuze.com/guides/path-of-exile-2-best-farms-for-0-5-patch/"
+      kind: guide
+      date: "2026-06-01"
+    - url: "https://timesaver.gg/blog/poe2-atlas-guide"
+      kind: guide
+      date: "2026-07-16"
+  summary: "In 0.5 Ritual altars reward only Uniques and Omens; pack size drives Tribute, rarity does nothing for Ritual rewards. Spend all Tribute before leaving the map."
+  details: |
+    - 3-4 altars per map; enemies killed at one altar respawn at later altars, so Tribute compounds.
+    - Unspent Tribute resets when you leave the map.
+    - Favour actions: Buy, Defer (returns later at discount), Reroll (1,000 Tribute per spin per boostmatch), Sacrifice (Audience meter toward the King).
+    - Target: Ritual-exclusive omens (Dextral/Sinistral Annulment, Dextral Erasure, Whittling).
+    - City maps give better altar returns (several guides).
+    - 0.5.0b hotfix 11: rerolling can no longer reduce cost by more than 90%.
+    - 0.5.5: Royal Lenience node lets already-offered Tribute be used to Defer (costs 500% more Offered Tribute); party members get their own Tribute.
+    - domistae: skip mid-game Ritual until the build handles stacked bosses (up to 5).
+  tags: [ritual, omens, uniques, tribute, pack-size]
+  stage: mid_endgame
+  requirements:
+    min_dps: 200000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["generic T15 baseline (timesaver); later altars stack revived monsters, so AoE + defence matter"]
+  juice:   # map_clear / farm_advice clear verdict
+    mechanics: [ritual]
+    tablets: ["Ritual Tablet"]
+  playstyle: mixed
+  investment: medium
+  atlas_setup: "Ritual sub-tree (omen chance, reroll/favour/deferral nodes); Ritual tablets; pack size waystones, ignore rarity."
+  loop: "Run all altars -> buy/defer omens -> spend all Tribute -> leave."
+  returns: "0.5: Omens and uniques; timesaver and gamesfuze call Ritual a top 0.5 currency farm. No reliable per-hour figure."
+  risks: "Omen prices drop through the league; dangerous stacked revives on later altars."
+
+- id: farm-ritual-rite-of-the-nameless
+  title: "Rite of the Nameless (Head of the King, 5-map Ritual chain)"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://boostmatch.gg/blog/poe-2/articles/poe2-050-ritual-guide-tribute-king-mists"
+      kind: guide
+      date: "2026-05-28"
+    - url: "https://www.aoeah.com/news/4538--poe-2-05-best-atlas-tree--map-farming-strats-return-of-the-ancients--poe-2-runes-of-aldur-atlas-guide"
+      kind: guide
+      date: "2026-06-09"
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+  summary: "King in the Mists drops The Head of the King; use it at Caer Tarth to start a 5-map continuous Ritual whose rewards scale per map and end in a pile-up of absorbed bosses. Mageblood/Headhunter are jackpots, Omens are the baseline."
+  details: |
+    - King in the Mists: 4 difficulty tiers, each gives 2 Ritual Atlas points (8 total); always drops one of 5 exclusive uniques; Mageblood eligible at difficulty IV (not guaranteed).
+    - King mechanics: Ritual of Meditation punishes moving, Ritual of Dance punishes standing still.
+    - Rite: 5 maps sharing one Ritual; failing any map resets progress. Final map spawns all absorbed bosses (aoeah). Ritual pinnacle at end: The Bodach (domistae/boostroom).
+    - Head of the King ~83 ex (aoeah, 0.5 launch); boostmatch puts it near 1-2 div.
+    - Expensive version (search snippet, mmogah): City maps with 4 Ritual tablets.
+  tags: [ritual, king-in-the-mists, head-of-the-king, rite-of-the-nameless, mageblood, pinnacle]
+  stage: late_endgame
+  requirements:
+    min_dps: 1000000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["1M = timesaver pinnacle estimate; final map pile-up of bosses 'can destroy weak builds' (aoeah)", "one failure resets the chain"]
+  playstyle: mixed
+  investment: high
+  atlas_setup: "Left-side Ritual nodes (20% free reroll, favour, deferral); City-node 4th tablet slot; tablets: tribute quantity, unique tablet doubling rerolls, area level."
+  loop: "Kill King -> Head of the King -> Caer Tarth -> pick 5 waystones (cheap tablets on non-city early maps, best on later maps) -> run all 5 -> final boss pile-up."
+  returns: "0.5: Omens steady; Mageblood/Headhunter jackpots; aoeah claims 300+ div in 2 days (unverified)."
+  risks: "High entry cost; chain reset on failure; boss pile-up."
+
+- id: farm-ritual-wildwood-forbidden-rites
+  title: "Sacred Bloom / Viridian Wildwood wisps (Forbidden Rites, 0.5.5)"
+  category: farming
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/3999865"
+      kind: dev_post
+      date: "2026-08-27"
+    - url: "https://www.pathofexile.com/forum/view-thread/4000864"
+      kind: patchnotes
+      date: "2026-09-03"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/patch-notes-0-5-5-path-of-exile-2-forbidden-rites/"
+      kind: other
+      date: "2026-09-03"
+    - url: "https://www.iggm.com/news/poe-2-0-5-5-patch-notes-how-ritual-expedition-reshape-forbidden-rites-farming"
+      kind: guide
+      date: "2026-09-04"
+    - url: "https://boostroom.com/blog/poe-2-forbidden-rites-endgame-guide-maps-bosses-progression"
+      kind: guide
+      date: "2026-09-22"
+  summary: "Forbidden Rites only: Ritual can reward a Sacred Bloom that adds the Viridian Wildwood to a cluster of Maps on your Atlas. Inside the Wildwood follow and collect wisp trails; on leaving, monsters in the map are empowered by the collected wisps (more powerful and more rewarding)."
+  details: |
+    - 0.5.5 patch notes: Sacred Bloom 'can add the Viridian Wildwood to a cluster of Maps'; wisps collected inside affect the map's monsters after you leave.
+    - No timer: patch notes describe no time limit; the limiting factor is the Sacred Wisp light counter (exact counter rules unverified).
+    - (community, unverified) Per-wisp-type effects (Primal: normal->magic, Vivid: extra rare mods, Wild: more item rarity, rare Sacred wisp) come from guides only.
+    - Multiple Ritual tablets add an extra altar (if possible) and increase Azmeri wisps collected.
+    - Azmeri Spirits (0.5.5): chance to manifest = 1% per 2% monster empowerment, split between spirits (200% empowerment with one spirit = 100%).
+    - Sacred Blooms are Forbidden Rites league only; the Viridian Wildwood unique map was disabled.
+    - Boostroom warning: over-investing wisps can make monsters strong enough that maps become unfinishable.
+  tags: [ritual, wildwood, wisps, sacred-bloom, forbidden-rites, 0.5.5, league-only]
+  stage: mid_endgame
+  requirements:
+    min_dps: 200000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["generic T15 baseline (timesaver); scale wisp count to your build, empowered monsters are tankier and hit harder"]
+  juice:   # map_clear / farm_advice clear verdict
+    mechanics: [ritual]
+    tablets: ["Ritual Tablet", "Ritual Tablet"]
+  playstyle: clear
+  investment: medium
+  atlas_setup: "Ritual sub-tree + multiple Ritual tablets (more altars, more wisps)."
+  loop: "Run Ritual -> take Sacred Bloom -> apply it (adds the Wildwood to a cluster of maps) -> enter Wildwood, follow and collect wisp trails -> leave and clear the empowered map."
+  returns: "0.5.5: more magic/rare monsters and rarity on that map; no numeric value published."
+  risks: "Map can become unfinishable if over-empowered; league-only."
+
+- id: farm-delirium-fog-emotions
+  title: "Delirium fog: Liquid Emotions and Simulacrum splinters"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://timesaver.gg/blog/poe2-delirium-farming-guide"
+      kind: guide
+      date: "2026-08-22"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/patch-notes-0-5-5-path-of-exile-2-forbidden-rites/"
+      kind: other
+      date: "2026-09-03"
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+  summary: "Run T15-16 maps with Delirium, stay inside the expanding fog and clear fast to raise Deliriousness; farm Liquid Emotions (amulet instils) and 300-splinter Simulacrum stacks."
+  details: |
+    - Node 'Is This About Me or You?' is required for splinters in area level 75+; 'You Can't Scare Me Anymore' enables Potent emotions from uniques.
+    - Fog can spread to adjacent Atlas maps; killing the boss in fog can spawn a Grand Mirror nearby. 0.5.1 stopped fog spreading to Atlas-point maps.
+    - 0.5.5: Recurring Nightmares = +30% Deliriousness for maps in fog (old spread removed); Grand Mirror fog spreads to exactly 10 maps; Delirium packs stop scaling beyond 100% Deliriousness.
+    - Devs expect most players to skip Delirium (domistae).
+  tags: [delirium, liquid-emotions, simulacrum-splinters, instil, t15]
+  stage: mid_endgame
+  requirements:
+    min_dps: 200000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["timesaver: rewards fast clear AND tankiness, slow/squishy builds lose the fog; numbers are generic T15 baseline"]
+  juice:   # map_clear / farm_advice clear verdict (summary: T15-16 with Delirium)
+    mechanics: [delirium]
+    waystone_tier: 15
+    tablets: ["Delirium Tablet"]
+  playstyle: clear
+  investment: medium
+  atlas_setup: "Delirium sub-tree incl. 'Is This About Me or You?' and 'You Can't Scare Me Anymore'; Delirium tablets."
+  loop: "Enter mirror -> clear inside fog -> loot fracturing mirrors/shards -> boss -> sell emotions or bank 300 splinters."
+  returns: "0.5 (timesaver, unverified): Isolation ~10 div, Suffering ~3 div, 300 splinters ~6 div; 6-12+ div/hour at peak."
+  risks: "Fog dissipates on slow clears; pushing deep under-geared kills you."
+
+- id: farm-delirium-simulacrum
+  title: "Simulacrum and Tangmazu (Delirium pinnacle)"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://timesaver.gg/blog/poe2-delirium-farming-guide"
+      kind: guide
+      date: "2026-08-22"
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+    - url: "https://kami-labs.fr/en/path-of-exile-2/patch-notes-0-5-5-path-of-exile-2-forbidden-rites/"
+      kind: other
+      date: "2026-09-03"
+  summary: "300 Simulacrum Splinters open the Simulacrum; completion gives Distilled Emotions and a Simulacrum unique and leads to Tangmazu, the Raven Trickster."
+  details: |
+    - Timesaver: 15 waves, Deliriousness +5%/wave, cap 75% at difficulty 0 up to 115% at difficulty 4; modifiers added at waves 5/8/11; Omniphobia from wave 3, Kosis from wave 5.
+    - Rewards: Distilled Emotion per reward tile; wave-15 unique pool includes Assailum, Perfidy, Collapsing Horizon.
+    - 0.5.5: Omniphobia, Fear Manifest and Raven Trickster lost all elemental resistances; Simulacrum now respects waystone revives (bug fix).
+  tags: [delirium, simulacrum, tangmazu, pinnacle]
+  conflicts: "Wave count: timesaver delirium guide says 15 waves; another timesaver page (search snippet) says 0.5 cut it to 7 waves with 100%->200% Deliriousness. Unresolved."
+  stage: pinnacle
+  requirements:
+    min_dps: 1000000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["1M = generic pinnacle estimate (timesaver)", "sustained damage + strong defences (boostroom)"]
+  playstyle: bossing
+  investment: medium
+  atlas_setup: "Delirium sub-tree."
+  loop: "Bank 300 splinters -> Realmgate -> clear waves, stash loot between waves -> Tangmazu key."
+  returns: "0.5: Distilled Emotions, Simulacrum uniques; value not quantified."
+  risks: "Loot left on ground is destroyed by next wave; wave count unclear."
+
+- id: farm-expedition-tablets-core
+  title: "Expedition with Expedition tablets (core from 0.5.5)"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://kami-labs.fr/en/path-of-exile-2/patch-notes-0-5-5-path-of-exile-2-forbidden-rites/"
+      kind: other
+      date: "2026-09-03"
+    - url: "https://www.pathofexile.com/forum/view-thread/3999865"
+      kind: dev_post
+      date: "2026-08-27"
+    - url: "https://www.iggm.com/news/poe-2-0-5-5-patch-notes-how-ritual-expedition-reshape-forbidden-rites-farming"
+      kind: guide
+      date: "2026-09-04"
+    - url: "https://gamesfuze.com/guides/path-of-exile-2-best-farms-for-0-5-patch/"
+      kind: guide
+      date: "2026-06-01"
+  summary: "From 0.5.5 Expedition is a core Atlas mechanic (Standard and Forbidden Rites); stacking Expedition tablets adds Expeditions, Verisium Remnants and density. Predictable gear and runes early."
+  details: |
+    - Tablet stacking (0.5.5): 1 tablet = +1 Kalguuran Expedition; 2 = +1 Verisium Remnant and +35% density; 3 = +1 more Expedition; 4 = +1 more Remnant and +35% density.
+    - Expedition tablets are not available in the Runes of Aldur league.
+    - New tablet mods: explosion AoE, logbook quantity from Runic monsters, ice-encased bosses, extra Verisium Sentries.
+    - Remnants in logbooks can drop a Runeshape recipe worth 10 Chaos Orbs.
+    - domistae: Expedition is the predictable-gear choice for T1-T8.
+  tags: [expedition, tablets, verisium, remnants, 0.5.5, standard]
+  stage: early_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["no mechanic-specific numbers; Remnant/runic modifiers make monsters much tankier, scale tablet count to the build"]
+  juice:   # map_clear / farm_advice clear verdict (details: 2 tablets = +35% density; 4 = +70%)
+    mechanics: [expedition]
+    tablets: ["Expedition Tablet", "Expedition Tablet"]
+  playstyle: clear
+  investment: low
+  atlas_setup: "Expedition sub-tree (added in 0.5.4); 1-4 Expedition tablets."
+  loop: "Place explosives to chain through remnants/chests -> kill runic monsters -> loot artefacts/logbooks -> next map."
+  returns: "0.5: gamesfuze calls Expedition the best early-league money maker (runes/recipes in demand); no per-hour figure."
+  risks: "Remnant modifiers stack monster power; iggm expects Expedition tablets to replace Irradiated for most farms (opinion)."
+
+- id: farm-expedition-logbooks-grand
+  title: "Grand Expedition / logbook farming with Liquid Verisium rerolls"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.aoeah.com/news/4619--poe-2-054-expedition-farm-guide-logbooks-tablets-atlas--farm-strats"
+      kind: guide
+      date: "2026-06-26"
+    - url: "https://timesaver.gg/blog/poe2-atlas-guide"
+      kind: guide
+      date: "2026-07-16"
+  summary: "0.5.4 added an Expedition Atlas tree and Liquid Verisium; reroll low-slot remnants, detonate high-slot ones, and run Grand Expeditions from logbooks on 8-mod corrupted T15/T16."
+  details: |
+    - Nodes (aoeah): Double or Nothing (25% extra runic mod), Steady Development (+1 Remnant), Strategic Advantage, Calculated Investment, Detailed Records (+1 logbook level), Liquid Verisium exchange node.
+    - 600 raw Verisium -> 1 Liquid Verisium at Farrow; rerolls a remnant's rewards and slot count; rule of thumb: reroll anything under 6 slots.
+    - Grand Expedition: +1 area level and up to 3 map-wide mods; Aldur's Saga sets rune-slot floors 5/6/7.
+    - Logbooks from quest bosses, runic monster flagpoles (~2-3 per map claimed), or Currency Exchange (~83 ex).
+    - Per aoeah, only Irradiated tablets affect Grand Expeditions.
+  tags: [expedition, logbooks, grand-expedition, liquid-verisium, aldurs-saga, juiced]
+  stage: late_endgame
+  requirements:
+    min_dps: 500000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["stacked runic mods / Power Runes make monsters very tanky; DPS picked from timesaver upper band, not Expedition-specific"]
+  juice:   # map_clear / farm_advice clear verdict (details: Grand Expedition +1 area level)
+    mechanics: [expedition]
+    tablets: ["Irradiated Tablet"]
+    area_level_plus: 1
+  playstyle: clear
+  investment: high
+  atlas_setup: "Expedition tree (Desert biome preferred by aoeah) + Atlas master reroll passive; Irradiated tablets for Grands."
+  loop: "Scout remnants -> Liquid Verisium reroll low-slot ones -> detonate -> run logbooks/Grands in 8-mod T15."
+  returns: "0.5.4 (aoeah, unverified): mid-budget Grands ~22-25 div/h, Aldur's Saga ~30 div/h at 24-30 div entry; lineage boss rush ~27 div/h."
+  risks: "Very high variance; bugged/empty Grands; near-invulnerable remnant mobs."
+
+- id: farm-essence-vaal
+  title: "Essence farming with Vaal upgrades"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.aoeah.com/news/4538--poe-2-05-best-atlas-tree--map-farming-strats-return-of-the-ancients--poe-2-runes-of-aldur-atlas-guide"
+      kind: guide
+      date: "2026-06-09"
+    - url: "https://gamesfuze.com/guides/poe-2-atlas-progression-guide-after-patch-0-5-early-path/"
+      kind: guide
+      date: "2026-06-02"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/patch-notes-0-5-5-path-of-exile-2-forbidden-rites/"
+      kind: other
+      date: "2026-09-03"
+  summary: "Low-risk farm: Essence nodes are a recommended early Atlas pick; open essences, Vaal the good ones (perfect / greater battle essences), sell in bulk."
+  details: |
+    - Nodes (aoeah): Essence Housing (Abrasion), Crystalline Patterns (Battle essences), Corrupted Lattices (two Vaal Orbs for one).
+    - Tablets: Overseer (two additional essences), Irradiated (increased chance to contain essences).
+    - 0.5.5: Doryani's Refined Formula option removed, replaced by Archaic Corruption (monsters released from essences are Corrupted).
+    - Skip Delirium and Ritual in these maps (aoeah).
+  tags: [essence, vaal, budget, low-risk, early-atlas]
+  stage: early_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["no numbers in sources; essence-released monsters are normal map threat"]
+  juice:   # map_clear / farm_advice clear verdict (details: Overseer + Irradiated tablets)
+    mechanics: []
+    tablets: ["Overseer Tablet", "Irradiated Tablet"]
+  playstyle: clear
+  investment: low
+  atlas_setup: "Essence cluster + tablet modifier nodes; Overseer and Irradiated tablets."
+  loop: "Run maps, open every essence, Vaal perfect/greater battle essences, bulk-sell."
+  returns: "0.5 (aoeah, unverified): ~1-2 div/hour."
+  risks: "Most essences are low value; bulk selling needs buyers."
+
+- id: farm-t16-negative-rarity-bases
+  title: "T16 'negative rarity' white-base farm (triple Abyss)"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.aoeah.com/news/4538--poe-2-05-best-atlas-tree--map-farming-strats-return-of-the-ancients--poe-2-runes-of-aldur-atlas-guide"
+      kind: guide
+      date: "2026-06-09"
+  summary: "Dense T16 maps with three Abyss tablets and rarity removed to farm high-tier exceptional white bases; claimed 10-20+ div per map at 0.5 launch."
+  details: |
+    - Atlas: all exceptional-item nodes, explicit map mod effect, pack size/magic/rare nodes; avoid rarity nodes.
+    - Tablets: 1 Irradiated Precursor (Overseer for sustain) + 3 Abyss.
+    - Waystone: T16, >15% pack size, effectiveness; strip rarity mods with Omen of Chaotic Rarity + Chaos Orb.
+    - Clear the full map, boss last.
+  tags: [t16, white-bases, exceptional-items, abyss, juiced]
+  stage: late_endgame
+  requirements:
+    min_dps: 500000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["T16 corrupted maps; numbers are generic upper-band estimates"]
+  juice:   # map_clear / farm_advice clear verdict (details: T16, 1 Irradiated + 3 Abyss tablets)
+    mechanics: [abyss]
+    waystone_tier: 16
+    tablets: ["Irradiated Tablet", "Abyss Tablet", "Abyss Tablet", "Abyss Tablet"]
+  playstyle: clear
+  investment: medium
+  atlas_setup: "Exceptional item nodes, pack size/rare nodes, no rarity nodes; Doryani master with one extra revive."
+  loop: "Clear map entirely, loot bases, boss last, stash mid-map via portals."
+  returns: "0.5 launch (aoeah): 10-20+ div/map vs ~3 div entry. Single seller source, likely stale."
+  risks: "Bugs listed by source (throwing charm, Temporal Bubble, unkillable boss); one-revive mod is high risk."
+
+- id: farm-vaal-temple-atziri
+  title: "Vaal Temple (Fate of the Vaal): Architect and Atziri"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://timesaver.gg/blog/poe2-vaal-temple-farming-guide"
+      kind: guide
+      date: "2026-07-11"
+    - url: "https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html"
+      kind: guide
+    - url: "https://boostroom.com/blog/poe-2-forbidden-rites-endgame-guide-maps-bosses-progression"
+      kind: guide
+      date: "2026-09-22"
+  summary: "Build a temple path with room tiles, kill the Architect (Xipocado) at area level 75+ to open the Royal Access Chamber, then reach and kill Atziri; source of Orbs of Sacrifice and corruption uniques."
+  details: |
+    - Temple pathing: connect entrance to Royal Access Chamber and Atziri's room without dead ends; Doryani opens Atziri's door.
+    - Architect kill = partial reset; Atziri kill = large reset (Architect must be killed again).
+    - Rewards: Orbs of Sacrifice (only source per timesaver), Atziri corruption uniques, Vaal currency.
+    - Throughput 'mid', below Expedition and Abyss (timesaver). Devs expect most players to skip Fate of the Vaal (domistae); late-game use is uber crafting.
+  tags: [vaal, temple, atziri, architect, orb-of-sacrifice, fate-of-the-vaal]
+  stage: late_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["Architect requires area level 75+", "body-part room buffs are lost on death -> bad for builds that die often (domistae)"]
+  playstyle: bossing
+  investment: medium
+  atlas_setup: "Fate of the Vaal tree: reward quantity/chamber rewards first, then pathing/room cost, then boss/corruption notables."
+  loop: "Place tiles toward Architect -> kill -> next run path to Atziri -> kill -> turn in medallion -> rebuild."
+  returns: "0.5: Orbs of Sacrifice, Atziri uniques; no per-hour figure."
+  risks: "Pathing puzzle learning curve; a bad layout wastes a run."
+
+- id: farm-boss-rush-keys
+  title: "Boss rush: Breachlords, King in the Mists, Patriarch/Matriarch Halls"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.aoeah.com/news/4538--poe-2-05-best-atlas-tree--map-farming-strats-return-of-the-ancients--poe-2-runes-of-aldur-atlas-guide"
+      kind: guide
+      date: "2026-06-09"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/atlas-poe2-0-5-debloquer-tous-les-points/"
+      kind: guide
+      date: "2026-06-01"
+  summary: "For bossers: stock Breachstones and Audiences with the King, travel with cheap blue waystones, and kill Halls/Breachlords/King without clearing; sell keys and boss drops."
+  details: |
+    - Travel: one Delirium tablet (~5% Grand Mirror per map), optional Powerful Map Bosses tablet.
+    - Halls: three Irradiated tablets with ~36-40% waystone quantity; target 95-105%+ waystone drop chance.
+    - Halls are marked by light beams on the Atlas (kami-labs).
+    - 0.5 launch prices (aoeah): Breach Lord sack ~5.4 div, Head of the King ~1.8, Origin Cradle ~3.5, Spark ~2.4.
+  tags: [bossing, breachlord, king-in-the-mists, patriarch-hall, matriarch-hall, keys]
+  stage: late_endgame
+  requirements:
+    min_dps: 1000000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["single-target build; 1M from timesaver pinnacle estimate, Halls/map bosses ~200-500k+"]
+  playstyle: bossing
+  investment: medium
+  atlas_setup: "Any tree; generic tablet effect nodes; 50% Lineage Support in Forest mastery (aoeah)."
+  loop: "Commit to one direction, kill bosses only, collect keys, sell."
+  returns: "0.5 (aoeah, unverified): 20+ div/hour."
+  risks: "Boss key prices volatile; deaths cost keys."
+
+- id: farm-lineage-gem-unique-maps
+  title: "Lineage Support gem hunt on special unique maps"
+  category: farming
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://www.aoeah.com/news/4538--poe-2-05-best-atlas-tree--map-farming-strats-return-of-the-ancients--poe-2-runes-of-aldur-atlas-guide"
+      kind: guide
+      date: "2026-06-09"
+  summary: "Scout for Sacred Reservoir and Jade Isles maps whose bosses are claimed to drop expensive Lineage Support gems (Garrick's Resolve, Rakiata's Flow); heavy RNG, drop source unconfirmed."
+  details: |
+    - Nodes: Memories of the Maraketh / Memories of the Kurui (+15% Lineage drop), Untold Histories (35%), Partial Translations (20%).
+    - Setup on target maps: three tablets with increased waystone quantity; T15+ six-mod corrupted waystones; 120-130%+ waystone drop chance.
+    - Source itself says the boss drop is unconfirmed.
+  tags: [lineage-gems, unique-maps, high-variance]
+  stage: late_endgame
+  requirements:
+    min_dps: 500000
+    min_ehp: 3000
+    resists_capped: true
+    min_chaos_res: null
+    other: ["generic upper-band estimate; target maps are corrupted T15+"]
+  playstyle: mixed
+  investment: medium
+  atlas_setup: "Lineage drop nodes + waystone quantity tablets."
+  loop: "Farm normally, switch to full setup only when a target map is found."
+  returns: "0.5 launch (aoeah): Garrick's Resolve ~180 div, Rakiata's Flow ~100 div; drop rate unknown."
+  risks: "Pure RNG; unconfirmed drop source."
+
+- id: farm-trial-of-chaos-0-5-5
+  title: "Trial of Chaos after the 0.5.5 rework"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/3999865"
+      kind: dev_post
+      date: "2026-08-27"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/patch-notes-0-5-5-path-of-exile-2-forbidden-rites/"
+      kind: other
+      date: "2026-09-03"
+    - url: "https://boostroom.com/blog/poe-2-forbidden-rites-endgame-guide-maps-bosses-progression"
+      kind: guide
+      date: "2026-09-22"
+  summary: "0.5.5 made Trial of Chaos a pausable, room-by-room farm: reward chest after every room, endgame trials up to 30 rooms, rewards only Currency and Soul Cores, and all three Trialmaster Fragments possible in one run."
+  details: |
+    - Official: pause between rooms, mostly 'slay' objectives, new Wager modifiers, endgame trials 30 rooms.
+    - Patch notes summary: 10-trial Inscribed Ultimatum can be continued twice; each continued success gives a different Trialmaster Fragment; double-or-nothing currency wager.
+    - Inherent bonuses scale with area level (Atlas passives do not apply inside).
+    - Corrupted items removed from rewards; 17 new Soul Cores.
+  tags: [trial-of-chaos, ultimatum, soul-cores, trialmaster, 0.5.5]
+  stage: mid_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["no numbers; difficulty scales by room and wager modifiers"]
+  playstyle: mixed
+  investment: low
+  atlas_setup: "Not affected by Atlas passives (inherent area-level bonuses instead)."
+  loop: "Use Inscribed Ultimatum -> clear rooms, take chest each room -> add wagers if safe -> pause/exit when risky."
+  returns: "0.5.5: currency and Soul Cores; Trialmaster Fragments. No value figures."
+  risks: "Wager modifiers 'substantially' raise danger."
+
+- id: farm-runes-of-aldur-remnants
+  title: "Runes of Aldur: Ezomyte Remnants and Verisium (league mechanic)"
+  category: farming
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://www.poe-vault.com/poe2/guides/runes-of-aldur-league-guide"
+      kind: guide
+    - url: "https://gamesfuze.com/guides/path-of-exile-2-best-farms-for-0-5-patch/"
+      kind: guide
+      date: "2026-06-01"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/patch-notes-0-5-5-path-of-exile-2-forbidden-rites/"
+      kind: other
+      date: "2026-09-03"
+  summary: "Runes of Aldur league: engrave Runic Recipes at Ezomyte Remnants to pick a reward and fight empowered packs; Verisium funds Runeforging (Runic Ward). In endgame, Remnants appear inside Expeditions."
+  details: |
+    - Every campaign zone has one Remnant; runes chosen set reward, monster mods and waves.
+    - Verisium from Remnants -> Runeforging (armour gets Runic Ward, a backup pool consumed after Life).
+    - Endgame: Remnants spawn within Expeditions, their mods apply to the whole explosion chain.
+    - gamesfuze: runes and rune recipes in very high demand early league -> Expedition/Runesmithing 'likely the single best' early money farm.
+    - 0.5.5: Verisium Anvil unlockable outside Runes of Aldur (Act 4 Runeseeker quest); Expedition tablets not in Runes of Aldur league.
+  tags: [runes-of-aldur, remnants, verisium, runeforging, runic-ward, league-start, league-only]
+  stage: campaign
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: false
+    min_chaos_res: null
+    other: ["campaign/early mapping content; scale remnant difficulty with rune choice"]
+  playstyle: mixed
+  investment: none
+  atlas_setup: "Endgame: Expedition nodes (remnants inside Expeditions)."
+  loop: "Do every Remnant while levelling for Verisium/runes, then Expedition remnants in maps."
+  returns: "0.5 league start: runes/recipes sell well early; no figures."
+  risks: "poe-vault guide was pre-launch; details may differ in live game."
+
+- id: farm-1-0-commanders-atlas
+  title: "1.0 Conquerors of Wraeclast: Commanders farming the Atlas"
+  category: farming
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917/page/1"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      kind: poe2db
+  summary: "Pre-release: in the 1.0 league Commanders lead armies on Atlas missions and collect rewards over time. Official 1.0.0 notes confirm the real-time system: 'Assign your commander with troops and Waystones, and they'll send their army to clear maps and collect the rewards.' The cap of 3, Towers and Tablet hunting are not in official 1.0.0 notes."
+  details: |
+    - Official 1.0.0 notes (pathofexile2.com post 683): "a new real-time endgame system that lets you delegate your Atlas progression to your own commanders"; commanders get troops and Waystones and clear maps for rewards.
+    - Press release 2026-11-12: up to 3 independent Commanders, lead armies on Atlas missions, explore and collect rewards over time.
+    - poe2db (not in official 1.0.0 notes): stronghold growth unlocks them; can complete Towers or hunt rewards using Tablets.
+    - Nothing published on efficiency, timers or reward size. Re-check after 2026-12-11 launch.
+  tags: ["1.0", conquerors-of-wraeclast, commanders, stronghold, pre-release]
+  stage: early_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: false
+    min_chaos_res: null
+    other: ["passive system; no character requirements published"]
+  playstyle: afk_safe
+  investment: low
+  atlas_setup: "Unknown before launch; feeds Waystones/Tablets to Commanders (poe2db)."
+  loop: "Grow stronghold -> unlock Commanders -> assign troops + Waystones/Tablets -> collect rewards. Details unknown."
+  returns: "1.0: unknown."
+  risks: "All pre-release info; mechanics may change at launch."
+
+- id: farm-1-0-castle-sieges
+  title: "1.0 Conquerors of Wraeclast: faction castle sieges"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917/page/1"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      kind: poe2db
+  summary: "Official 1.0.0 notes: after completing the endgame storyline, players team up with their faction to conquer Wraeclast — over 100 castles to siege per league; capturing a castle from another faction gives increased item rarity and access to special maps with rewarding modifiers; held castles are Atlas launch points; castle treasury rooms hold gold, items and a reforging material."
+  details: |
+    - Official 1.0.0 (pathofexile2.com post 683): "There are over 100 castles to siege across the league. Capture a castle from another faction to gain various benefits, including increased item rarity and access to special maps with rewarding modifiers. In addition, any castle held by your faction can serve as a launching point for exploring the Atlas."
+    - Official: treasury rooms contain gold, useful items and often a new material that replaces unwanted mods with random fractured mods (locked through further crafting).
+    - Press release: "special Hunting Grounds, strategic advantages" — the name Hunting Grounds is not in official 1.0.0 notes.
+  tags: ["1.0", conquerors-of-wraeclast, siege, castles, factions, reforging, pre-release]
+  conflicts: "Storyline antagonist: press release says Maraketh clan bound to vampire lord Severa; poe2db says Sanguar bloodline / Blood Lord. Official 1.0.0 notes: 'prevent the awakening of the ancient Blood Lord'."
+  stage: late_endgame
+  requirements:
+    min_dps: null
+    min_ehp: null
+    resists_capped: true
+    min_chaos_res: null
+    other: ["gated behind finishing the endgame storyline (official 1.0.0 notes)"]
+  playstyle: mixed
+  investment: medium
+  atlas_setup: "Unknown before launch."
+  loop: "Finish storyline -> join faction -> siege castles -> farm special maps from held territory. Details unknown."
+  returns: "1.0: rarity bonus + special maps + treasury; values unknown."
+  risks: "Pre-release; faction PvE competition dynamics unknown."

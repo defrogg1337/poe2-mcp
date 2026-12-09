@@ -1,0 +1,1416 @@
+# Build archetypes (PoE2) + common build mistakes.
+# Researched 2026-12-08. Live patch: 0.5.5h ("The Forbidden Rites"). 1.0 launches 2026-12-11.
+# IMPORTANT: as of 2026-12-08 the official 1.0 patch notes were NOT yet published
+# (pathofexile.com Early Access Patch Notes forum shows only 0.5.5x threads). All status_1_0 values
+# are based on GGG announcements (press release 2026-11-12, ExileCon 2026, class intro posts) only.
+# Schema: docs/CONTENT_SCHEMA.md (category build) + build-specific fields.
+
+# =====================================================================
+# 0.5.5 LEAGUE-START / ENDGAME ARCHETYPES
+# =====================================================================
+
+- id: arch-ice-shot-deadeye
+  title: "Ice Shot Deadeye (Ranger)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/ice-shot-deadeye-build-guide"
+      kind: guide
+      date: "2026-09-04"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+    - url: "https://poe2db.tw/us/Ice_Shot"
+      kind: poe2db
+  summary: "S-tier 0.5.5 league starter (Fubgun list): Ice Shot clears, Snipe kills frozen bosses. Fast start from Deadeye speed nodes and Tailwind, 1-2 button mapping."
+  details: |
+    - Ice Shot (Bow; Attack/Projectile/Cold) releases shard projectiles on hit; Snipe is the timed big hit, best against Frozen enemies (gets bonus damage and full cold conversion vs frozen).
+    - Utility: Tornado Shot, Escape Shot, Ice-Tipped Arrows, Barrage, Freezing Salvo; persistent: Herald of Ice, Wind Dancer, Combat Frenzy.
+    - Crit scaling; switch to crit around level 75 (earlier with Slivertongue).
+    - Anoints mentioned: Serrated Edges (early), Climate Change, Zarokh's Gift.
+  tags: [deadeye, ranger, bow, ice-shot, snipe, cold, freeze, crit, league-starter, evasion]
+  class: "Ranger"
+  ascendancy: "Deadeye"
+  main_skills: ["Ice Shot", "Snipe", "Tornado Shot", "Barrage"]
+  key_supports: ["Ice-Tipped Arrows (skill)", "Blind II", "Herald of Ice", "Combat Frenzy", "Rakiata's Flow (lineage support, expensive)"]
+  scaling: "Crit chance/crit damage bonus, freeze uptime for Snipe, Herald of Ice explosions, projectile levels, Point Blank / Bullseye"
+  defenses: "Evasion + Deflection, freeze as control, Wind Dancer; capped resists"
+  key_items: ["Hyrri's Ire", "Cadiro's Gambit", "Slivertongue", "Garukhan's Resolve", "Headhunter (late)"]
+  budget: league_start
+  strengths: ["Very fast mapping", "Good single target with Snipe on frozen enemies", "Avoids most hits"]
+  weaknesses: ["Snipe timing is demanding", "Weak to damage over time (evasion does not stop DoT)"]
+  common_mistakes: ["Casting Snipe on non-frozen bosses", "Going crit before having enough base crit chance", "Ignoring chaos res / DoT defense on an evasion character"]
+  status_1_0: "changed (official 1.0.0 notes, pathofexile2.com post 683): Ice Shot is now a Tier 5 skill gem; its Shards always fire 7 projectiles (was 8-11 at gem 9-20) and the shard count can no longer be modified; Ice Tipped Arrows is Tier 9 and its fragments trigger once per enemy per use. Preview sites still list Deadeye among 'safe' 1.0 starters (opinion)."
+
+- id: arch-twister-gemling
+  title: "Twister Gemling Legionnaire (Mercenary, spear)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/gemling-legionnaire-twister-build-guide"
+      kind: guide
+      date: "2026-11-04"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+    - url: "https://poe2db.tw/us/Twister"
+      kind: poe2db
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+  summary: "S-tier 0.5.5 starter that scales to multi-mirror: Whirling Slash stages + Twister consuming elemental ground, multiplied by Barrage. Mercenary is officially reworked for 1.0 — re-check before recommending."
+  details: |
+    - Twister is a Spear skill (Attack/Projectile/Wind); whirlwinds from other skills are consumed to create extra twisters.
+    - Loop: Whirling Slash (kept at gem level 1, weapon set 1) -> Twister; Barrage + frenzy charges multiply twisters; Berserk for DPS (life degen).
+    - The Taming (ring) provides all three elemental ground effects; Berek's Grip/Pass/Respite are budget substitutes; Wake of Destruction automates shocked ground.
+    - Gemling gem-quality min-maxing is the late-game depth.
+  tags: [gemling, mercenary, spear, twister, whirling-slash, barrage, wind, league-starter]
+  class: "Mercenary"
+  ascendancy: "Gemling Legionnaire"
+  main_skills: ["Twister", "Whirling Slash", "Barrage", "Berserk"]
+  key_supports: ["Frost Nexus", "Salvo", "Armour Break III", "Armour Explosion", "Vitality II", "Pressure Points"]
+  scaling: "Number of twisters (Whirling Slash stages, Barrage repeats), elemental ground conversion, flat elemental on weapon set 2, gem quality"
+  defenses: "Evasion/ES hybrid with life, Vitality recovery, consecrated ground regen"
+  key_items: ["The Taming", "Berek's Grip/Pass/Respite", "Wake of Destruction", "Lavianga's Spirits", "Mageblood (late)"]
+  budget: league_start
+  strengths: ["Very fast", "Very high DPS", "Huge min-max ceiling"]
+  weaknesses: ["Multi-button", "Weak Act 1", "Fragile early", "Single target suffers without walls"]
+  common_mistakes: ["Levelling Whirling Slash above 1 / putting it in the wrong weapon set", "No elemental ground source before The Taming", "Running Berserk without life recovery"]
+  status_1_0: "nerfed (official 1.0.0 notes, pathofexile2.com post 683): Twister 65-171% attack damage at gem 1-20 (was 80-232%) and Twisters fired together hit a target at most once per 1 s (was 0.66 s); Gemling Advanced Thaumaturgy quality: Twister 20% more Duration (was 20% more Projectile Speed), Whirling Slash elemental whirlwinds +15% damage as that element (was 10% more Attack Speed), Barrage 10% chance not to remove charges (was 20%). Mercenary changes are ascendancy-level (Gemling, Witch Hunter, Tactician), not class-level. (The unofficial mirror had attributed the Whirlwind Lance line to Twister.)"
+
+- id: arch-grim-pillars-oracle
+  title: "Grim Pillars Spell Totem Oracle (Druid)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/grim-pillars-spell-totem-oracle-build-guide"
+      kind: guide
+      date: "2026-09-07"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+    - url: "https://poe2db.tw/us/Grim_Pillars"
+      kind: poe2db
+  summary: "S-tier 0.5.5 starter: Spell Totem casting Grim Pillars (Kalguuran cold nova spell), Entangle/Bone Cage for clear. Very tanky, no required uniques, SSF-friendly."
+  details: |
+    - Grim Pillars (Kalguuran/Expedition skill gem, added 0.5.0) spends Runic Ward to erupt ice-crystal spears; totems cast it repeatedly.
+    - Gem level is the biggest lever (level 10 roughly doubles level 7). Thaumaturgic Flux thresholds: Flux 18 needs gem level 78, 19 -> 84, 20 -> 90.
+    - Totem cap: 1 base, 2 at Spell Totem 14, 3 with Unnamed Heartwood, 6 with Ancestral Bond (75 Spirit per totem, 63 with Efficient Inscriptions).
+    - Purity Sceptre so aura supports do not cost Spirit. Weapon-set passives are mandatory: wrong allocation despawns totems.
+    - Grim Pillars gem drop source is hard to get in 0.5.5 — may need trade.
+  tags: [oracle, druid, totem, grim-pillars, cold, spell, league-starter, ssf, kalguuran]
+  class: "Druid"
+  ascendancy: "Oracle"
+  main_skills: ["Grim Pillars (via Spell Totem)", "Entangle", "Bone Cage", "Bonestorm"]
+  key_supports: ["Spell Totem (meta)", "Biting Frost I", "Spell Cascade", "Living Lightning", "Corrosion", "Rakiata's Flow"]
+  scaling: "Grim Pillars gem level, totem count, % physical/spell damage, cast and totem placement speed; crit respec at 80+"
+  defenses: "Totems absorb aggro; life version with capped res or CI energy-shield version"
+  key_items: ["Purity Sceptre", "Wand with +spell levels", "Gemcutter's Prisms", "Unnamed Heartwood"]
+  budget: league_start
+  strengths: ["High clear and boss damage", "Very defensive playstyle", "No uniques required"]
+  weaknesses: ["Weak levels 6-13", "Heavy on CPU/GPU", "Gem acquisition", "Totem playstyle polarizing"]
+  common_mistakes: ["Not raising Grim Pillars level", "Misallocated weapon-set passives", "Linking supports to auras on a non-Purity sceptre (extra Spirit cost)"]
+  status_1_0: "risk (official 1.0.0 notes, pathofexile2.com post 683): Grim Pillars nerfed (eruption 74-111 cold at gem 20, was 99-149; explosion 128-191, was 159-239; 5 pillars, was 8; cast time 1.0 s, was 0.7 s); totem skill costs are now paid by the player and totems share your cooldowns; Oracle Harmony Within adds 50% Cost Efficiency for totem skills. Totem/Oracle was a 'safe' pick on preview sites before the notes."
+
+- id: arch-falling-thunder-martial-artist
+  title: "Falling Thunder Martial Artist (Monk)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/falling-thunder-martial-artist-build-guide"
+      kind: guide
+      date: "2026-11-25"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+    - url: "https://poe2db.tw/us/Falling_Thunder"
+      kind: poe2db
+  summary: "S-tier 0.5.5: quarterstaff Falling Thunder spending stored Power Charges, near-100% crit, Herald of Ice explosions for clear. Slow start before first ascendancy."
+  details: |
+    - Falling Thunder (Quarterstaff; Melee/Slam/Projectile/Lightning) consumes Power Charges.
+    - Power charge generation: Ailith's Chimes. Martial Master is a Combo ascendancy node (projectile/AoE hits build Combo; poe2wiki Combo) - it does not generate Power Charges.
+    - (community, Maxroll) Building 6 Power Charges before casting applies to the endgame setup with Whirling Assault, not to leveling.
+    - Endgame CI variant: Whirling Assault clear, Reaper's Invocation, Mantra of Destruction.
+    - Ascendancy notables used: Martial Master, Martial Adept, Way of the Stonefist, Runic Meridians, Hollow Focus Technique.
+  tags: [martial-artist, monk, quarterstaff, falling-thunder, power-charges, crit, lightning, herald-of-ice]
+  class: "Monk"
+  ascendancy: "Martial Artist"
+  main_skills: ["Falling Thunder", "Whirling Assault", "Herald of Ice", "Frozen Locus"]
+  key_supports: ["Culmination II", "Nova Projectiles I", "Blindside", "Pinpoint Critical"]
+  scaling: "Power charges stored, crit damage bonus, extra elemental damage (Heart of the Well, Innervate)"
+  defenses: "ES + Evasion + Deflection, curse immunity, optional Chaos Inoculation"
+  key_items: ["Ailith's Chimes", "Shavronne's Satchel", "Prism of Belief", "Heart of the Well", "Sinister Quarterstaff base"]
+  budget: low
+  strengths: ["Great scaling", "High boss damage", "Versatile (bow / Twister variants)"]
+  weaknesses: ["Melee", "Rough Act 1", "Combo-based"]
+  common_mistakes: ["Casting Falling Thunder with few power charges", "No freeze source so Herald of Ice never triggers"]
+  status_1_0: "unknown. Martial Artist cited by preview sites as safe 1.0 starter (unverified)."
+
+- id: arch-hollow-form-whirling-assault-ma
+  title: "Hollow Form Whirling Assault Martial Artist (Monk)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/hollow-form-whirling-assault-martial-artist-build-guide"
+      kind: guide
+      date: "2026-09-03"
+    - url: "https://instant-carry.com/blog/best-path-of-exile-2-league-starter-builds-to-watch-for-version-1-0/"
+      kind: other
+  summary: "Quarterstaff Whirling Assault channel build on Martial Artist; several 0.5.5 tier lists put it at/near the top and preview sites name it a near-gearless 1.0 starter."
+  details: |
+    - Maxroll maintains both a plain and a Hollow Form Whirling Assault Martial Artist guide for 0.5.5.
+    - Third-party 0.5.5 rankings (Mobalytics-derived) place Whirling Assault MA at the top of league-start lists; Fubgun's list prefers Falling Thunder.
+    - Details of supports were not verified in this pass — consult the Maxroll guide.
+  tags: [martial-artist, monk, quarterstaff, whirling-assault, hollow-form, league-starter]
+  class: "Monk"
+  ascendancy: "Martial Artist"
+  main_skills: ["Whirling Assault"]
+  key_supports: ["unknown (see guide)"]
+  scaling: "Attack speed, crit, elemental extra damage via Martial Artist nodes"
+  defenses: "Evasion/ES/Deflection"
+  key_items: ["unknown (see guide)"]
+  budget: league_start
+  strengths: ["Smooth channel clear", "Low gear requirement (per preview sites)"]
+  weaknesses: ["Melee range", "Details unverified"]
+  common_mistakes: ["Unverified — use generic bmist-* checks"]
+  status_1_0: "unknown."
+
+- id: arch-oil-barrage-martial-artist
+  title: "Oil Barrage Martial Artist (Monk)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/oil-barrage-martial-artist-build-guide"
+      kind: guide
+      date: "2026-09-04"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+  summary: "A-tier (Fubgun): huge boss damage but needs a 2-3 s channel per pack, so mapping is slower and clunkier."
+  details: |
+    - Rated A tier for 0.5.5 league start by Fubgun; Maxroll guide exists.
+  tags: [martial-artist, monk, oil, barrage, bossing]
+  class: "Monk"
+  ascendancy: "Martial Artist"
+  main_skills: ["Oil Barrage"]
+  key_supports: ["unknown (see guide)"]
+  scaling: "Channel stacks, fire/ignite from oil"
+  defenses: "Evasion/ES"
+  key_items: ["unknown"]
+  budget: low
+  strengths: ["Huge boss damage"]
+  weaknesses: ["2-3 s channel per pack", "Clunky mapping"]
+  common_mistakes: ["Using as a pure mapper without a separate clear skill"]
+  status_1_0: "unknown."
+
+- id: arch-flameblast-oil-grenade-gemling
+  title: "Flameblast + Oil Grenade Gemling Legionnaire (Mercenary)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/flameblast-oil-grenade-gemling-build-guide"
+      kind: guide
+      date: "2026-09-09"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+  summary: "S-tier (Fubgun): several million DPS for few divines, strong for Expedition and boss carries; slow and demands a good PC."
+  details: |
+    - Flameblast detonated on Oil Grenade ground.
+    - Mercenary is in GGG's 'major rework' list for 1.0 (grenade/ammo handling may change).
+  tags: [gemling, mercenary, flameblast, oil-grenade, fire, bossing, expedition]
+  class: "Mercenary"
+  ascendancy: "Gemling Legionnaire"
+  main_skills: ["Flameblast", "Oil Grenade"]
+  key_supports: ["unknown (see guide)"]
+  scaling: "Flameblast stages, fire damage, oil exposure"
+  defenses: "unknown"
+  key_items: ["unknown"]
+  budget: low
+  strengths: ["Very high DPS per divine", "Boss carries"]
+  weaknesses: ["Slow", "Performance heavy"]
+  common_mistakes: ["Not laying oil before Flameblast"]
+  status_1_0: "risk. Official 1.0.0 notes (pathofexile2.com post 683): no class-level Mercenary change, but crossbow skills reworked; each Grenade fired consumes 1 cooldown and extra Grenades fire as a quick barrage; Flameblast cooldown removed; Gemling Advanced Thaumaturgy quality for Flameblast cut to 10% more damaging-ailment magnitude per stage (was 40%) and for Oil Barrage (not Oil Grenade, as the unofficial mirror said) changed to 25% of damage as extra Lightning."
+
+- id: arch-grenade-gemling-leveling
+  title: "Grenade Gemling Legionnaire (campaign speed starter)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+    - url: "https://maxroll.gg/poe2/build-guides/grenade-mercenary-leveling-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "A-tier stepping stone: one of the fastest 0.5.5 campaigns, but meant to be swapped after 20-30 hours."
+  details: |
+    - Explosive Grenade / Gas Grenade crossbow levelling (Maxroll has variants for Witchhunter, Tactician, Gemling).
+  tags: [gemling, mercenary, grenade, crossbow, leveling, campaign]
+  class: "Mercenary"
+  ascendancy: "Gemling Legionnaire"
+  main_skills: ["Explosive Grenade", "Gas Grenade"]
+  key_supports: ["unknown"]
+  scaling: "Grenade damage, crossbow flat"
+  defenses: "unknown"
+  key_items: []
+  budget: league_start
+  strengths: ["Very fast campaign"]
+  weaknesses: ["Falls off; transition build"]
+  common_mistakes: ["Staying on it into mid-endgame instead of transitioning"]
+  status_1_0: "risk: 1.0 campaign is longer (Acts 5-6; Cruel is not mentioned in the official notes). Official 1.0.0 notes (pathofexile2.com post 683): each Grenade fired consumes 1 cooldown, extra Grenades fire as a quick barrage; Explosive and Cluster Grenade consume 5 Heat (was 15); Gas Grenade cooldown charges scale to 6 at gem level 20 and its damage went up; Long Fuse grenades can be detonated early. No class-level Mercenary change (ascendancies changed)."
+
+- id: arch-galvanic-tactician
+  title: "Tactician crossbow buff-stacker ('Galvanic' build)"
+  category: build
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+  summary: "S-tier on Fubgun's 0.5.5 list (Ruetoo build): called the best crossbow build of the patch, campaign to multi-mirror, near one-button. Exact skill setup not verified."
+  details: |
+    - Only source is a third-party summary of Fubgun's video. Verify the actual gem names before advising.
+  tags: [tactician, mercenary, crossbow, galvanic]
+  class: "Mercenary"
+  ascendancy: "Tactician"
+  main_skills: ["unknown crossbow ammo skill (Galvanic)"]
+  key_supports: ["unknown"]
+  scaling: "unknown"
+  defenses: "unknown"
+  key_items: []
+  budget: league_start
+  strengths: ["Scales from campaign to mirror tier", "Near one-button"]
+  weaknesses: ["Unverified details"]
+  common_mistakes: []
+  status_1_0: "risk. Official 1.0.0 notes (pathofexile2.com post 683): Galvanic Shards is renamed Shockburst Shards, can no longer Shock, build Electrocution or Chain (pulses on Shocked enemies instead), and is now a Tier 9 skill; Shockburst Rounds became Galvanic Rounds (can Shock, chaining beams); crossbow ammo skills reload in the background; Tactician 'Whoever Pays Best' now stores double Glory, banner limit removal is baseline. If this build is Galvanic Shards based, it changes heavily."
+
+- id: arch-supporting-fire-tactician
+  title: "Supporting Fire Tactician (Mercenary)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/supporting-fire-tactician-build-guide"
+      kind: guide
+      date: "2026-12-04"
+    - url: "https://poe2db.tw/us/Supporting_Fire"
+      kind: poe2db
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+  summary: "One-button minion-command build: Supporting Fire (from Tactician notable 'Unleash Hell!') volleys a target area; Muster + rotating minions add damage; Strength scales both damage and defense."
+  details: |
+    - Supporting Fire: persistent minion skill granted by the Unleash Hell! ascendancy notable; command fires volleys.
+    - Respec to Supporting Fire around level 36 costs ~21,700 gold.
+    - Kurgal's Leash -> Unholy Might (30% damage as extra chaos). Pounce applies Predator's Mark.
+    - Dominion is the biggest endgame upgrade; Heroic Tragedy + Strength push ES past 10k.
+  tags: [tactician, mercenary, supporting-fire, minion, command, strength, one-button]
+  class: "Mercenary"
+  ascendancy: "Tactician"
+  main_skills: ["Supporting Fire", "Muster", "Skeletal Sniper", "Wolf Pack"]
+  key_supports: ["Fire Attunement", "Multishot II", "Kurgal's Leash", "Infernal Legion I", "Essence Harvest", "Vorana's Siege", "Amanamu's Tithe"]
+  scaling: "Strength, Muster minion count, Archon of Undeath, command cooldown recovery"
+  defenses: "Life + resists early; Heroic Tragedy ES late; Stay Light, Use Cover"
+  key_items: ["Enfolding Dawn", "Meginord's Girdle", "Trenchtimbre", "Chober Chaber", "Morior Invictus"]
+  budget: league_start
+  strengths: ["Simple one-button", "Strong clear", "One stat (Strength) for offense and defense"]
+  weaknesses: ["Gear taxed by minion mods", "Suffix pressure", "Crossbow play early"]
+  common_mistakes: ["Using Last Gasp together with Essence Harvest", "Investing in minion defenses (Muster works after minions die)"]
+  status_1_0: "risk. Official 1.0.0 notes (pathofexile2.com post 683) have no Supporting Fire line. Relevant changes: Tactician 'Whoever Pays Best' now stores up to double Glory (banner limit removal is baseline); Banners 1 per type, 100 Glory, half Glory per hit; quality on persistent minion gems now also applies to their commanded skills; 2H martial weapons incl. crossbows ~1.3x 1H damage (was ~1.4x). No class-level Mercenary change."
+
+- id: arch-poisonburst-chayula
+  title: "Poisonburst Arrow Acolyte of Chayula (Monk, bow)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide"
+      kind: guide
+      date: "2026-11-30"
+    - url: "https://poe2db.tw/us/Poisonburst_Arrow"
+      kind: poe2db
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+  summary: "S-tier low-budget poison bow on Chayula (well above the Pathfinder version per Fubgun). Acolyte of Chayula is officially reworked in 1.0 — treat as 0.5-only until notes are out."
+  details: |
+    - Poisonburst Arrow (Bow; AoE/Projectile/Chaos) bursts poison in an area; Vine Arrow opener, Toxic Growth single target.
+    - Choice of Power (Purple Flames, 7% damage as chaos) claimed to roughly triple DPS; Archon of Chayula: 20% more phys and chaos, 20 s lockout after expiry.
+    - Chaos res easy via Chayula's Gift. Remnant snapshotting described by Maxroll as a bug that may be fixed.
+  tags: [chayula, monk, bow, poison, chaos, poisonburst-arrow, league-starter]
+  class: "Monk"
+  ascendancy: "Acolyte of Chayula"
+  main_skills: ["Poisonburst Arrow", "Toxic Growth", "Vine Arrow"]
+  key_supports: ["Poison I/III", "Bursting Plague", "Swift Affliction I", "Concentrated Area", "Fork", "Garukhan's Resolve"]
+  scaling: "Poison magnitude, chaos/phys more multipliers from Archon, remnant bonuses, flat damage"
+  defenses: "Evasion + ES + Deflection, curse immunity"
+  key_items: ["Splinterheart", "The Hollowkeeper", "Absent Amulet", "Rite of Passage"]
+  budget: low
+  strengths: ["Chain-explosion clear", "Easy chaos res", "Cheap"]
+  weaknesses: ["Delayed damage", "Weak early Act 1 single target", "Archon lockout"]
+  common_mistakes: ["Toxic Growth without Concentrated Area", "Buying Garukhan's Resolve below ~50% crit"]
+  status_1_0: "reworked (official 1.0.0 notes): new Order of the Keepers (Keeper of the Flame companion), Shared Teachings (Dreamer's Path), Herald of the Dreamer (Decay explosions); Unravelling now needs Waking Dream and is a 4-option choice; Chayula's Gift also 20% of Physical taken as Chaos; Inner Turmoil removed. Poison base duration 4 s and Poisonburst Arrow poison 4 s (was 3). Do NOT assume 0.5 numbers."
+
+- id: arch-poison-pathfinder
+  title: "Poison Pathfinder (Spiral Volley / Poisonburst Arrow)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/spiral-volley-poison-pathfinder"
+      kind: guide
+      date: "2026-09-01"
+    - url: "https://maxroll.gg/poe2/build-guides/poisonburst-arrow-pathfinder"
+      kind: guide
+      date: "2026-09-08"
+  summary: "Ranger poison bow on Pathfinder; reliable starter per third-party lists, but Fubgun rates the Chayula Poisonburst version much higher."
+  details: |
+    - Maxroll maintains Spiral Volley Poison and Poisonburst Arrow Pathfinder guides for 0.5.5.
+  tags: [pathfinder, ranger, poison, bow, spiral-volley]
+  class: "Ranger"
+  ascendancy: "Pathfinder"
+  main_skills: ["Spiral Volley", "Poisonburst Arrow"]
+  key_supports: ["unknown (see guides)"]
+  scaling: "Poison magnitude/duration, flask synergy"
+  defenses: "Evasion"
+  key_items: []
+  budget: league_start
+  strengths: ["Reliable"]
+  weaknesses: ["Outclassed by Chayula version in 0.5.5"]
+  common_mistakes: []
+  status_1_0: "unknown."
+
+- id: arch-lightning-arrow-deadeye
+  title: "Lightning Arrow Deadeye (Ranger)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/lightning-arrow-deadeye"
+      kind: guide
+      date: "2026-09-01"
+  summary: "Classic bow clear build with Maxroll endgame + levelling guides for 0.5.5; alternative to Ice Shot Deadeye."
+  details: |
+    - Maxroll also lists Twister Deadeye (updated 2026-11-29), Glacial Lance Deadeye and Spiral Volley Deadeye.
+  tags: [deadeye, ranger, bow, lightning-arrow]
+  class: "Ranger"
+  ascendancy: "Deadeye"
+  main_skills: ["Lightning Arrow"]
+  key_supports: ["unknown (see guide)"]
+  scaling: "Projectile count, crit, lightning"
+  defenses: "Evasion"
+  key_items: []
+  budget: league_start
+  strengths: ["Fast clear"]
+  weaknesses: ["Evasion-only fragility vs DoT"]
+  common_mistakes: []
+  status_1_0: "unknown."
+
+- id: arch-spirit-walker-twisters
+  title: "Spirit Walker Twisters (Huntress)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/spirit-walker-twisters"
+      kind: guide
+      date: "2026-09-02"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+  summary: "Huntress spear Twister variant: Whirling Slash empowers Twister, Barrage + Ice-Tipped Arrows add projectiles/cold. Huge offscreen clear; no uniques required."
+  details: |
+    - Fubgun's A-tier Spirit Walker is a crit companion (monkey) build with very high boss damage but slowest mapping on his list — a different variant.
+  tags: [spirit-walker, huntress, spear, twister, companion]
+  class: "Huntress"
+  ascendancy: "Spirit Walker"
+  main_skills: ["Twister", "Whirling Slash", "Barrage", "Freezing Mark"]
+  key_supports: ["Frost Nexus", "Prolonged Duration II", "Salvo"]
+  scaling: "Twister count, cold conversion, Dance with Death skill speed"
+  defenses: "Evasion + Deflection + ES, 75% ele res, ~60%+ chaos res"
+  key_items: ["The Taming", "The Sacred Flame", "Lavianga's Spirits", "Hyrri's Ire"]
+  budget: league_start
+  strengths: ["Offscreen clear", "Strong single target"]
+  weaknesses: ["Long combo setup", "Vulnerable when surrounded"]
+  common_mistakes: ["Running chaos res at 0 in endgame"]
+  status_1_0: "unknown. Listed among 'safe' 1.0 picks by preview sites (unverified)."
+
+- id: arch-lightning-spear-amazon
+  title: "Lightning Spear Amazon (Huntress)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/lightning-spear-amazon"
+      kind: guide
+      date: "2026-12-06"
+  summary: "Crit Lightning Spear clear with Storm Lance/Explosive Spear for bosses; fast mapping, big ascendancy spike, but gear-reliant and fragile early."
+  details: |
+    - Amazon notables: Penetrate, In for the Kill.
+  tags: [amazon, huntress, spear, lightning-spear, crit]
+  class: "Huntress"
+  ascendancy: "Amazon"
+  main_skills: ["Lightning Spear", "Storm Lance", "Explosive Spear"]
+  key_supports: ["Overabundance I", "Short Fuse I", "Elemental Armament I", "Deliberation", "Lightning Attunement"]
+  scaling: "Crit, accuracy, penetration"
+  defenses: "Evasion -> hybrid life/ES/evasion with Spectral Ward, Ghost Dance"
+  key_items: ["Tangletongue", "Lycosidae", "Levinstone", "Headhunter", "Mageblood"]
+  budget: medium
+  strengths: ["Fast mapping", "Strong burst"]
+  weaknesses: ["Tough Act 1", "Gear reliant", "Outscaled late"]
+  common_mistakes: ["Neglecting accuracy (Dex gives +8 accuracy per point but not enough alone)"]
+  status_1_0: "unknown."
+
+- id: arch-djinn-varashta
+  title: "Disciple of Varashta Djinn/Minion (Sorceress)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide"
+      kind: guide
+      date: "2026-12-06"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+  summary: "Sorceress ascendancy with Djinn summons (Kelari, Ruzhan, Navira) plus spectres; very tanky with ES/block/CI. A-tier for Fubgun; preview sites name it a top 'safe' 1.0 starter."
+  details: |
+    - Djinns: Kelari, the Tainted Sands; Ruzhan, the Blazing Sword; Navira, the Last Mirage (late).
+    - Scaling via +minion skill levels, Gigantic Following, Puppet Master, Archon of Undeath.
+  tags: [disciple-of-varashta, sorceress, djinn, minion, tanky]
+  class: "Sorceress"
+  ascendancy: "Disciple of Varashta"
+  main_skills: ["Kelari, the Tainted Sands", "Ruzhan, the Blazing Sword", "Navira, the Last Mirage", "Raging Spirits"]
+  key_supports: ["Efficiency I", "Muster", "Feeding Frenzy II", "Amanamu's Tithe", "Vorana's Siege"]
+  scaling: "+minion skill levels, minion damage notables"
+  defenses: "ES + recovery, block, Chaos Inoculation mid-game"
+  key_items: ["Enfolding Dawn", "Bones of Ullr", "Prism Guardian"]
+  budget: league_start
+  strengths: ["Very tanky", "High damage"]
+  weaknesses: ["Button intensive", "Visual clutter", "Slower than S-tier"]
+  common_mistakes: ["Over-reserving Spirit on permanent minions"]
+  status_1_0: "unknown. Preview sites list it as safest 1.0 minion starter (unverified)."
+
+- id: arch-spark-stormweaver
+  title: "Spark Stormweaver with Adonia's Ego (Sorceress)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+    - url: "https://poe2db.tw/us/Adonia's_Ego"
+      kind: poe2db
+    - url: "https://maxroll.gg/poe2/build-guides/archmage-spark-stormweaver-build-guide"
+      kind: guide
+  summary: "A-tier (Fubgun): millions of DPS once Adonia's Ego (unique wand) is obtained (~2-5 div); mediocre before it; buff must be refreshed about every minute."
+  details: |
+    - Adonia's Ego is a unique Siphoning Wand (Fubgun summary called it a staff — poe2db shows wand).
+  tags: [stormweaver, sorceress, spark, lightning, adonias-ego]
+  class: "Sorceress"
+  ascendancy: "Stormweaver"
+  main_skills: ["Spark"]
+  key_supports: ["unknown"]
+  scaling: "Power charges consumed by Adonia's Ego, lightning/spell damage"
+  defenses: "ES"
+  key_items: ["Adonia's Ego", "chaos-res amulet"]
+  budget: low
+  strengths: ["Huge DPS post-unique"]
+  weaknesses: ["B-tier before Adonia's Ego", "Buff upkeep"]
+  common_mistakes: ["Calling Adonia's Ego a staff/looking for the wrong slot"]
+  conflicts: "Third-party summary calls Adonia's an unique staff; poe2db lists Adonia's Ego as a Siphoning Wand."
+  status_1_0: "unknown; 70+ uniques reworked in 1.0 — verify Adonia's Ego after notes."
+
+- id: arch-arc-stormweaver
+  title: "Arc Stormweaver (Sorceress)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Arc + Orb of Storms caster with Archmage mana stacking; ~4 h SSF campaign, large ES pool with CI, but requires don't-get-hit play."
+  details: |
+    - Amplifiers: Mana Tempest, Frost Bomb, Elemental Weakness, Sigil of Power, Living Bomb.
+  tags: [stormweaver, sorceress, arc, archmage, lightning, ci]
+  class: "Sorceress"
+  ascendancy: "Stormweaver"
+  main_skills: ["Arc", "Orb of Storms"]
+  key_supports: ["Unleash", "Anticipation", "Rapid Casting II/III", "Long Fuse II", "Zenith II", "Archon of the Storm"]
+  scaling: "Archmage (mana stacking), lightning infusions"
+  defenses: "Large ES, Chaos Inoculation, range"
+  key_items: ["Sione's Temper", "Arbiter's Ignition", "Lavianga's Spirits"]
+  budget: league_start
+  strengths: ["Strong AoE", "Fast campaign"]
+  weaknesses: ["Don't-get-hit playstyle"]
+  common_mistakes: ["Taking CI before having enough ES"]
+  status_1_0: "unknown."
+
+- id: arch-frostbolt-coc-comet
+  title: "Frostbolt Cast on Crit Comet (Stormweaver / Oracle / Varashta)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/frostbolt-cast-on-crit-comet-stormweaver-endgame-build-guide"
+      kind: guide
+      date: "2026-09-03"
+  summary: "Endgame (not starter) trigger setup: Frostbolt crits trigger Comet via the Cast on Critical meta gem; Maxroll has Stormweaver, Oracle and Varashta versions."
+  details: |
+    - Meta gems reserve Spirit — budget Spirit before switching.
+  tags: [stormweaver, sorceress, cast-on-crit, comet, frostbolt, endgame]
+  class: "Sorceress"
+  ascendancy: "Stormweaver"
+  main_skills: ["Frostbolt", "Comet"]
+  key_supports: ["Cast on Critical (meta)"]
+  scaling: "Crit, spell levels"
+  defenses: "ES"
+  key_items: []
+  budget: high
+  strengths: ["High endgame ceiling"]
+  weaknesses: ["Not a league starter", "Spirit heavy"]
+  common_mistakes: ["Swapping in without enough crit or Spirit for the meta gem"]
+  status_1_0: "unknown; meta/support rebalance in 1.0 may affect triggers."
+
+- id: arch-essence-drain-lich
+  title: "Essence Drain / Contagion Lich (Witch)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide"
+      kind: guide
+      date: "2026-09-04"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+  summary: "Classic chaos DoT starter: Contagion spreads Essence Drain; ~5 h campaign, big ES pool via Eternal Life. B-tier for Fubgun (Plants Lich preferred)."
+  details: |
+    - Persistent: Blasphemy + Temporal Chains, Convalescence, Ravenous Swarm.
+  tags: [lich, witch, essence-drain, contagion, chaos, dot, league-starter]
+  class: "Witch"
+  ascendancy: "Lich"
+  main_skills: ["Essence Drain", "Contagion", "Chaos Bolt", "Dark Effigy"]
+  key_supports: ["Chain I"]
+  scaling: "Skill levels, spell and chaos damage, DoT"
+  defenses: "Large ES, Eternal Life, capped resists"
+  key_items: ["Atziri's Disdain", "Doedre's Tenure", "Visage of Ayah"]
+  budget: league_start
+  strengths: ["Fast campaign", "Comfortable"]
+  weaknesses: ["Don't-get-hit", "Weaker single target than Plants version"]
+  common_mistakes: ["Investing in crit or hit-based modifiers on a DoT build"]
+  status_1_0: "unknown."
+
+- id: arch-plants-lich
+  title: "Plants Lich (Witch)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+  summary: "A-tier (Fubgun): well-rounded from level 1 to T15 with no major weakness; lacks a specialty."
+  details: |
+    - Fubgun summary labels it 'Abyssal Lich'; Maxroll names the ascendancy simply Lich.
+  tags: [lich, witch, plants, league-starter]
+  class: "Witch"
+  ascendancy: "Lich"
+  main_skills: ["plant skills (exact gems unverified)"]
+  key_supports: ["unknown"]
+  scaling: "unknown"
+  defenses: "ES"
+  key_items: []
+  budget: league_start
+  strengths: ["No weak stage"]
+  weaknesses: ["No specialty"]
+  common_mistakes: []
+  status_1_0: "unknown."
+
+- id: arch-minion-army-lich
+  title: "Minion Army Lich / Infernalist (Witch)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide"
+      kind: guide
+      date: "2026-12-06"
+    - url: "https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide"
+      kind: guide
+      date: "2026-12-06"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+  summary: "Spectre/skeleton army with Vaal Guard spectres (50 Spirit each), Raging Spirits and Skeletal Sniper; no uniques required. Infernalist is officially reworked for 1.0."
+  details: |
+    - Rattling Sceptre: first two Skeletal Warriors are free; Amanamu's Gaze at 360+ Spirit; Grand Spectrum jewels for Spirit.
+    - Defenses: ES + recovery + block, Eternal Life / Soulless Form / Heavy Buffer; ~60%+ chaos res.
+    - Maxroll pages dated 2026-12-06 still say 0.5.5 — no 1.0 data inside.
+  tags: [lich, infernalist, witch, minion, spectre, vaal-guard, spirit]
+  class: "Witch"
+  ascendancy: "Lich"
+  main_skills: ["Vaal Guard spectres", "Raging Spirits", "Skeletal Sniper", "Unearth"]
+  key_supports: ["Minion Splash I/II", "Infernal Legion I", "Meat Shield II", "Loyalty", "Amanamu's Tithe", "Tecrod's Revenge"]
+  scaling: "Spirit pool (more minions), minion levels"
+  defenses: "ES, block, Loyalty damage reduction"
+  key_items: ["Enfolding Dawn", "Bones of Ullr", "Prism Guardian", "Rattling Sceptre"]
+  budget: league_start
+  strengths: ["High damage", "Great late clear", "No uniques needed"]
+  weaknesses: ["Button intensive early", "Visual clutter", "Performance (Vaal Guard)", "Not recommended for HC (Infernalist version)"]
+  common_mistakes: ["Not enough Spirit for planned spectres", "Ignoring own defenses"]
+  status_1_0: "Infernalist reworked (official 1.0.0 notes): Infernal Hound is no longer a Companion (gets an explode command), Loyal Pack +2 hounds, Vassal of K'Tash (Demon Magus minion), Infernal Covenant. Skeletal Sniper Command: Gas Arrow cooldown 4 s (was 6 s); new Undead minion type (Archon of Undeath now Undead-only). Lich: only a text clarification."
+
+- id: arch-skeletal-sniper-infernalist
+  title: "Skeletal Sniper Infernalist (Witch)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/skeletal-sniper-infernalist-build-guide"
+      kind: guide
+      date: "2026-09-03"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+  summary: "Infernalist minion command build around Skeletal Sniper. Infernalist was S-tier on Mobalytics 0.5 list but is officially reworked for 1.0."
+  details: |
+    - Mobalytics 0.5 tier list S-tier included Infernalist (search snippet).
+  tags: [infernalist, witch, minion, skeletal-sniper]
+  class: "Witch"
+  ascendancy: "Infernalist"
+  main_skills: ["Skeletal Sniper"]
+  key_supports: ["unknown"]
+  scaling: "Minion damage, command cooldown"
+  defenses: "unknown"
+  key_items: []
+  budget: league_start
+  strengths: []
+  weaknesses: []
+  common_mistakes: []
+  status_1_0: "reworked (official 1.0.0 notes: Pyromantic Pact is now a skill, Hellhound no longer a Companion, Beidat's nodes reserve 33% life, Bringer of Flame / Grinning Immolation / Seething Body removed)."
+
+- id: arch-bear-shaman
+  title: "Bear Shaman / Walking Calamity (Druid)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/demon-calamity-bear-shaman-build-guide"
+      kind: guide
+      date: "2026-09-27"
+    - url: "https://maxroll.gg/poe2/build-guides/walking-calamity-shaman-build-guide"
+      kind: guide
+      date: "2026-09-04"
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+  summary: "Bear shapeshift melee on Shaman. B-tier for Fubgun (clunky Rampage, fell in meta) but clears all content; tanky armour/stun-threshold pick per some lists."
+  details: |
+    - Maxroll also has Minion Army Shaman and Lightning Minion Shaman (updated 2026-12-06).
+  tags: [shaman, druid, bear, shapeshift, walking-calamity]
+  class: "Druid"
+  ascendancy: "Shaman"
+  main_skills: ["Rampage (bear)", "Walking Calamity"]
+  key_supports: ["unknown"]
+  scaling: "Melee/slam damage"
+  defenses: "Armour, stun threshold"
+  key_items: []
+  budget: league_start
+  strengths: ["Clears everything", "Tanky"]
+  weaknesses: ["Clunky", "No standout trait"]
+  common_mistakes: []
+  status_1_0: "unknown."
+
+- id: arch-shield-wall-warbringer
+  title: "Shield Wall Warbringer (Warrior)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/shield-wall-warbringer-build-guide"
+      kind: guide
+      date: "2026-09-07"
+  summary: "Budget Warrior: Shield Wall with lineage supports Ahn's Citadel and Kaom's Madness, corpse explosions; no uniques required. Weaker in very endgame."
+  details: |
+    - Fubgun mentions Shield Wall as strong early (C-tier Warrior section). Maxroll also has Shield Wall Titan endgame guide.
+  tags: [warbringer, warrior, shield-wall, armour, budget]
+  class: "Warrior"
+  ascendancy: "Warbringer"
+  main_skills: ["Shield Wall", "Fortifying Cry", "Infernal Cry", "Sunder"]
+  key_supports: ["Ahn's Citadel", "Kaom's Madness", "Daresso's Passion", "Concentrated Area", "Close Combat II"]
+  scaling: "Shield armour, warcries, corpse explosions"
+  defenses: "High-armour shield, armour applies to elemental, life, 75% res, block"
+  key_items: ["Thrillsteel (optional)"]
+  budget: league_start
+  strengths: ["Easy gear", "Good low-budget speed"]
+  weaknesses: ["Slow early animations", "Weak late scaling"]
+  common_mistakes: []
+  status_1_0: "unknown."
+
+- id: arch-witchhunter-crossbow
+  title: "Witchhunter crossbow (Permafrost Bolt / Oil Grenade)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide"
+      kind: guide
+      date: "2026-09-02"
+    - url: "https://maxroll.gg/poe2/build-guides/oil-grenade-witchhunter-build-guide"
+      kind: guide
+      date: "2026-09-01"
+  summary: "Mercenary Witchhunter crossbow archetypes with Maxroll guides. 1.0 (official 1.0.0 notes): Sorcery Ward from Obsessive Rituals capped at 5,000 (was 32,000) and crossbow skills reworked."
+  details: |
+    - Not in Fubgun's top 16.
+  tags: [witchhunter, mercenary, crossbow, permafrost-bolt, oil-grenade]
+  class: "Mercenary"
+  ascendancy: "Witchhunter"
+  main_skills: ["Permafrost Bolts", "Oil Grenade"]
+  key_supports: ["unknown"]
+  scaling: "Crossbow damage"
+  defenses: "Armour/evasion"
+  key_items: []
+  budget: league_start
+  strengths: []
+  weaknesses: []
+  common_mistakes: []
+  status_1_0: "risk (official 1.0.0 notes, pathofexile2.com post 683): Witch Hunter Sorcery Ward (Obsessive Rituals) barrier = 30% of Armour and Evasion Rating, max 5,000 (previously 32,000) - a big defensive nerf for high-armour/evasion setups; crossbow skills reworked, ammo skills reload in the background, each Grenade consumes 1 cooldown; most crossbow bases lose 0.05-0.1 attacks per second and some reload times change. No class-level Mercenary rework."
+
+- id: arch-ice-strike-invoker
+  title: "Ice Strike Invoker (Monk, levelling)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/tempest-flurry-invoker-leveling-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Quarterstaff levelling archetype for Invoker (evasion/ES); Maxroll provides only a levelling guide for 0.5.5."
+  details: |
+    - Invoker's defensive identity per Maxroll: high Evasion and Energy Shield.
+  tags: [invoker, monk, quarterstaff, ice-strike, leveling]
+  class: "Monk"
+  ascendancy: "Invoker"
+  main_skills: ["Ice Strike"]
+  key_supports: ["unknown"]
+  scaling: "Cold melee, crit"
+  defenses: "Evasion + ES"
+  key_items: []
+  budget: league_start
+  strengths: ["Smooth levelling"]
+  weaknesses: ["No maintained endgame guide on Maxroll"]
+  common_mistakes: []
+  status_1_0: "unknown."
+
+- id: arch-boneshatter-titan
+  title: "Boneshatter Titan (Warrior, levelling)"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/boneshatter-titan-leveling-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Mace stun/Boneshatter levelling for Titan; high armour and stun thresholds forgive mistakes. Transition to Shield Wall Titan or similar for endgame."
+  details: |
+    - Titan identity per Maxroll: stunning enemies, scale life and armour.
+  tags: [titan, warrior, mace, boneshatter, stun, leveling]
+  class: "Warrior"
+  ascendancy: "Titan"
+  main_skills: ["Boneshatter"]
+  key_supports: ["unknown"]
+  scaling: "Stun -> Boneshatter shockwaves"
+  defenses: "Life + armour"
+  key_items: []
+  budget: league_start
+  strengths: ["Forgiving"]
+  weaknesses: ["Slow"]
+  common_mistakes: []
+  status_1_0: "unknown."
+
+- id: arch-blood-mage-reworked
+  title: "Blood Mage (Witch) — reworked in 1.0"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://maxroll.gg/poe2/resources/bloodmage-ascendancy"
+      kind: guide
+  summary: "Blood Mage (0.5: crit/ailment life-cost caster, A-tier on Mobalytics 0.5 list) is one of four ascendancies GGG named as majorly reworked for 1.0; the official 1.0.0 notes confirm new and reworked nodes. Treat old guides as obsolete."
+  details: |
+    - 0.5 identity per Maxroll overview: bonuses to Ailments, Critical Hits, staggering enemies.
+    - Official 1.0.0 notes: new Dominion of Blood (Dominate skill: curse an area, slain monsters fight for you briefly); Blood Barbs reworked into Exsanguinate (chaining blood tendrils, Corrupted Blood); Sanguine Tides now requires Vitality Siphon and grants Blood Reservoir (stores blood from Leech, expels it as area damage); Gore Spike removed. Corrupted Blood itself was reworked (see p10-corrupted-blood-rework).
+  tags: [blood-mage, witch, rework, 1.0]
+  class: "Witch"
+  ascendancy: "Blood Mage"
+  main_skills: ["unknown for 1.0"]
+  key_supports: []
+  scaling: "unknown (1.0)"
+  defenses: "unknown (1.0)"
+  key_items: []
+  budget: league_start
+  strengths: []
+  weaknesses: ["No validated 1.0 build yet"]
+  common_mistakes: ["Following a 0.5 Blood Mage guide in 1.0"]
+  status_1_0: "reworked (official 1.0.0 notes: Dominion of Blood, Exsanguinate, Blood Reservoir; Gore Spike removed). No validated build yet."
+
+# =====================================================================
+# 1.0 NEW CLASSES — SHADOW / DUELIST (pre-release, unverified mechanics)
+# =====================================================================
+
+- id: arch-shadow-stealth-dagger
+  title: "Shadow: Stealth dagger striker (any ascendancy)"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://poe2db.tw/us/Shadow"
+      kind: poe2db
+    - url: "https://pathofexile.gg/exilecon-2026-day-1/"
+      kind: other
+      date: "2026-11-07"
+  summary: "Shadow (daggers, traps, shades; base attributes Str 7 / Dex 11 / Int 11). Stealth lets you strike first; each kill resets Stealth cooldown; Darkness resource empowers strikes in Stealth; Shades copy your attacks. The skill names are confirmed by the official 1.0.0 notes; the Stealth/Darkness rules are not in official 1.0.0 notes."
+  details: |
+    - Dagger skills listed on poe2db (pre-release data) and ALL confirmed as 'New Skill' in the official 1.0.0 notes: Shroud, Viper Strike, Ethereal Knives, Pestilent Volley, Blade of Night, Shadow Assault, Whispers of the Damned, Shadow Extraction, Whirling Blades, Duplicity, Blade Vortex, Eclipse (poe2db: turns every attack into a stealth strike and unleashes Shades).
+    - Buffs: Scrap Collector (30 Spirit), Plague Bearer, Ghost Dance, Trail of Caltrops, Grim Bargain (60 Spirit), Herald of Plague, Cloak of Darkness (60 Spirit). Official notes confirm Scrap Collector, Grim Bargain, Cloak of Darkness as new; Spirit costs are not in the notes.
+    - Supports: Conceal, Volatile Shades (both new in the official notes; also Beguiling Shades, Resilient Shades I/II).
+    - Not in official 1.0.0 notes: base attributes, Stealth cooldown reset, Darkness resource (keystone Embrace the Night with Nightguard is official).
+    - Builds unknown until launch; numbers subject to change.
+  tags: [shadow, dagger, stealth, darkness, shades, 1.0, new-class]
+  class: "Shadow"
+  ascendancy: null
+  main_skills: ["Blade Vortex", "Viper Strike", "Ethereal Knives", "Eclipse", "Shadow Assault"]
+  key_supports: ["Conceal", "Volatile Shades"]
+  scaling: "Stealth/ambush bonuses, Darkness, Shade copies (unverified)"
+  defenses: "Stealth avoidance; likely evasion/ES hybrid (Dex/Int base) — unverified"
+  key_items: []
+  budget: league_start
+  strengths: ["Strike-first gameplay", "Kill resets Stealth"]
+  weaknesses: ["Untested; no ladder data"]
+  common_mistakes: ["Treating PoE1 Shadow/Assassin crit-claw knowledge as valid (PoE2 Shadow is dagger/stealth/trap)"]
+  status_1_0: "new in 1.0 (launch 2026-12-11)."
+  poe1_difference: "PoE1 Shadow had no Stealth/Darkness/Shades and used claws as well; PoE2 Shadow is dagger + trap + stealth."
+
+- id: arch-shadow-traps
+  title: "Shadow: Trap layer (stealth trap sequences)"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://poe2db.tw/us/Shadow"
+      kind: poe2db
+    - url: "https://pathofexile.gg/exilecon-2026-day-1/"
+      kind: other
+      date: "2026-11-07"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+  summary: "Eight trap types placed while in Stealth; they detonate in placement order when you leave Stealth / on attack, each interacting with at least three others. Trap names are confirmed by the official 1.0.0 notes; the placement-order/Stealth rules are not in official 1.0.0 notes."
+  details: |
+    - Official 1.0.0 new trap skills: Cluster Trap, Concussive Trap, Electrocution Trap, Fire Trap, Freezing Trap, Null Trap, Poison Trap, Weaver's Trap; plus Detonate and Contingency Plan; 20+ Trap base item types; supports Multitrap, Planned Fuse.
+    - Correction: poe2db's pre-release "Bladed Trap -> Shrapnel Trap" is not in the official notes (Weaver's Trap is).
+    - Official: throwing a Trap is an attack that does not hit, so many hit-supports can't support the throw (they can support the trap's triggered skill). Hazards only trigger/tick while armed.
+    - Trap order matters (combo design, ExileCon) — a 'fix my build' answer should check sequence, not just damage.
+  tags: [shadow, trap, stealth, combo, 1.0]
+  class: "Shadow"
+  ascendancy: null
+  main_skills: ["Freezing Trap", "Fire Trap", "Poison Trap", "Electrocution Trap", "Cluster Trap", "Weaver's Trap", "Detonate"]
+  key_supports: []
+  scaling: "Trap interaction chain (unverified)"
+  defenses: "Pre-placement from Stealth"
+  key_items: []
+  budget: league_start
+  strengths: ["Pre-planned burst"]
+  weaknesses: ["Setup time; unknown numbers"]
+  common_mistakes: ["Wrong trap placement order"]
+  status_1_0: "new in 1.0."
+  poe1_difference: "PoE1 traps were independent throw-and-trigger; PoE2 Shadow traps chain in placement order."
+
+- id: arch-infiltrator
+  title: "Infiltrator (Shadow): poison/chaos, Shades, dart traps, mechanical totems"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/4022027"
+      kind: dev_post
+      date: "2026-12-03"
+    - url: "https://poe2db.tw/us/Shadow"
+      kind: poe2db
+  summary: "GGG intro: master thief; directions are Poison+Chaos combinations, an army of Shades, traps armed with poisonous darts, mechanical Totems, and armour enhanced with Kalguuran magic. The name Infiltrator is confirmed by the official 1.0.0 notes; its kit is not in official 1.0.0 notes."
+  details: |
+    - Official 1.0.0 notes: "New Ascendancy: The Infiltrator" (Shadow's other one is The Assassin). No node text in the notes.
+    - poe2db pre-release lists Scapegoat, Dart Traps (TBD) and Nightmare (in development) near the Infiltrator label; Nightmare is a new skill in the official notes.
+    - No node numbers published as of 2026-12-08.
+  class: "Shadow"
+  ascendancy: "Infiltrator"
+  main_skills: ["Dart Traps (TBD)", "Shades"]
+  key_supports: []
+  scaling: "Poison/chaos (unverified)"
+  defenses: "Kalguuran-enhanced armour (unverified)"
+  key_items: []
+  budget: league_start
+  strengths: ["Several build directions (shades / totems / traps)"]
+  weaknesses: ["No numbers yet"]
+  common_mistakes: []
+  status_1_0: "new in 1.0."
+  conflicts: "Resolved by the official 1.0.0 notes: the second Shadow ascendancy is The Infiltrator. Early infographic said 'Saboteur'; the machine-translated 1.0 patch-notes mirror called it 'Stalker' — a translation artefact."
+  tags: [infiltrator, shadow, poison, chaos, shades, totem, dart-trap, stalker, 1.0]
+
+- id: arch-assassin
+  title: "Assassin (Shadow): kill before being seen"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://pathofexile.gg/exilecon-2026-day-1/"
+      kind: other
+      date: "2026-11-07"
+  summary: "Returning PoE1 ascendancy name, built around killing targets before they see you (stealth burst). The name is confirmed by the official 1.0.0 notes ('New Ascendancy: The Assassin'); no node data is in official 1.0.0 notes."
+  details: |
+    - Expect synergy with Stealth ambushes and dagger skills; everything beyond that is speculation.
+  tags: [assassin, shadow, stealth, burst, 1.0]
+  class: "Shadow"
+  ascendancy: "Assassin"
+  main_skills: ["unknown"]
+  key_supports: []
+  scaling: "unknown"
+  defenses: "unknown"
+  key_items: []
+  budget: league_start
+  strengths: []
+  weaknesses: ["No data"]
+  common_mistakes: ["Assuming PoE1 Assassin nodes (Elusive, crit/poison) exist"]
+  status_1_0: "new in 1.0."
+
+- id: arch-duelist-sword-stances
+  title: "Duelist: sword Stance combo (Ready / Sand / Blood)"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://pathofexile.gg/exilecon-2026-day-1/"
+      kind: other
+      date: "2026-11-07"
+    - url: "https://poe2db.tw/us/Duelist"
+      kind: poe2db
+  summary: "Duelist uses swords (1H, with shield, dual-wield, 2H). Ready Stance changes each sword skill and enables chaining; Sand Stance (enter by stunning) throws sand disks; Blood Stance (enter by parrying) makes every hit bleed. Stance rules are not in official 1.0.0 notes (only the skill/support names are)."
+  details: |
+    - Official 1.0.0 new Duelist skills: Arcane Parry, Blade Conduit, Blade Plunge, Bloodied Blade, Charged Slash, Cyclone, Earthrend, Echoing Strikes, Engage, Eviscerate, Gladiator's Prowess, Haemorrhage, Intimidate, Perforate, Rain of Steel, Rending Dash, Sand Scour, Sandblast, Seething Metal, Slicing Winds, Shock and Awe, Skewer, Worldcutter. Blood Rage is a new Spear skill.
+    - poe2db pre-release also grouped existing gems with swords (Herald of Blood, War/Defiance/Dread Banner, Overwhelming Presence, Combat Frenzy, Berserk); Arcane Parry's 30 Spirit cost is not in the notes.
+    - New supports in the official notes: Eroding Sands, Surprise Attack (renamed Blind I), Gouge, Amplification, Galvanising Blades I/II, Shattering Parry, Wind Blades, Cleaving Stance, Defensive Stance. Correction: "Heavy Swing" is not in the official notes, and Slicing Winds is a NEW skill (poe2db had marked it removed).
+  tags: [duelist, sword, stance, bleed, parry, stun, 1.0, new-class]
+  class: "Duelist"
+  ascendancy: null
+  main_skills: ["Cyclone", "Rain of Steel", "Worldcutter", "Blade Conduit", "Echoing Strikes"]
+  key_supports: ["Shattering Parry", "Galvanising Blades", "Gouge"]
+  scaling: "Stance-specific: stun (Sand) vs parry/bleed (Blood) — unverified"
+  defenses: "Parry, shield block options"
+  key_items: []
+  budget: league_start
+  strengths: ["Flexible weapon setups"]
+  weaknesses: ["Combo stance management"]
+  common_mistakes: ["Picking Blood Stance without a parry plan, or Sand Stance without stun buildup"]
+  status_1_0: "new in 1.0."
+  poe1_difference: "PoE1 Duelist had no stances; PoE2 Duelist is sword-only stance gameplay."
+
+- id: arch-knight
+  title: "Knight (Duelist): Squire, War Banners, Mounted Charge"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://poe2db.tw/us/Duelist"
+      kind: poe2db
+  summary: "Knight: Squire companion you equip with weapons/armour/skills, War Banners themed on Wraeclast's empires, and Mounted Charge on a golden chariot that scatters and stuns. The name is confirmed by the official 1.0.0 notes ('New Ascendancy: The Knight'); the kit is not in official 1.0.0 notes."
+  details: |
+    - poe2db pre-release Knight skills: Summon Squire, Liberator's Chariot, Honourbound Blade, Maraketh Standard, Karui Standard, Vaal Standard, Ezomyte Standard.
+  tags: [knight, duelist, squire, banner, companion, mounted-charge, 1.0]
+  class: "Duelist"
+  ascendancy: "Knight"
+  main_skills: ["Summon Squire", "Liberator's Chariot", "Honourbound Blade", "Ezomyte Standard"]
+  key_supports: []
+  scaling: "Banners + Squire gear (unverified)"
+  defenses: "unknown"
+  key_items: ["Squire's gear (separate gear set)"]
+  budget: league_start
+  strengths: ["Companion soaks/adds damage", "Banner buffs"]
+  weaknesses: ["Gear needed for two characters (you + Squire)"]
+  common_mistakes: ["Leaving the Squire ungeared"]
+  status_1_0: "new in 1.0."
+
+- id: arch-master-at-arms
+  title: "Master at Arms (Duelist) — listed as a new 1.0.0 ascendancy"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://poe2db.tw/us/Duelist"
+      kind: poe2db
+  summary: "Second Duelist ascendancy, 'expert in every form of combat'. The official 1.0.0 notes list 'New Ascendancy: The Master at Arms' next to The Knight, so it is part of the 1.0.0 release (the earlier press release had said 'at a later date'). No node details in the notes."
+  details: |
+    - Official spelling: "The Master at Arms" (press release: "Master of Arms"; poe2db: "Master-at-Arms").
+    - Kit/nodes are not in official 1.0.0 notes — check in game before recommending a build.
+  tags: [master-at-arms, master at arms, duelist, 1.0]
+  class: "Duelist"
+  ascendancy: "Master at Arms"
+  main_skills: []
+  key_supports: []
+  scaling: "unknown"
+  defenses: "unknown"
+  key_items: []
+  budget: league_start
+  strengths: []
+  weaknesses: ["No node data before launch"]
+  common_mistakes: ["Planning a league start around node details nobody has seen yet"]
+  conflicts: "GGG press release (2026-11-12) said Master of Arms 'will arrive at a later date'; the later official 1.0.0 patch notes (2026-12-08) list it as a new Ascendancy. The machine-translated mirror's 'Weaponmaster' was a translation artefact."
+  status_1_0: "in the official 1.0.0 notes as a new ascendancy (node details unknown)."
+
+- id: arch-1-0-starter-consensus
+  title: "1.0 league-start picks: what sources say (pre-patch-notes)"
+  category: build
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - url: "https://instant-carry.com/blog/best-path-of-exile-2-league-starter-builds-to-watch-for-version-1-0/"
+      kind: other
+    - url: "https://kami-labs.fr/en/path-of-exile-2/tier-list-league-start-poe2-0-5-5/"
+      kind: other
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "Before 1.0 notes, preview sites converged on 'safe' starters: Disciple of Varashta minions, Grim Pillars/totem Oracle, Ice Shot Deadeye, Whirling Assault / Falling Thunder Martial Artist, Spirit Walker. The official 1.0.0 notes (2026-12-08) touch several of these (totems now cost the player, Grim Pillars nerfed, Twister nerfed): re-check each pick against p10-* entries. The picks are opinions, not in official 1.0.0 notes."
+  details: |
+    - Press release: Mercenary, Infernalist, Blood Mage, Acolyte of Chayula 'major reworks'. Official 1.0.0 notes confirm Infernalist/Blood Mage/Chayula reworks; Mercenary ascendancies change (Witch Hunter Sorcery Ward cap 5,000, Gemling quality bonuses cut, Tactician Glory) plus a crossbow/grenade rework.
+    - Official notes also confirm: supports adapt to the supported skill (attack/spell), jewel sockets moved behind notables (63 sockets), 66 new uniques and many reworked. Cruel is not mentioned.
+    - Official changes hitting these picks: totem skill costs are paid by the player and totems share your cooldowns; Grim Pillars eruption 74-111 at 20 (was 99-149), 5 pillars (was 8), 1.0 s cast; Twister 65-171% (was 80-232%) — the Twister nerf IS confirmed; Ice Shot now Tier 5, shards fixed at 7 projectiles; Whirling Assault no more AoE per level; Falling Thunder quality 30% more damage per power charge; Spectre/Tamed Beast damage bug fix (large minion spell nerf).
+  conflicts: "Earlier text said 'no official source' for the Twister nerf; the official 1.0.0 notes now confirm it."
+  tags: [league-starter, 1.0, tier-list, meta]
+  class: "any"
+  ascendancy: null
+  main_skills: []
+  key_supports: []
+  scaling: "n/a"
+  defenses: "n/a"
+  key_items: []
+  budget: league_start
+  strengths: []
+  weaknesses: ["Prediction only"]
+  common_mistakes: ["Trusting 0.5 tier lists blindly for 1.0"]
+  status_1_0: "official 1.0.0 notes out (2026-12-08): re-check each pick against them before recommending."
+
+# =====================================================================
+# COMMON BUILD MISTAKES (bmist-)
+# =====================================================================
+
+- id: bmist-spirit-overbudget
+  title: "Not enough Spirit for planned buffs/minions/meta gems"
+  category: build
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/spirit-guide"
+      kind: guide
+      date: "2025-09-14"
+    - url: "https://poe2db.tw/us/Spirit"
+      kind: poe2db
+    - url: "https://maxroll.gg/poe2/resources/permanent-stats-from-campaign"
+      kind: guide
+  summary: "Base Spirit is 0; campaign gives ~100 total. Persistent buffs, permanent minions and meta gems all compete for it — plan Spirit sources (sceptre, body armour, amulet, uniques) before adding reservations."
+  details: |
+    - Fixed reservations typically 10-120 (e.g. Arcane Parry 30, Cloak of Darkness 60, Grim Bargain 60, Ancestral Bond 75 per totem).
+    - Temporary minions reserve nothing; permanent minions do. First two Skeletal Warriors from a sceptre are free.
+    - Fix: drop a buff, use temporary minions, get a Spirit sceptre / body armour (Lady's +30..Queen's +57-61 prefixes), Enfolding Dawn (+100).
+    - 1.0 caveat: Cruel is removed, so Spirit boss-drop sources may move — verify on patch notes.
+  tags: [spirit, reservation, minion, meta-gem, buff]
+  poe1_difference: "PoE1 reserved mana/life for auras; PoE2 uses a separate Spirit pool starting at 0."
+
+- id: bmist-weapon-set-spirit
+  title: "Different Spirit on weapon sets disables reservations"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/spirit-guide"
+      kind: guide
+      date: "2025-09-14"
+    - url: "https://www.poe2wiki.net/wiki/Weapon_set"
+      kind: wiki
+      date: "2026-09-11"
+    - url: "https://www.poe2wiki.net/wiki/Dual_wielding"
+      kind: wiki
+      date: "2026-11-23"
+  summary: "If weapon set 1 and 2 give different Spirit (e.g. sceptre only in one), you may not be able to keep all reservations active. Two sceptres cannot be dual-wielded for extra Spirit."
+  details: |
+    - Fix: lock the Spirit-granting weapon into both sets or plan reservations around the lower set.
+    - Wiki Weapon set (rev. 2026-09-11): "Spirit: Recalculated instantly when swapping weapon sets, disabling/enabling skill accordingly". Wiki Dual wielding: caster weapons cannot be dual wielded.
+  tags: [spirit, weapon-swap, sceptre]
+
+- id: bmist-hidden-spirit-cost-supports
+  title: "Supports linked to sceptre auras add Spirit cost"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/spirit-guide"
+      kind: guide
+      date: "2025-09-14"
+    - url: "https://maxroll.gg/poe2/build-guides/grim-pillars-spell-totem-oracle-build-guide"
+      kind: guide
+      date: "2026-09-07"
+  summary: "Linking Clarity/Discipline to a sceptre aura or Hulking Minions to minions increases reservation; Oracle guides use a Purity Sceptre specifically so aura supports cost no Spirit."
+  details: |
+    - Check the gem's reservation after linking supports, not the base value.
+  tags: [spirit, supports, sceptre, aura]
+
+- id: bmist-uncapped-elemental-res
+  title: "Elemental resistances not capped (75%)"
+  category: build
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/path-of-exile-2-survival-guide"
+      kind: guide
+      date: "2026-05-18"
+    - url: "https://poe2db.tw/us/Resistances"
+      kind: poe2db
+  summary: "Default cap is 75%; elemental resistances are lowered as you progress through the campaign, so gear that looked capped early becomes negative later. Cap fire/cold/lightning before endgame bosses."
+  details: |
+    - Maxroll: aim for at least 30% each early, 75% cap for endgame.
+    - Exact campaign penalty values for 1.0 (new Acts 5-6, no Cruel) are not published yet — check the character sheet, not a remembered number.
+  tags: [resistance, elemental, cap, defense, campaign-penalty]
+
+- id: bmist-no-overcap-vs-curses
+  title: "No overcap against curses/exposure"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://poe2db.tw/us/Resistances"
+      kind: poe2db
+    - url: "https://mobalytics.gg/poe-2/guides/resistances"
+      kind: guide
+    - url: "https://repoe-fork.github.io/poe2/"
+      kind: other
+  summary: "Exposure lowers resistances by 20% (default); the Elemental Weakness gem curse is -40% (gem level 1) to -59% (level 20) to elemental resistances, Despair -35% to -49% chaos (game files 0.5.5). Negatives apply to uncapped resistance, so exactly-75% characters drop well below cap when cursed."
+  details: |
+    - Curse values per gem level: `gem_info` Elemental Weakness / Despair (RePoE game files 0.5.5.10). Monster-cast curses use the monster's own skill level, so the exact hit on you varies; the player-gem range is the reference.
+    - Fix: overcap (how much depends on the curse level you meet; there is no single published number) or get curse immunity (e.g. Craiceann's Rune of Warding + The Hollowkeeper in Chayula guide).
+  conflicts: "Earlier text here said Elemental Weakness -30% (no source); game files say -40% to -59% (gem levels 1-20)."
+  tags: [resistance, overcap, curse, exposure, elemental-weakness, despair]
+
+- id: bmist-chaos-res-ignored
+  title: "No defense layer against chaos damage"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide"
+      kind: guide
+      date: "2026-12-06"
+    - url: "https://maxroll.gg/poe2/build-guides/spirit-walker-twisters"
+      kind: guide
+      date: "2026-09-02"
+    - url: "https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Endgame guides target ~60%+ chaos resistance (or Chaos Inoculation on ES builds). Leaving chaos at 0% or negative is a common cause of deaths in maps."
+  details: |
+    - Options: chaos res on gear/amulet, Void Flux (Oracle guide), Chayula's Gift, or CI for ES characters.
+    - Campaign can be done at low chaos res; push it before mid-endgame.
+  tags: [chaos, resistance, chaos-inoculation, defense]
+
+- id: bmist-support-attribute-requirements
+  title: "Not enough attributes for gems (supports add requirements)"
+  category: build
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://poe2db.tw/us/Attributes"
+      kind: poe2db
+  summary: "Each socketed support adds roughly 5 points of the relevant attribute requirement on top of the skill gem's own requirement; high-level gems need a lot of a single attribute."
+  details: |
+    - Str -> armour/melee gems, Dex -> evasion/ranged, Int -> ES/spells.
+    - Fix: attribute nodes/travel nodes, +attribute gear, or Gemling Adaptive Capability (highest attribute satisfies gem requirements).
+  tags: [attributes, gem-requirements, supports, strength, dexterity, intelligence]
+
+- id: bmist-strength-not-damage
+  title: "Expecting attributes to give damage like PoE1"
+  category: build
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://poe2db.tw/us/Attributes"
+      kind: poe2db
+  summary: "Inherent bonuses in PoE2: Strength +2 max Life per point, Dexterity +6 Accuracy, Intelligence +2 max Mana. Strength grants no damage unless a modifier says so."
+  details: |
+    - Builds like Supporting Fire Tactician get damage from Strength only via specific modifiers.
+  tags: [attributes, strength, dexterity, intelligence]
+  poe1_difference: "PoE1 Strength gave +melee physical damage, Dex gave evasion, Int gave ES; PoE2 does not."
+
+- id: bmist-conversion-modifiers
+  title: "Misunderstanding conversion: converted damage loses source-type scaling"
+  category: build
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://poe2db.tw/us/Damage_Conversion"
+      kind: poe2db
+  summary: "In PoE2 converted damage takes the new type and scales only with modifiers for the new type (fire->lightning loses fire scaling and ignite, gains lightning scaling and shock). Skill-intrinsic conversion applies first, then other sources."
+  details: |
+    - Fix: after any conversion, move passives/gear to the final damage type.
+  tags: [conversion, damage-type, scaling, mechanics]
+  poe1_difference: "PoE1 converted damage kept modifiers of every type it passed through; PoE2 does not."
+
+- id: bmist-gain-as-extra-and-dot
+  title: "'Gain as extra' and DoT: what scales"
+  category: build
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: "https://poe2db.tw/us/Damage_Conversion"
+      kind: poe2db
+  summary: "Damage gained as extra X scales only with X modifiers (unless types match). Damage over time cannot be converted and cannot benefit from gain-as-extra."
+  details: |
+    - DoT builds (Essence Drain, poison) should not invest in conversion / gain-as-extra modifiers.
+  tags: [gain-as-extra, dot, poison, conversion]
+
+- id: bmist-penetration-negative
+  title: "Expecting penetration to push resistance below 0"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://poe2db.tw/us/Resistances"
+      kind: poe2db
+    - url: "https://www.poe2wiki.net/wiki/Curse"
+      kind: wiki
+      date: "2026-06-05"
+    - url: "https://repoe-fork.github.io/poe2/"
+      kind: other
+  summary: "Penetration cannot reduce a target's resistance below 0% by default; to go negative use Exposure or curses (Elemental Weakness -40% at gem level 1 to -59% at level 20; Despair -35% to -49% chaos; game files 0.5.5)."
+  details: |
+    - Curse values: `gem_info` Elemental Weakness / Despair (RePoE 0.5.5.10). Since 0.3.0 curses have 15% less effect on magic, 30% less on rare and 50% less on unique monsters (wiki Curse, version history), so a level-20 Elemental Weakness is about -30% on a boss.
+    - Exposure: -20% for 4 s; magic monsters take 15% less effect, rares 30% less, uniques 50% less — weaker on bosses.
+  tags: [penetration, exposure, curse, resistance, boss]
+
+- id: bmist-evasion-vs-dot
+  title: "Pure evasion builds die to damage over time"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/ice-shot-deadeye-build-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Evasion/Deflection only affect hits; Maxroll lists 'weak to damage over time' as the Ice Shot Deadeye weakness. Add life recovery, chaos res and ailment protection."
+  details: |
+    - Ground effects and poison/ignite bypass evasion.
+  tags: [evasion, deflection, dot, defense]
+
+- id: bmist-weapon-set-passives
+  title: "Misallocated weapon-set passives"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/grim-pillars-spell-totem-oracle-build-guide"
+      kind: guide
+      date: "2026-09-07"
+  summary: "PoE2 lets passives be assigned per weapon set; misallocation can break builds (Maxroll: Grim Pillars totems despawn when weapon-set passives are wrong)."
+  details: |
+    - Fix: check which passives are active on each weapon set and which set holds the main skill.
+  tags: [weapon-set, passive-tree, totem]
+
+- id: bmist-gem-level-neglect
+  title: "Neglecting skill gem level"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/grim-pillars-spell-totem-oracle-build-guide"
+      kind: guide
+      date: "2026-09-07"
+    - url: "https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "Gem level is often the biggest DPS lever (Grim Pillars level 10 ~ doubles level 7). Keep main skill at the highest uncut gem level available and use +skill-level gear."
+  details: |
+    - Exception: some combo enablers are intentionally kept at level 1 (Whirling Slash in Twister Gemling, Entangle in Grim Pillars Oracle).
+  tags: [gem-level, uncut-gems, dps]
+
+- id: bmist-offensive-spirit-gems
+  title: "Spending Spirit only on offense"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/resources/path-of-exile-2-survival-guide"
+      kind: guide
+      date: "2026-05-18"
+  summary: "Maxroll's survival guide lists choosing offensive Spirit gems over defensive ones as a common mistake; a dying build should swap a damage buff for a defensive one first."
+  details: |
+    - Examples of defensive persistent buffs used in guides: Ghost Dance, Wind Dancer, Convalescence.
+  tags: [spirit, defense, buffs]
+
+- id: bmist-ci-too-early
+  title: "Taking Chaos Inoculation without an ES pool"
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: "https://maxroll.gg/poe2/build-guides/grim-pillars-spell-totem-oracle-build-guide"
+      kind: guide
+      date: "2026-09-07"
+    - url: "https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide"
+      kind: guide
+      date: "2026-09-04"
+  summary: "CI is used in ES versions (Oracle ES variant, Arc Stormweaver, Varashta mid-game) with % max ES jewels and recharge; switching from a life build without ES gear makes you one-shottable."
+  details: |
+    - Transition only once ES on gear clearly exceeds the life pool you give up.
+  tags: [chaos-inoculation, energy-shield, keystone]
+
+- id: bmist-following-0-5-guide-in-1-0
+  title: "Following a 0.5 guide in 1.0 without checking reworks"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://pathofexile.gg/exilecon-2026-day-1/"
+      kind: other
+      date: "2026-11-07"
+  summary: "1.0 reworks Infernalist, Blood Mage, Acolyte of Chayula and the Mercenary ascendancies, rebalances most support gems, moves jewel sockets behind notables (63 sockets), grants a free passive refund and reworks dozens of uniques; 0.5 trees and support links may be invalid."
+  details: |
+    - Confirmed by the official 1.0.0 notes (pathofexile2.com post 683): free Passive Tree refund, jewel sockets off the attribute highways, crit chance removed from the tree, many supports renamed/removed, totems pay costs, crossbow rework.
+    - Many Maxroll pages show 'Updated Dec 2026' but still say 0.5.5 in the changelog — check the patch label, not the date.
+  tags: [1.0, guide, rework, outdated]

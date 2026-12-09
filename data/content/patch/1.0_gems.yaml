@@ -1,0 +1,1567 @@
+# Path of Exile 2 — 1.0.0 skill and support GEMS: what is new, what changed, what was removed.
+# SOURCE: GGG's official notes "Content Update 1.0.0 — Path of Exile 2: Full Release"
+#   https://pathofexile2.com/community/post/683 (local copy data/raw/patchnotes/1.0.0.official.md, incl. the 8 Dec update),
+#   sections "New Class: The Duelist", "New Class: The Shadow", "Other New Skills", "Skill Changes", "Support Gem Changes".
+# RULES FOR THIS FILE
+#   - Only facts stated in the official notes. For most NEW gems the notes list ONLY THE NAME: such entries say so
+#     explicitly ("name only") instead of guessing tags, weapon, costs or numbers.
+#   - game.db is still 0.5 data (patch 0.5.5.10): gem_info/build tools return "unknown gem" for every new 1.0 gem.
+#     Where 0.5 game files already hold a record (Shroud, Durability) it is quoted and labelled as 0.5 data.
+#   - Russian `aliases` are UNOFFICIAL search translations (no 1.0 Russian localisation in our data). Do not present
+#     them to players as the official in-game Russian names.
+#   - Overlapping summaries in 1.0_changes.yaml (p10-new-supports-skills, p10-trap-skills, p10-supports-removed,
+#     p10-elemental-penetration-merge, ...) stay; entries here are per gem (g10-skill-*, g10-sup-*) or grouped (g10-chg-*).
+
+# ======================================================================= OVERVIEW LISTS
+- id: g10-new-duelist-skills-list
+  title: "New Duelist skill gems in 1.0 (23): Arcane Parry, Cyclone, Worldcutter, Rain of Steel, Perforate..."
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "The official 1.0.0 notes list 23 new skills under 'New Class: The Duelist': Arcane Parry, Blade Conduit, Blade Plunge, Bloodied Blade, Charged Slash, Cyclone, Earthrend, Echoing Strikes, Engage, Eviscerate, Gladiator's Prowess, Haemorrhage, Intimidate, Perforate, Rain of Steel, Rending Dash, Sand Scour, Sandblast, Seething Metal, Slicing Winds, Shock and Awe, Skewer, Worldcutter."
+  details: |
+    - Names only: the notes describe none of these skills (no tags, weapon requirement, costs or numbers).
+    - Duelist (official): a swordsman relying on 'speed, precision, and well-timed strikes'; Ascendancies The Knight and The Master at Arms; 20+ One Hand Sword and 20+ Two Hand Sword base types added.
+    - game.db is 0.5 data, so gem_info returns 'unknown gem' for all of them until the 1.0 data refresh. Several share names with PoE1 skills (Cyclone, Perforate): do not describe them from PoE1.
+  aliases: ["Duelist skills", "Duelist gems", "навыки дуэлянта", "умения дуэлянта", "камни дуэлянта"]
+  tags: [duelist, new-skill, skill-list, gem, sword]
+
+- id: g10-new-shadow-skills-list
+  title: "New Shadow skill gems in 1.0 (29): Blade Vortex, Ethereal Knives, Viper Strike, Whirling Blades, 8 traps..."
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "The official 1.0.0 notes list 29 new skills under 'New Class: The Shadow': Blade of Night, Blade Vortex, Cloak of Darkness, Cluster Trap, Cobra Lash, Concussive Trap, Contingency Plan, Detonate, Duplicity, Eclipse, Electrocution Trap, Ethereal Knives, Fire Trap, Freezing Trap, Grim Bargain, Jagged Edge, Nightmare, Null Trap, Pestilent Volley, Poison Trap, Scrap Collector, Shadow Assault, Shadow Extraction, Shroud, Viper's Bite, Viper Strike, Weaver's Trap, Whirling Blades, Whispers of the Damned."
+  details: |
+    - Names only: the notes describe none of these skills. Eight have 'Trap' in the name (Cluster, Concussive, Electrocution, Fire, Freezing, Null, Poison, Weaver's).
+    - Shadow (official): 'using daggers, traps, and shades'; Ascendancies The Assassin and The Infiltrator; 20+ Dagger and 20+ Trap base item types added. Which skill needs which weapon/item is not stated.
+    - game.db is 0.5 data: gem_info returns 'unknown gem' (only a pre-release 'Shroud' record exists, see g10-skill-shroud). PoE1 has skills with some of these names (Blade Vortex, Ethereal Knives, Viper Strike, Cobra Lash, Whirling Blades, Fire Trap): do not describe them from PoE1.
+  aliases: ["Shadow skills", "Shadow gems", "навыки тени", "умения тени", "камни тени", "ловушки тени"]
+  tags: [shadow, new-skill, skill-list, gem, trap, dagger]
+
+- id: g10-new-other-skills-list
+  title: "Other new skill gems in 1.0: Molten Forge, Blood Rage, Spirits of Solerai, Soul Extraction, Soul Rend"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Outside the two new classes, 1.0 adds: Molten Forge (new Mace skill), Blood Rage (new Spear skill), Spirits of Solerai (new Sorceress Persistent skill), Soul Extraction (new Occult skill: chaos damage, consumes Decay for massively increased damage) and Soul Rend (skill of the new Rending Staff base, also removes Decay)."
+  details: |
+    - Only Soul Extraction and Soul Rend are described in the notes; the other three are names with a weapon/class label.
+    - See the per-gem entries g10-skill-molten-forge, g10-skill-blood-rage, g10-skill-spirits-of-solerai, g10-skill-soul-extraction, g10-skill-soul-rend.
+  aliases: ["new mace skill", "new spear skill", "new occult skill", "новые навыки 1.0"]
+  tags: [new-skill, skill-list, gem, mace, spear, sorceress, occult]
+
+- id: g10-new-supports-list
+  title: "New support gems in 1.0: 12 Lineage supports and 68 others (Elemental Penetration, Multitrap, Vampirism...)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Support Gem Changes lists 12 new Lineage supports (Darktongue's Reproach, Greatwolf's Bane, Hyrri's Draw, Innocence's Ambition, Lundara's Gale, Meginord's Pride, Ngamahu's Fire, Sevira's Devotion, Sevira's Malice, Silas' Hunger, Solerai's Spite, Viridi's Lead) and 68 new supports counting each tier (e.g. Impaling Blade I-III). Only Elemental Penetration is described (it replaces Fire/Cold/Lightning Penetration)."
+  details: |
+    - New supports: Abundant Remnants I/II, Amplification, Ancestral Advantage, Ancestral Inferno, Armour Implosion, Atmospheric Mana, Beguiling Shades, Blade Eruption, Blood Reave, Bloodthirst, Breaking Pin, Cleaving Stance, Cold Inhibitor, Combustion, Conceal, Decay, Defensive Stance, Dismember I/II, Durability II, Elemental Penetration, Eroding Sands, Escalating Totems, Excision, Explosive Retreat, Fire Inhibitor, Font of Anger, From the Icy Brink, Galvanising Blades I/II, Glorious Carnage, Gouge, Grounding Rod, Growing Storm, Imminent Doom, Impaling Blade I/II/III, Infernal Empowerment, Infusion Inhibitor, Lightning Inhibitor, Lunar Bombardment, Multitrap, Open Wound, Open Wound II, Overchannel, Overpowering Fury, Pinned, Planned Fuse, Prolonged Electrocution, Puppet Master I/II, Quench, Reprieve, Resilient Shades I/II, Sandstorm, Searing Flame III, Sharpened Blades, Shattering Parry, Sitting Duck, Skitterbots, Spectral Staggershot, Spectral Twinshot, Splintering Ice, Unstable Ground, Vampirism, Volatile Shades, Wind Blades.
+    - Except Elemental Penetration (conversion target) the notes give names only: no tags, tiers or numbers. gem_info cannot help (0.5 data).
+    - Look-alike names: Imminent Doom (new) vs Impending Doom (changed); Pinned (new) vs Pin (renamed Pin I); Excision (new) vs Excise and Incision (both removed); Decay (support) vs the Decay mechanic.
+  aliases: ["new supports", "new support gems", "Lineage supports", "новые поддержки", "новые камни поддержки", "линейные поддержки"]
+  tags: [new-support, support-list, lineage, gem, support]
+
+# ======================================================================= GROUPED CHANGES
+- id: g10-chg-supports-removed-list
+  title: "Removed support gems in 1.0 (full list)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "'Can no longer be obtained' in 1.0: Admixture; Alignment I-III; Armour Break I-III; Barbs III; Bleed I-IV; Blindside; Bounty II; Branching Fissures; Brutus' Brain; Catha's Brilliance; Catharsis; Cold, Fire and Lightning Penetration; Fire Penetration II; Commiserate; Crackling Barrier; Excise; Execrate; Incision; Inexorable Critical I-II; Overreach; Persistent Ground III; Pin II-III; Pinpoint Critical; Poison I-III; Practical Magic II; Projectile Acceleration III; Rapid Attacks III; Reinforced Totems I-II; Remnant Potency III; Rending Apex; Syzygy; Upwelling I-II; Urgent Totems III; Volatility."
+  details: |
+    - Deleted from existing characters on login: Catharsis, Volatility (the Volatility buff itself is gone from the game).
+    - Converted: existing Cold, Fire and Lightning Penetration gems become the new Elemental Penetration support (the notes spell it 'Lighting Penetration'). Fire Penetration II is only 'no longer obtained'.
+    - Armour Break I/II/III: existing gems now grant the same benefit as Break Endurance and share its family.
+    - Skill gem: Refutation (Kalguuran) can no longer be obtained. Convalescence is only moved: no longer on the Witch page of the Spirit gemcutting menu.
+    - Back in the game: Break Endurance (re-enabled: 10% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken) and Break Posture ('can once again be obtained').
+    - Conflict inside the official notes: 'Rapid Attacks III: Can no longer be obtained.' and, two lines later, 'Rapid Attacks III: Has been renamed to Frantic Rapid Attacks.' Check in game which applies.
+    - 0.5 data warning: gem_info still returns these gems (e.g. 'Fire Penetration' -> Fire Penetration I, 0.5.5.10) without saying they are gone in 1.0.
+  aliases: ["removed supports", "removed support gems", "deleted gems", "unobtainable supports", "удалённые поддержки", "удаленные камни поддержки", "убранные гемы"]
+  tags: [removed, support, gem, breaking, bleed, poison, penetration]
+
+- id: g10-chg-support-merges-families
+  title: "Support merges and family changes in 1.0: Elemental Penetration, Break Endurance, Expanse, Garukhan's Resolve"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Cold/Fire/Lightning Penetration are unobtainable and existing copies became the new Elemental Penetration support; Armour Break I-III now act as Break Endurance (same family); Expanse joined the Increased Area of Effect family (may invalidate a socketed combination); Garukhan's Resolve joined Combo Finisher; Raging Cry joined Enraged Warcry."
+  details: |
+    - Elemental Penetration: no values in the notes. For context only, 0.5 game data shows Fire Penetration I as 'Supported Skills Penetrate 30% Fire Resistance' (old gem, 0.5).
+    - Expanse: 100% increased Area of Effect (previously 50%). Official: 'Existing characters may need to adjust their Support Gems if another Support in the Increased Area of Effect Family is socketed'.
+    - Garukhan's Resolve: now in the Combo Finisher family and requires 12 Combo to use Supported Skills.
+    - Eternal Flame III renamed Inferno and no longer shares Eternal Flame's support category (they can now be combined).
+    - Ratha's Assault: no longer in the Rapid Attacks category (can pair with Rapid Attacks), lost its 10% increased Attack Speed.
+    - Wardbound Minions: lost the Repeatable tag, gained the Cold tag.
+  aliases: ["support merge", "support families", "Elemental Penetration merge", "слияние поддержек", "стихийное пробитие"]
+  tags: [support, merge, family, penetration, elemental-penetration, break-endurance, expanse, breaking]
+
+- id: g10-chg-support-buffs
+  title: "Support gem buffs in 1.0 (old -> new): Controlled Destruction, Combo Finisher, Stoicism, Ricochet, Arcane Surge..."
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Controlled Destruction 30% more Spell Hit damage (was 25%); Combo Finisher I 40% more (was 25%) but needs 6 Combo (was 3), II 50% (was 40%) at 8 Combo (was 5); Stoicism I/II 4%/5% more per second (was 1%/2%); Ricochet I/II 75%/100% terrain chain chance (was 40%/50%); Arcane Surge after spending 40% of max Mana (was 100%)."
+  details: |
+    - Cooldown Recovery I/II: 30%/40% increased (was 25%/30%). Expanse: 100% increased AoE (was 50%).
+    - Fan the Flames: 10 cooldown charges (was 5), gains one every 0.2 s (was 0.5 s).
+    - Crazed Minions: 40% more if revived Recently (was 30%), cost multiplier 100% (was 115%). Feeding Frenzy II: 35% more damage (was 30%) but minions take 30% more (was 15%).
+    - Potent Exposure 30% increased effect (was 20%). Practiced Combo 50% chance (was 40%). Heightened Charges 25% (was 20%). Vorana's Siege 25% more vs Isolated (was 20%). Stormfire 25% of Fire as extra Lightning (was 20%).
+    - Perfection: max 3 stacks of 8% more (was 4 stacks of 5%). Window of Opportunity II: 45% more (was 35%), lost its Deflection bonus.
+    - Volt: 4 Voltaic Charge per metre up to 40 (was 2, up to 30) plus 1 Chain per 40 Voltaic Charge.
+    - Swift Affliction I/II: now also 30% more Damaging Ailment magnitude. Chain I-III: damage penalty no longer applies to the first hit.
+    - Downsides removed: Astral Projection (25% less AoE), Atziri's Allure (20% less Curse Effect), Morgana's Tempest (35% less Damage), Withering Touch (25% less Damage), Fortress II (20% less AoE), Gambleshot (15% less projectile damage; cost now 120%), Adhesive Grenades I (10% less), Splinter Totem I/II (less skill speed and life per splinter), Chaos Attunement (50% less non-Chaos; its gain is now 20%, was 25%), Electrocute ('cannot inflict Shock'), Long Fuse I/II (grenades can now be detonated early).
+    - Cheaper: Embitter cost multiplier 100% (was 120%), Exploit Weakness 120% (was 130%), Double Barrel I-III 100% (was 110%). Tectonic Slams 35% less Aftershock damage (was 45%). Streamlined Rounds 50% less damage (was 60%), 30% less reload speed (was 50%).
+  aliases: ["support buffs", "buffed supports", "бафы поддержек", "усиление поддержек"]
+  tags: [support, buff, controlled-destruction, combo-finisher, stoicism, ricochet, arcane-surge]
+
+- id: g10-chg-support-nerfs
+  title: "Support gem nerfs in 1.0 (old -> new): Ignite I-III, Searing Flame, Supercritical, Corrosion, Uul Netol's Embrace..."
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Ignite I/II/III: 30%/40%/50% more Flammability Magnitude (was 100%/150%/200%), ignites deal damage 20%/25%/30% faster; Searing Flame I/II: 50%/75% more Ignite magnitude (was 75%/100%) with 10%/20% less Hit damage (was 25%/30%); Supercritical 75% increased Critical Damage Bonus (was 100%); Corrosion breaks Armour for 30% of Poison damage (was 80%); Uul Netol's Embrace 5% (was 20%)."
+  details: |
+    - Eternal Flame I: 75% increased Ignite duration (was 100%), but no longer 25% less Flammability Magnitude.
+    - Rapid Attacks II: 20% increased Attack Speed (was 25%). Projectile Acceleration I: 40% increased Projectile Speed (was 40% more).
+    - Styrn's Mountain: 25% more Stun Threshold for Heavy Stuns (was 50%). Amanamu's Tithe: requires level 65 (was 25), 1 Abyssal modifier max (was 3), now on culling instead of minion death.
+    - Biting Frost I/II: lost 20% more damage to Frozen Unique enemies.
+    - Tasalio's Rhythm: 15% more per stack (was 10%) but max 3 stacks (was 5) and 50% shorter Perfect Timing window per stack (was 30%).
+    - Harmonic Remnants II: lost its 20% chance for an additional Remnant (range 60%, was 35%).
+    - Restricted: Uhtred's Constellation cannot support Triggered gems, cost multiplier 150% (was 100%); Rakiata's Flow only supports Empowered Spells/Attacks; Mana Flare only skills you use yourself.
+    - Cost up: Acrimony 120% (was 110%; also 100% reduced life regen, was 50%, plus 20% more non-ailment DoT), Ricochet I/II 120% (was 100%), Gambleshot 120% (was 100%).
+    - Brutality I/II: now 'Gain 25%/30% of Damage as Extra Physical' and 50% less Elemental (was 25%/30% more Physical, no Elemental, no Chaos); Brutality III renamed Pure Brutality, lost 20% chance to ignore physical damage reduction.
+  aliases: ["support nerfs", "nerfed supports", "нерфы поддержек", "ослабление поддержек"]
+  tags: [support, nerf, ignite, searing-flame, supercritical, corrosion, breaking]
+
+- id: g10-chg-triggered-supports-scaling
+  title: "Triggered support effects now scale with the supported gem's level (Caltrops, Crater, Brambleslam, Armour Explosion...)"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Many triggered support skills lost their fixed '% of Default Attack Damage' and now scale with the supported gem's level: Caltrops 75-234% weapon damage at 20 (was 75%), Brambleslam and Crater 50-109% (was 35%), Dreamer's Knell 40-125% (was 40%), Volcanic Eruption 20-62% (was 20%), Stomping Ground 50-156% at 1-20 (was 50%), Armour Explosion 75-365% at 1-20 (was 30%)."
+  details: |
+    - Armour Explosion radius 1.6 m (was 1.4). Crater fissures last 10 s (was 6). Battershout gains 215-322 flat Physical at 20 and 5% crit chance (was none).
+    - Accelerated Growth I: 150-225 at 20 (was 111-167). Accelerated Growth II renamed Malignant Growth: 225-338 at 20, 2.5 m radius (was 1.8), explodes after 3 s (was 1.2), no Blind.
+    - Catalysing Elements: cooldown 0.5 s (was 1 s), 25% more damage at level 1 and faster growth. Creeping Chill: 9.7-469.6 Cold DPS at levels 1-20. Elemental Discharge: spell scaling by gem level instead of % of Intelligence. Deadly Resolve 90-438% (was 90-367%).
+    - Eonyr's Thunder: 15% of corpse max Life as Lightning (was 5-14%), no cooldown, 2 m radius. Xibaqua's Rending: 10% of corpse Life (was 6%), 2 m (was 1.5).
+    - Poison Spores: pustule 38-110% at 1-20 (was 38-119%), cooldown 1 s (was 0.1 s). Corrupting Cry: inflicts 21-1033 Corrupted Blood, 50% more on Unique enemies.
+    - Now usable on both Spells and Attacks (dealing the matching damage type): Accelerated Growth I/II, Catalysing Elements, Electromagnetism, Fan the Flames I/II, Mana Flare, Living Lightning I/II, Static Shocks.
+    - Inherently triggered skills that had 0 Mana cost now have no cost at all, so added costs (Mana, Life, Rage) no longer apply to them.
+  aliases: ["triggered supports", "trigger support scaling", "триггерные поддержки"]
+  tags: [support, trigger, scaling, caltrops, crater, armour-explosion, mechanic]
+
+- id: g10-chg-skill-buffs
+  title: "Big skill gem buffs in 1.0 (old -> new): Gas Arrow, Gas Grenade, Spiral Volley, Wind Serpent's Fury, Incinerate, Arc..."
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Gas Arrow explosion 307-876% at gem 7-20 (was 147-281%), cloud 273-779% (was 115-218%); Spiral Volley 60% more per Frenzy Charge (was 30%) and 2 chains per charge (was 1); Wind Serpent's Fury 258-398% at 13-20 (was 129-199%); Incinerate 39-201.4 Fire DPS at 9-20 (was 11.2-57.6); Galvanic Rounds 30-190% (was 10-36%); Arc 31-585 at 20 (was 20-386)."
+  details: |
+    - Gas Grenade: explosion 261-735% at 5-20 (was 218-612%), cloud 232-779%, up to 6 cooldown charges at 20 (was 3). Stormblast Bolts 267-632% at 9-20 (was 222-470%). Siege Ballista 54-87% / explosion 108-174% (was 44-66% / 88-132%).
+    - Arc: 100% more when Lightning Infused (was 200%). Fireball 266-399 at 20 (was 224-336). Firestorm 133-200 fire at 20 (was 111-167). Ball Lightning 6-119 at 20 (was 6-105). Tornado 50% more Physical damage. Volcano 129-194 at 20 (was 121-181).
+    - Melee speed: Sunder 100% base attack speed (was 40%) + 0.7 s Added Attack Time; Boneshatter 100% (was 60%) + 0.45 s and Endurance Charges on Stun (1/2/3 for normal-magic/rare/unique); Armour Breaker 100% (was 80%); Earthquake 100% (was 75%); Forge Hammer 100% (was 70%).
+    - Spear: Explosive Spear charged 200-817% (was 200-724%); Storm Lance detonation 189-531% (was 185-405%); Glacial Lance 314-755% (was 307-670%).
+    - Minions/spirit: Skeletal Brute 20% more damage, Shattering Roar 326-489 at 20 (was 188-282), cooldown 3 s (was 8). Arctic Armour 164-246 Cold at 20, 300% more Chill magnitude (was 100%). Alchemist's Boon Tier 4 (was 14), 0.40-0.67 flask charges/s (was 0.22-0.23).
+    - Essence Drain: 16.5-454.8 Chaos DPS at 3-20 (was 19.3-443.5) — slightly weaker early, 2368.1 at level 30 (was 1955.8).
+    - Curses Elemental Weakness/Temporal Chains/Vulnerability: 8.4-9 s at 7-20 (was 6.4-7.4). Cooldown removed from Flameblast, Eye of Winter, Snap and Lightning Conduit.
+    - Parry: 65-171% at gem 1-20 (was 65% at all levels), added Physical from shield Armour and Evasion.
+  aliases: ["skill buffs", "buffed skills", "бафы умений", "усиление навыков"]
+  tags: [skill, buff, gas-arrow, spiral-volley, incinerate, sunder, boneshatter]
+
+- id: g10-chg-skill-nerfs
+  title: "Big skill gem nerfs in 1.0 (old -> new): Twister, Snipe, Eye of Winter, Lightning Conduit, Grim Pillars, Spectres..."
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Twister 65-171% at 1-20 (was 80-232%), hits once per 1 s (was 0.66 s); Snipe Icy Blast 484-2337% at 3-20 (was 764-3067%); Eye of Winter 22-32 Cold at 20 (was 40-59), first hit 400% more (was 900%); Lightning Conduit 133-398 at 20 (was 189-568); Spectres and Tamed Beasts ~25%/55%/70% less spell and flat-added damage at gem 10/20/30 (bug fix)."
+  details: |
+    - Eye of Winter: 20 shards/s (was 30), 50% extra damage from ground effects (was 100%), cast time 2 s (was 1.4) — but its cooldown was removed.
+    - Lightning Conduit: 2.4 s base cast time (was 1 s + 1 s Total Cast Time), cooldown removed. Comet and Skyfall likewise 2.4 s base cast time.
+    - Grim Pillars: eruption 74-111 at 20 (was 99-149), explosion 128-191 (was 159-239), cast 1.0 s (was 0.7), 5 pillars (was 8).
+    - Molten Fissure aftershocks (Volcanic Fissure, Forge Hammer...): 70% less damage, min 0.5 s between aftershocks (was 0.2), but can now hit a target multiple times.
+    - Spark: same-time projectiles hit a target once per 1 s (was 0.66 s). Ice Shot: always 7 shard projectiles (was 8-11), count not modifiable.
+    - Killing Palm: 2-4 extra targets (previously unintentionally unlimited). Banners: 100 Glory (was 200) but half Glory per hit and 50% less from Uniques.
+    - Lost their bonus vs Unique enemies: Snipe (33-50% more), Snap, Fragmentation Rounds and Elemental Sundering's Cold Pulse (50% more).
+    - Projected Mirage (was Mirage Archer): 20% increased Reservation Efficiency (was 40%). Charge Regulation: 27-30% increased crit chance (was 24-26% more).
+    - Travel skills: Escape Shot and Thunderous Leap travel 15% less; Total Attack Time -> Added Attack Time with minimum use times.
+    - Refutation (Kalguuran skill) can no longer be obtained.
+  aliases: ["skill nerfs", "nerfed skills", "нерфы умений", "ослабление навыков"]
+  tags: [skill, nerf, twister, snipe, eye-of-winter, lightning-conduit, spectre, breaking]
+
+- id: g10-chg-gem-tiers-and-gemcutting
+  title: "Gem tier changes and gem system in 1.0: Galvanic Rounds T5, Alchemist's Boon T4, Rearm I T1, Hooded One reshaping"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Tier moves: Ice Shot T5; Ice Tipped Arrows T9; Orb of Storms T5 (was 3); Snap T3 (was 5); Shockburst Shards T9 (was 5); Galvanic Rounds T5 (was 11); Stormblast Bolts T11 (was 9); Alchemist's Boon T4 (was 14); supports Rearm I T1 (was 3), Hexbloom T2, Heightened Curse T5, Persistent Ground I/II T3/T5 (was 2/3), Remnant Potency I T3, Remnant Resonance T5, Selfless Remnants T5 (was 2)."
+  details: |
+    - The Hooded One can reshape skill and support gems for gold into an uncut gem of the matching type and level (gems that can't be made from an uncut gem can't be reshaped).
+    - Parry and Raise Shield now scale with gem level 1-20 (existing items unaffected).
+    - Raging Spirits moved to the Witch page of the Spirit gemcutting menu; Convalescence removed from the Witch page.
+    - Renamed skills: Galvanic Shards -> Shockburst Shards, Shockburst Rounds -> Galvanic Rounds, Mirage Archer -> Projected Mirage, Ruzhan's Trap (ascendancy) -> Ruzhan's Gambit.
+  aliases: ["gem tiers", "gem tier", "uncut gem tier", "тиры камней", "тир гема"]
+  tags: [gem, tier, uncut-gem, gemcutting, hooded-one, levelling]
+
+# ======================================================================= NEW SKILLS — DUELIST (names only in the notes)
+- id: g10-skill-arcane-parry
+  title: "Arcane Parry (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Arcane Parry is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Not the same gem as Parry (existing shield skill, now 65-171% at gem 1-20). Wait for 1.0 game data before quoting numbers."
+  aliases: ["Arcane Parry", "Чародейское парирование"]
+  tags: [arcane-parry, duelist, new-skill, gem]
+
+- id: g10-skill-blade-conduit
+  title: "Blade Conduit (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Blade Conduit is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Duelist context (official): swords-focused class (20+ One/Two Hand Sword bases); this skill's weapon requirement is not stated."
+  aliases: ["Blade Conduit", "Проводник клинков"]
+  tags: [blade-conduit, duelist, new-skill, gem]
+
+- id: g10-skill-blade-plunge
+  title: "Blade Plunge (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Blade Plunge is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Duelist context (official): swords-focused class; this skill's weapon requirement is not stated."
+  aliases: ["Blade Plunge", "Погружение клинка"]
+  tags: [blade-plunge, duelist, new-skill, gem]
+
+- id: g10-skill-bloodied-blade
+  title: "Bloodied Blade (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Bloodied Blade is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Duelist context (official): swords-focused class; this skill's weapon requirement is not stated."
+  aliases: ["Bloodied Blade", "Окровавленный клинок"]
+  tags: [bloodied-blade, duelist, new-skill, gem]
+
+- id: g10-skill-charged-slash
+  title: "Charged Slash (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Charged Slash is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Duelist context (official): swords-focused class; this skill's weapon requirement is not stated."
+  aliases: ["Charged Slash", "Заряженный разрез"]
+  tags: [charged-slash, duelist, new-skill, gem]
+
+- id: g10-skill-cyclone
+  title: "Cyclone (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Cyclone is a NEW skill in PoE2 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- PoE1 has a channelled Cyclone; do not assume the PoE2 gem works the same. Duelist context (official): swords-focused class; this skill's weapon requirement is not stated."
+  aliases: ["Cyclone", "Циклон"]
+  tags: [cyclone, duelist, new-skill, gem]
+
+- id: g10-skill-earthrend
+  title: "Earthrend (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Earthrend is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Not the same as the existing mace skills Earthquake/Earthshatter. Weapon requirement not stated."
+  aliases: ["Earthrend", "Разрыв земли"]
+  tags: [earthrend, duelist, new-skill, gem]
+
+- id: g10-skill-echoing-strikes
+  title: "Echoing Strikes (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Echoing Strikes is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Duelist context (official): swords-focused class; this skill's weapon requirement is not stated."
+  aliases: ["Echoing Strikes", "Эхо ударов"]
+  tags: [echoing-strikes, duelist, new-skill, gem]
+
+- id: g10-skill-engage
+  title: "Engage (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Engage is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Duelist context (official): swords-focused class; this skill's weapon requirement is not stated."
+  aliases: ["Engage", "Вступление в бой"]
+  tags: [engage, duelist, new-skill, gem]
+
+- id: g10-skill-eviscerate
+  title: "Eviscerate (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Eviscerate is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Duelist context (official): swords-focused class; this skill's weapon requirement is not stated."
+  aliases: ["Eviscerate", "Потрошение"]
+  tags: [eviscerate, duelist, new-skill, gem]
+
+- id: g10-skill-gladiators-prowess
+  title: "Gladiator's Prowess (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Gladiator's Prowess is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags (e.g. whether it is a Persistent/Spirit skill), costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting reservation or effects."
+  aliases: ["Gladiator's Prowess", "Gladiators Prowess", "Доблесть гладиатора"]
+  tags: [gladiators-prowess, duelist, new-skill, gem]
+
+- id: g10-skill-haemorrhage
+  title: "Haemorrhage (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Haemorrhage is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Related official 1.0 mechanic change (not tied to this gem by the notes): Bleeding base magnitude is now 30% of the hit's pre-mitigation Physical damage per second (was 15%), 8 s on monsters (was 5 s)."
+  aliases: ["Haemorrhage", "Hemorrhage", "Кровоизлияние"]
+  tags: [haemorrhage, duelist, new-skill, gem]
+
+- id: g10-skill-intimidate
+  title: "Intimidate (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Intimidate is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Intimidate", "Запугивание"]
+  tags: [intimidate, duelist, new-skill, gem]
+
+- id: g10-skill-perforate
+  title: "Perforate (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Perforate is a NEW skill in PoE2 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- PoE1 has a Perforate skill; do not assume the PoE2 gem works the same."
+  aliases: ["Perforate", "Перфорация"]
+  tags: [perforate, duelist, new-skill, gem]
+
+- id: g10-skill-rain-of-steel
+  title: "Rain of Steel (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Rain of Steel is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Duelist context (official): swords-focused class; this skill's weapon requirement is not stated."
+  aliases: ["Rain of Steel", "Стальной дождь"]
+  tags: [rain-of-steel, duelist, new-skill, gem]
+
+- id: g10-skill-rending-dash
+  title: "Rending Dash (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Rending Dash is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Unrelated by name to the new Rending Staff / Soul Rend (Occult). Weapon requirement not stated."
+  aliases: ["Rending Dash", "Рвущий рывок"]
+  tags: [rending-dash, duelist, new-skill, gem]
+
+- id: g10-skill-sand-scour
+  title: "Sand Scour (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Sand Scour is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Other 'sand' names in 1.0 (Sandblast skill, Sandstorm and Eroding Sands supports) are not linked to it by the notes."
+  aliases: ["Sand Scour", "Песчаное истирание"]
+  tags: [sand-scour, duelist, new-skill, gem]
+
+- id: g10-skill-sandblast
+  title: "Sandblast (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Sandblast is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Sandblast", "Sand Blast", "Пескоструй"]
+  tags: [sandblast, duelist, new-skill, gem]
+
+- id: g10-skill-seething-metal
+  title: "Seething Metal (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Seething Metal is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Seething Metal", "Кипящий металл"]
+  tags: [seething-metal, duelist, new-skill, gem]
+
+- id: g10-skill-slicing-winds
+  title: "Slicing Winds (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Slicing Winds is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Not linked by the notes to the new Wind Blades support. Weapon requirement not stated."
+  aliases: ["Slicing Winds", "Режущие ветра"]
+  tags: [slicing-winds, duelist, new-skill, gem]
+
+- id: g10-skill-shock-and-awe
+  title: "Shock and Awe (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Shock and Awe is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects (the name alone does not establish lightning/Shock interaction)."
+  aliases: ["Shock and Awe", "Шок и трепет"]
+  tags: [shock-and-awe, duelist, new-skill, gem]
+
+- id: g10-skill-skewer
+  title: "Skewer (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Skewer is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Duelist context (official): swords-focused class; this skill's weapon requirement is not stated."
+  aliases: ["Skewer", "Насаживание"]
+  tags: [skewer, duelist, new-skill, gem]
+
+- id: g10-skill-worldcutter
+  title: "Worldcutter (new 1.0 Duelist skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Worldcutter is a NEW skill in 1.0, listed under 'New Class: The Duelist'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Duelist context (official): swords-focused class; this skill's weapon requirement is not stated."
+  aliases: ["Worldcutter", "World Cutter", "Рассекатель мира"]
+  tags: [worldcutter, duelist, new-skill, gem]
+
+# ======================================================================= NEW SKILLS — SHADOW (names only in the notes)
+- id: g10-skill-blade-of-night
+  title: "Blade of Night (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Blade of Night is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Shadow context (official): daggers, traps and shades; this skill's weapon requirement is not stated."
+  aliases: ["Blade of Night", "Клинок ночи"]
+  tags: [blade-of-night, shadow, new-skill, gem]
+
+- id: g10-skill-blade-vortex
+  title: "Blade Vortex (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Blade Vortex is a NEW skill in PoE2 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- PoE1 has a Blade Vortex spell; do not assume the PoE2 gem works the same. Shadow context (official): daggers, traps and shades."
+  aliases: ["Blade Vortex", "BV", "Вихрь клинков"]
+  tags: [blade-vortex, shadow, new-skill, gem]
+
+- id: g10-skill-cloak-of-darkness
+  title: "Cloak of Darkness (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Cloak of Darkness is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects or reservation."
+  aliases: ["Cloak of Darkness", "Плащ тьмы"]
+  tags: [cloak-of-darkness, shadow, new-skill, gem]
+
+- id: g10-skill-new-trap-gems
+  title: "Cluster, Concussive, Electrocution, Fire, Freezing, Null, Poison and Weaver's Trap (new 1.0 Shadow skill gems; names only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Eight NEW skills named '... Trap' are listed under 'New Class: The Shadow' in 1.0: Cluster Trap, Concussive Trap, Electrocution Trap, Fire Trap, Freezing Trap, Null Trap, Poison Trap, Weaver's Trap. The official notes give only the names: no description, element, item requirement, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem' (and a fuzzy 'Fire Trap' lookup lands on the unrelated ascendancy skill Ruzhan's Trap, renamed Ruzhan's Gambit in 1.0)."
+  details: |
+    - Official trap context: 20+ Trap base item types were added for the Shadow; whether these gems need a Trap item is not stated. Support gems no longer assume attacks hit, so many hit-supports cannot support throwing a Trap, only the trap's triggered skill.
+    - Related new supports (names only): Multitrap, Planned Fuse. Rearm I is now Tier 1 (25% Surpassing chance for Hazards to rearm, was 20%); Rearm II 35% (was 30%).
+    - PoE1 has Fire Trap and other traps: do not describe these PoE2 gems from PoE1. For trap rules see the mechanics entries (kb_search 'traps').
+  aliases: ["Cluster Trap", "Concussive Trap", "Electrocution Trap", "Fire Trap", "Freezing Trap", "Null Trap", "Poison Trap", "Weaver's Trap", "Weavers Trap", "Кассетная ловушка", "Оглушающая ловушка", "Электрошоковая ловушка", "Огненная ловушка", "Замораживающая ловушка", "Нулевая ловушка", "Ядовитая ловушка", "Ловушка ткача"]
+  tags: [new-trap-gems, shadow, new-skill]
+
+- id: g10-skill-cobra-lash
+  title: "Cobra Lash (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Cobra Lash is a NEW skill in PoE2 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- PoE1 has a Cobra Lash; do not assume the PoE2 gem works the same."
+  aliases: ["Cobra Lash", "Удар кобры"]
+  tags: [cobra-lash, shadow, new-skill, gem]
+
+- id: g10-skill-contingency-plan
+  title: "Contingency Plan (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Contingency Plan is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, costs or numbers (nothing says it is trap-related). game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Contingency Plan", "Запасной план"]
+  tags: [contingency-plan, shadow, new-skill, gem]
+
+- id: g10-skill-detonate
+  title: "Detonate (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Detonate is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, costs or numbers. It is a different gem from the existing Detonate Dead / Detonate Living / Detonate Minion. game.db is 0.5, so gem_info has no record of it."
+  details: "- Watch out: a fuzzy gem_info lookup for 'Detonate' can land on one of the 0.5 Detonate Dead/Living/Minion gems."
+  aliases: ["Detonate", "Детонация"]
+  tags: [detonate, shadow, new-skill, gem]
+
+- id: g10-skill-duplicity
+  title: "Duplicity (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Duplicity is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Duplicity", "Двуличие"]
+  tags: [duplicity, shadow, new-skill, gem]
+
+- id: g10-skill-eclipse
+  title: "Eclipse (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Eclipse is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Eclipse", "Затмение"]
+  tags: [eclipse, shadow, new-skill, gem]
+
+- id: g10-skill-ethereal-knives
+  title: "Ethereal Knives (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Ethereal Knives is a NEW skill in PoE2 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- PoE1 has an Ethereal Knives spell; do not assume the PoE2 gem works the same."
+  aliases: ["Ethereal Knives", "EK", "Эфирные ножи"]
+  tags: [ethereal-knives, shadow, new-skill, gem]
+
+- id: g10-skill-grim-bargain
+  title: "Grim Bargain (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Grim Bargain is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Grim Bargain", "Мрачная сделка"]
+  tags: [grim-bargain, shadow, new-skill, gem]
+
+- id: g10-skill-jagged-edge
+  title: "Jagged Edge (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Jagged Edge is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Not the Jagged Ground mechanic (now 4 s base duration, 40% enemy slow) — the notes do not link them."
+  aliases: ["Jagged Edge", "Зазубренный край"]
+  tags: [jagged-edge, shadow, new-skill, gem]
+
+- id: g10-skill-nightmare
+  title: "Nightmare (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Nightmare is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Nightmare", "Кошмар"]
+  tags: [nightmare, shadow, new-skill, gem]
+
+- id: g10-skill-pestilent-volley
+  title: "Pestilent Volley (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Pestilent Volley is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Pestilent Volley", "Чумной залп"]
+  tags: [pestilent-volley, shadow, new-skill, gem]
+
+- id: g10-skill-scrap-collector
+  title: "Scrap Collector (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Scrap Collector is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Scrap Collector", "Сборщик лома"]
+  tags: [scrap-collector, shadow, new-skill, gem]
+
+- id: g10-skill-shadow-assault
+  title: "Shadow Assault (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Shadow Assault is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Shadow Assault", "Теневой натиск"]
+  tags: [shadow-assault, shadow, new-skill, gem]
+
+- id: g10-skill-shadow-extraction
+  title: "Shadow Extraction (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Shadow Extraction is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, costs or numbers. It is a different gem from Soul Extraction (Occult, Decay-consuming). game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Shadow Extraction", "Теневое извлечение"]
+  tags: [shadow-extraction, shadow, new-skill, gem]
+
+- id: g10-skill-shroud
+  title: "Shroud (new 1.0 Shadow skill gem; notes give name only, 0.5 files hold a pre-release record)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Shroud is a NEW skill in 1.0, listed under 'New Class: The Shadow'; the official notes give only its name. Unlike the other new gems, the 0.5.5.10 game files already contain a 'Shroud' record (Persistent Spell Buff, 25 Spirit: 'Gain Stealth after not using Skills or being Hit for a short time') — pre-release data that 1.0 may change."
+  details: |
+    - gem_info 'Shroud' answers from that 0.5 record (patch 0.5.5.10, one level only): treat its numbers as unconfirmed for 1.0.
+    - Official 1.0 Stealth context: Snipe now 'Does not break Stealth until released'.
+  aliases: ["Shroud", "Покров"]
+  tags: [shroud, shadow, new-skill, stealth, persistent]
+
+- id: g10-skill-vipers-bite
+  title: "Viper's Bite (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Viper's Bite is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. It is a separate gem from Viper Strike. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Viper's Bite", "Vipers Bite", "Укус гадюки"]
+  tags: [vipers-bite, shadow, new-skill, gem]
+
+- id: g10-skill-viper-strike
+  title: "Viper Strike (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Viper Strike is a NEW skill in PoE2 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- PoE1 has a Viper Strike; do not assume the PoE2 gem works the same. Separate gem from Viper's Bite."
+  aliases: ["Viper Strike", "Удар гадюки"]
+  tags: [viper-strike, shadow, new-skill, gem]
+
+- id: g10-skill-whirling-blades
+  title: "Whirling Blades (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Whirling Blades is a NEW skill in PoE2 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, weapon, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- PoE1 has a Whirling Blades movement skill; do not assume the PoE2 gem works the same."
+  aliases: ["Whirling Blades", "Кружащиеся клинки"]
+  tags: [whirling-blades, shadow, new-skill, gem]
+
+- id: g10-skill-whispers-of-the-damned
+  title: "Whispers of the Damned (new 1.0 Shadow skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Whispers of the Damned is a NEW skill in 1.0, listed under 'New Class: The Shadow'. The official notes give only its name: no description, tags, costs or numbers. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before quoting effects."
+  aliases: ["Whispers of the Damned", "Шёпот проклятых"]
+  tags: [whispers-of-the-damned, shadow, new-skill, gem]
+
+# ======================================================================= OTHER NEW SKILLS
+- id: g10-skill-molten-forge
+  title: "Molten Forge (new 1.0 Mace skill gem; notes give name and weapon only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Molten Forge is listed as 'New Mace Skill' in 1.0 ('Other New Skills'). No description, tags, costs or numbers are given. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Not linked by the notes to Molten Fissures (whose aftershocks now deal 70% less damage) or to Forge Hammer."
+  aliases: ["Molten Forge", "Расплавленная кузня"]
+  tags: [molten-forge, mace, new-skill, gem]
+
+- id: g10-skill-blood-rage
+  title: "Blood Rage (new 1.0 Spear skill gem; notes give name and weapon only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Blood Rage is listed as 'New Spear Skill' in 1.0 ('Other New Skills'). No description, tags, costs or numbers are given. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- PoE1 has a Blood Rage buff spell; the PoE2 gem is a Spear skill and must not be described from PoE1."
+  aliases: ["Blood Rage", "Кровавая ярость"]
+  tags: [blood-rage, spear, new-skill, gem]
+
+- id: g10-skill-spirits-of-solerai
+  title: "Spirits of Solerai (new 1.0 Sorceress Persistent skill gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Spirits of Solerai is listed as 'New Sorceress Persistent Skill' in 1.0 ('Other New Skills'), i.e. a Persistent skill on the Sorceress side of gemcutting. No description, reservation or numbers are given. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- A new Lineage support Solerai's Spite also exists; the notes do not link the two."
+  aliases: ["Spirits of Solerai", "Духи Солераи"]
+  tags: [spirits-of-solerai, sorceress, persistent, new-skill, gem]
+
+- id: g10-skill-soul-extraction
+  title: "Soul Extraction (new 1.0 Occult skill: chaos damage, consumes Decay for massively increased damage)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Soul Extraction (new Occult skill, 1.0): 'Tear the souls of enemies in front of you, dealing Chaos Damage. Removes Decay on the enemy to do massively increased Damage.' It is the payoff for the new Decay debuff applied by Contagion, Essence Drain, Profane Ritual and Decaying Hex."
+  details: |
+    - Decay (new mechanic, official): a debuff applied by certain Chaos skills (Contagion 1-47 Decay/s at gem 1-20, Profane Ritual 39-326.1 Decay/s at 7-20, Decaying Hex's Profane Decay, Essence Drain) and removed by skills that interact with Decay such as Soul Extraction.
+    - GGG's stated goal: let Chaos damage-over-time builds scale further into the endgame (Essence Drain now 2368.1 DPS at level 30, was 1955.8).
+    - Also new: Soul Rend (Rending Staff base skill) consumes Decay the same way; 12 Decay passives added to the Witch/Sorceress tree; Acolyte of Chayula's Herald of the Dreamer inflicts/consumes Decay.
+    - No numbers for Soul Extraction itself (damage, multiplier, costs, tier). game.db is 0.5, so gem_info says 'unknown gem'.
+  aliases: ["Soul Extraction", "Извлечение души", "Извлечение душ"]
+  tags: [soul-extraction, occult, chaos, decay, new-skill, witch]
+
+- id: g10-skill-soul-rend
+  title: "Soul Rend (new 1.0 skill on the Rending Staff base: removes Decay for massively increased damage)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Soul Rend is a new skill 'available on a new base item Rending Staff'. Official: it 'removes Decay on targets to deal massively increased damage similarly to Soul Extraction'. No numbers given."
+  details: "- It comes from the Rending Staff item (an item-granted skill), not from an uncut gem, per the wording. Decay is applied by Contagion, Essence Drain, Profane Ritual and Decaying Hex."
+  aliases: ["Soul Rend", "Rending Staff", "Разрыв души"]
+  tags: [soul-rend, rending-staff, occult, chaos, decay, new-skill]
+
+# ======================================================================= NEW LINEAGE SUPPORTS (names only)
+- id: g10-sup-darktongues-reproach
+  title: "Darktongue's Reproach (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Darktongue's Reproach is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Darktongue's Reproach", "Darktongues Reproach", "Укор Темноязыкого"]
+  tags: [darktongues-reproach, lineage, new-support, support]
+
+- id: g10-sup-greatwolfs-bane
+  title: "Greatwolf's Bane (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Greatwolf's Bane is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Greatwolf's Bane", "Greatwolfs Bane", "Погибель Великого волка"]
+  tags: [greatwolfs-bane, lineage, new-support, support]
+
+- id: g10-sup-hyrris-draw
+  title: "Hyrri's Draw (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Hyrri's Draw is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Hyrri's Draw", "Hyrris Draw", "Натяжение Хирри"]
+  tags: [hyrris-draw, lineage, new-support, support]
+
+- id: g10-sup-innocences-ambition
+  title: "Innocence's Ambition (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Innocence's Ambition is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Innocence's Ambition", "Innocences Ambition", "Амбиции Невинности"]
+  tags: [innocences-ambition, lineage, new-support, support]
+
+- id: g10-sup-lundaras-gale
+  title: "Lundara's Gale (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Lundara's Gale is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Lundara's Gale", "Lundaras Gale", "Шквал Лундары"]
+  tags: [lundaras-gale, lineage, new-support, support]
+
+- id: g10-sup-meginords-pride
+  title: "Meginord's Pride (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Meginord's Pride is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Meginord's Pride", "Meginords Pride", "Гордость Мегинорда"]
+  tags: [meginords-pride, lineage, new-support, support]
+
+- id: g10-sup-ngamahus-fire
+  title: "Ngamahu's Fire (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Ngamahu's Fire is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it (the name alone does not establish fire scaling)."
+  aliases: ["Ngamahu's Fire", "Ngamahus Fire", "Огонь Нгамаху"]
+  tags: [ngamahus-fire, lineage, new-support, support]
+
+- id: g10-sup-seviras-devotion
+  title: "Sevira's Devotion (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Sevira's Devotion is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- A second Lineage support, Sevira's Malice, is also new; the notes do not relate them."
+  aliases: ["Sevira's Devotion", "Seviras Devotion", "Преданность Севиры"]
+  tags: [seviras-devotion, lineage, new-support, support]
+
+- id: g10-sup-seviras-malice
+  title: "Sevira's Malice (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Sevira's Malice is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- A second Lineage support, Sevira's Devotion, is also new; the notes do not relate them."
+  aliases: ["Sevira's Malice", "Seviras Malice", "Злоба Севиры"]
+  tags: [seviras-malice, lineage, new-support, support]
+
+- id: g10-sup-silas-hunger
+  title: "Silas' Hunger (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Silas' Hunger is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Silas' Hunger", "Silas Hunger", "Голод Сайласа"]
+  tags: [silas-hunger, lineage, new-support, support]
+
+- id: g10-sup-solerais-spite
+  title: "Solerai's Spite (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Solerai's Spite is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- The new Sorceress Persistent skill Spirits of Solerai shares the name; the notes do not link them."
+  aliases: ["Solerai's Spite", "Solerais Spite", "Злоба Солераи"]
+  tags: [solerais-spite, lineage, new-support, support]
+
+- id: g10-sup-viridis-lead
+  title: "Viridi's Lead (new 1.0 Lineage support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Viridi's Lead is a NEW Lineage support gem in 1.0. The official notes give only its name: what it supports, its effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Viridi's Lead", "Viridis Lead", "Наставление Вириди"]
+  tags: [viridis-lead, lineage, new-support, support]
+
+# ======================================================================= NEW SUPPORTS (described)
+- id: g10-sup-elemental-penetration
+  title: "Elemental Penetration (new 1.0 support; replaces Fire, Cold and Lightning Penetration)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Elemental Penetration is a NEW support in 1.0. Cold Penetration, Fire Penetration and Lightning Penetration can no longer be obtained, and 'existing items have been converted into the new Elemental Penetration Support'. The notes give NO penetration value, tier or cost."
+  details: |
+    - Fire Penetration II is also unobtainable (the notes do not say it was converted).
+    - gem_info has no Elemental Penetration (0.5 data) and still answers 'Fire Penetration' with the 0.5 gem (Fire Penetration I: 'Penetrate 30% Fire Resistance', cost multiplier 120%) without a removal warning. That 30% is the OLD single-element value, not the 1.0 Elemental Penetration value.
+    - Related 1.0 change: Exposure now applies -30% to Elemental Resistances by default (was -20%); Potent Exposure 30% increased effect (was 20%).
+  aliases: ["Elemental Penetration", "Elemental Penetration Support", "Ele Pen", "Стихийное пробитие", "Пробивание стихий", "Пробитие стихий"]
+  tags: [elemental-penetration, penetration, new-support, support, elemental, breaking]
+
+- id: g10-sup-searing-flame-iii
+  title: "Searing Flame III (new 1.0 support; third tier of Searing Flame, values not given)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Searing Flame III is a NEW support in 1.0, joining Searing Flame I and II (both in 0.5 data). The notes give no values for III. Lower tiers in 1.0: I = 10% less Hit damage (was 25%) / 50% more Ignite magnitude (was 75%); II = 20% less (was 30%) / 75% more (was 100%)."
+  details: "- gem_info knows only Searing Flame I/II at 0.5 values. Wait for 1.0 data for III."
+  aliases: ["Searing Flame III", "Searing Flame 3", "Опаляющее пламя III"]
+  tags: [searing-flame, ignite, fire, new-support, support]
+
+- id: g10-sup-durability-ii
+  title: "Durability II (new 1.0 support; higher tier of Durability, values not given)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Durability II is a NEW support in 1.0. The notes give only the name. The existing Durability support (0.5 game data) 'Supports Skills which create objects that are destroyed after being Hit a number of times' with 'Objects created by Supported Skills can be Hit +2 times'."
+  details: "- 1.0 values of Durability (I) and Durability II are not in the notes."
+  aliases: ["Durability II", "Durability 2", "Прочность II"]
+  tags: [durability, new-support, support]
+
+- id: g10-sup-decay
+  title: "Decay Support (new 1.0 support gem; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "'Decay' is listed as a NEW support gem in 1.0 with no description. 1.0 also adds Decay as a mechanic (a debuff from Contagion, Essence Drain, Profane Ritual, Decaying Hex, removed by Soul Extraction/Soul Rend for big damage); the notes do not say what the Decay support does or whether it inflicts that debuff."
+  details: "- Do not merge the two in answers; wait for 1.0 game data for the support."
+  aliases: ["Decay Support", "Разложение (поддержка)"]
+  tags: [decay-support, new-support, support, chaos]
+
+- id: g10-sup-inhibitors
+  title: "Cold, Fire, Lightning and Infusion Inhibitor (new 1.0 supports; notes give names only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Four NEW supports in 1.0: Cold Inhibitor, Fire Inhibitor, Lightning Inhibitor and Infusion Inhibitor. Names only. The old Inhibitor support was separately reworked and renamed Charge Inhibitor: 'deal more Damage if you have a Charge, but prevents them from consuming Charges'."
+  details: "- Whether the new Inhibitors work like Charge Inhibitor (for Infusions / elements) is NOT stated; wait for 1.0 game data."
+  aliases: ["Cold Inhibitor", "Fire Inhibitor", "Lightning Inhibitor", "Infusion Inhibitor", "Ингибитор холода", "Ингибитор огня", "Ингибитор молнии", "Ингибитор насыщения"]
+  tags: [inhibitor, cold-inhibitor, fire-inhibitor, new-support, support]
+
+- id: g10-sup-multitrap
+  title: "Multitrap (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Multitrap is a NEW support gem in 1.0, arriving with the Shadow's 8 trap skills. The official notes give only its name: what it supports and its numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Trap-related 1.0 rule: support gems no longer assume attacks hit, so many supports cannot support the trap throw itself, only the trap's triggered skill. Rearm I is now Tier 1 (25% Surpassing chance to rearm Hazards)."
+  aliases: ["Multitrap", "Multi Trap", "Multiple Traps", "Мультиловушка"]
+  tags: [multitrap, trap, new-support, support]
+
+- id: g10-sup-planned-fuse
+  title: "Planned Fuse (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Planned Fuse is a NEW support gem in 1.0. The official notes give only its name: what it supports and its numbers are not stated (the notes do not tie it to traps or grenades). game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Related but separate: Long Fuse I/II grenades can now be detonated early."
+  aliases: ["Planned Fuse", "Запланированный запал"]
+  tags: [planned-fuse, new-support, support]
+
+# ======================================================================= NEW SUPPORTS (names only)
+- id: g10-sup-abundant-remnants
+  title: "Abundant Remnants I and II (new 1.0 supports; notes give names only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Abundant Remnants I and II are NEW support gems in 1.0. The official notes give only the names; effects and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Other Remnant supports changed in 1.0: Remnant Potency I 25% (T3), Remnant Resonance (ex-Potency II) 40% after 5 s (T5), Remnant Potency III removed, Harmonic Remnants range 40%/60%."
+  aliases: ["Abundant Remnants", "Abundant Remnants I", "Abundant Remnants II", "Обильные остатки"]
+  tags: [abundant-remnants, remnant, new-support, support]
+
+- id: g10-sup-amplification
+  title: "Amplification (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Amplification is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Not the renamed Overcharge support, which is now called Overamplification."
+  aliases: ["Amplification", "Усиление"]
+  tags: [amplification, new-support, support]
+
+- id: g10-sup-ancestral-advantage
+  title: "Ancestral Advantage (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Ancestral Advantage is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Official 1.0 Ancestral Boost context: boosted strikes now create 2 Ancestors dealing 50% less damage; channelled strikes can be boosted."
+  aliases: ["Ancestral Advantage", "Преимущество предков"]
+  tags: [ancestral-advantage, ancestral, new-support, support]
+
+- id: g10-sup-ancestral-inferno
+  title: "Ancestral Inferno (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Ancestral Inferno is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Not the renamed Eternal Flame III, which is now called Inferno."
+  aliases: ["Ancestral Inferno", "Пламя предков"]
+  tags: [ancestral-inferno, ancestral, new-support, support]
+
+- id: g10-sup-armour-implosion
+  title: "Armour Implosion (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Armour Implosion is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Separate from Armour Explosion (triggered support, now 75-365% at 1-20) and from the removed Armour Break I-III."
+  aliases: ["Armour Implosion", "Armor Implosion", "Имплозия брони"]
+  tags: [armour-implosion, armour-break, new-support, support]
+
+- id: g10-sup-atmospheric-mana
+  title: "Atmospheric Mana (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Atmospheric Mana is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Atmospheric Mana", "Атмосферная мана"]
+  tags: [atmospheric-mana, mana, new-support, support]
+
+- id: g10-sup-beguiling-shades
+  title: "Beguiling Shades (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Beguiling Shades is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- 'Shades' supports (Beguiling, Resilient I/II, Volatile) arrive with the Shadow, whose theme includes shades; what they support is not stated."
+  aliases: ["Beguiling Shades", "Обольщающие тени"]
+  tags: [beguiling-shades, shade, new-support, support]
+
+- id: g10-sup-blade-eruption
+  title: "Blade Eruption (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Blade Eruption is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Blade Eruption", "Извержение клинков"]
+  tags: [blade-eruption, new-support, support]
+
+- id: g10-sup-blood-reave
+  title: "Blood Reave (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Blood Reave is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Blood Reave", "Кровавая жатва"]
+  tags: [blood-reave, new-support, support]
+
+- id: g10-sup-bloodthirst
+  title: "Bloodthirst (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Bloodthirst is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Bleed I-IV supports were removed in 1.0; the notes do not present Bloodthirst as their replacement."
+  aliases: ["Bloodthirst", "Кровожадность"]
+  tags: [bloodthirst, new-support, support]
+
+- id: g10-sup-breaking-pin
+  title: "Breaking Pin (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Breaking Pin is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Pin context (official 1.0): Pin I renamed Pin, Pin II/III removed; Freeze and Pin can be Consumed 1/2/3 times on normal-magic/rare/unique enemies."
+  aliases: ["Breaking Pin", "Ломающее пригвождение"]
+  tags: [breaking-pin, pin, new-support, support]
+
+- id: g10-sup-cleaving-stance
+  title: "Cleaving Stance (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Cleaving Stance is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Defensive Stance is another new 'Stance' support; the notes do not relate them."
+  aliases: ["Cleaving Stance", "Рассекающая стойка"]
+  tags: [cleaving-stance, stance, new-support, support]
+
+- id: g10-sup-combustion
+  title: "Combustion (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Combustion is a NEW support gem in PoE2 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- PoE1 has a Combustion support; do not describe the PoE2 gem from it. Not the Infernal Cry 'Combust' explosion."
+  aliases: ["Combustion", "Возгорание"]
+  tags: [combustion, fire, new-support, support]
+
+- id: g10-sup-conceal
+  title: "Conceal (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Conceal is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Conceal", "Сокрытие"]
+  tags: [conceal, new-support, support]
+
+- id: g10-sup-defensive-stance
+  title: "Defensive Stance (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Defensive Stance is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Defensive Stance", "Оборонительная стойка"]
+  tags: [defensive-stance, stance, new-support, support]
+
+- id: g10-sup-dismember
+  title: "Dismember I and II (new 1.0 supports; notes give names only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Dismember I and II are NEW support gems in 1.0. The official notes give only the names; effects and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending them."
+  aliases: ["Dismember", "Dismember I", "Dismember II", "Расчленение"]
+  tags: [dismember, new-support, support]
+
+- id: g10-sup-eroding-sands
+  title: "Eroding Sands (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Eroding Sands is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Eroding Sands", "Разъедающие пески"]
+  tags: [eroding-sands, sand, new-support, support]
+
+- id: g10-sup-escalating-totems
+  title: "Escalating Totems (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Escalating Totems is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Totem context (official 1.0): the player pays the cost of skills used by Totems, totems share your skill cooldowns; Reinforced Totems I/II and Urgent Totems III were removed."
+  aliases: ["Escalating Totems", "Нарастающие тотемы"]
+  tags: [escalating-totems, totem, new-support, support]
+
+- id: g10-sup-excision
+  title: "Excision (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Excision is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. Do not confuse it with the REMOVED supports Excise and Incision. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Excision", "Иссечение"]
+  tags: [excision, new-support, support]
+
+- id: g10-sup-explosive-retreat
+  title: "Explosive Retreat (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Explosive Retreat is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Explosive Retreat", "Взрывное отступление"]
+  tags: [explosive-retreat, new-support, support]
+
+- id: g10-sup-font-of-anger
+  title: "Font of Anger (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Font of Anger is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Font of Anger", "Источник гнева"]
+  tags: [font-of-anger, new-support, support]
+
+- id: g10-sup-from-the-icy-brink
+  title: "From the Icy Brink (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "From the Icy Brink is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["From the Icy Brink", "Icy Brink", "С ледяного края"]
+  tags: [from-the-icy-brink, cold, new-support, support]
+
+- id: g10-sup-galvanising-blades
+  title: "Galvanising Blades I and II (new 1.0 supports; notes give names only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Galvanising Blades I and II are NEW support gems in 1.0. The official notes give only the names; effects and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending them."
+  aliases: ["Galvanising Blades", "Galvanizing Blades", "Galvanising Blades I", "Galvanising Blades II", "Гальванизирующие клинки"]
+  tags: [galvanising-blades, lightning, new-support, support]
+
+- id: g10-sup-glorious-carnage
+  title: "Glorious Carnage (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Glorious Carnage is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Glory context (official 1.0): Banners need 100 Glory (was 200) but generate half as much per hit."
+  aliases: ["Glorious Carnage", "Славная бойня"]
+  tags: [glorious-carnage, glory, new-support, support]
+
+- id: g10-sup-gouge
+  title: "Gouge (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Gouge is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Gouge", "Выкалывание"]
+  tags: [gouge, new-support, support]
+
+- id: g10-sup-grounding-rod
+  title: "Grounding Rod (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Grounding Rod is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Rods context (official 1.0, not tied to this gem): Electrocuting Arrow now has 'Hits against Targets with Attached Rods gain 20% of Damage as Extra Lightning Damage'."
+  aliases: ["Grounding Rod", "Заземляющий стержень"]
+  tags: [grounding-rod, lightning, new-support, support]
+
+- id: g10-sup-growing-storm
+  title: "Growing Storm (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Growing Storm is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Growing Storm", "Растущая буря"]
+  tags: [growing-storm, new-support, support]
+
+- id: g10-sup-imminent-doom
+  title: "Imminent Doom (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Imminent Doom is a NEW support gem in 1.0; the official notes give only its name. Do not confuse it with the existing Impending Doom, which in 1.0 triggers Doom Blast when targets Cursed by supported skills are killed (was: when Curses expire)."
+  details: "- Wait for 1.0 game data before describing Imminent Doom."
+  aliases: ["Imminent Doom", "Неминуемая гибель"]
+  tags: [imminent-doom, curse, new-support, support]
+
+- id: g10-sup-impaling-blade
+  title: "Impaling Blade I, II and III (new 1.0 supports; notes give names only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Impaling Blade I, II and III are NEW support gems in 1.0. The official notes give only the names; effects and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Impale context (official 1.0, not tied to these gems): Impale is easier to apply, default limit 20 stacks (was 60); extracting Impale from a Poisoned target causes an explosion; Impale sources were removed from the passive tree and new options added."
+  aliases: ["Impaling Blade", "Impaling Blade I", "Impaling Blade II", "Impaling Blade III", "Пронзающий клинок"]
+  tags: [impaling-blade, impale, new-support, support]
+
+- id: g10-sup-infernal-empowerment
+  title: "Infernal Empowerment (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Infernal Empowerment is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Infernal Empowerment", "Адское усиление"]
+  tags: [infernal-empowerment, new-support, support]
+
+- id: g10-sup-lunar-bombardment
+  title: "Lunar Bombardment (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Lunar Bombardment is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Lunar Bombardment", "Лунная бомбардировка"]
+  tags: [lunar-bombardment, new-support, support]
+
+- id: g10-sup-open-wound
+  title: "Open Wound and Open Wound II (new 1.0 supports; notes give names only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Open Wound and Open Wound II are NEW support gems in 1.0. The official notes give only the names; effects and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending them."
+  aliases: ["Open Wound", "Open Wound II", "Открытая рана"]
+  tags: [open-wound, new-support, support]
+
+- id: g10-sup-overchannel
+  title: "Overchannel (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Overchannel is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Overchannel", "Перегрузка канала"]
+  tags: [overchannel, channelling, new-support, support]
+
+- id: g10-sup-overpowering-fury
+  title: "Overpowering Fury (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Overpowering Fury is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Overpowering Fury", "Подавляющая ярость"]
+  tags: [overpowering-fury, new-support, support]
+
+- id: g10-sup-pinned
+  title: "Pinned (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Pinned is a NEW support gem in 1.0; the official notes give only its name. It is a different gem from Pin (the renamed Pin I; Pin II/III removed)."
+  details: "- Wait for 1.0 game data before describing it."
+  aliases: ["Pinned", "Пригвождённый"]
+  tags: [pinned, pin, new-support, support]
+
+- id: g10-sup-prolonged-electrocution
+  title: "Prolonged Electrocution (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Prolonged Electrocution is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Electrocute context (official 1.0): the Electrocute support no longer prevents Shock; Coursing Current, Electromagnetism, Thrill of the Kill and Static Shocks now also work on Electrocution."
+  aliases: ["Prolonged Electrocution", "Продлённый электрошок"]
+  tags: [prolonged-electrocution, electrocute, lightning, new-support, support]
+
+- id: g10-sup-puppet-master
+  title: "Puppet Master I and II (new 1.0 supports; notes give names only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Puppet Master I and II are NEW support gems in 1.0. The official notes give only the names; effects and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending them."
+  aliases: ["Puppet Master", "Puppet Master I", "Puppet Master II", "Кукловод"]
+  tags: [puppet-master, new-support, support]
+
+- id: g10-sup-quench
+  title: "Quench (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Quench is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Quench", "Гашение"]
+  tags: [quench, new-support, support]
+
+- id: g10-sup-reprieve
+  title: "Reprieve (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Reprieve is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Reprieve", "Отсрочка"]
+  tags: [reprieve, new-support, support]
+
+- id: g10-sup-resilient-shades
+  title: "Resilient Shades I and II (new 1.0 supports; notes give names only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Resilient Shades I and II are NEW support gems in 1.0. The official notes give only the names; effects and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- 'Shades' supports (Beguiling, Resilient I/II, Volatile) arrive with the Shadow, whose theme includes shades; what they support is not stated."
+  aliases: ["Resilient Shades", "Resilient Shades I", "Resilient Shades II", "Стойкие тени"]
+  tags: [resilient-shades, shade, new-support, support]
+
+- id: g10-sup-sandstorm
+  title: "Sandstorm (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Sandstorm is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Not linked by the notes to the new Duelist skills Sandblast / Sand Scour."
+  aliases: ["Sandstorm", "Песчаная буря"]
+  tags: [sandstorm, sand, new-support, support]
+
+- id: g10-sup-sharpened-blades
+  title: "Sharpened Blades (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Sharpened Blades is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Sharpened Blades", "Заточенные клинки"]
+  tags: [sharpened-blades, new-support, support]
+
+- id: g10-sup-shattering-parry
+  title: "Shattering Parry (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Shattering Parry is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Parry context (official 1.0): Parry scales 65-171% at gem 1-20, its added damage uses shield Armour and Evasion; Frenzied Riposte now 'cannot apply Parried'; Dance with Death keystone is Parry-based. New skill Arcane Parry exists too."
+  aliases: ["Shattering Parry", "Сокрушающее парирование"]
+  tags: [shattering-parry, parry, new-support, support]
+
+- id: g10-sup-sitting-duck
+  title: "Sitting Duck (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Sitting Duck is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Sitting Duck", "Лёгкая мишень"]
+  tags: [sitting-duck, new-support, support]
+
+- id: g10-sup-skitterbots
+  title: "Skitterbots (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Skitterbots is a NEW support gem in PoE2 1.0 (listed under 'New Support'). The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- PoE1 has a Summon Skitterbots skill; in PoE2 1.0 this is a support gem — do not describe it from PoE1."
+  aliases: ["Skitterbots", "Скиттерботы"]
+  tags: [skitterbots, new-support, support]
+
+- id: g10-sup-spectral-staggershot
+  title: "Spectral Staggershot (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Spectral Staggershot is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Related existing support (official 1.0): Spectral Volley now deals 20% less when fired from Spectral Projectiles (was 20% more) and lost its 60% less otherwise."
+  aliases: ["Spectral Staggershot", "Призрачный ошеломляющий выстрел"]
+  tags: [spectral-staggershot, projectile, new-support, support]
+
+- id: g10-sup-spectral-twinshot
+  title: "Spectral Twinshot (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Spectral Twinshot is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Spectral Twinshot", "Призрачный двойной выстрел"]
+  tags: [spectral-twinshot, projectile, new-support, support]
+
+- id: g10-sup-splintering-ice
+  title: "Splintering Ice (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Splintering Ice is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Splintering Ice", "Раскалывающийся лёд"]
+  tags: [splintering-ice, cold, new-support, support]
+
+- id: g10-sup-unstable-ground
+  title: "Unstable Ground (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Unstable Ground is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Unstable Ground", "Неустойчивая земля"]
+  tags: [unstable-ground, new-support, support]
+
+- id: g10-sup-vampirism
+  title: "Vampirism (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Vampirism is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated (the name alone does not establish Leech). game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wait for 1.0 game data before recommending it."
+  aliases: ["Vampirism", "Вампиризм"]
+  tags: [vampirism, new-support, support]
+
+- id: g10-sup-volatile-shades
+  title: "Volatile Shades (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Volatile Shades is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Not related to the removed Volatility support/buff. 'Shades' supports arrive with the Shadow; what they support is not stated."
+  aliases: ["Volatile Shades", "Нестабильные тени"]
+  tags: [volatile-shades, shade, new-support, support]
+
+- id: g10-sup-wind-blades
+  title: "Wind Blades (new 1.0 support; notes give name only)"
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources: [{url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}]
+  summary: "Wind Blades is a NEW support gem in 1.0. The official notes give only its name; effect and numbers are not stated. game.db is 0.5, so gem_info says 'unknown gem'."
+  details: "- Wind context (official 1.0, not tied to this gem): Wind skills that benefit from Elemental Ground Surfaces now benefit from all three elements at once."
+  aliases: ["Wind Blades", "Клинки ветра"]
+  tags: [wind-blades, wind, new-support, support]

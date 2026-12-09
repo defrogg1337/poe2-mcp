@@ -1,0 +1,2447 @@
+{
+ "note": "trade_search boots MS>=30, total ele res>=50, life>=40, <=3 div, Standard 2026-12-08",
+ "query": {
+  "query": {
+   "status": {
+    "option": "online"
+   },
+   "stats": [
+    {
+     "type": "and",
+     "filters": [
+      {
+       "id": "explicit.stat_2250533757",
+       "value": {
+        "min": 30
+       }
+      },
+      {
+       "id": "pseudo.pseudo_total_elemental_resistance",
+       "value": {
+        "min": 50
+       }
+      },
+      {
+       "id": "explicit.stat_3299347043",
+       "value": {
+        "min": 40
+       }
+      }
+     ]
+    }
+   ],
+   "filters": {
+    "type_filters": {
+     "filters": {
+      "category": {
+       "option": "armour.boots"
+      }
+     }
+    },
+    "trade_filters": {
+     "filters": {
+      "price": {
+       "max": 3,
+       "option": "divine"
+      }
+     }
+    }
+   }
+  },
+  "sort": {
+   "price": "asc"
+  }
+ },
+ "search": {
+  "id": "H4sIAAAAAAAAA3WQ7aqDMAyG7yW_RcQqst3KYUhns0OgNqVG2ZDe--IcHMc4_dOkb98nHytMYmWe4LwCRyEOcAYOngJCLl6iaj8ryCOiSjY4KOBGXjDtAjl9xnv0NJCUm6Gv67ZqjenaTv8u1s-44UdStqlyLt6mOOHsuNyvXlis79HjiGGLEk6ktDDgF6Q9QD4rm_p0Mk1XNebL1Kjpki-H5veh-kN-CAcr-Mvp8bEYm0aeU3ll1q1kbQIkWfcfIiYa9vr2rpMXfxxHy2vB23kC2M9TEYIBAAA",
+  "complexity": 11,
+  "result": [
+   "37da7f094e2cbf476ea2b867b6df8b8183c81411b527714130b311bbbf474bda",
+   "fe207832cce778e9c0606f44a29f0ef4a384e7f5b5d575294015dd5440eaf6b0",
+   "25c96e1da7024ddb43d79ae516810a2f76e57e6460f88f30c056f8c6e7aed143",
+   "5de1a4886cf676060f07d7706542c1c9984110603acfbff57fe5d69f6f73af46",
+   "7649b8b6aedc9dd3c9e055d27e0ca9e2b4403bd1983da739fd1cdf8329bd5f8c",
+   "d525e6ae3a002794eed6a7872cfe471a39a2d780e1f002add6f73f7ee6e2234f",
+   "954d40c349eb7dae1af22d79dec6ee9d99131c1b9df5fad6602a9a2e3e558121",
+   "1d7e89466ea9cbb3f6db68204be80d12fd3972a2edf2be67761d4455744ed7d8",
+   "cdc334f75646f6d4695c8e2932295ce00b51c0254880ba6891fde64da790b0ec",
+   "fcf15deb8a576832c7e9a9c91c9b1f655e981e201a1fcce9d44466f6aa6f5458",
+   "1fb20ebcddde541ccd1f1f8bbedada1951aeee8e624c9df93daa781d49ab56ec",
+   "260c5ff22371612aebe28fa69bdeb23ba8a9d352b2fbdb2407663d61b0dcdfd0",
+   "1f3285d197b5313210f554355ee4226fa58967920eb3d05f26a8c00192c7e73a",
+   "c1b0f1875eb44f8bcde6dda071048351da7b817b541983651b1b9f726ba78f88",
+   "8c80c8c1a2c964e5e4925e31f642d27ad4e5f85a4000c10a30b5fe1832ce19a7",
+   "ed87ea231c156f26a70b1475d947c37531b8ccc3b840d4511d6f2c065a8460f0",
+   "c9a587636d9702ca699b2ce98a1493cdcf6b8d8043a91b96809a386b4c8f0957",
+   "e39d975feb6b18b5f13748a33192ea86856e82b09c8f5805e142bc517c072d7d",
+   "5169eb9b2c7e9f9df69bd675311402cc0314f35e3fd7b65a741394495f0432ee",
+   "6ab1248ac526108da57f966010a21b3f6b556312f743ace42c5afdba0dddec76",
+   "e26c65abf083beb891c25274110ed0c0533ffdf10633eff8766f8dc06754da1a",
+   "1898ee237b8cffac3c1aea362679291a1a19a21cb21ebb43c42a2156a251d19e",
+   "8489b50163866cf90c9b1b0e591dc41374162d4e8346f34d9683fadd2dfb00d5",
+   "0051ede93d5d047863689e5650f18ca7b34dbf5b9c5ffc7bcc2bc94afeeb721a",
+   "f13da29d4e7ea061e78cb2ec14de61b28dd1fcec72e2d657ec090f9506c40737",
+   "a9aab43416ba2cfded9eff6afc53478bda63e8d91679217a8b06fd2672e38293",
+   "d1c436e64058704e7d3dd5782b0609eb493cca233fedba6c7e099bd6e0e7aad2",
+   "c10f7dabe27b94a5d5dde44c4bf247fc256e4f1a68f9c0ae0049d290bf0662a6",
+   "ce0d65803503cdfb109d728803126403e09496f5183d4c3a7589d71e3cbabb39",
+   "1872cd17946bbb3a2a95301c393bbbb958d7bdc3085d08497e2ddce225c7e9ec",
+   "3a4eeca7683a20ef0f190a7392eee582c3144d7a95022c4b62dd7958a9a752e3",
+   "137d360d0e972bc8dc60cafa128d6858b66c996baf02c325bd3fe3d7c73e297a",
+   "9b4d335e796515193d5c6834b96eee733cb12ca1fdca621d16a112cd9ef7e9c2",
+   "ba6aa3f45dd0589606d47b8b9ddf068a1a3d63a44d03f41919b27e42e4015227",
+   "4b3fe3f0146210afd46a215cd7f5c924b4ec3ec10e7d2b8e58f236b3ea9fb1d6",
+   "ee80279d58a7bdf3ec584ec9679e16fdef01cf70aa11a18dc93f288233a2ce85",
+   "d92d71afac1aaa3d29f2c82e0788afea9b545670d21659fe6234ddf005c387c5",
+   "438284f50c41e0b4ecc72b5172b7dcb7c369905d90a61c983edaa83a0a40b864",
+   "380d9f288a0baa39bff03404be3f2058ddd9dab33f8e545a3183b59e92298047",
+   "b889a852955b61644639eca81901952f22601ea580bd51475cb3f25c915e07bc",
+   "1c4fd59c6caf1cc9b4e0461a853add217d3b6fe9e388e3c2647241e9376eb32a",
+   "ce13e5aa551e1324ff8e86e5a1ac009a41f8fbc73e81c49c9532b980685ed42e",
+   "dbd2417b572c0d83b523fa385eaaa9ddabd3ebd9d8356beb71348cc0920b7dbf",
+   "0aa6ffc22f87e3ef34bd9554ac2b61a518157bfe6f87e8d6601bff628bcfe178",
+   "5fe33dfe274dd2406ebffdd8b71ce8a6475f02dbca7d6e55fa4f4bac6c843cf3",
+   "c4162a3eba880c457be5ca5dc9130b33a3ee76f81a491fbdd37eb7b0938ec2b0",
+   "6dbb589f52d1d2cbb850c54a8f490004fabb28a8cda0ad022d674c2d91ca5ea9",
+   "d255c9ed4e5fdfb530683a21ba1fe205e5989504122cdd3de1bf8be09b8a46ce",
+   "7251caf0488cea5bc3a1a2466ddef9e128c9f6dd458a1989e569decb5f36935f",
+   "77932ba5ceb8381e90eebff28c8708b253f18f763534748de17ce552f83e2ab4",
+   "89b01f4ed99d759c588f6d88f03effd5ad9eec582301ad9e977013edeac2d98d",
+   "d524e43caced9fff79f2d7d46de42121a5e9ec296231cbb30c030d07504d720e",
+   "05a1c3a4a82c6e0964999e80136896f574084a891deac2cd35c23da516d21cf2",
+   "cabc8db61c898d60dd9fc81cf78227f6bc24d9f7be019cfeda0ce62140fe93a4",
+   "64dc8665a6831fbdd011296f6cc2badd25af1ae71bb40deeec8edf356e52501d",
+   "f70b319809daac4c63dca8ad679e7a9bea02c6043c98e59d3d3ee6ea675d10e6",
+   "dfb252eb986443d65bd3df39330812da8b3ce049f36ea896c99c026940cf6160",
+   "e811692a9226d61970795f5e58aa649dfb5eeacdcc5120b12080b37edd7127b1",
+   "3f5e3b247d411579fbbd6ba7ae2b1885026897a44eac9163d12d27d5fde10c67",
+   "44ae7594d1081dc7d75cbf85a17faec9ef612dc2c8b5d31115041c93e79b6356",
+   "211b92172b17356e8c2e9b31d1fd24a480ae814294298446e8bad7b41ed6639b",
+   "dd9d469f4d2f867802701fab12dc7d560778da5ab62dbbda7bbb16456a79114e",
+   "e0d4e22edc5cce86653ad354372efcf0249fd1bc049a7715b4b143b33e97d508",
+   "a85e8c516dbabff51f5cf0d0e7e1b3c0d875853cbd3b9b4ec06fd2fd005e2102",
+   "6be77e29a07babc12a92720622b68759874f655ff471ad0998d932b640110408",
+   "fe22f7e8a7bd6f9a87a74b69d0b40ce0e88036ab83df81931c92fb35564fd912",
+   "e0e7b4ae6c348bf66e894a7fca8628ccdf848b6dd6fd4675e050995518725cd4",
+   "74c00e35b7550eaca0fa06f4e15e173d611e23b84c3493cd8c0910da8aad9bd5",
+   "11c3ee73a0b6389054a893ac8bd51595e42143824550a7e2c1e1849cf8f07a9e",
+   "ba5a562455053aac5b6d1ad34302772a4aef50f45a02eb9b2116e111e0274835",
+   "d54bec14a98fac6a71bd939a33791f7aafb92340c481620c6d115e65adae4a26",
+   "bb31336ae58e28fba0a6dffe4bae9889f5d288052bb7ccbd0cebb5c0764662f1",
+   "f206f3e5d514d79af10dcc2e754f0a0773381830e526d8b680212aa928367f43",
+   "cdfaf37b9d3da4602117df0c7dc416b32f5b9d5eaab9aa7745886edbb34fac27",
+   "3258dd2fe2230ae1e46a96d0f38b391f96ee2d1e0c7eac0f85cc72fbcf810fe1",
+   "49d10a679c8638ca4f3f6182f0e5487daf594498f0bb865e9e7a199fb8b89fb7",
+   "514de1f61d8032e8c49eeaa1fc6931a3c1078157b53a0587788e65b2b3ea6d62",
+   "278b37ef8e825d84f9e54faaab99d0cc593957c4753739066083d0fb2dd273e3",
+   "7ed254aff8b268cf7d21038df38855e7bded2aeffba7037b0d51831b6e1d4ab5",
+   "66cdd7d0a1f4e3cdebdf576c8955154677aa39e81ca2a09f9ce89704031f5eba",
+   "01f3306c296f1b67159637e5e306a49f42d0844cc107be52034d0aa0e376fdc7",
+   "3a9a61133e02c6e7d827ee7d4323dbfcec0993377aff35cf842e15daa388244a",
+   "d9ff4349296aa74ef53da793617c65b6aaa4038682f8d7a6277a0c9aff5e9a13",
+   "51eed28b335b6ec6a3b4dfee9eb99877c9d5d7e90cec8d0019ae4784a079f506",
+   "d65090d134d44b4466dbfa37d3563176eab17c04ee2533ecdb8ca6ceb40c187a",
+   "7097c33c431cf0fbf1aa2834d0baddac8132aff17edbafeb52797f5651a1a5e1",
+   "100fcee7df78b8f67b63394a4e5e200c114269ca220d423e862366118d59a6e2",
+   "88e5ea1f4b435056d572ff776950a4869cd54663cfc8cd923c464b467172afba",
+   "cca789794858a53c4b282e8c1f6360362f2c41338e4a4a73852f6ed15ea79f84",
+   "99790deb4d7709a3ac0d95ded693be906db22412e2cdc41a17087765798f57d2",
+   "f916b6cad82202e49e6550c489dfe7c39595465693fc6170050b1c7335d34f45",
+   "2dbbf6f695a78665a84650edb303318044ede5a8f4eda8d276c715c1bad0ab6f",
+   "9fb0c0b042b8b64a19096ee08a645807f9e3e336fb32c1af02787ad67a1dd298",
+   "e1c5f6acc67a402aec329d0ac482b45a78a456f99b0261ec8e9bf5519a0ad090",
+   "16b784133ad45af97c8a3f2d863db487ad19089c381ef9ec93c9c151529b9d6a",
+   "8dc4ed635d988f08d8e52161bbd4ef58894c0d306cc0cf4d66de499a8645b24e",
+   "70d99b67da45be5cb481394e7ce94f62cfbe38b96e43c91a7ee037452f4ec314",
+   "aa70a01c3d92326bdf943804c22c3dc196e15a9fd7be59af045fb5f2184ea297",
+   "c482c1e80227a0b10d6cc792e8be7ce9c632cb931d46380ecc7cf4a325a11499",
+   "a977dea1ce3261c3b047413c765887b222b81f0b87644cc0c5817b304470ea99"
+  ],
+  "total": 149
+ },
+ "fetch": {
+  "result": [
+   {
+    "id": "37da7f094e2cbf476ea2b867b6df8b8183c81411b527714130b311bbbf474bda",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-02-08T04:57:24Z",
+     "stash": {
+      "name": "~price 1 divine",
+      "x": 2,
+      "y": 0
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4016",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNTdHJEZXgwMyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b0dd26050c/BootsStrDex03.png",
+     "league": "Standard",
+     "id": "37da7f094e2cbf476ea2b867b6df8b8183c81411b527714130b311bbbf474bda",
+     "name": "Skull League",
+     "typeLine": "Fortress Sabatons",
+     "baseType": "Fortress Sabatons",
+     "rarity": "Rare",
+     "ilvl": 80,
+     "identified": true,
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Armour]",
+       "values": [
+        [
+         "172",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 16
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "157",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "75",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Strength|Str]",
+       "values": [
+        [
+         "56",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 63
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "56",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "30% increased Movement Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2250533757",
+       "mods": [
+        {
+         "name": "Cheetah's",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "30",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "17% increased [Armour|Armour] and [Evasion|Evasion]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2451402625",
+       "mods": [
+        {
+         "name": "Commander's",
+         "tier": "P5",
+         "level": 19,
+         "magnitudes": [
+          {
+           "min": "14",
+           "max": "20"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+124 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Athlete's",
+         "tier": "P1",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "120",
+           "max": "149"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+18% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of the Drake",
+         "tier": "S6",
+         "level": 24,
+         "magnitudes": [
+          {
+           "min": "16",
+           "max": "20"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+28% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Walrus",
+         "tier": "S4",
+         "level": 50,
+         "magnitudes": [
+          {
+           "min": "26",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+37% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Lightning",
+         "tier": "S2",
+         "level": 71,
+         "magnitudes": [
+          {
+           "min": "36",
+           "max": "40"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+23 to [StunThreshold|Stun Threshold]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_915769802",
+       "mods": [
+        {
+         "name": "Commander's",
+         "tier": "P5",
+         "level": 19,
+         "magnitudes": [
+          {
+           "min": "14",
+           "max": "24"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "ev": 188,
+      "ev_aug": true,
+      "ar": 206,
+      "ar_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_2250533757",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_2451402625",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_915769802",
+         [
+          0
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "fe207832cce778e9c0606f44a29f0ef4a384e7f5b5d575294015dd5440eaf6b0",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-07-22T20:04:23Z",
+     "stash": {
+      "name": "For Sale #4",
+      "x": 8,
+      "y": 6
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4017",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNTdHJEZXgwMSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/a74f14c79f/BootsStrDex01.png",
+     "league": "Standard",
+     "id": "fe207832cce778e9c0606f44a29f0ef4a384e7f5b5d575294015dd5440eaf6b0",
+     "sockets": [
+      {
+       "group": 0,
+       "type": "rune"
+      },
+      {
+       "group": 1,
+       "type": "rune"
+      }
+     ],
+     "name": "Bramble Span",
+     "typeLine": "Veteran Sabatons",
+     "baseType": "Veteran Sabatons",
+     "rarity": "Rare",
+     "ilvl": 84,
+     "identified": true,
+     "note": "~price 1 divine",
+     "corrupted": true,
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Quality]",
+       "values": [
+        [
+         "+20%",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 6
+      },
+      {
+       "name": "[Armour]",
+       "values": [
+        [
+         "320",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 16
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "291",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "65",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Strength|Str]",
+       "values": [
+        [
+         "47",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 63
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "47",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      }
+     ],
+     "runeMods": [
+      {
+       "description": "+18% to [Resistances|Fire Resistance]",
+       "domain": "rune",
+       "hash": "stat.rune.stat_3372524247"
+      },
+      {
+       "description": "+18% to [Resistances|Cold Resistance]",
+       "domain": "rune",
+       "hash": "stat.rune.stat_4220027924"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Life",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2280525771"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Mana",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2926029365"
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "30% increased Movement Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2250533757",
+       "mods": [
+        {
+         "name": "Cheetah's",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "30",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "99% increased [Armour|Armour] and [Evasion|Evasion]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2451402625",
+       "mods": [
+        {
+         "name": "Legend's",
+         "tier": "P1",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "92",
+           "max": "100"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+129 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Athlete's",
+         "tier": "P1",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "120",
+           "max": "149"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+12% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Penguin",
+         "tier": "S7",
+         "level": 14,
+         "magnitudes": [
+          {
+           "min": "11",
+           "max": "15"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+37% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Lightning",
+         "tier": "S2",
+         "level": 71,
+         "magnitudes": [
+          {
+           "min": "36",
+           "max": "40"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+291 to [StunThreshold|Stun Threshold]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_915769802",
+       "mods": [
+        {
+         "name": "of Obsidian Skin",
+         "tier": "S2",
+         "level": 72,
+         "magnitudes": [
+          {
+           "min": "254",
+           "max": "304"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "socketedItems": [
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmVUaWVyMiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/312239e491/FireRuneTier2.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "69ed7ebd55056e07f70f4e4ae7ffe0fff9b505120e6deef428eb7a1ee5a16e53",
+       "name": "",
+       "typeLine": "Greater Desert Rune",
+       "baseType": "Greater Desert Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "30",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: Adds 13 to 16 [Fire|Fire] Damage"
+        },
+        {
+         "description": "Wand or Staff: [Gain] 10% of Damage as Extra [Fire] Damage"
+        },
+        {
+         "description": "Armour: +18% to [Resistances|Fire Resistance]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 30% increased [Ignite|Ignite] [BuffMagnitude|Magnitude]",
+        "Wand or Staff: 30% increased [Ignite|Ignite] [BuffMagnitude|Magnitude]",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 0,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      },
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQ29sZFJ1bmVUaWVyMiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e407a6e36d/ColdRuneTier2.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "f4a9d1419e9c5c48471ad564d6cbbba3822aba37493ecc7340062e8308526a5c",
+       "name": "",
+       "typeLine": "Greater Glacial Rune",
+       "baseType": "Greater Glacial Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "30",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: Adds 9 to 15 [Cold|Cold] Damage"
+        },
+        {
+         "description": "Wand or Staff: [Gain] 10% of Damage as Extra [Cold] Damage"
+        },
+        {
+         "description": "Armour: +18% to [Resistances|Cold Resistance]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 30% increased [Freeze|Freeze] Buildup",
+        "Wand or Staff: 30% increased [Freeze|Freeze] Buildup",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 1,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      }
+     ],
+     "extended": {
+      "ev": 291,
+      "ar": 320,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_2250533757",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_2451402625",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_915769802",
+         [
+          1
+         ]
+        ]
+       ],
+       "rune": [
+        [
+         "rune.stat_3372524247",
+         null
+        ],
+        [
+         "rune.stat_4220027924",
+         null
+        ],
+        [
+         "rune.stat_2280525771",
+         null
+        ],
+        [
+         "rune.stat_2926029365",
+         null
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "25c96e1da7024ddb43d79ae516810a2f76e57e6460f88f30c056f8c6e7aed143",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-03-08T12:22:11Z",
+     "stash": {
+      "name": "crafting 2",
+      "x": 4,
+      "y": 10
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4018",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNJbnQwNSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f27d465e1/BootsInt05.png",
+     "league": "Standard",
+     "id": "25c96e1da7024ddb43d79ae516810a2f76e57e6460f88f30c056f8c6e7aed143",
+     "name": "Entropy Trail",
+     "typeLine": "Sandsworn Sandals",
+     "baseType": "Sandsworn Sandals",
+     "rarity": "Rare",
+     "ilvl": 77,
+     "identified": true,
+     "note": "~price 1 divine",
+     "corrupted": true,
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Quality]",
+       "values": [
+        [
+         "+20%",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 6
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "94",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "75",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "101",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "enchantMods": [
+      {
+       "description": "+23% to [Resistances|Fire Resistance]",
+       "domain": "enchant",
+       "hash": "stat.enchant.stat_3372524247",
+       "mods": [
+        {
+         "magnitudes": [
+          {
+           "min": "20",
+           "max": "25"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "30% increased Movement Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2250533757",
+       "mods": [
+        {
+         "name": "Cheetah's",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "30",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+122 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Athlete's",
+         "tier": "P1",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "120",
+           "max": "149"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+152 to maximum Mana",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1050105434",
+       "mods": [
+        {
+         "name": "Blue",
+         "tier": "P0",
+         "level": 70,
+         "magnitudes": [
+          {
+           "min": "150",
+           "max": "164"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+34% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of the Volcano",
+         "tier": "S3",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "31",
+           "max": "35"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+16% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Narwhal",
+         "tier": "S6",
+         "level": 26,
+         "magnitudes": [
+          {
+           "min": "16",
+           "max": "20"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "42% reduced [Shock|Shock] duration on you",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_99927264",
+       "mods": [
+        {
+         "name": "of Insulation",
+         "tier": "S4",
+         "level": 36,
+         "magnitudes": [
+          {
+           "min": "41",
+           "max": "45"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "es": 94,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_2250533757",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_1050105434",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_99927264",
+         [
+          5
+         ]
+        ]
+       ],
+       "enchant": [
+        [
+         "enchant.stat_3372524247",
+         [
+          0
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "5de1a4886cf676060f07d7706542c1c9984110603acfbff57fe5d69f6f73af46",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-01-30T15:51:29Z",
+     "stash": {
+      "name": "1-3 Divines$",
+      "x": 4,
+      "y": 21
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4019",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNEZXgwNCIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5a8bec4689/BootsDex04.png",
+     "league": "Standard",
+     "id": "5de1a4886cf676060f07d7706542c1c9984110603acfbff57fe5d69f6f73af46",
+     "name": "Corruption League",
+     "typeLine": "Cavalry Boots",
+     "baseType": "Cavalry Boots",
+     "rarity": "Rare",
+     "ilvl": 82,
+     "identified": true,
+     "note": "~price 1 divine",
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "233",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "70",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "93",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "35% increased Movement Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2250533757",
+       "mods": [
+        {
+         "name": "Hellion's",
+         "tier": "P1",
+         "level": 82,
+         "magnitudes": [
+          {
+           "min": "35",
+           "max": "35"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+75 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Robust",
+         "tier": "P4",
+         "level": 38,
+         "magnitudes": [
+          {
+           "min": "70",
+           "max": "84"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+107 to maximum Mana",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1050105434",
+       "mods": [
+        {
+         "name": "Chalybeous",
+         "tier": "P1",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "105",
+           "max": "124"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+23% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of the Kiln",
+         "tier": "S5",
+         "level": 36,
+         "magnitudes": [
+          {
+           "min": "21",
+           "max": "25"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+43% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of Ephij",
+         "tier": "S1",
+         "level": 82,
+         "magnitudes": [
+          {
+           "min": "41",
+           "max": "45"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "47% reduced [Shock|Shock] duration on you",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_99927264",
+       "mods": [
+        {
+         "name": "of the Impedance",
+         "tier": "S3",
+         "level": 49,
+         "magnitudes": [
+          {
+           "min": "46",
+           "max": "50"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "ev": 280,
+      "ev_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_2250533757",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_1050105434",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_99927264",
+         [
+          0
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "7649b8b6aedc9dd3c9e055d27e0ca9e2b4403bd1983da739fd1cdf8329bd5f8c",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-02-07T19:34:26Z",
+     "stash": {
+      "name": "Bulk storage",
+      "x": 6,
+      "y": 20
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4020",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNEZXhJbnQwMSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/28c930b721/BootsDexInt01.png",
+     "league": "Standard",
+     "id": "7649b8b6aedc9dd3c9e055d27e0ca9e2b4403bd1983da739fd1cdf8329bd5f8c",
+     "sockets": [
+      {
+       "group": 0,
+       "type": "rune"
+      }
+     ],
+     "name": "Nemesis Road",
+     "typeLine": "Wanderer Shoes",
+     "baseType": "Wanderer Shoes",
+     "rarity": "Rare",
+     "ilvl": 82,
+     "identified": true,
+     "note": "~price 1 divine",
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "161",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "49",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "65",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "47",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "47",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "30% increased Movement Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2250533757",
+       "mods": [
+        {
+         "name": "Cheetah's",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "30",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "32% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Illusionist's",
+         "tier": "P3",
+         "level": 48,
+         "magnitudes": [
+          {
+           "min": "27",
+           "max": "32"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+67 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Stout",
+         "tier": "P5",
+         "level": 33,
+         "magnitudes": [
+          {
+           "min": "60",
+           "max": "69"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+29% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of the Furnace",
+         "tier": "S4",
+         "level": 48,
+         "magnitudes": [
+          {
+           "min": "26",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+25% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Yeti",
+         "tier": "S5",
+         "level": 38,
+         "magnitudes": [
+          {
+           "min": "21",
+           "max": "25"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+28% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Tempest",
+         "tier": "S4",
+         "level": 49,
+         "magnitudes": [
+          {
+           "min": "26",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+56 to [StunThreshold|Stun Threshold]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_915769802",
+       "mods": [
+        {
+         "name": "Illusionist's",
+         "tier": "P3",
+         "level": 48,
+         "magnitudes": [
+          {
+           "min": "41",
+           "max": "63"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "socketedItems": [],
+     "extended": {
+      "ev": 193,
+      "ev_aug": true,
+      "es": 59,
+      "es_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_2250533757",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_1999113824",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_915769802",
+         [
+          4
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "d525e6ae3a002794eed6a7872cfe471a39a2d780e1f002add6f73f7ee6e2234f",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-01-19T23:49:08Z",
+     "stash": {
+      "name": "~b/o 1 divine",
+      "x": 12,
+      "y": 7
+     },
+     "price": {
+      "type": "~b/o",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4021",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNTdHJEZXgwMyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b0dd26050c/BootsStrDex03.png",
+     "league": "Standard",
+     "id": "d525e6ae3a002794eed6a7872cfe471a39a2d780e1f002add6f73f7ee6e2234f",
+     "name": "Phoenix Spur",
+     "typeLine": "Fortress Sabatons",
+     "baseType": "Fortress Sabatons",
+     "rarity": "Rare",
+     "ilvl": 82,
+     "identified": true,
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Armour]",
+       "values": [
+        [
+         "147",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 16
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "134",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "75",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Strength|Str]",
+       "values": [
+        [
+         "56",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 63
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "56",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "35% increased Movement Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2250533757",
+       "mods": [
+        {
+         "name": "Hellion's",
+         "tier": "P1",
+         "level": 82,
+         "magnitudes": [
+          {
+           "min": "35",
+           "max": "35"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+72 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Robust",
+         "tier": "P4",
+         "level": 38,
+         "magnitudes": [
+          {
+           "min": "70",
+           "max": "84"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+161 to maximum Mana",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1050105434",
+       "mods": [
+        {
+         "name": "Blue",
+         "tier": "P0",
+         "level": 70,
+         "magnitudes": [
+          {
+           "min": "150",
+           "max": "164"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+35% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Polar Bear",
+         "tier": "S3",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "31",
+           "max": "35"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+34% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Maelstrom",
+         "tier": "S3",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "31",
+           "max": "35"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+123 to [StunThreshold|Stun Threshold]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_915769802",
+       "mods": [
+        {
+         "name": "of Granite Skin",
+         "tier": "S6",
+         "level": 36,
+         "magnitudes": [
+          {
+           "min": "98",
+           "max": "124"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "ev": 161,
+      "ev_aug": true,
+      "ar": 176,
+      "ar_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_2250533757",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_1050105434",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_915769802",
+         [
+          3
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "954d40c349eb7dae1af22d79dec6ee9d99131c1b9df5fad6602a9a2e3e558121",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2024-12-24T14:42:34Z",
+     "stash": {
+      "name": "~price 1 divine",
+      "x": 5,
+      "y": 0
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4022",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNTdHIwMyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/eaacac3e43/BootsStr03.png",
+     "league": "Standard",
+     "id": "954d40c349eb7dae1af22d79dec6ee9d99131c1b9df5fad6602a9a2e3e558121",
+     "name": "Entropy Span",
+     "typeLine": "Lionheart Greaves",
+     "baseType": "Lionheart Greaves",
+     "rarity": "Rare",
+     "ilvl": 80,
+     "identified": true,
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Armour]",
+       "values": [
+        [
+         "339",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 16
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "52",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Strength|Str]",
+       "values": [
+        [
+         "68",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 63
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "30% increased Movement Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2250533757",
+       "mods": [
+        {
+         "name": "Cheetah's",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "30",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+144 to [Armour|Armour]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3484657501",
+       "mods": [
+        {
+         "name": "Encased",
+         "tier": "P1",
+         "level": 54,
+         "magnitudes": [
+          {
+           "min": "160",
+           "max": "190"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+98 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Rotund",
+         "tier": "P3",
+         "level": 46,
+         "magnitudes": [
+          {
+           "min": "85",
+           "max": "99"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+32% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of the Volcano",
+         "tier": "S3",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "31",
+           "max": "35"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+25% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Thunderhead",
+         "tier": "S5",
+         "level": 37,
+         "magnitudes": [
+          {
+           "min": "21",
+           "max": "25"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "44% reduced [Freeze|Freeze] Duration on you",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2160282525",
+       "mods": [
+        {
+         "name": "of Unfreezing",
+         "tier": "S4",
+         "level": 36,
+         "magnitudes": [
+          {
+           "min": "41",
+           "max": "45"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "ar": 407,
+      "ar_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_2250533757",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_3484657501",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_2160282525",
+         [
+          4
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "1d7e89466ea9cbb3f6db68204be80d12fd3972a2edf2be67761d4455744ed7d8",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-01-06T05:06:28Z",
+     "stash": {
+      "name": "~price 1 divine",
+      "x": 10,
+      "y": 14
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4023",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 2,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNTdHIwMiIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/70eea32d34/BootsStr02.png",
+     "league": "Standard",
+     "id": "1d7e89466ea9cbb3f6db68204be80d12fd3972a2edf2be67761d4455744ed7d8",
+     "name": "Agony League",
+     "typeLine": "Bulwark Greaves",
+     "baseType": "Bulwark Greaves",
+     "rarity": "Rare",
+     "ilvl": 80,
+     "identified": true,
+     "properties": [
+      {
+       "name": "Boots",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Armour]",
+       "values": [
+        [
+         "442",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 16
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "65",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Strength|Str]",
+       "values": [
+        [
+         "86",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 63
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "30% increased Movement Speed",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_2250533757",
+       "mods": [
+        {
+         "name": "Cheetah's",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "30",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "81% increased [Armour|Armour]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1062208444",
+       "mods": [
+        {
+         "name": "Girded",
+         "tier": "P2",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "80",
+           "max": "91"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+71 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Robust",
+         "tier": "P4",
+         "level": 38,
+         "magnitudes": [
+          {
+           "min": "70",
+           "max": "84"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+40% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Ice",
+         "tier": "S2",
+         "level": 71,
+         "magnitudes": [
+          {
+           "min": "36",
+           "max": "40"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+26% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Tempest",
+         "tier": "S4",
+         "level": 49,
+         "magnitudes": [
+          {
+           "min": "26",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "54% reduced [Chill|Chill] Duration on you",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1874553720",
+       "mods": [
+        {
+         "name": "of Dissipation",
+         "tier": "S2",
+         "level": 63,
+         "magnitudes": [
+          {
+           "min": "51",
+           "max": "55"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "ar": 530,
+      "ar_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_2250533757",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_1062208444",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_1874553720",
+         [
+          3
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

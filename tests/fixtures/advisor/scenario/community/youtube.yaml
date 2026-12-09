@@ -1,0 +1,24 @@
+- id: sc-yt-city-four-tablets-removed
+  title: City maps no longer allow 4 tablet mods
+  category: farming
+  patch: "1.0"
+  confidence: unverified
+  sources: [{url: "https://www.youtube.com/watch?v=fixture", kind: youtube}]
+  summary: A 1.0 rule change filed under farming.
+  tags: [city, tablets, nerf, farming]
+  stage: mid_endgame
+  requirements: {min_dps: null, min_ehp: null, resists_capped: null, other: []}
+  playstyle: clear
+  investment: medium
+  loop: "n/a — rule change"
+
+- id: sc-yt-atlas-70-points
+  title: 1.0 Atlas passive tree shrinks to ~70 points
+  category: progression
+  patch: "1.0"
+  confidence: unverified
+  sources: [{url: "https://www.youtube.com/watch?v=fixture2", kind: youtube}]
+  summary: Atlas tree condensed to about 70 nodes.
+  tags: [atlas, passive-tree, endgame, progression]
+  stage: early_endgame
+  checklist: ["Collect Atlas points from special maps"]

@@ -1,0 +1,76 @@
+- id: bmist-uncapped-elemental-res
+  title: Elemental resistances not capped (75%)
+  category: build
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: https://poe2db.tw/us/Resistances
+      kind: poe2db
+  summary: Cap fire/cold/lightning before endgame bosses.
+  tags: [resistance, elemental, cap, defense]
+
+- id: bmist-chaos-res-ignored
+  title: No defense layer against chaos damage
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: https://example.com/chaos
+      kind: guide
+  summary: Leaving chaos at 0% or negative is a common cause of deaths.
+  tags: [chaos, resistance, defense]
+
+- id: bmist-gem-level-neglect
+  title: Neglecting skill gem level
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: https://example.com/gems
+      kind: guide
+  summary: Gem level is often the biggest DPS lever.
+  tags: [gem-level, dps]
+
+- id: bmist-spirit-overbudget
+  title: Not enough Spirit
+  category: build
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - url: https://example.com/spirit
+      kind: guide
+  summary: Plan Spirit sources before adding reservations.
+  tags: [spirit, reservation]
+
+- id: bmist-following-0-5-guide-in-1-0
+  title: Following a 0.5 guide in 1.0
+  category: build
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - url: https://example.com/rework
+      kind: patchnotes
+  summary: 0.5 trees and support links may be invalid in 1.0.
+  tags: [guide, outdated]
+
+- id: bmist-evasion-vs-dot
+  title: Pure evasion builds die to damage over time
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: https://example.com/evasion
+      kind: guide
+  summary: Evasion only affects hits (an Ice Shot Deadeye weakness); add recovery.
+  tags: [evasion, deflection, dot, defense]
+
+- id: arch-not-a-mistake
+  title: An archetype
+  category: build
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - url: https://example.com/arch
+      kind: guide
+  summary: Not a bmist entry.
+  tags: [archetype]

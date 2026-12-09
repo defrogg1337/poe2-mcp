@@ -1,0 +1,753 @@
+# Generated 2026-12-08 from poe2db.tw (Stackable_Currency / Omen / Essence / Abyss / Crafting), 0.5.x patch notes mirror, community guides.
+# Schema: docs/CONTENT_SCHEMA.md (category crafting). Live patch 0.5.5h; 1.0 entries are marked patch "1.0".
+- id: "craft-omen-aldurs-saga"
+  title: "Aldur's Saga"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Logbook adds special modifiers to revealed Grand Expedition areas"
+  details: |
+    Exact text: "While this item is active in your inventory your next Logbook adds special modifiers to revealed Grand Expedition areas".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-medveds-saga"
+  title: "Medved's Saga"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Logbook guarantees a Medved encounter in the revealed Biome"
+  details: |
+    Exact text: "While this item is active in your inventory your next Logbook guarantees a Medved encounter in the revealed Biome".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-voranas-saga"
+  title: "Vorana's Saga"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Logbook guarantees a Vorana encounter in the revealed Biome"
+  details: |
+    Exact text: "While this item is active in your inventory your next Logbook guarantees a Vorana encounter in the revealed Biome".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-uhtreds-saga"
+  title: "Uhtred's Saga"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Logbook guarantees an Uhtred encounter in the revealed Biome"
+  details: |
+    Exact text: "While this item is active in your inventory your next Logbook guarantees an Uhtred encounter in the revealed Biome".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-olroths-saga"
+  title: "Olroth's Saga"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Logbook guarantees an Olroth encounter in the revealed Biome"
+  details: |
+    Exact text: "While this item is active in your inventory your next Logbook guarantees an Olroth encounter in the revealed Biome".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-omen-of-refreshment"
+  title: "Omen of Refreshment"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory will fully recover your flask and charm charges when you reach Low Life"
+  details: |
+    Exact text: "While this item is active in your inventory will fully recover your flask and charm charges when you reach Low Life".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-omen-of-resurgence"
+  title: "Omen of Resurgence"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory fully recover your Life, Mana and Energy Shield when you reach Low Life"
+  details: |
+    Exact text: "While this item is active in your inventory fully recover your Life, Mana and Energy Shield when you reach Low Life".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-omen-of-amelioration"
+  title: "Omen of Amelioration"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory will prevent 75% of Experience loss when you die"
+  details: |
+    Exact text: "While this item is active in your inventory will prevent 75% of Experience loss when you die".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-omen-of-whittling"
+  title: "Omen of Whittling"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Omen_of_Whittling", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Chaos Orb will remove the lowest level modifier"
+  details: |
+    Exact text: "While this item is active in your inventory your next Chaos Orb will remove the lowest level modifier".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: chaos_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: Ties between equal-level mods: unknown. 'Level' = modifier required level (mod level), not tier number.
+  tags: ["omen", "crafting", "chaos_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-sinistral-erasure"
+  title: "Omen of Sinistral Erasure"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Chaos Orb will remove only prefix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Chaos Orb will remove only prefix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: chaos_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "chaos_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-dextral-erasure"
+  title: "Omen of Dextral Erasure"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Chaos Orb will remove only suffix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Chaos Orb will remove only suffix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: chaos_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "chaos_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-sinistral-alchemy"
+  title: "Omen of Sinistral Alchemy"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Orb of Alchemy will result in the maximum number of prefix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Orb of Alchemy will result in the maximum number of prefix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: orb_of_alchemy.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: 'maximum number of prefix modifiers' = 3 prefixes + 1 suffix of the 4 mods.
+  tags: ["omen", "crafting", "orb_of_alchemy"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-dextral-alchemy"
+  title: "Omen of Dextral Alchemy"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Orb of Alchemy will result in the maximum number of suffix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Orb of Alchemy will result in the maximum number of suffix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: orb_of_alchemy.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "orb_of_alchemy"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-sinistral-coronation"
+  title: "Omen of Sinistral Coronation"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Regal Orb will add only prefix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Regal Orb will add only prefix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: regal_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "regal_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-dextral-coronation"
+  title: "Omen of Dextral Coronation"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Regal Orb will add only suffix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Regal Orb will add only suffix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: regal_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: poe2db Crafting page has a typo saying 'prefix' for Dextral Coronation; omen text says suffix.
+  tags: ["omen", "crafting", "regal_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-corruption"
+  title: "Omen of Corruption"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Omen_of_Corruption", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "While this item is active in your inventory your next Vaal Orb will always result in change -- no longer obtainable since 0.5.0."
+  details: |
+    Exact text: "While this item is active in your inventory your next Vaal Orb will always result in change".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: vaal_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: 0.5.0: 'Omen of Corruption can no longer be obtained.' Still exists in data/poe2db; existing copies usable.
+    - Patch 0.5.0: no longer obtainable / removed.
+  tags: ["omen", "crafting", "vaal_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-greater-exaltation"
+  title: "Omen of Greater Exaltation"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Exalted Orb will add two random modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Exalted Orb will add two random modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: exalted_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "exalted_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-sinistral-exaltation"
+  title: "Omen of Sinistral Exaltation"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Exalted Orb will add only prefix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Exalted Orb will add only prefix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: exalted_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "exalted_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-dextral-exaltation"
+  title: "Omen of Dextral Exaltation"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Exalted Orb will add only suffix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Exalted Orb will add only suffix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: exalted_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "exalted_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-greater-annulment"
+  title: "Omen of Greater Annulment"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Orb of Annulment will remove two modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Orb of Annulment will remove two modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: orb_of_annulment.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "orb_of_annulment"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-sinistral-annulment"
+  title: "Omen of Sinistral Annulment"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Orb of Annulment will remove only prefix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Orb of Annulment will remove only prefix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: orb_of_annulment.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "orb_of_annulment"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-dextral-annulment"
+  title: "Omen of Dextral Annulment"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Orb of Annulment will remove only suffix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Orb of Annulment will remove only suffix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: orb_of_annulment.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "orb_of_annulment"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-answered-prayers"
+  title: "Omen of Answered Prayers"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory the next Shrine you click on will grant an additional Effect"
+  details: |
+    Exact text: "While this item is active in your inventory the next Shrine you click on will grant an additional Effect".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-omen-of-secret-compartments"
+  title: "Omen of Secret Compartments"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory the next Strongbox you click on will be reopenable"
+  details: |
+    Exact text: "While this item is active in your inventory the next Strongbox you click on will be reopenable".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-omen-of-the-hunt"
+  title: "Omen of the Hunt"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory the next Possessed monster you kill will Release and manifest all Azmeri Spirits"
+  details: |
+    Exact text: "While this item is active in your inventory the next Possessed monster you kill will Release and manifest all Azmeri Spirits".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-omen-of-reinforcements"
+  title: "Omen of Reinforcements"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory the next Rogue Exile you encounter will summon an ally"
+  details: |
+    Exact text: "While this item is active in your inventory the next Rogue Exile you encounter will summon an ally".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-omen-of-homogenising-exaltation"
+  title: "Omen of Homogenising Exaltation"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Exalted Orb will add a Modifier of the same type as an existing Modifier on the Item"
+  details: |
+    Exact text: "While this item is active in your inventory your next Exalted Orb will add a Modifier of the same type as an existing Modifier on the Item".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: exalted_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: 'same type' = shared tag (assumption).
+  tags: ["omen", "crafting", "exalted_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+  conflicts: "'same type' = shared tag (assumption)."
+- id: "craft-omen-omen-of-homogenising-coronation"
+  title: "Omen of Homogenising Coronation"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Regal Orb will add a Modifier of the same type as an existing Modifier on the Item"
+  details: |
+    Exact text: "While this item is active in your inventory your next Regal Orb will add a Modifier of the same type as an existing Modifier on the Item".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: regal_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: 'same type as an existing Modifier' interpreted as sharing a mod tag; exact definition unconfirmed.
+  tags: ["omen", "crafting", "regal_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+  conflicts: "'same type as an existing Modifier' interpreted as sharing a mod tag; exact definition unconfirmed."
+- id: "craft-omen-omen-of-gambling"
+  title: "Omen of Gambling"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Gamble purchase will have a 50% chance of costing no Gold and not consuming this Omen"
+  details: |
+    Exact text: "While this item is active in your inventory your next Gamble purchase will have a 50% chance of costing no Gold and not consuming this Omen".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-omen-of-bartering"
+  title: "Omen of Bartering"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next sold item's Gold value will be incorrectly assessed by the Vendor"
+  details: |
+    Exact text: "While this item is active in your inventory your next sold item's Gold value will be incorrectly assessed by the Vendor".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+  tags: ["omen", "non-crafting"]
+  poe1_difference: "Non-crafting omen."
+- id: "craft-omen-omen-of-the-blessed"
+  title: "Omen of the Blessed"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Divine Orb will only reroll Implicit Modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Divine Orb will only reroll Implicit Modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: divine_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "divine_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-chaotic-rarity"
+  title: "Omen of Chaotic Rarity"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Item Rarity"
+  details: |
+    Exact text: "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Item Rarity".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: chaos_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: 0.5.0 inverted behaviour; up to 3 Chaotic omens may be used simultaneously.
+  tags: ["omen", "crafting", "chaos_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-chaotic-quantity"
+  title: "Omen of Chaotic Quantity"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Pack Size"
+  details: |
+    Exact text: "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Pack Size".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: chaos_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: See Chaotic Rarity.
+  tags: ["omen", "crafting", "chaos_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-chaotic-monsters"
+  title: "Omen of Chaotic Monsters"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Monster Rarity"
+  details: |
+    Exact text: "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Monster Rarity".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: chaos_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: See Chaotic Rarity.
+  tags: ["omen", "crafting", "chaos_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-chaotic-effectiveness"
+  title: "Omen of Chaotic Effectiveness"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Monster Effectiveness"
+  details: |
+    Exact text: "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Monster Effectiveness".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: chaos_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: Not in the 0.5.0 'inverted' list; text already 'do not grant'.
+  tags: ["omen", "crafting", "chaos_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-chance"
+  title: "Omen of Chance"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Orb of Chance will not destroy the Item"
+  details: |
+    Exact text: "While this item is active in your inventory your next Orb of Chance will not destroy the Item".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: orb_of_chance.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "orb_of_chance"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-the-ancients"
+  title: "Omen of the Ancients"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Orb of Chance will upgrade the Item to a random Unique of the same Item Class"
+  details: |
+    Exact text: "While this item is active in your inventory your next Orb of Chance will upgrade the Item to a random Unique of the same Item Class".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: orb_of_chance.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: Whether it also removes the destroy outcome is not stated.
+  tags: ["omen", "crafting", "orb_of_chance"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-sanctification"
+  title: "Omen of Sanctification"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Omen_of_Sanctification", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "While this item is active in your inventory your next Divine Orb used on a Rare item will Sanctify it"
+  details: |
+    Exact text: "While this item is active in your inventory your next Divine Orb used on a Rare item will Sanctify it".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: divine_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: Range 0.78-1.22 from community overlay notes; 0.5.0 notes confirm 'multiplies each modifier value based on the current value'.
+  tags: ["omen", "crafting", "divine_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+  conflicts: "Range 0.78-1.22 from community overlay notes; 0.5.0 notes confirm 'multiplies each modifier value based on the current value'."
+- id: "craft-omen-omen-of-dextral-crystallisation"
+  title: "Omen of Dextral Crystallisation"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Perfect or Corrupted Essence will remove only Suffix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Perfect or Corrupted Essence will remove only Suffix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: essence_perfect_or_corrupted.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: Also applies to Alloys (1.0 notes copy: text-only change).
+  tags: ["omen", "crafting", "essence_perfect_or_corrupted"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-sinistral-crystallisation"
+  title: "Omen of Sinistral Crystallisation"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Perfect or Corrupted Essence will remove only Prefix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Perfect or Corrupted Essence will remove only Prefix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: essence_perfect_or_corrupted.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: Also applies to Alloys (1.0 notes copy: text-only change).
+  tags: ["omen", "crafting", "essence_perfect_or_corrupted"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-catalysing-exaltation"
+  title: "Omen of Catalysing Exaltation"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Exalted Orb will consume all Catalyst Quality to increase the chance of the corresponding type of Modifier"
+  details: |
+    Exact text: "While this item is active in your inventory your next Exalted Orb will consume all Catalyst Quality to increase the chance of the corresponding type of Modifier".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: exalted_orb.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: Magnitude of weighting not published.
+  tags: ["omen", "crafting", "exalted_orb"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-abyssal-echoes"
+  title: "Omen of Abyssal Echoes"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory the next time you reveal Desecrated modifiers you can reroll the options once"
+  details: |
+    Exact text: "While this item is active in your inventory the next time you reveal Desecrated modifiers you can reroll the options once".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: desecration_reveal.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "desecration_reveal"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-the-sovereign"
+  title: "Omen of the Sovereign"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Ulaman modifier"
+  details: |
+    Exact text: "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Ulaman modifier".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: desecration_bone.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "desecration_bone"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-the-liege"
+  title: "Omen of the Liege"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Amanamu modifier"
+  details: |
+    Exact text: "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Amanamu modifier".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: desecration_bone.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "desecration_bone"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-the-blackblooded"
+  title: "Omen of the Blackblooded"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Kurgal modifier"
+  details: |
+    Exact text: "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Kurgal modifier".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: desecration_bone.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "desecration_bone"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-putrefaction"
+  title: "Omen of Putrefaction"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Desecration attempt will replace all modifiers on the item creating an item with up to 6 Unrevealed modifiers and Corrupting the item"
+  details: |
+    Exact text: "While this item is active in your inventory your next Desecration attempt will replace all modifiers on the item creating an item with up to 6 Unrevealed modifiers and Corrupting the item".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: desecration_bone.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+    - Note: Exceeds the 1-desecrated-mod limit by design.
+  tags: ["omen", "crafting", "desecration_bone"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-light"
+  title: "Omen of Light"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Orb of Annulment will remove only Desecrated modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Orb of Annulment will remove only Desecrated modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: orb_of_annulment.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "orb_of_annulment"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-sinistral-necromancy"
+  title: "Omen of Sinistral Necromancy"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Desecration attempt will add only prefix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Desecration attempt will add only prefix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: desecration_bone.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "desecration_bone"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-dextral-necromancy"
+  title: "Omen of Dextral Necromancy"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "While this item is active in your inventory your next Desecration attempt will add only suffix modifiers"
+  details: |
+    Exact text: "While this item is active in your inventory your next Desecration attempt will add only suffix modifiers".
+    - Activate by right-clicking in inventory; consumed when the matching action happens (tooltip).
+    - Modifies: desecration_bone.
+    - Stacking: one omen of each kind per use; different kinds can combine (e.g. Greater + Dextral Exaltation) - community codex, likely.
+  tags: ["omen", "crafting", "desecration_bone"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."
+- id: "craft-omen-omen-of-recombination"
+  title: "Omen of Recombination"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Omen_of_Recombination", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removed in 0.5.0 (Recombinator disabled)."
+  details: |
+    - 0.5.0 patch notes: 'The Recombinator has been disabled. The Omen of Recombination has been removed. Existing Omens of Recombination will be deleted upon logging in.'
+    - Still listed in poe2db data without effect text. Do not recommend it.
+  tags: ["omen", "crafting", "recombinator"]
+  poe1_difference: "Omens are PoE2-only meta-crafting (PoE1 Ritual omens are different and not crafting-centric)."

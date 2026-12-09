@@ -1,0 +1,3772 @@
+{
+ "note": "price_check_item(S5_CHEST, Standard) 2026-12-08: attempt 1 (4 hits), attempt 2 (11)",
+ "searches": [
+  {
+   "query": {
+    "query": {
+     "status": {
+      "option": "online"
+     },
+     "stats": [
+      {
+       "type": "and",
+       "filters": [
+        {
+         "id": "explicit.stat_3299347043",
+         "value": {
+          "min": 83
+         }
+        },
+        {
+         "id": "explicit.stat_3981240776",
+         "value": {
+          "min": 35
+         }
+        },
+        {
+         "id": "pseudo.pseudo_total_elemental_resistance",
+         "value": {
+          "min": 62
+         }
+        },
+        {
+         "id": "explicit.stat_1999113824",
+         "value": {
+          "min": 71
+         }
+        }
+       ]
+      }
+     ],
+     "filters": {
+      "type_filters": {
+       "filters": {
+        "category": {
+         "option": "armour.chest"
+        }
+       }
+      }
+     }
+    },
+    "sort": {
+     "price": "asc"
+    }
+   },
+   "response": {
+    "id": "H4sIAAAAAAAAA3WQ0Q6DIAxF_6XPxog4lf3KYgzRbiNBMFCXGcO_D-fDXNx4oeVybtO7gCdJk4fzAnYkZQ2cwRqtDEJI3mLULgvQPGKUpOkhgavShG4TVB-f8Tlq1SlKV6DluRC8qLKCx78PqSdc7QcVvWseQvIbEjXLi6yqygPETx9o9Dj1Nt2ulixJ3aLGAc1aOfQqupkODyZl_m8yE0Iwxuu8OEAVC6EJzW7jLYl21-_KThLerJu_0pRusJNLuzt6grCeF87p18d1AQAA",
+    "complexity": 11,
+    "result": [
+     "a7cff391341054f797bc25dbeeef0e29c2e4090173cc7b875c4707ae3e89a1f4",
+     "13a5542be3c08d486f318474d264ce21162a817ea1b8a07557c4e6b5e6fe28c0",
+     "0faa940861f092966456544aeba63b5afad3d4819dac5b6e0985d58f7088a618",
+     "c8c0e444c6a690acc1341f60df052a069f8314e3e2210a50de9610907643b297"
+    ],
+    "total": 4
+   }
+  },
+  {
+   "query": {
+    "query": {
+     "status": {
+      "option": "online"
+     },
+     "stats": [
+      {
+       "type": "and",
+       "filters": [
+        {
+         "id": "explicit.stat_3299347043",
+         "value": {
+          "min": 68
+         }
+        },
+        {
+         "id": "explicit.stat_3981240776",
+         "value": {
+          "min": 29
+         }
+        },
+        {
+         "id": "pseudo.pseudo_total_elemental_resistance",
+         "value": {
+          "min": 51
+         }
+        },
+        {
+         "id": "explicit.stat_1999113824",
+         "value": {
+          "min": 58
+         }
+        }
+       ]
+      }
+     ],
+     "filters": {
+      "type_filters": {
+       "filters": {
+        "category": {
+         "option": "armour.chest"
+        }
+       }
+      }
+     }
+    },
+    "sort": {
+     "price": "asc"
+    }
+   },
+   "response": {
+    "id": "H4sIAAAAAAAAA3WQ0Q6DIAxF_6XPxog6lf3KYgjRbiNBMFCXGcO_D-fDXNz6QsvtuYUu4EnS5OG8gB1JWQNnsEYrgxCStxi1ywI0jxglaXpI4Ko0odsE1cdrfI5adYrSFRBFznlR1llZxN6H1BOu9oOK3lUTQvIb4g3Ly6yuqwOU8w80epx6m26HIEtSC9Q4oFkzh15FN9PhweTE_k1mnHPGiiYvj1B8bhva3Y-3TYhdvUs7SXizbv7apnSDnVza3dEThDVeah0KKHUBAAA",
+    "complexity": 11,
+    "result": [
+     "63575be53af930b7080fbff82129f9f8e509f0d9f784adef46e31a89cde6fe63",
+     "a7cff391341054f797bc25dbeeef0e29c2e4090173cc7b875c4707ae3e89a1f4",
+     "a5370f070ec6fe1e486e3b2c7bbf800913e8bd51a7933fa5cdaa842bd072a3e5",
+     "d7130e61b8773f25e5413655de69f7b3870548dbc7f604209065d9a0b57070ef",
+     "13a5542be3c08d486f318474d264ce21162a817ea1b8a07557c4e6b5e6fe28c0",
+     "054185d1b2903ab49654cbe1537541d0f5957f3fd6518513bf99a6ef6fc0c073",
+     "244aae235362a5c7701b120bcbcc8e915486afa64cb7a56d26ee5e0c9765a168",
+     "bb4c8f989b121fdc294acdcd503b41f4c1db60dc7d7f9800ea257d44a8d3e5ed",
+     "0faa940861f092966456544aeba63b5afad3d4819dac5b6e0985d58f7088a618",
+     "2b953b2f4ad225bbe47acb461fbb91bf37e34ca49780a68f84d58733555fa5d8",
+     "c8c0e444c6a690acc1341f60df052a069f8314e3e2210a50de9610907643b297"
+    ],
+    "total": 11
+   }
+  }
+ ],
+ "fetch": {
+  "result": [
+   {
+    "id": "63575be53af930b7080fbff82129f9f8e509f0d9f784adef46e31a89cde6fe63",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-12-09T23:58:21Z",
+     "stash": {
+      "name": "Sell 2",
+      "x": 0,
+      "y": 7
+     },
+     "price": {
+      "type": "~price",
+      "amount": 15,
+      "currency": "exalted"
+     },
+     "account": {
+      "name": "Seller#4006",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 3,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDA0IiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dba7d26275/BodyDexInt04.png",
+     "league": "Standard",
+     "id": "63575be53af930b7080fbff82129f9f8e509f0d9f784adef46e31a89cde6fe63",
+     "sockets": [
+      {
+       "group": 0,
+       "type": "rune"
+      },
+      {
+       "group": 1,
+       "type": "rune"
+      }
+     ],
+     "name": "Blood Shroud",
+     "typeLine": "Itinerant Jacket",
+     "baseType": "Itinerant Jacket",
+     "rarity": "Rare",
+     "ilvl": 70,
+     "identified": true,
+     "note": "~price 15 exalted",
+     "properties": [
+      {
+       "name": "Body Armour",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "352",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "110",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "54",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "48",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "48",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "runeMods": [
+      {
+       "description": "+14% to [Resistances|Fire Resistance]",
+       "domain": "rune",
+       "hash": "stat.rune.stat_3372524247"
+      },
+      {
+       "description": "+14% to [Resistances|Cold Resistance]",
+       "domain": "rune",
+       "hash": "stat.rune.stat_4220027924"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Life",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2280525771"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Mana",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2926029365"
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "69% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Evanescent",
+         "tier": "P4",
+         "level": 54,
+         "magnitudes": [
+          {
+           "min": "68",
+           "max": "79"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+151 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Fecund",
+         "tier": "P4",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "150",
+           "max": "174"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+48 to [Spirit|Spirit]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3981240776",
+       "mods": [
+        {
+         "name": "Countess'",
+         "tier": "P4",
+         "level": 54,
+         "magnitudes": [
+          {
+           "min": "47",
+           "max": "50"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+20% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of the Drake",
+         "tier": "S6",
+         "level": 24,
+         "magnitudes": [
+          {
+           "min": "16",
+           "max": "20"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+14% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Squall",
+         "tier": "S7",
+         "level": 13,
+         "magnitudes": [
+          {
+           "min": "11",
+           "max": "15"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+73 to [StunThreshold|Stun Threshold]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_915769802",
+       "mods": [
+        {
+         "name": "of Steel Skin",
+         "tier": "S6",
+         "level": 29,
+         "magnitudes": [
+          {
+           "min": "73",
+           "max": "97"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "socketedItems": [
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvQ29sZFJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d3d9117ff2/ColdRune.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "b6b31b84d690b8a61f2f287a6b806ac96996dc4f04e5d0137f72c93d3c3eb528",
+       "name": "",
+       "typeLine": "Glacial Rune",
+       "baseType": "Glacial Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "15",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: Adds 6 to 10 [Cold|Cold] Damage"
+        },
+        {
+         "description": "Wand or Staff: [Gain] 8% of Damage as Extra [Cold] Damage"
+        },
+        {
+         "description": "Armour: +14% to [Resistances|Cold Resistance]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 30% increased [Freeze|Freeze] Buildup",
+        "Wand or Staff: 30% increased [Freeze|Freeze] Buildup",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 0,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      },
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRmlyZVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b4db9cf64f/FireRune.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "62a26ddbc155a737fc38fadcf087a8764a029aed4e3878a7a6070f74338c98fa",
+       "name": "",
+       "typeLine": "Desert Rune",
+       "baseType": "Desert Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "15",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: Adds 7 to 11 [Fire|Fire] Damage"
+        },
+        {
+         "description": "Wand or Staff: [Gain] 8% of Damage as Extra [Fire] Damage"
+        },
+        {
+         "description": "Armour: +14% to [Resistances|Fire Resistance]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 30% increased [Ignite|Ignite] [BuffMagnitude|Magnitude]",
+        "Wand or Staff: 30% increased [Ignite|Ignite] [BuffMagnitude|Magnitude]",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 1,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      }
+     ],
+     "extended": {
+      "ev": 422,
+      "ev_aug": true,
+      "es": 132,
+      "es_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_1999113824",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_3981240776",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_915769802",
+         [
+          4
+         ]
+        ]
+       ],
+       "rune": [
+        [
+         "rune.stat_3372524247",
+         null
+        ],
+        [
+         "rune.stat_4220027924",
+         null
+        ],
+        [
+         "rune.stat_2280525771",
+         null
+        ],
+        [
+         "rune.stat_2926029365",
+         null
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "a7cff391341054f797bc25dbeeef0e29c2e4090173cc7b875c4707ae3e89a1f4",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2024-12-27T14:13:52Z",
+     "stash": {
+      "name": "~price 30 exalted",
+      "x": 1,
+      "y": 9
+     },
+     "price": {
+      "type": "~price",
+      "amount": 30,
+      "currency": "exalted"
+     },
+     "account": {
+      "name": "Seller#4007",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 3,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDA0IiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dba7d26275/BodyDexInt04.png",
+     "league": "Standard",
+     "id": "a7cff391341054f797bc25dbeeef0e29c2e4090173cc7b875c4707ae3e89a1f4",
+     "sockets": [
+      {
+       "group": 0,
+       "type": "rune"
+      },
+      {
+       "group": 1,
+       "type": "rune"
+      }
+     ],
+     "name": "Sorrow Suit",
+     "typeLine": "Itinerant Jacket",
+     "baseType": "Itinerant Jacket",
+     "rarity": "Rare",
+     "ilvl": 80,
+     "identified": true,
+     "properties": [
+      {
+       "name": "Body Armour",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Quality]",
+       "values": [
+        [
+         "+20%",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 6
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "562",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "176",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "56",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "48",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "48",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "runeMods": [
+      {
+       "description": "32% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "rune",
+       "hash": "stat.rune.stat_3523867985"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Life",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2280525771"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Mana",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2926029365"
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "93% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Illusory",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "92",
+           "max": "100"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+121 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Athlete's",
+         "tier": "P5",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "120",
+           "max": "149"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+49 to [Spirit|Spirit]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3981240776",
+       "mods": [
+        {
+         "name": "Countess'",
+         "tier": "P4",
+         "level": 54,
+         "magnitudes": [
+          {
+           "min": "47",
+           "max": "50"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+26 to [Dexterity|Dexterity]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3261801346",
+       "mods": [
+        {
+         "name": "of the Leopard",
+         "tier": "S3",
+         "level": 55,
+         "magnitudes": [
+          {
+           "min": "25",
+           "max": "27"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+40% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of Magma",
+         "tier": "S2",
+         "level": 71,
+         "magnitudes": [
+          {
+           "min": "36",
+           "max": "40"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+30% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Walrus",
+         "tier": "S4",
+         "level": 50,
+         "magnitudes": [
+          {
+           "min": "26",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "socketedItems": [
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/744f92fffe/EnhanceRune.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "5a4907881dda4f30291d504838e24fc2e7d66b6a51e08959685f807287441493",
+       "name": "",
+       "typeLine": "Iron Rune",
+       "baseType": "Iron Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "15",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: 16% increased [Physical] Damage"
+        },
+        {
+         "description": "Wand or Staff: 25% increased [Spell] Damage"
+        },
+        {
+         "description": "Armour: 16% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 20% increased effect of [ArmourBreak|Fully Broken Armour]",
+        "Wand or Staff: [ArmourBreak|Break] [Armour] on [Critical|Critical Hit] with [Spell|Spells] equal to 12% of [Physical|Physical] Damage dealt",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 0,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      },
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/744f92fffe/EnhanceRune.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "ea0778b6a1c03991c271b050462bee03528abcda9470a291469508ea679d90bf",
+       "name": "",
+       "typeLine": "Iron Rune",
+       "baseType": "Iron Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "15",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: 16% increased [Physical] Damage"
+        },
+        {
+         "description": "Wand or Staff: 25% increased [Spell] Damage"
+        },
+        {
+         "description": "Armour: 16% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 20% increased effect of [ArmourBreak|Fully Broken Armour]",
+        "Wand or Staff: [ArmourBreak|Break] [Armour] on [Critical|Critical Hit] with [Spell|Spells] equal to 12% of [Physical|Physical] Damage dealt",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 1,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      }
+     ],
+     "extended": {
+      "ev": 562,
+      "es": 176,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_1999113824",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_3981240776",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_3261801346",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          1
+         ]
+        ]
+       ],
+       "rune": [
+        [
+         "rune.stat_3523867985",
+         null
+        ],
+        [
+         "rune.stat_2280525771",
+         null
+        ],
+        [
+         "rune.stat_2926029365",
+         null
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "a5370f070ec6fe1e486e3b2c7bbf800913e8bd51a7933fa5cdaa842bd072a3e5",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-02-24T20:12:38Z",
+     "stash": {
+      "name": "mer",
+      "x": 2,
+      "y": 0
+     },
+     "price": {
+      "type": "~price",
+      "amount": 80,
+      "currency": "exalted"
+     },
+     "account": {
+      "name": "Seller#4008",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 3,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDAyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/31d5df47b6/BodyDexInt02.png",
+     "league": "Standard",
+     "id": "a5370f070ec6fe1e486e3b2c7bbf800913e8bd51a7933fa5cdaa842bd072a3e5",
+     "sockets": [
+      {
+       "group": 0,
+       "type": "rune"
+      }
+     ],
+     "name": "Dusk Pelt",
+     "typeLine": "Sleek Jacket",
+     "baseType": "Sleek Jacket",
+     "rarity": "Rare",
+     "ilvl": 83,
+     "identified": true,
+     "note": "~price 80 exalted",
+     "properties": [
+      {
+       "name": "Body Armour",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "450",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "137",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "65",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "58% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Ephemeral",
+         "tier": "P5",
+         "level": 46,
+         "magnitudes": [
+          {
+           "min": "56",
+           "max": "67"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+193 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Rapturous",
+         "tier": "P2",
+         "level": 75,
+         "magnitudes": [
+          {
+           "min": "190",
+           "max": "199"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+39 to [Spirit|Spirit]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3981240776",
+       "mods": [
+        {
+         "name": "Viscountess'",
+         "tier": "P6",
+         "level": 33,
+         "magnitudes": [
+          {
+           "min": "38",
+           "max": "42"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+36% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of Magma",
+         "tier": "S2",
+         "level": 71,
+         "magnitudes": [
+          {
+           "min": "36",
+           "max": "40"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+15% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Penguin",
+         "tier": "S7",
+         "level": 14,
+         "magnitudes": [
+          {
+           "min": "11",
+           "max": "15"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+18% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Storm",
+         "tier": "S6",
+         "level": 25,
+         "magnitudes": [
+          {
+           "min": "16",
+           "max": "20"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "socketedItems": [],
+     "extended": {
+      "ev": 540,
+      "ev_aug": true,
+      "es": 165,
+      "es_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_1999113824",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_3981240776",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          3
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "d7130e61b8773f25e5413655de69f7b3870548dbc7f604209065d9a0b57070ef",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-02-24T19:44:04Z",
+     "stash": {
+      "name": "Trade",
+      "x": 2,
+      "y": 5
+     },
+     "price": {
+      "type": "~price",
+      "amount": 100,
+      "currency": "exalted"
+     },
+     "account": {
+      "name": "Seller#4009",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 3,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDAyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/31d5df47b6/BodyDexInt02.png",
+     "league": "Standard",
+     "id": "d7130e61b8773f25e5413655de69f7b3870548dbc7f604209065d9a0b57070ef",
+     "sockets": [
+      {
+       "group": 0,
+       "type": "rune"
+      },
+      {
+       "group": 1,
+       "type": "rune"
+      }
+     ],
+     "name": "Spirit Sanctuary",
+     "typeLine": "Sleek Jacket",
+     "baseType": "Sleek Jacket",
+     "rarity": "Rare",
+     "ilvl": 80,
+     "identified": true,
+     "note": "~price 100 exalted",
+     "corrupted": true,
+     "properties": [
+      {
+       "name": "Body Armour",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Quality]",
+       "values": [
+        [
+         "+20%",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 6
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "660",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "201",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "65",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "93% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Illusory",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "92",
+           "max": "100"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+107 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Virile",
+         "tier": "P6",
+         "level": 54,
+         "magnitudes": [
+          {
+           "min": "100",
+           "max": "119"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+44 to [Spirit|Spirit]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3981240776",
+       "mods": [
+        {
+         "name": "Marchioness'",
+         "tier": "P5",
+         "level": 46,
+         "magnitudes": [
+          {
+           "min": "43",
+           "max": "46"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+32% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Polar Bear",
+         "tier": "S3",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "31",
+           "max": "35"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+29% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Tempest",
+         "tier": "S4",
+         "level": 49,
+         "magnitudes": [
+          {
+           "min": "26",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "59% reduced Duration of [Bleeding] on You",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1692879867",
+       "mods": [
+        {
+         "name": "of Staunching",
+         "tier": "S1",
+         "level": 76,
+         "magnitudes": [
+          {
+           "min": "-60",
+           "max": "-56"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "socketedItems": [],
+     "extended": {
+      "ev": 660,
+      "es": 201,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_1999113824",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_3981240776",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_1692879867",
+         [
+          0
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "13a5542be3c08d486f318474d264ce21162a817ea1b8a07557c4e6b5e6fe28c0",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-01-28T19:17:27Z",
+     "stash": {
+      "name": "~price 1 divine",
+      "x": 2,
+      "y": 9
+     },
+     "price": {
+      "type": "~price",
+      "amount": 1,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4010",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 3,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDAyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/31d5df47b6/BodyDexInt02.png",
+     "league": "Standard",
+     "id": "13a5542be3c08d486f318474d264ce21162a817ea1b8a07557c4e6b5e6fe28c0",
+     "name": "Dusk Keep",
+     "typeLine": "Sleek Jacket",
+     "baseType": "Sleek Jacket",
+     "rarity": "Rare",
+     "ilvl": 83,
+     "identified": true,
+     "properties": [
+      {
+       "name": "Body Armour",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "556",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "170",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "65",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "95% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Illusory",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "92",
+           "max": "100"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+169 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Fecund",
+         "tier": "P4",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "150",
+           "max": "174"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+53 to [Spirit|Spirit]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3981240776",
+       "mods": [
+        {
+         "name": "Duchess'",
+         "tier": "P3",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "51",
+           "max": "53"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+45% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of Haast",
+         "tier": "S1",
+         "level": 82,
+         "magnitudes": [
+          {
+           "min": "41",
+           "max": "45"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+30% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Tempest",
+         "tier": "S4",
+         "level": 49,
+         "magnitudes": [
+          {
+           "min": "26",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+275 to [StunThreshold|Stun Threshold]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_915769802",
+       "mods": [
+        {
+         "name": "of Obsidian Skin",
+         "tier": "S1",
+         "level": 72,
+         "magnitudes": [
+          {
+           "min": "254",
+           "max": "304"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "ev": 667,
+      "ev_aug": true,
+      "es": 204,
+      "es_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_1999113824",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_3981240776",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_915769802",
+         [
+          0
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "054185d1b2903ab49654cbe1537541d0f5957f3fd6518513bf99a6ef6fc0c073",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-12-08T23:35:36Z",
+     "stash": {
+      "name": "Exalted",
+      "x": 4,
+      "y": 5
+     },
+     "price": {
+      "type": "~price",
+      "amount": 2,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4011",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 3,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDA2IiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/512e4bd095/BodyDexInt06.png",
+     "league": "Standard",
+     "id": "054185d1b2903ab49654cbe1537541d0f5957f3fd6518513bf99a6ef6fc0c073",
+     "sockets": [
+      {
+       "group": 0,
+       "type": "rune"
+      },
+      {
+       "group": 1,
+       "type": "rune"
+      }
+     ],
+     "name": "Soul Skin",
+     "typeLine": "Hawker's Jacket",
+     "baseType": "Hawker's Jacket",
+     "rarity": "Rare",
+     "ilvl": 82,
+     "identified": true,
+     "note": "~price 2 divine",
+     "corrupted": true,
+     "properties": [
+      {
+       "name": "Body Armour",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Quality]",
+       "values": [
+        [
+         "+20%",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 6
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "657",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "202",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "62",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "54",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "54",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "runeMods": [
+      {
+       "description": "32% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "rune",
+       "hash": "stat.rune.stat_3523867985"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Life",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2280525771"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Mana",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2926029365"
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "99% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Illusory",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "92",
+           "max": "100"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+93 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Rotund",
+         "tier": "P7",
+         "level": 46,
+         "magnitudes": [
+          {
+           "min": "85",
+           "max": "99"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+48 to [Spirit|Spirit]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3981240776",
+       "mods": [
+        {
+         "name": "Countess'",
+         "tier": "P4",
+         "level": 54,
+         "magnitudes": [
+          {
+           "min": "47",
+           "max": "50"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+21% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of the Kiln",
+         "tier": "S5",
+         "level": 36,
+         "magnitudes": [
+          {
+           "min": "21",
+           "max": "25"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+35% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Polar Bear",
+         "tier": "S3",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "31",
+           "max": "35"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "41% reduced [Ignite|Ignite] Duration on you",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_986397080",
+       "mods": [
+        {
+         "name": "of Quashing",
+         "tier": "S4",
+         "level": 37,
+         "magnitudes": [
+          {
+           "min": "41",
+           "max": "45"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "socketedItems": [
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/744f92fffe/EnhanceRune.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "1d5f027690df57cea0c9436c14206a2f8b522598964437089b25198b4b76d4c5",
+       "name": "",
+       "typeLine": "Iron Rune",
+       "baseType": "Iron Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "15",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: 16% increased [Physical] Damage"
+        },
+        {
+         "description": "Wand or Staff: 25% increased [Spell] Damage"
+        },
+        {
+         "description": "Armour: 16% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 20% increased effect of [ArmourBreak|Fully Broken Armour]",
+        "Wand or Staff: [ArmourBreak|Break] [Armour] on [Critical|Critical Hit] with [Spell|Spells] equal to 12% of [Physical|Physical] Damage dealt",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 0,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      },
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/744f92fffe/EnhanceRune.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "cb06610f017c0481655ed076727c4030cbea36d590910725c4f65fa2a51a72d5",
+       "name": "",
+       "typeLine": "Iron Rune",
+       "baseType": "Iron Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "15",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: 16% increased [Physical] Damage"
+        },
+        {
+         "description": "Wand or Staff: 25% increased [Spell] Damage"
+        },
+        {
+         "description": "Armour: 16% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 20% increased effect of [ArmourBreak|Fully Broken Armour]",
+        "Wand or Staff: [ArmourBreak|Break] [Armour] on [Critical|Critical Hit] with [Spell|Spells] equal to 12% of [Physical|Physical] Damage dealt",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 1,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      }
+     ],
+     "extended": {
+      "ev": 657,
+      "es": 202,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_1999113824",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_3981240776",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_986397080",
+         [
+          4
+         ]
+        ]
+       ],
+       "rune": [
+        [
+         "rune.stat_3523867985",
+         null
+        ],
+        [
+         "rune.stat_2280525771",
+         null
+        ],
+        [
+         "rune.stat_2926029365",
+         null
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "244aae235362a5c7701b120bcbcc8e915486afa64cb7a56d26ee5e0c9765a168",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-01-14T19:45:41Z",
+     "stash": {
+      "name": "~price 2 divine",
+      "x": 0,
+      "y": 0
+     },
+     "price": {
+      "type": "~price",
+      "amount": 2,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4012",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 3,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDAyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/31d5df47b6/BodyDexInt02.png",
+     "league": "Standard",
+     "id": "244aae235362a5c7701b120bcbcc8e915486afa64cb7a56d26ee5e0c9765a168",
+     "sockets": [
+      {
+       "group": 0,
+       "type": "rune"
+      },
+      {
+       "group": 1,
+       "type": "rune"
+      }
+     ],
+     "name": "Brood Salvation",
+     "typeLine": "Sleek Jacket",
+     "baseType": "Sleek Jacket",
+     "rarity": "Rare",
+     "ilvl": 80,
+     "identified": true,
+     "properties": [
+      {
+       "name": "Body Armour",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "561",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "171",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "65",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "runeMods": [
+      {
+       "description": "32% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "rune",
+       "hash": "stat.rune.stat_3523867985"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Life",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2280525771"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Mana",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2926029365"
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "65% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Ephemeral",
+         "tier": "P5",
+         "level": 46,
+         "magnitudes": [
+          {
+           "min": "56",
+           "max": "67"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+97 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Rotund",
+         "tier": "P7",
+         "level": 46,
+         "magnitudes": [
+          {
+           "min": "85",
+           "max": "99"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+53 to [Spirit|Spirit]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3981240776",
+       "mods": [
+        {
+         "name": "Duchess'",
+         "tier": "P3",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "51",
+           "max": "53"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+25% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Yeti",
+         "tier": "S5",
+         "level": 38,
+         "magnitudes": [
+          {
+           "min": "21",
+           "max": "25"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+29% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Tempest",
+         "tier": "S4",
+         "level": 49,
+         "magnitudes": [
+          {
+           "min": "26",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "1.8 Life Regeneration per second",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3325883026",
+       "mods": [
+        {
+         "name": "of the Newt",
+         "tier": "S11",
+         "magnitudes": [
+          {
+           "min": "1",
+           "max": "2"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "socketedItems": [
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/744f92fffe/EnhanceRune.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "3ad8ba24dbb8677277f00cb0bc9e940881dc15300afb8bf338409ccb266807ac",
+       "name": "",
+       "typeLine": "Iron Rune",
+       "baseType": "Iron Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "15",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: 16% increased [Physical] Damage"
+        },
+        {
+         "description": "Wand or Staff: 25% increased [Spell] Damage"
+        },
+        {
+         "description": "Armour: 16% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 20% increased effect of [ArmourBreak|Fully Broken Armour]",
+        "Wand or Staff: [ArmourBreak|Break] [Armour] on [Critical|Critical Hit] with [Spell|Spells] equal to 12% of [Physical|Physical] Damage dealt",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 0,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      },
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/744f92fffe/EnhanceRune.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "04ea630a120bd238a97fac1a93267bf07b74f2b62c04491bb6211e4da1a2d048",
+       "name": "",
+       "typeLine": "Iron Rune",
+       "baseType": "Iron Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "15",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: 16% increased [Physical] Damage"
+        },
+        {
+         "description": "Wand or Staff: 25% increased [Spell] Damage"
+        },
+        {
+         "description": "Armour: 16% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 20% increased effect of [ArmourBreak|Fully Broken Armour]",
+        "Wand or Staff: [ArmourBreak|Break] [Armour] on [Critical|Critical Hit] with [Spell|Spells] equal to 12% of [Physical|Physical] Damage dealt",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 1,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      }
+     ],
+     "extended": {
+      "ev": 674,
+      "ev_aug": true,
+      "es": 206,
+      "es_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_1999113824",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_3981240776",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_3325883026",
+         [
+          1
+         ]
+        ]
+       ],
+       "rune": [
+        [
+         "rune.stat_3523867985",
+         null
+        ],
+        [
+         "rune.stat_2280525771",
+         null
+        ],
+        [
+         "rune.stat_2926029365",
+         null
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "bb4c8f989b121fdc294acdcd503b41f4c1db60dc7d7f9800ea257d44a8d3e5ed",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-07-09T22:41:05Z",
+     "stash": {
+      "name": "30",
+      "x": 8,
+      "y": 19
+     },
+     "price": {
+      "type": "~price",
+      "amount": 10,
+      "currency": "chaos"
+     },
+     "account": {
+      "name": "Seller#4013",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 3,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDA0IiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dba7d26275/BodyDexInt04.png",
+     "league": "Standard",
+     "id": "bb4c8f989b121fdc294acdcd503b41f4c1db60dc7d7f9800ea257d44a8d3e5ed",
+     "sockets": [
+      {
+       "group": 0,
+       "type": "rune"
+      },
+      {
+       "group": 1,
+       "type": "rune"
+      }
+     ],
+     "name": "Loath Ward",
+     "typeLine": "Rambler Jacket",
+     "baseType": "Rambler Jacket",
+     "rarity": "Rare",
+     "ilvl": 81,
+     "identified": true,
+     "note": "~price 10 chaos",
+     "properties": [
+      {
+       "name": "Body Armour",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "446",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "137",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "70",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "implicitMods": [
+      {
+       "description": "+11% to [Resistances|Chaos Resistance]",
+       "domain": "implicit",
+       "hash": "stat.implicit.stat_2923486259",
+       "mods": [
+        {
+         "magnitudes": [
+          {
+           "min": "7",
+           "max": "13"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "80% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Unreal",
+         "tier": "P3",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "80",
+           "max": "91"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+72 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Robust",
+         "tier": "P8",
+         "level": 38,
+         "magnitudes": [
+          {
+           "min": "70",
+           "max": "84"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+35 to [Spirit|Spirit]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3981240776",
+       "mods": [
+        {
+         "name": "Baronness'",
+         "tier": "P7",
+         "level": 25,
+         "magnitudes": [
+          {
+           "min": "34",
+           "max": "37"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+40% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of Magma",
+         "tier": "S2",
+         "level": 71,
+         "magnitudes": [
+          {
+           "min": "36",
+           "max": "40"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+24% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Thunderhead",
+         "tier": "S5",
+         "level": 37,
+         "magnitudes": [
+          {
+           "min": "21",
+           "max": "25"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+133 to [StunThreshold|Stun Threshold]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_915769802",
+       "mods": [
+        {
+         "name": "of Platinum Skin",
+         "tier": "S4",
+         "level": 45,
+         "magnitudes": [
+          {
+           "min": "125",
+           "max": "163"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "socketedItems": [],
+     "extended": {
+      "ev": 536,
+      "ev_aug": true,
+      "es": 164,
+      "es_aug": true,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_1999113824",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_3981240776",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_915769802",
+         [
+          0
+         ]
+        ]
+       ],
+       "implicit": [
+        [
+         "implicit.stat_2923486259",
+         [
+          0
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "0faa940861f092966456544aeba63b5afad3d4819dac5b6e0985d58f7088a618",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-03-30T02:33:36Z",
+     "stash": {
+      "name": "Divine",
+      "x": 16,
+      "y": 11
+     },
+     "price": {
+      "type": "~price",
+      "amount": 8,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4014",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 3,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDA2IiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/512e4bd095/BodyDexInt06.png",
+     "league": "Standard",
+     "id": "0faa940861f092966456544aeba63b5afad3d4819dac5b6e0985d58f7088a618",
+     "sockets": [
+      {
+       "group": 0,
+       "type": "rune"
+      },
+      {
+       "group": 1,
+       "type": "rune"
+      }
+     ],
+     "name": "Phoenix Salvation",
+     "typeLine": "Hawker's Jacket",
+     "baseType": "Hawker's Jacket",
+     "rarity": "Rare",
+     "ilvl": 84,
+     "identified": true,
+     "note": "~price 8 divine",
+     "properties": [
+      {
+       "name": "Body Armour",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Quality]",
+       "values": [
+        [
+         "+20%",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 6
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "663",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "204",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "64",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "54",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "54",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "runeMods": [
+      {
+       "description": "32% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "rune",
+       "hash": "stat.rune.stat_3523867985"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Life",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2280525771"
+      },
+      {
+       "description": "[ShamanOnlyMods|Bonded]: +40 to maximum Mana",
+       "domain": "rune",
+       "hash": "stat.rune.stat_2926029365"
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "101% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Incorporeal",
+         "tier": "P1",
+         "level": 75,
+         "magnitudes": [
+          {
+           "min": "101",
+           "max": "110"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+202 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Prime",
+         "tier": "P1",
+         "level": 80,
+         "magnitudes": [
+          {
+           "min": "200",
+           "max": "214"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+45 to [Spirit|Spirit]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3981240776",
+       "mods": [
+        {
+         "name": "Marchioness'",
+         "tier": "P5",
+         "level": 46,
+         "magnitudes": [
+          {
+           "min": "43",
+           "max": "46"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+31% to [Resistances|Fire Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3372524247",
+       "mods": [
+        {
+         "name": "of the Volcano",
+         "tier": "S3",
+         "level": 60,
+         "magnitudes": [
+          {
+           "min": "31",
+           "max": "35"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+40% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Lightning",
+         "tier": "S2",
+         "level": 71,
+         "magnitudes": [
+          {
+           "min": "36",
+           "max": "40"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "34.8 Life Regeneration per second",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3325883026",
+       "mods": [
+        {
+         "name": "of the Phoenix",
+         "tier": "S1",
+         "level": 81,
+         "magnitudes": [
+          {
+           "min": "33.1",
+           "max": "36"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "socketedItems": [
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/744f92fffe/EnhanceRune.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "737bd8225c4e1203c1bd5b6c8e503713205bfd32848e5d2f991e3e2347b0dde8",
+       "name": "",
+       "typeLine": "Iron Rune",
+       "baseType": "Iron Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "15",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: 16% increased [Physical] Damage"
+        },
+        {
+         "description": "Wand or Staff: 25% increased [Spell] Damage"
+        },
+        {
+         "description": "Armour: 16% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 20% increased effect of [ArmourBreak|Fully Broken Armour]",
+        "Wand or Staff: [ArmourBreak|Break] [Armour] on [Critical|Critical Hit] with [Spell|Spells] equal to 12% of [Physical|Physical] Damage dealt",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 0,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      },
+      {
+       "verified": true,
+       "w": 1,
+       "h": 1,
+       "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvRW5oYW5jZVJ1bmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/744f92fffe/EnhanceRune.png",
+       "stackSize": 1,
+       "maxStackSize": 10,
+       "league": "Standard",
+       "id": "a744bd7b8781ed79b354ac423a6682c455fdb7e41e33d201c8cdc13b5fb5f7cc",
+       "name": "",
+       "typeLine": "Iron Rune",
+       "baseType": "Iron Rune",
+       "ilvl": 0,
+       "identified": true,
+       "properties": [
+        {
+         "name": "Stack Size",
+         "values": [
+          [
+           "1/10",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 32
+        },
+        {
+         "name": "[Rune|Rune]",
+         "values": [],
+         "displayMode": 0
+        }
+       ],
+       "requirements": [
+        {
+         "name": "Level",
+         "values": [
+          [
+           "15",
+           0
+          ]
+         ],
+         "displayMode": 0,
+         "type": 62
+        }
+       ],
+       "explicitMods": [
+        {
+         "description": "[MartialWeapon|Martial Weapon]: 16% increased [Physical] Damage"
+        },
+        {
+         "description": "Wand or Staff: 25% increased [Spell] Damage"
+        },
+        {
+         "description": "Armour: 16% increased [Armour|Armour], [Evasion|Evasion] and [EnergyShield|Energy Shield]"
+        }
+       ],
+       "bondedMods": [
+        "[ShamanOnlyMods|Bonded]:",
+        "[MartialWeapon|Martial Weapon]: 20% increased effect of [ArmourBreak|Fully Broken Armour]",
+        "Wand or Staff: [ArmourBreak|Break] [Armour] on [Critical|Critical Hit] with [Spell|Spells] equal to 12% of [Physical|Physical] Damage dealt",
+        "Armour:",
+        "+20 to maximum Life",
+        "+20 to maximum Mana"
+       ],
+       "descrText": "Place into an empty [Augment] Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other [Augment] items.",
+       "frameType": 5,
+       "frameTypeId": "Currency",
+       "socket": 1,
+       "socketedIcon": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1VJSW1hZ2VzL0luR2FtZS9SdW5lU29ja2V0RmlsbGVkIiwicmVhbG0iOiJwb2UyIn1d/d02d26cbf0/RuneSocketFilled.png"
+      }
+     ],
+     "extended": {
+      "ev": 663,
+      "es": 204,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_1999113824",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          2
+         ]
+        ],
+        [
+         "explicit.stat_3981240776",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_3372524247",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_3325883026",
+         [
+          4
+         ]
+        ]
+       ],
+       "rune": [
+        [
+         "rune.stat_3523867985",
+         null
+        ],
+        [
+         "rune.stat_2280525771",
+         null
+        ],
+        [
+         "rune.stat_2926029365",
+         null
+        ]
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "2b953b2f4ad225bbe47acb461fbb91bf37e34ca49780a68f84d58733555fa5d8",
+    "listing": {
+     "method": "psapi",
+     "indexed": "2025-04-08T00:46:23Z",
+     "stash": {
+      "name": "~price 33 divine",
+      "x": 1,
+      "y": 0
+     },
+     "price": {
+      "type": "~price",
+      "amount": 33,
+      "currency": "divine"
+     },
+     "account": {
+      "name": "Seller#4015",
+      "online": {
+       "league": "Standard"
+      }
+     }
+    },
+    "item": {
+     "verified": true,
+     "w": 2,
+     "h": 3,
+     "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleEludDAyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/31d5df47b6/BodyDexInt02.png",
+     "league": "Standard",
+     "id": "2b953b2f4ad225bbe47acb461fbb91bf37e34ca49780a68f84d58733555fa5d8",
+     "name": "Kraken Guardian",
+     "typeLine": "Sleek Jacket",
+     "baseType": "Sleek Jacket",
+     "rarity": "Rare",
+     "ilvl": 84,
+     "identified": true,
+     "properties": [
+      {
+       "name": "Body Armour",
+       "values": [],
+       "displayMode": 0,
+       "type": 109
+      },
+      {
+       "name": "[Quality]",
+       "values": [
+        [
+         "+20%",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 6
+      },
+      {
+       "name": "[Evasion|Evasion Rating]",
+       "values": [
+        [
+         "602",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 17
+      },
+      {
+       "name": "[EnergyShield|Energy Shield]",
+       "values": [
+        [
+         "184",
+         1
+        ]
+       ],
+       "displayMode": 0,
+       "type": 18
+      }
+     ],
+     "requirements": [
+      {
+       "name": "Level",
+       "values": [
+        [
+         "65",
+         0
+        ]
+       ],
+       "displayMode": 0,
+       "type": 62
+      },
+      {
+       "name": "[Dexterity|Dex]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 64
+      },
+      {
+       "name": "[Intelligence|Int]",
+       "values": [
+        [
+         "67",
+         0
+        ]
+       ],
+       "displayMode": 1,
+       "type": 65
+      }
+     ],
+     "explicitMods": [
+      {
+       "description": "76% increased [Evasion] and [EnergyShield|Energy Shield]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1999113824",
+       "mods": [
+        {
+         "name": "Evanescent",
+         "tier": "P4",
+         "level": 54,
+         "magnitudes": [
+          {
+           "min": "68",
+           "max": "79"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+192 to maximum Life",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3299347043",
+       "mods": [
+        {
+         "name": "Rapturous",
+         "tier": "P2",
+         "level": 75,
+         "magnitudes": [
+          {
+           "min": "190",
+           "max": "199"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+55 to [Spirit|Spirit]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_3981240776",
+       "mods": [
+        {
+         "name": "Princess'",
+         "tier": "P2",
+         "level": 65,
+         "magnitudes": [
+          {
+           "min": "54",
+           "max": "56"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+24% to [Resistances|Cold Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_4220027924",
+       "mods": [
+        {
+         "name": "of the Yeti",
+         "tier": "S5",
+         "level": 38,
+         "magnitudes": [
+          {
+           "min": "21",
+           "max": "25"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "+30% to [Resistances|Lightning Resistance]",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_1671376347",
+       "mods": [
+        {
+         "name": "of the Tempest",
+         "tier": "S4",
+         "level": 49,
+         "magnitudes": [
+          {
+           "min": "26",
+           "max": "30"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "40% reduced [Ignite|Ignite] Duration on you",
+       "domain": "explicit",
+       "hash": "stat.explicit.stat_986397080",
+       "mods": [
+        {
+         "name": "of Damping",
+         "tier": "S5",
+         "level": 21,
+         "magnitudes": [
+          {
+           "min": "36",
+           "max": "40"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "frameType": 2,
+     "frameTypeId": "Rare",
+     "extended": {
+      "ev": 602,
+      "es": 184,
+      "hashes": {
+       "explicit": [
+        [
+         "explicit.stat_1999113824",
+         [
+          5
+         ]
+        ],
+        [
+         "explicit.stat_3299347043",
+         [
+          0
+         ]
+        ],
+        [
+         "explicit.stat_3981240776",
+         [
+          3
+         ]
+        ],
+        [
+         "explicit.stat_4220027924",
+         [
+          4
+         ]
+        ],
+        [
+         "explicit.stat_1671376347",
+         [
+          1
+         ]
+        ],
+        [
+         "explicit.stat_986397080",
+         [
+          2
+         ]
+        ]
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

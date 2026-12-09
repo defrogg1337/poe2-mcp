@@ -1,0 +1,618 @@
+# Path of Exile 2 — 1.0.0 rule changes a player must know (mechanics view), each as 0.5 rule -> 1.0 rule.
+# SOURCE: GGG's official "Content Update 1.0.0 — Path of Exile 2: Full Release" notes,
+# https://pathofexile2.com/community/post/683 (local copy data/raw/patchnotes/1.0.0.official.md, incl. the
+# 8 Dec update). Sections used: Player Changes, Passive Skill Tree Changes, Skill Changes (general rules),
+# Support Gem Changes (general rules), Item Changes (rules, not single items), General Changes, Bug Fixes
+# that change behaviour.
+# Every "was X" value is the "(previously X)" text of the official notes. Lines marked "inference" are
+# arithmetic or reading between the lines, not GGG text.
+# Each entry names the 0.5 entries it replaces (mechanics/core.yaml, hidden.yaml, traps.yaml); those files
+# still describe 0.5. The broader 1.0 digest (items, uniques, ascendancies, endgame) is patch/1.0_changes.yaml (p10-*).
+# Title convention: starts with the mechanic name ("Bleeding ...", "Poison ...") so the entry links to the 0.5
+# entry of the same name; short titles rank better (title is the heaviest search field).
+
+# ---------------------------------------------------------------- DAMAGING AILMENTS
+- id: m10-poison-necrotic
+  title: "Poison in 1.0: 4 s duration, Necrotic Poison"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Poison base duration is 4 seconds (0.5: 2 seconds). New Necrotic Poison is a Poison that does not count toward the maximum number of Poisons on a target. Gas Clouds apply one Necrotic Poison while the target stays in the cloud (0.5: they kept applying new poisons). Chance to Poison was removed from the passive tree, jewels and corruption implicits, and Poison I-III supports can no longer be obtained."
+  details: |
+    - Duration: 2 s -> **4 s** base. The notes change only the duration, so with an unchanged per-second magnitude one poison deals about twice its 0.5 total (inference).
+    - Poison limit: unchanged default (1 poison deals damage, raised by "+N poisons" stats). **Necrotic Poison** does not count toward that limit and otherwise behaves like normal Poison.
+    - Gas Clouds: always inflict a **single** Necrotic Poison that lasts while the target is in the cloud. A target can't have several Gas Cloud poisons at once. 0.5: the cloud kept inflicting new poisons.
+    - Necrotic sources named in the notes: Gas Clouds (Gas Grenade, Gas Arrow), Splinter of Lorrata (its poisons are now Necrotic; 0.5: infinite poison stacking), Serpent Bearer (skill granted by the reworked Quatl's Molt unique; sprinting stores Venom).
+    - Spreading: Contagion and Herald of Plague spread each Poison on the killed target to **one** enemy each, preferring different enemies (0.5: every poison to all enemies in range). Herald of Plague now spreads all regular poisons, not only the strongest.
+    - Fewer sources of poison chance: removed from the passive tree, from jewels and from corruption implicits. Poison I, II and III supports can no longer be obtained. Toxic Quiver implicit: 15-25% increased poison magnitude (was 20-30% chance to poison with attacks).
+    - Poison clouds no longer detonate when they touch an Ignited enemy.
+    - Idol of Thruldana in a martial weapon: targets can be affected by +1 of your Poisons, but your Poisons deal damage 10% slower.
+    - Replaces 0.5 rules in: mech-poison ("over 2 s"), mech-ailment-stacking (poison part), trap-poison-infinite-stacks, trap-ignite-burn-scaling (2 s).
+  tags: [poison, necrotic-poison, ailment, gas-cloud, poison-limit, chaos, damage-over-time, breaking]
+
+- id: m10-bleeding-magnitude
+  title: "Bleeding damage in 1.0: 30% per second, 8 s on monsters"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Bleeding's base magnitude is Physical damage per second equal to 30% of the pre-mitigation Physical damage of the hit (0.5: 15%). Base duration on monsters is 8 s (0.5: 5 s); bleeding on players and minions keeps its old duration. Bleed chance and Incision sources were removed from the tree and from jewels."
+  details: |
+    - Magnitude: 15% -> **30%** of the hit's pre-mitigation physical damage per second.
+    - Duration on **monsters**: 5 s -> **8 s**. "Players and Minions are not affected by this change."
+    - Derived totals (inference, unscaled): a bleed on a monster deals 240% of the hit's physical damage over 8 s (0.5: 75% over 5 s). A bleed on a player deals 150% over 5 s (0.5: 75%).
+    - Unchanged in the notes: only the strongest bleed deals damage, Aggravated/moving bonus on monsters, no moving bonus on players (since 0.5.0).
+    - Harder to inflict: bleed sources removed from the passive tree, including **Incision**. The Incision support can no longer be obtained. Chance to Bleed no longer rolls on jewels, radius jewels, mace corruption outcomes or desecration outcomes. Serrated Quiver gives Maim instead of bleed chance. Herald of Blood loses its Aggravate chance.
+    - Replaces 0.5 rules in: mech-bleed ("75% over 5 s", Incision), trap-ignite-burn-scaling ("Bleed 75% over 5 s").
+  tags: [bleeding, bleed, ailment, physical, damage-over-time, incision, breaking]
+
+- id: m10-ignite-duration
+  title: "Ignite duration in 1.0: 5 s (was 4 s)"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Ignite's base duration is 5 seconds (0.5: 4 seconds). Ignites spread by Wildfire and similar effects now spread every 0.5 seconds (0.5: every 1 second). Flammability, the only-the-strongest-ignite rule and the hit-based magnitude are not changed by the notes."
+  details: |
+    - Duration: 4 s -> **5 s**. The notes change only the duration. If the per-second magnitude is unchanged, one ignite deals about 100% of the hit's fire damage instead of 80% (inference).
+    - Wildfire and similar spreading: every 1 s -> **every 0.5 s**.
+    - Herald of Ash: now ignites as though dealing 30-49% of overkill damage as Fire damage (was 17.67-23% of overkill as fire damage per second). The notes call this a fix, not a function change.
+    - Poison clouds no longer detonate on Ignited enemies.
+    - New: 8 Ignite Speed and Fire Damage passives in the Mercenary area.
+    - Replaces 0.5 rules in: mech-ignite ("80% ... over 4 s"), trap-ignite-burn-scaling ("Ignite 80% over 4 s").
+  tags: [ignite, ailment, fire, damage-over-time, wildfire, breaking]
+
+- id: m10-corrupted-blood-rework
+  title: "Corrupted Blood (1.0): reworked into a debuff that doubles Life lost from damage"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Corrupted Blood is now a debuff that causes extra Life Loss when you take damage. Its amount is capped at half the target's maximum Life by default. When damage makes you lose Life, an equal amount of Corrupted Blood is removed and the Life lost is doubled. Excess Life Recovery removes Corrupted Blood harmlessly."
+  details: |
+    - Cap: by default at most half of maximum Life can be inflicted as Corrupted Blood.
+    - Taking damage: Life lost removes an equal amount of Corrupted Blood and is **doubled**. If the damage causes more Life Loss than the Corrupted Blood that can be removed, the excess is not doubled.
+    - Excess Life Recovery (recovery beyond full) removes Corrupted Blood without harm, so over-healing clears it.
+    - Hits that inflict Corrupted Blood cannot also remove it.
+    - 0.5 had a different Corrupted Blood mechanic. mechanics/core.yaml has no Corrupted Blood entry.
+  tags: [corrupted-blood, debuff, life-loss, defence, monster-mechanic]
+
+- id: m10-decay-debuff
+  title: "Decay (1.0): new Chaos debuff that other skills consume"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 adds Decay, a Debuff applied by some Chaos skills (Contagion, Essence Drain, Profane Ritual) and removed by skills that interact with Decay (Soul Extraction). Contagion inflicts 1-47 Decay per second at gem levels 1-20. 12 Decay passives were added in the Witch/Sorceress area."
+  details: |
+    - Applied by: Contagion (1-47 Decay per second at gem levels 1-20, 8 Dec update), Essence Drain, Profane Ritual. Herald of Chayula (Acolyte of Chayula's Herald of the Dreamer, 8 Dec update) makes non-Herald attack hits inflict Decay.
+    - Consumed by: Soul Extraction and other skills that interact with Decay. Herald of Chayula explodes when Decay is consumed by a killing blow. Dreamer's Wrath triggers that explosion on living targets with Decay.
+    - Passive tree: 12 new Decay passives (Witch/Sorceress).
+    - The notes give no formula for Decay damage. Use the in-game skill text.
+  tags: [decay, chaos, debuff, contagion, essence-drain, soul-extraction, new-mechanic]
+
+- id: m10-withered-dot
+  title: "Withered (1.0): 5% increased Damage over Time taken per stack (was chaos damage taken)"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: each Withered stack makes the target take 5% increased Damage over Time and stacks up to 10 times (0.5: 5% increased Chaos Damage taken). Withered now boosts bleed, ignite and poison, and no longer boosts chaos hits. The new Withering Disintegration keystone makes Withered also increase Chaos Hit damage taken, but you deal no damage over time."
+  details: |
+    - 0.5: 5% increased **Chaos** Damage taken per stack, 10 stacks.
+    - 1.0: 5% increased **Damage over Time** taken per stack, up to 10 stacks, so up to 50% increased DoT taken.
+    - Keystone **Withering Disintegration** (north-east of Witch/Sorceress): "Withered you inflict also increased Chaos Hit Damage Taken" and "You deal no Damage over Time".
+    - Growing Peril (anoint-only): 1% increased Chaos DoT per capped Chaos Resistance (was per Volatility).
+    - Replaces 0.5 rule in: mech-withered.
+  tags: [withered, wither, debuff, damage-over-time, chaos, keystone, breaking]
+
+- id: m10-opening-blows
+  title: "Opening Blows (1.0): new keyword for hits on enemies above a life threshold"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 adds Opening Blows. A hit is an Opening Blow if, before its damage, the enemy's life is at or above 65% (Normal), 80% (Magic), 90% (Rare) or 95% (Unique). It replaces many 'on Full Life' effects that were hard to use in parties or with minions."
+  details: |
+    - Thresholds (life before the hit's damage): Normal 65%, Magic 80%, Rare 90%, Unique 95%.
+    - Examples: Marohi Erqi has "Opening Blows Heavy Stun enemies" (was "Heavy Stuns Enemies that are on Full Life"). Decimating Strike: "Opening Blows remove between 5% and 30% of Life, before the Damage of the Hit is applied".
+    - Some effects still say "full life", for example Surprise Attack (former Blind I) blinds full-life enemies and Flicker Strike has more damage against full-life enemies. Read the exact wording.
+  tags: [opening-blows, full-life, keyword, heavy-stun, new-mechanic]
+
+# ---------------------------------------------------------------- DEBUFFS ON ENEMIES
+- id: m10-exposure-30
+  title: "Exposure in 1.0: -30% resistances (was -20%)"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Exposure applies -30% to Elemental Resistances unless the source says otherwise (0.5: -20%). The notes do not change its duration, the reduced effect on Magic/Rare/Unique monsters, or the monster-level gate."
+  details: |
+    - Default value: -20% -> **-30%** ("if not otherwise specified").
+    - Cold Exposure support: inflicts Exposure for 8 s when you Freeze (was: on Critical Hit with Cold damage).
+    - Shattering Concoction quality: 30% increased Exposure Effect.
+    - Refraction III was renamed Subjugation: enemies near supported Banners get 2% Elemental Exposure per 1000 player Armour, up to 50%.
+    - Replaces 0.5 rules in: mech-penetration-exposure ("default -20%"). trap-curse-limit-auras and hid-curse-level-gate still apply (rarity reduction and level gate are not mentioned in the notes).
+  tags: [exposure, resistance, debuff, elemental, penetration, breaking]
+
+- id: m10-armour-break-values
+  title: "Armour Break in 1.0: 15 s, Fully Broken Armour 25%"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Armour Break and Fully Broken Armour on enemies last 15 s base (0.5: 12 s). Fully Broken Armour gives 25% increased Physical Damage taken (0.5: 20%), and Sundered Armour adds another 25% (0.5: 20%). Armour Break sources were removed from the passive tree."
+  details: |
+    - Duration on enemies: 12 s -> **15 s** (Armour Break and Fully Broken Armour).
+    - Fully Broken Armour: 20% -> **25%** increased Physical Damage taken.
+    - Sundered Armour: an additional 20% -> **25%** increased Physical Damage taken.
+    - Sundered and Riven Armour now refresh the duration of Fully Broken Armour when applied and inherit that duration. 0.5: they ended when Fully Broken Armour ended or after 6 s.
+    - Fewer sources: Armour Break removed from the passive tree. Item sources include new implicits: Brigand Mace breaks 15-25 Armour, Marauding Mace 150-250, and Morning Star has 15-20% chance to Sunder Fully Broken Armour. Ferocious Roar breaks about 30% less armour per Empowered hit.
+    - Not mentioned in the notes: the x3 (Normal) / x2 (Magic) break multiplier and the shorter duration on players.
+    - Replaces 0.5 rules in: mech-armour-break (12 s, 20%), hid-armour-break-normal-x3 ("Fully Broken gives 20%").
+  tags: [armour-break, fully-broken-armour, sunder, debuff, physical, armour, breaking]
+
+- id: m10-impale-limit
+  title: "Impale (1.0): default limit 20 stacks (was 60); poisoned targets explode on extraction"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Impale has a default limit of 20 stacks (0.5: 60). GGG says it is easier to apply. Extracting Impale from a Poisoned target causes an explosion of unscalable Physical damage equal to the stored damage within 1.5 m. Hits that can inflict Impale can never extract it."
+  details: |
+    - Limit: 60 -> **20** default stacks.
+    - The notes say both "Impale is now easier to apply and has new options available on the Passive Skill Tree" and "Removed sources of Armour Break, Blind, Daze and Impale from the Passive Skill Tree". Read this as: chance-to-Impale sources were removed, and new Impale-scaling options were added (inference).
+    - Poison explosion: extracting Impale from a Poisoned target deals unscalable secondary Physical damage equal to the Impale's stored damage to the target and all others within 1.5 m.
+    - Extraction rule: hits that **can** inflict Impale are always prevented from extracting. Dreadfist lost its "Critical Hits cannot Extract Impale" line because this is now automatic.
+    - Replaces 0.5 rules in: mech-impale (its "up to 20" matches the 1.0 limit, while the official notes give 60 for 0.5; also "Hits that inflict impale" becomes "hits that can inflict impale"). hid-impale-poison-explosion is now an official 1.0 rule.
+  tags: [impale, physical, debuff, poison, extraction, breaking]
+
+- id: m10-critical-weakness
+  title: "Critical Weakness (1.0): +1% total crit chance per stack, 8 s, max 10 stacks"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: each Critical Weakness stack grants +1% to Total Critical Hit Chance (0.5: +1% to Base Critical Hit Chance), so increased crit chance no longer multiplies it. It lasts 8 s by default (0.5: 4 s) and caps at 10 stacks (0.5: 20). Maximum bonus: +10% flat crit chance."
+  details: |
+    - 0.5: +1% **base** crit per stack, which was then scaled by increased/more crit chance. Up to 20 stacks, 4 s.
+    - 1.0: +1% **total** crit per stack, added after increased/more. Up to 10 stacks, 8 s.
+    - Replaces 0.5 rule in: mech-crit-check ("Additional base crit (Critical Weakness etc.) is added before increased/more").
+  tags: [critical-weakness, critical-hit, crit, debuff, curse, breaking]
+
+- id: m10-freeze-pin-consume
+  title: "Freeze and Pin (1.0): can be Consumed several times before they end"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Freeze and Pin can be Consumed several times before the immobilisation ends: once on Normal and Magic enemies, twice on Rares, three times on Uniques by default. The enemy does not become immune until the effect has been consumed enough times to remove it. Some effects raise the number of consumptions."
+  details: |
+    - Consumptions by default: Normal 1, Magic 1, Rare 2, Unique 3.
+    - Immunity after Freeze/Pin starts only once the debuff is fully removed by consumption.
+    - Pin supports: Pin I renamed to Pin, Pin II/III can no longer be obtained, new Breaking Pin support. New Physical Spell and Pin passives in the Witch/Sorceress area.
+    - Bug fix: Light Stunned enemies no longer count as Immobilised in some situations, so "against Immobilised" bonuses no longer apply to them.
+    - Related 0.5 rules still described in: mech-freeze, hid-boss-freeze-diminish (the threshold rising after each freeze is not mentioned in the notes).
+  tags: [freeze, pin, immobilise, consume, crowd-control, cold]
+
+- id: m10-jagged-ground
+  title: "Jagged Ground (1.0): 4 s base duration and 40% slow by default"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Jagged Ground has a base duration of 4 seconds and slows enemy movement speed in its area by 40% by default. Supports and other sources with that 4 s baseline now just say they create Jagged Ground."
+  details: |
+    - New implicit: Construct Hammer and Fortified Hammer give a 25% chance for Slam skills to create Jagged Ground (was 40% chance to Daze on Hit).
+    - Daze: Daze sources were removed from the passive tree, and Daze on Hit no longer rolls on jewels or the 'of Amanamu' glove mod. Broken Stance now refreshes and inherits the Daze duration (was 60 s or until Daze ended).
+  tags: [jagged-ground, ground-effect, slow, daze, slam]
+
+# ---------------------------------------------------------------- CRIT, CHARGES, BUFFS
+- id: m10-crit-sources
+  title: "Critical hit chance sources (1.0): tree crit removed, weapon crit mods local, gloves crit chance"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 moves crit chance onto weapons and gear. Almost all increased Critical Hit Chance was removed from the passive tree and replaced with conditional damage on crit or Critical Damage Bonus. Jewels can't roll crit chance. Gloves can roll crit chance but not Critical Damage Bonus. Martial weapon crit mods became local increased crit (T1 57-66%, was +4.41-5%)."
+  details: |
+    - Passive tree: "Removed almost all sources of increased Critical Hit chance", partly to keep 100% crit hard to reach.
+    - Martial weapons: crit mods are now **Increased Local Critical Hit Chance**, T1 57-66% (0.5: +4.41-5% to crit chance). Existing items keep their old mods. 'of Unmaking' 35-40%. Several bases got higher base crit (Seaglass/Akoyan Spear 7.5%, Barbarous/Sinister/Gothic Quarterstaff 13%, Elegant/Piercing Crossbow 8.5%). Celestial Alloy on martial weapons: 5-8% increased crit chance (was attack speed).
+    - Gloves: Critical Hit Chance mods can roll; Critical Damage Bonus mods no longer can.
+    - Jewels: Critical Hit Chance mods no longer roll. Weapon- and skill-specific crit damage mods are gone. Increased Critical Damage Bonus and increased effect of ailments from crits roll on all jewel types.
+    - Supports: Inexorable Critical I/II and Pinpoint Critical can no longer be obtained. Supercritical gives 75% increased Critical Damage Bonus (was 100%).
+    - Bug fix: Critical Damage Bonus no longer scales "unscalable" damage (removes some double-dipping).
+    - Pain Attunement keystone (reworked): "Hits against you have 50% more Critical Damage Bonus".
+    - Unchanged in the notes: crit is rolled once per skill use, and the base bonus is +100%.
+    - Replaces 0.5 advice in: mech-crit-check / mech-crit-damage-bonus (sources only, not the formulas). See also p10-crit-ecosystem-summary.
+  tags: [critical-hit, crit, critical-chance, critical-damage-bonus, gloves, jewel, weapon, passive-tree, breaking]
+
+- id: m10-charges-sources
+  title: "Charges (1.0): max-charge passives removed, totems can consume your charges"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 removes Maximum Endurance, Frenzy and Power Charge sources from the passive tree. Only the notables that gave +2 remain, and they now give +1. Totems and other objects that use your skills can consume your charges and infusions. The notes do not change the default of 3 charges or how charges work."
+  details: |
+    - Notables that gave +1 maximum charge now have bigger values of their other stats instead.
+    - Objects that use your skills (totems) share your cooldowns and can consume your charges or infusions for those skills.
+    - Changed charge generators: Boneshatter grants Endurance Charges on stun (1 Normal/Magic, 2 Rare, 3 Unique). Sniper's Mark grants 1/2/3 Frenzy Charges. Break Endurance is back (10% Surpassing chance per Power of Fully Armour Broken enemies). Enduring Impact I/II give Surpassing chance per enemy Power on Heavy Stun.
+    - Gemling 'chance to not remove charges' bonuses were mostly cut (20% -> 10%) or replaced.
+    - Replaces 0.5 advice in: mech-charges (sources). trap-charges-grant-stats still holds.
+  tags: [charges, endurance-charge, frenzy-charge, power-charge, passive-tree, totem]
+
+- id: m10-arcane-surge-volatility
+  title: "Arcane Surge (1.0): 8 s buff; Volatility removed from the game"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: the Arcane Surge buff lasts 8 seconds (0.5: 4 seconds). Volatility can no longer be obtained: all its sources were removed, and support gems relating to it are deleted when you log in."
+  details: |
+    - Arcane Surge: 4 s -> **8 s**.
+    - Volatility: removed. Growing Peril (anoint) now scales per capped Chaos Resistance instead of per Volatility.
+  tags: [arcane-surge, volatility, buff, removed, breaking]
+
+- id: m10-azmeri-spirit-buffs
+  title: "Azmeri Spirit buffs on players (1.0): new bonuses and summoned spirit animals"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 changes the Spirit buffs a player gets from Rite of Passage or any other source. Each also periodically summons spirit animals. Examples: Owl gives 30% increased damage and 20% damage as extra Cold; Bear gives 60% increased Stun Threshold and 8% reduced damage taken; Cat gives 60% increased Evasion and 30% increased crit chance."
+  details: |
+    - Owl: 25% increased ES Recharge Rate, 30% increased Damage, gain 20% of Damage as extra Cold. Summons an owl with a freezing/chilling tornado.
+    - Serpent: 20% of Damage as extra Chaos, 50% increased Poison magnitude, 30% increased Damage. Snakes strike with poison.
+    - Primate: 30% increased Minion Damage, +23% Chaos Res, +3% max Chaos Res. Summons primates.
+    - Bear: 30% increased Life Regeneration Rate, 60% increased Stun Threshold, 60% increased Stun Buildup, 8% reduced damage taken. Summons a slamming bear.
+    - Boar: gain 20% of Damage as extra Physical, 50% increased Bleeding magnitude, 8% reduced damage taken. Exploding boars Aggravate Bleeding.
+    - Ox: 50% reduced Slowing Potency of debuffs on you, 60% increased Elemental Ailment Threshold and Armour, 8% reduced damage taken. Summons a stampede.
+    - Wolf: 10% increased Skill Speed, 5% increased Movement Speed, Break Armour equal to 10% of hit damage. Summons a maiming wolf.
+    - Stag: +3% to all max Elemental Res, 10% increased Skill Speed, 5% increased Movement Speed, 20% of Damage as extra Lightning. Summons shocking bolts.
+    - Cat: 60% increased Evasion Rating, 30% increased Crit Chance, 10% increased Skill Speed, 5% increased Movement Speed. Summons cats that hit low-life enemies hard.
+    - Atlas: Jado's Eastern Knowledge was replaced by Secrets of the Azmeri: killing Possessed monsters briefly possesses you with a non-released Spirit.
+  tags: [azmeri, spirit-buff, rite-of-passage, possession, buff, wisp]
+
+# ---------------------------------------------------------------- DEFENCE / STUN / BLOCK
+- id: m10-stun-keystones
+  title: "Unwavering Stance and stun rules (1.0): keystone reworks, Dance with Death, Indomitable Will"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 Unwavering Stance: Cannot be Light Stunned. Hits taken while Sprinting build 35% Heavy Stun instead of Heavily Stunning, and the Sprint bonus is halved. The 1.0 text no longer lists 'cannot Dodge Roll'. Dance with Death is now a Parry keystone. Indomitable Will makes 'Energy Shield to Stun/Ailment Threshold' modifiers use Mana instead."
+  details: |
+    - Unwavering Stance, full 1.0 text: "Cannot be Light Stunned", "Hits you take while Sprinting build up 35% Heavy Stun instead of Heavily Stunning", "Sprint bonus is halved". The 0.5 version also disabled Dodge Roll. Because 1.0 mentions Sprinting, which starts from a dodge roll, rolling is probably allowed (inference, check in game).
+    - Dance with Death (moved to the Duelist area): your Parry hits Heavily Stun enemies unless you have Danced with Death. You gain Danced with Death for 2 s per Monster Power when you Heavy Stun with Parry. Hits taken while using Parry Heavily Stun you unless you started Parrying in the past 0.5 s, and using Parry causes 20% Heavy Stun buildup on you.
+    - Indomitable Will (north-west of Witch/Sorceress): modifiers that add a % of maximum Energy Shield to Stun or Ailment Threshold add a % of maximum Mana instead.
+    - Stone Runes in armour: +50/80/110/140 to Stun **and Ailment** Threshold (was +50/75/100/125 Stun Threshold only).
+    - Overwhelming Presence: enemies in your Presence have 18-24% less Elemental Ailment Threshold and 19-25% less Stun Threshold (was "reduced").
+    - Opening Blows can Heavy Stun (Marohi Erqi), see m10-opening-blows.
+    - Bug fix: Light Stunned enemies could count as Immobilised; this was fixed.
+    - Replaces 0.5 rules in: mech-light-stun ("Unwavering Stance: immune to light stun, no dodge roll"), mech-dodge-roll ("Unwavering Stance: no roll"), mech-heavy-stun / trap-stun-player-heavy (with Unwavering Stance a sprint hit no longer knocks you down at once).
+  tags: [stun, light-stun, heavy-stun, unwavering-stance, dance-with-death, keystone, sprint, parry, ailment-threshold]
+
+- id: m10-shields-parry
+  title: "Shields and Parry (1.0): three shield classes, Targes grant Parry, Parry/Raise Shield have levels"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 splits shields into Tower Shields, Crest Shields and Targes; Bucklers are still shields. Targes grant Parry instead of Raise Shield. Parry and Raise Shield now level from 1 to 20 (0.5: one level). Parry deals 65-171% damage and gets added Physical damage from the shield's Armour and Evasion (0.5: Evasion only)."
+  details: |
+    - Classes: Tower Shields, Crest Shields, Targes (+ Bucklers); all count as Shields. Existing items moved to their new class.
+    - Granted skill: Targes -> **Parry** (was Raise Shield). Raise Shield stays on the other armoured shields (inference from the rename).
+    - Scaling: Parry and Raise Shield have gem levels 1-20. Existing items are unaffected.
+    - New: Arcane Parry (skill), Shattering Parry (support), Dance with Death keystone (see m10-stun-keystones).
+    - The notes do not change block itself (50% base max, directional active block, heavy-stun meter).
+    - Replaces 0.5 rule in: mech-active-block ("Raise Shield (armoured shields), Parry (bucklers ...)"). See also trap-block-75.
+  tags: [shield, parry, raise-shield, block, active-block, targe, buckler]
+
+- id: m10-defences-unchanged
+  title: "Deflection, evasion, accuracy, block in 1.0: unchanged by the notes"
+  category: mechanic
+  patch: "1.0"
+  confidence: likely
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "The official 1.0.0 notes do not change the base formulas for Deflection, Evasion and entropy, Accuracy and its distance penalty, Energy Shield recharge, Block cap, the Armour formula, resistance caps, Leech, Light Stun chance or the default 3 charges. The 0.5 entries for these stay valid until 1.0 data says otherwise. Individual passives can still differ, because the tree JSON is not published yet."
+  details: |
+    - Checked against the full 1.0.0 notes, including the 8 Dec update. None of the Player Changes or Bug Fixes touch these formulas: mech-deflection, mech-evasion-formula, mech-evasion-entropy, mech-accuracy, mech-energy-shield-recharge, mech-block, mech-armour-formula, mech-resistance-formula, mech-leech, mech-light-stun (formula), mech-charges (default max).
+    - Changes nearby: Sustainable Practices (Pathfinder) 60% of Evasion also grants Elemental DR (was 50%). Invoker's '...and Protect me from Harm' 25% less Evasion (was 35%). Martial Artist faster start of ES Recharge up to 33% (was 55%). Witch Hunter Sorcery Ward cap 5,000 (was 32,000). Legacy of the Unleashed: 20% of hit damage bypasses ES below half ES (was 25%). Legacy of Wanderlust: 66% reduced Slowing Potency on you (was unaffected by slows).
+    - Resistance penalty per act: not in the notes (see mech-res-penalty-1-0). Seven Pillars +5% resistance (Interlude 2) no longer exists, because Interludes were removed.
+    - Weapon sets: no rule change in the notes. The 0.5 count of 24 weapon-set points from campaign rewards may change with the new acts; it is not in the notes. Bug fix: Companions from skills bound to one weapon set could fail to spawn.
+    - Accuracy: unchanged. Jade/Akoyan Club lost 'Always Hits' (now Generate 1 Glory on kill).
+  tags: [deflection, evasion, accuracy, energy-shield, block, armour, resistance, weapon-set, unchanged]
+
+# ---------------------------------------------------------------- SKILL USE / COSTS / COOLDOWNS
+- id: m10-cooldowns-attack-time
+  title: "Cooldowns and Attack Time (1.0): cooldown starts when the effect begins, Added Attack Time"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: most cooldowns start when the skill's effect begins, not when you start using it, so an interrupted skill no longer goes on cooldown. Bypassing a cooldown also restarts it. 'Total Attack Time' was replaced by 'Added Attack Time' on all skills, so global attack speed fully applies. Some travel skills have a minimum attack time."
+  details: |
+    - Cooldown start: from skill start -> from effect start (interrupts don't waste the cooldown).
+    - Bypassing a cooldown (Endurance Charge on warcries, etc.) now also restarts the cooldown.
+    - Total Attack Time -> **Added Attack Time** (example: Spiral Volley +0.4 s Added Attack Time). In 0.5, total attack time was added after speed modifiers. Now attack speed scales it.
+    - Minimum attack time on some travel skills, so that very high attack speed doesn't make them move unreasonably fast.
+    - Molten Fissure aftershocks: at least 0.5 s apart (was 0.2 s), 70% less aftershock damage, and overlapping fissures can hit the same target.
+    - Combo falloff: see m10-combo-6s.
+    - Replaces 0.5 rule in: mech-skill-speed ("Flat '+# seconds to total attack time' added after speed mods").
+  tags: [cooldown, attack-time, attack-speed, skill-speed, travel-skill, breaking]
+
+- id: m10-skill-costs
+  title: "Skill cost (1.0): inherently triggered skills have no cost; ammo skills pay on use; totems use your mana"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: inherently triggered skills and supports that had 0 Mana cost now have no cost, so added costs (Mana, Life cost, Rage) no longer apply to them. Crossbow ammunition skills pay their cost on skill use (0.5: on reload). The player pays the cost each time a Totem uses a skill."
+  details: |
+    - 0 cost -> **no cost** for the inherently triggered skills and supports listed in the notes (Meteor, Starfall, Volcanic Eruption, Caltrops, Mana Flare, Static Shocks, Summon Wolf, ... about 60 entries).
+    - Crossbow: ammunition skills pay on use, not on reload. They keep reloading in the background while you use another ammo skill. Grenades use 1 cooldown per grenade fired. Bug fix: increased reload speed on crossbows applied twice; it now applies once, so reloads are slower than in 0.5 with reload-speed mods.
+    - Totems: the cost of skills used by Totems must be paid by the player each time (see m10-totems).
+    - Channelled attack costs now scale with attack speed (bug fix: Gathering Storm, Perfect Strike, Shield Charge, Oil Barrage).
+    - Replaces 0.5 rules in: mech-cost ("triggered ... 0 base cost, but +cost modifiers still apply"; "Ammunition skills pay on reload"), hid-skill-cost-zero-vs-none, trap-mana-cost-upfront ("Ammunition skills pay their cost on reload"), mech-reload-ammo.
+  tags: [cost, mana-cost, triggered, crossbow, ammunition, reload, totem, breaking]
+
+- id: m10-totems
+  title: "Totems (1.0): player pays the cost, totems share your cooldowns and charges"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: the player must pay the cost of each skill a Totem uses. Totems and other objects that use your skills use your skill's cooldown, with no independent cooldown, and can consume your charges or infusions. The Totem Limit is unaffected by the new Limit-replacement rule. Totems can no longer be placed in walls."
+  details: |
+    - 0.5: a totem's skill uses cost nothing from you and had its own cooldown. 1.0: **you pay**, and the cooldown is **shared** with your own use.
+    - Compensation: 37 new Totem passives (Warrior/Druid), new Escalating Totems support, Oracle's Harmony Within gives 50% increased Cost Efficiency to totem skills, Ancestral Warrior Totem has no placement mana cost, Shockwave Totem mana cost -70%, Spell Totem 20% more damage per Power Charge consumed (was 10%).
+    - Limit rule: using a Limit skill over its limit now removes only as many old objects as new ones created. Totems already worked this way.
+    - Bug fix: totems could be placed inside walls.
+    - Replaces 0.5 rules in: mech-totems (adds cost/cooldown sharing), mech-cost.
+  tags: [totem, cost, cooldown, charges, limit, breaking]
+
+- id: m10-hazards-traps
+  title: "Hazards and Traps (1.0): hazards trigger and tick only while armed; throwing a trap does not hit"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 hazard rules: Hazards can only be triggered while armed, and their duration only ticks down while armed. Hazards that trigger at the end of their duration no longer ignore arming time, and no longer reset that duration when rearming, so they trigger as soon as they rearm. Throwing a Trap is an attack that does not hit, so many attack supports no longer support the throw."
+  details: |
+    - Hazards: armed-only triggering, armed-only duration, end-of-duration triggers respect arming time and don't reset on rearm.
+    - Delayed Reaction gives Hazards with no duration a 2 s base duration. Rearm I is Tier 1 with 25% **Surpassing** chance to rearm (was Tier 3, 20%). Rearm II: 35% Surpassing (was 30%).
+    - Traps (new with the Shadow): Cluster, Concussive, Electrocution, Fire, Freezing, Null, Poison and Weaver's Trap, plus Detonate and Contingency Plan. Over 20 Trap base types. Supports Multitrap and Planned Fuse. Ruzhan's Trap was renamed Ruzhan's Gambit.
+    - Supports and non-hitting attacks: support gems no longer assume that attacks hit. Hollow Form and throwing a Trap are not supported by many attack supports. Those supports can still go on the Trap's **triggered** skill.
+    - Grenades: Long Fuse I/II no longer stop early detonation, so detonating early gives bonus damage.
+    - 0.5 had no trap skills and no core trap entry; trap-* ids in traps.yaml are PoE1 misconceptions, not trap skills.
+  tags: [hazard, trap, arming, rearm, multitrap, shadow, support, grenade]
+
+- id: m10-limit-skills
+  title: "Skill limits (1.0): going over a limit removes only as many objects as you create"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: when you use a Limit skill while its active objects are over the limit, it removes only as many old objects as new ones are created (0.5: removed objects until the limit was reached). This helps when several skills share a limit with different values. Totem Limit already worked this way."
+  details: |
+    - Living Bomb: the limit of 1 active seed is now per enemy (was global).
+    - Banners now have a limit of 1 per Banner type instead of a shared global limit (see m10-banners-glory).
+  tags: [limit, skill-limit, objects, banner, living-bomb]
+
+- id: m10-combo-6s
+  title: "Combo in 1.0: falls off after 6 s"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Combo always falls off after 6 seconds. In 0.5 each skill and support gem set its own falloff time; core.yaml lists 8 s for 0.5."
+  details: |
+    - Ailith's Chimes: grants a Power Charge when expending Combo (was 25% Surpassing chance per Combo expended).
+    - Replaces 0.5 rule in: mech-combo ("hits in the last 8 s").
+  tags: [combo, monk, quarterstaff, melee, breaking]
+
+- id: m10-dual-wield
+  title: "Dual wielding (1.0): averaged attack speed, alternate by default, both-weapon skills hit twice"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 dual wield rules: by default skills alternate weapons on each attack. Skills that hit with both weapons in one use perform two separate hits, not one combined hit, and always use the average attack speed of both weapons. Triggered attacks from a weapon hit use that weapon's damage; other triggered attacks alternate."
+  details: |
+    - Both-weapon skills: average attack speed of the two weapons, which was inconsistent before. Alternating skills use the speed of the weapon being used.
+    - Clarified: "skills which instead hit with both weapons while dual wielding perform two separate hits, not a single combined hit".
+    - Triggered attacks: triggered by a weapon hit -> that weapon's damage. Other triggered attacks -> alternate weapons.
+    - Bug fix: the dual-wield mace basic attack said it hit with both maces but actually alternates. It now has 130% base attack speed (was a 30% more attack speed stat).
+    - Conflicts with hid-dual-wield-crit (0.5: "if one hand crits the whole hit counts as a crit"). With two separate hits this should be re-tested in 1.0.
+  tags: [dual-wield, attack-speed, weapon, mace, triggered, crit]
+
+- id: m10-animation-movement
+  title: "Movement during skills (1.0): animation movement scales with movement speed, re-press for channels"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: built-in movement in player skills (stepping into a strike, jumping into a slam) can pathfind around obstacles. Its distance grows with your movement speed if you were already moving that way, and shrinks with higher use speed. This does not apply to dashes, teleports or large leaps. A channelled skill that ends without you releasing the key now needs a release and re-press (Parry is an exception)."
+  details: |
+    - Distance scales up with movement speed modifiers when the movement starts at the beginning of the skill in about the same direction you were moving. The effect is strongest early in the skill.
+    - Distance scales down with use speed, so spamming attacks with built-in movement is no longer faster than running.
+    - Turning right after a skill now blends during the end of the animation instead of snapping afterwards.
+    - Movement speed penalty while using skills: the default is not changed in the notes. Many skills got smaller penalties: several Spear skills 50%, Incinerate 50% (was 70%), Rolling Magma 50% (was 70%), Flame Breath 30% (was 40%); Gemling Ice Shot bonus 20% reduced penalty (was 40%). Pathfinder Running Assault: 40% less penalty (was 30%). Perfect Strike and Supercharged Slam can be charged while moving.
+    - Unwavering Stance halves the Sprint bonus (see m10-stun-keystones).
+    - Related 0.5 rules in: mech-movement-speed (70% default penalty, unchanged in the notes), mech-sprint.
+  tags: [movement, movement-speed, animation, channelling, sprint, skill-use]
+
+# ---------------------------------------------------------------- RESOURCES: FLASKS, CHARMS, SPIRIT
+- id: m10-charm-slots
+  title: "Charm slots in 1.0: 6 (was 3)"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: a character can have up to 6 Charm Slots (0.5: 3). Belt implicits give +1-2 Charm Slots (0.5: +1-3). Rune of Acrobatics is now Rune of Liberation and gives +1 Charm Slot in a weapon. Charms still trigger automatically."
+  details: |
+    - Max slots: 3 -> **6**.
+    - Belt implicit: +1-3 -> **+1-2**.
+    - Other sources: Rune of Liberation (weapon) +1; Pragmatism unique +1-3. Legacy of Elevore no longer gives +1 Charm Slot (now uses a random Charm when you Deflect a Hit).
+    - Swift Alloy on belts no longer gives Flask charges per second.
+    - Replaces 0.5 rules in: mech-charms ("max 3", belt 1-3), trap-flask-utility ("up to 3 slots"), trap-charm-manual ("max 3"; belt 1-3).
+  tags: [charm, charm-slots, belt, rune, breaking]
+
+- id: m10-flask-sustain
+  title: "Flasks (1.0): flask passive bonuses use fixed durations, recovery and charge passives doubled"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: flask passives that gave bonuses 'during Flask Effect' now give them for a fixed duration, because flask effects end when the resource is full. Mana Flask recovery-rate passives give about 25% (was 10%), Life Flask recovery passives about 20% (was 10%), and flask charge regeneration passives 0.25 charges/s (was 0.1)."
+  details: |
+    - Goal (GGG): flask investment should sustain boss fights as well as leech does.
+    - Passive values: Mana Flask Recovery Rate about x2.5 (most 25%, was 10%). Life Recovery from Flasks about x2 (most 20%, was 10%). Flask charges per second about x2.5 (most 0.25/s, was 0.1).
+    - New: 23 Mana Flask passives (Witch/Sorceress) and 35 Flask passives (Huntress/Ranger). Keystones Emergency Aid (your Companions use your Life Flasks at Low Life) and Trarthan Ingenuity (Grenades usable with any main-hand martial weapon but consume 10 Mana Flask charges).
+    - Items: new Belt prefix +0.56-0.62 Flask charges/s (top tier). Fine Belt implicit 0.25-0.33 charges/s (was 0.17). Rawhide Belt 30-40% increased Life recovery from Flasks, Linen Belt 30-40% Mana (were 20-30%). Idol of Maxarius in a sceptre +0.30 charges/s.
+    - Alchemist's Boon: Tier 4 persistent buff (was 14), 0.40-0.67 flask charges/s (was 0.22-0.23).
+    - The notes do not change the base flask rules (one Life and one Mana flask, effect ends at full).
+    - Related 0.5 rules in: mech-flasks, trap-flask-utility.
+  tags: [flask, life-flask, mana-flask, flask-charges, recovery, belt, sustain]
+
+- id: m10-spirit-reservation
+  title: "Spirit (1.0): Embrace the Night removes Spirit; item-granted buffs can't duplicate gem buffs"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 Spirit changes: Persistent buff skills granted by items no longer allow a second copy of the same skill from a gem. New keystone Embrace the Night gives no Spirit and adds Nightguard. Bind Spectre needs up to 35% less Spirit for weak monsters. Bug fixes stop persistent skills from running without enough Spirit."
+  details: |
+    - Item-granted persistent buff + same skill from a gem: only one copy can be active (0.5: both).
+    - Embrace the Night (north-east of Shadow/Monk): You have no Spirit. Base max Nightguard 100, +10 per level. Damage taken is Reserved from Nightguard before Life/ES, and the reservation lasts 5 s.
+    - Bind Spectre: Spirit cost reduced by up to 35% for low-life, low-damage monsters, with no change for very strong ones.
+    - Bug fixes: some persistent skills could be enabled without enough Spirit. Supports that add Spirit reservation were ignored when socketed into a Purity skill. One reservation skill that couldn't be enabled for another reason blocked later reservations.
+    - Spirit from quests: 0.5 gave +40 Spirit in Interlude 3 (Gemcrust). The notes remove Interludes but don't say where that reward moved. Unknown for 1.0.
+    - Related 0.5 rules in: mech-spirit, trap-auras-mana-reservation (30+30+40 quest Spirit), hid-granted-skills-no-spirit, hid-spirit-support-rank.
+  tags: [spirit, reservation, persistent-buff, keystone, nightguard, spectre]
+
+# ---------------------------------------------------------------- MINIONS / ALLIES
+- id: m10-minions-companions
+  title: "Minions and Companions (1.0): Companions revive after 15 s, spectre/beast damage fix, Undead type"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Companions have their own revive timer of 15 s, while other minions still revive after 7.5 s. Spectre and Tamed Beast damage was recalculated: much less spell and flat-added damage (about 25/55/70% less at gem level 10/20/30), but strong attack minions gain more from added damage. Undead minions got an Undead type, and Archon of Undeath affects only them."
+  details: |
+    - Revive: Companions 15 s; non-Companion minions 7.5 s (unchanged).
+    - Spectres/Tamed Beasts: a bug applied 'base physical attack damage' scaling to all their damage. The fix means much less spell damage and less benefit from flat added attack damage. A second fix lets high-power minions gain more from added attack damage (Quadrilla +100%, Mighty Silverfist +363%). Tamed Silverfist/Zekoa/Quadrilla Sergeant: 15% base crit (was 25%), no extra crit damage.
+    - Undead type: Raise Zombie, Soul Crystal, all Summon Skeleton *, Summon Spectre, Unearth.
+    - Archon of Undeath: 25% more **Undead** Minion Damage (was Minion Damage), 100% increased cooldown recovery for Undead Minion Command skills (was 200% more for Command skills). Temporary minion limit 100% more is unchanged.
+    - Persistent minion gem quality now also applies to the skills those minions use when commanded.
+    - Minions no longer wander while idle. Infernalist's Loyal Hellhound is no longer a Companion.
+    - Replaces 0.5 rules in: mech-permanent-minions / hid-minion-revive-diminishing / trap-minion-resummon (Companions now 15 s), mech-archon (Archon of Undeath values).
+  tags: [minion, companion, spectre, tamed-beast, revive, undead, archon, breaking]
+
+- id: m10-ancestral-boost
+  title: "Ancestral Boost (1.0): boosted strikes create 2 Ancestors that deal 50% less damage"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Ancestrally boosted strikes create 2 Ancestors that often hit the same target. They deal damage as if they were you, but with 50% less damage. Spirit Strikes are always created, even without an enemy to target, and attack shortly after you. Channelled strikes can now be boosted. Skills with a usage condition, such as a Glory requirement, can't be used by the ancestral spirits."
+  details: |
+    - 0.5 summary in core.yaml: strikes hit +2 targets; slams and spells 30% more damage. 1.0 strikes: 2 Ancestors at 50% less damage. The notes don't change the slam/spell bonus.
+    - Channelled strikes: the spirit channels as long as you did, capped by the sustain time for sustained skills.
+    - Bug fix: some boosted Slams were not counted as Empowered.
+    - Fist of War III: Ancestral Boost at most once every 10 s (was 14 s).
+    - Replaces 0.5 rule in: mech-ancestral-boost ("strikes hit +2 targets").
+  tags: [ancestral-boost, strike, slam, spirit-strike, warrior, channelling]
+
+- id: m10-banners-glory
+  title: "Banner Glory in 1.0: 100 (was 200), one per type"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0: Banner skills need 100 Glory (0.5: 200) and gain half as much Glory per hit, and 50% less from Unique monsters. Instead of one shared global limit, you can have 1 Banner of each type. Banners last 10 s at every gem level (0.5: 6-9.8 s), and their aura radius is 4.5-6.1 m by level (0.5: 6 m)."
+  details: |
+    - Glory required: 200 -> **100**. Glory generation per hit halved; vs Unique monsters 50% less.
+    - Limit: global 1 -> **1 per banner type**.
+    - Duration 10 s; radius 4.5-6.1 m at gem levels 4-20.
+    - Jade/Akoyan Club implicit: Generate 1 Glory when you kill an enemy.
+    - Replaces 0.5 rule in: mech-glory-banner ("banners require 200 Glory", "one banner at a time", "radius 6 m").
+  tags: [banner, glory, aura, warrior, limit, breaking]
+
+# ---------------------------------------------------------------- PASSIVE TREE / KEYSTONES
+- id: m10-passive-tree-rules
+  title: "Passive tree (1.0): free respec, 63 jewel sockets behind notables, ailment and debuff sources removed"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "1.0 passive tree: existing characters get a free full refund. Jewel sockets left the attribute highways; there are 63 sockets behind Notables (use /reclaimjewels for lost jewels). Removed from the tree: almost all increased crit chance, chance for Bleeding, Poison, Incision, Armour Break, Blind, Daze and Impale, and Max Charge sources (+2 notables now give +1). Radius jewels have 30% smaller radius."
+  details: |
+    - Jewel sockets: 63, behind Notables. /reclaimjewels returns jewels from removed sockets.
+    - Radius jewels: effect radius lowered by 30%, including uniques and existing items.
+    - Removed sources: increased crit chance (almost all), Bleeding, Poison, Incision, Armour Break, Blind, Daze, Impale, max charges. Effects that were easy to get are now rarer but stronger.
+    - Slam Aftershock chance on the tree is all **Surpassing**, with larger values.
+    - Recoup small passives: 4% (was 3%), plus 5 new Recoup Speed passives (Druid).
+    - New keystones: Emergency Aid, Trarthan Ingenuity, Arcane Archery (Wand with a Bow, 50% reduced bonuses from the wand), Withering Disintegration, Indomitable Will, Embrace the Night. Reworked: Pain Attunement (20% more damage for 8 s when hit on Low Life; hits against you have 50% more Critical Damage Bonus), Unwavering Stance, Dance with Death.
+    - Bug fix: many stats meant for Empowered Attacks were applying to Empowered Spells.
+    - The full tree JSON was not published with the notes, so check node values in 1.0 data (build_tree / passive_info).
+  tags: [passive-tree, jewel-socket, keystone, respec, crit, ailment, radius-jewel, breaking]
+
+# ---------------------------------------------------------------- MISCELLANEOUS RULES
+- id: m10-misc-player-rules
+  title: "Other 1.0 player rules: Power 1, Energy cap, Infusion pickup, quality cap 50%, Target wording"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  summary: "Other 1.0 rule changes: where a player's Power matters it is 1 (was 5). Meta-gem Energy based on the target's Ailment Threshold is capped at 100%, so each instance gives at most the target's Monster Power in base Energy. Item quality hard cap is 50% (was 40%). Most skill texts say 'Target' instead of 'Enemy' and also work on player-made objects."
+  details: |
+    - Player Power: 5 -> 1 (rare cases, for example monster effects that scale with Power).
+    - Energy (meta gems): energy generated from % of the enemy's Ailment Threshold now matches its description and is capped at 100%. 0.5: scaling damage past a point kept adding Energy. Related 0.5 rule: mech-meta-energy.
+    - Infusions from Living Bomb, Frost Bomb and Orb of Storms are collected automatically at any distance.
+    - Item quality hard cap 40% -> 50%. This applies to quality on the item itself, not quality granted from another source.
+    - 'Enemy' -> 'Target' in most skill/support/stat texts: works on player-created objects (Ice Crystals, Tempest Bell). Effects that only work on enemies kept 'Enemy'.
+    - 'Close Range' now reads 2 metres (no functional change).
+    - Trial of the Sekhemas: damage to Ward now causes Honour loss.
+    - Existing characters lost the Seven Pillar (Qimah) bonus because Interludes were removed.
+    - Some maps can now be failed, so they can't be repeated after a death: The Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, The Patriarch Halls, The Matriarch Halls. Related 0.5 rule: mech-death.
+    - Supports that needed Shock also work with Electrocute (Coursing Current, Electromagnetism, Thrill of the Kill, Static Shocks). Trigger supports that dealt attack or spell damage now match the supported skill (attack or spell).
+  tags: [power, energy, meta-gem, infusion, quality, target, sekhemas, ward, map-death, electrocute]

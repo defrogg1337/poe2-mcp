@@ -1,0 +1,462 @@
+{
+ "tree": "Default",
+ "classes": [
+  {
+   "name": "Marauder",
+   "base_str": 15,
+   "base_dex": 7,
+   "base_int": 7,
+   "ascendancies": []
+  },
+  {
+   "name": "Witch",
+   "base_str": 7,
+   "base_dex": 7,
+   "base_int": 15,
+   "ascendancies": [
+    {
+     "id": "Witch1",
+     "name": "Infernalist"
+    },
+    {
+     "id": "Witch2",
+     "name": "Blood Mage"
+    },
+    {
+     "id": "Witch3",
+     "name": "Lich"
+    },
+    {
+     "id": "Witch3b",
+     "name": "Abyssal Lich"
+    }
+   ]
+  },
+  {
+   "name": "Ranger",
+   "base_str": 7,
+   "base_dex": 15,
+   "base_int": 7,
+   "ascendancies": [
+    {
+     "id": "Ranger1",
+     "name": "Deadeye"
+    },
+    {
+     "id": "Ranger2",
+     "name": null
+    },
+    {
+     "id": "Ranger3",
+     "name": "Pathfinder"
+    }
+   ]
+  },
+  {
+   "name": "Duelist",
+   "base_str": 11,
+   "base_dex": 11,
+   "base_int": 7,
+   "ascendancies": []
+  },
+  {
+   "name": "Shadow",
+   "base_str": 7,
+   "base_dex": 11,
+   "base_int": 11,
+   "ascendancies": []
+  },
+  {
+   "name": "Templar",
+   "base_str": 11,
+   "base_dex": 7,
+   "base_int": 11,
+   "ascendancies": []
+  },
+  {
+   "name": "Warrior",
+   "base_str": 15,
+   "base_dex": 7,
+   "base_int": 7,
+   "ascendancies": [
+    {
+     "id": "Warrior1",
+     "name": "Titan"
+    },
+    {
+     "id": "Warrior2",
+     "name": "Warbringer"
+    },
+    {
+     "id": "Warrior3",
+     "name": "Smith of Kitava"
+    }
+   ]
+  },
+  {
+   "name": "Sorceress",
+   "base_str": 7,
+   "base_dex": 7,
+   "base_int": 15,
+   "ascendancies": [
+    {
+     "id": "Sorceress1",
+     "name": "Stormweaver"
+    },
+    {
+     "id": "Sorceress2",
+     "name": "Chronomancer"
+    },
+    {
+     "id": "Sorceress3",
+     "name": "Disciple of Varashta"
+    }
+   ]
+  },
+  {
+   "name": "Huntress",
+   "base_str": 7,
+   "base_dex": 15,
+   "base_int": 7,
+   "ascendancies": [
+    {
+     "id": "Huntress1",
+     "name": "Amazon"
+    },
+    {
+     "id": "Huntress2",
+     "name": "Spirit Walker"
+    },
+    {
+     "id": "Huntress3",
+     "name": "Ritualist"
+    }
+   ]
+  },
+  {
+   "name": "Mercenary",
+   "base_str": 11,
+   "base_dex": 11,
+   "base_int": 7,
+   "ascendancies": [
+    {
+     "id": "Mercenary1",
+     "name": "Tactician"
+    },
+    {
+     "id": "Mercenary2",
+     "name": "Witchhunter"
+    },
+    {
+     "id": "Mercenary3",
+     "name": "Gemling Legionnaire"
+    }
+   ]
+  },
+  {
+   "name": "Monk",
+   "base_str": 7,
+   "base_dex": 11,
+   "base_int": 11,
+   "ascendancies": [
+    {
+     "id": "Monk1",
+     "name": "Martial Artist"
+    },
+    {
+     "id": "Monk2",
+     "name": "Invoker"
+    },
+    {
+     "id": "Monk3",
+     "name": "Acolyte of Chayula"
+    }
+   ]
+  },
+  {
+   "name": "Druid",
+   "base_str": 11,
+   "base_dex": 7,
+   "base_int": 11,
+   "ascendancies": [
+    {
+     "id": "Druid1",
+     "name": "Oracle"
+    },
+    {
+     "id": "Druid2",
+     "name": "Shaman"
+    },
+    {
+     "id": "Druid3",
+     "name": null
+    }
+   ]
+  }
+ ],
+ "nodes": {
+  "root": {
+   "group": 0,
+   "orbit": 0,
+   "orbitIndex": 0,
+   "out": [
+    "50459",
+    "47175",
+    "50986",
+    "61525",
+    "54447",
+    "44683"
+   ],
+   "in": [],
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "18684": {
+   "id": "passive_keystone_avatar_of_fire",
+   "skill": 18684,
+   "name": "Avatar of Fire",
+   "icon": "Art/2DArt/SkillIcons/passives/KeystoneAvatarOfFire.png",
+   "isKeystone": true,
+   "stats": [
+    "75% of Damage Converted to Fire Damage\nDeal no Non-Fire Damage"
+   ],
+   "flavourText": [
+    "\"In my dreams I see a great warrior, his skin scorched black, his fists aflame.\""
+   ],
+   "group": 137,
+   "orbit": 0,
+   "orbitIndex": 0,
+   "x": -10198.3,
+   "y": 3732.13,
+   "out": [],
+   "in": [
+    "27296"
+   ],
+   "edges": [
+    430
+   ]
+  },
+  "27296": {
+   "id": "strength64",
+   "skill": 27296,
+   "name": "Attribute",
+   "icon": "Art/2DArt/SkillIcons/passives/plusattribute.png",
+   "keystonesInRadius": [
+    18684
+   ],
+   "isGenericAttribute": true,
+   "stats": [
+    "+5 to any [Attributes|Attribute]"
+   ],
+   "group": 146,
+   "orbit": 0,
+   "orbitIndex": 0,
+   "x": -10009.8,
+   "y": 3405.64,
+   "out": [
+    "59777",
+    "11275",
+    "18684",
+    "21670"
+   ],
+   "in": [
+    "59785",
+    "3949"
+   ],
+   "edges": [
+    371,
+    442,
+    428,
+    429,
+    430,
+    431
+   ]
+  },
+  "22541": {
+   "id": "AscendancyWarrior3Notable1",
+   "skill": 22541,
+   "name": "Heat of the Forge",
+   "icon": "Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaTriggerFireSpellsMeleeWeapon.png",
+   "isNotable": true,
+   "ascendancyId": "Warrior3",
+   "grantedSkill": {
+    "realm": "poe2",
+    "verified": false,
+    "w": 1,
+    "h": 1,
+    "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQmxhbmtHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/250ec3ed08/BlankGem.png",
+    "support": false,
+    "league": null,
+    "name": "",
+    "typeLine": "Fire Spell on Hit",
+    "baseType": "Fire Spell on Hit",
+    "ilvl": 0,
+    "identified": true,
+    "properties": [
+     {
+      "name": "[Buff], [Persistent], [Trigger], [Fire], [Meta]",
+      "values": [],
+      "displayMode": 0
+     },
+     {
+      "name": "Level",
+      "values": [
+       [
+        "1",
+        0
+       ]
+      ],
+      "displayMode": 0,
+      "type": 5
+     }
+    ],
+    "secDescrText": "While active, gains [Energy|Energy] when you [Hit] enemies with [Melee] [Attack|Attacks] and triggers socketed [Fire] spells on reaching maximum [Energy|Energy].",
+    "gemTabs": [
+     {
+      "name": null,
+      "pages": [
+       {
+        "stats": [
+         "Gains 3 [Energy] per [Power] of enemies you [Hit] with [Melee] [Attack|Attacks], modified by the percentage of the enemy's [AilmentThreshold|Ailment Threshold] the [Hit] will deal",
+         "Can only socket [Fire] [Spell|Spells]\nTriggers all Socketed [Spell|Spells] and loses all [Energy|Energy] on reaching maximum [Energy|Energy]"
+        ],
+        "skillName": "Fire Spell on Melee Hit"
+       }
+      ]
+     },
+     {
+      "name": null,
+      "pages": [
+       {
+        "properties": [],
+        "stats": [
+         "Supported Skills Cost nothing",
+         "Socketed Skills deal 10% increased damage",
+         "Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed [Spell|Spells]"
+        ],
+        "skillName": ""
+       }
+      ]
+     }
+    ],
+    "gemSkill": "https://web.poecdn.com/gen/image/WzIxLDE0LHsiayI6IjJEQXJ0L1NraWxsSWNvbnMvU21pdGhPZktpdGF2YVRyaWdnZXJGaXJlYmFsbHNTa2lsbEljb24iLCJyZWFsbSI6InBvZTIifV0/a1ca8da3fd/SmithOfKitavaTriggerFireballsSkillIcon.png",
+    "descrText": "Place one or more Skill Gems into this Meta Gem's sockets in the Skills Panel. The socketed Skills will be incorporated into the Meta Gem's effect.",
+    "frameType": 4,
+    "frameTypeId": "Gem"
+   },
+   "stats": [
+    "Grants Skill: <underline>{Fire Spell on Hit}"
+   ],
+   "group": 5,
+   "orbit": 0,
+   "orbitIndex": 0,
+   "x": -22167.2,
+   "y": 6439.13,
+   "out": [],
+   "in": [
+    "5386"
+   ],
+   "edges": [
+    30
+   ]
+  },
+  "5386": {
+   "id": "AscendancyWarrior3Small1",
+   "skill": 5386,
+   "name": "Fire Damage",
+   "icon": "Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaNode.png",
+   "ascendancyId": "Warrior3",
+   "stats": [
+    "20% increased [Fire] Damage"
+   ],
+   "group": 6,
+   "orbit": 0,
+   "orbitIndex": 0,
+   "x": -22167.2,
+   "y": 6819.83,
+   "out": [
+    "22541"
+   ],
+   "in": [
+    "5852"
+   ],
+   "edges": [
+    50,
+    30
+   ]
+  },
+  "47175": {
+   "id": "marauder594",
+   "skill": 47175,
+   "name": "MARAUDER",
+   "icon": "Art/2DArt/SkillIcons/passives/blankStr.png",
+   "stats": [],
+   "classStartIndex": [
+    0,
+    6
+   ],
+   "group": 746,
+   "orbit": 0,
+   "orbitIndex": 0,
+   "x": -1271.19,
+   "y": 733.095,
+   "out": [
+    "16732",
+    "51916",
+    "54579",
+    "5852",
+    "33812",
+    "32534",
+    "3936",
+    "38646"
+   ],
+   "in": [],
+   "edges": [
+    1,
+    2815,
+    2816,
+    2817,
+    2818,
+    2819,
+    2820,
+    2821,
+    2822
+   ]
+  },
+  "55190": {
+   "id": "jewel_slot1971",
+   "skill": 55190,
+   "name": "[Jewel] Socket",
+   "icon": "Art/2DArt/SkillIcons/passives/MasteryBlank.png",
+   "keystonesInRadius": [
+    51749
+   ],
+   "isJewelSocket": true,
+   "stats": [],
+   "group": 95,
+   "orbit": 1,
+   "orbitIndex": 0,
+   "x": -10939.4,
+   "y": 6.395,
+   "out": [],
+   "in": [
+    "1200",
+    "28982",
+    "30141"
+   ],
+   "edges": [
+    284,
+    290,
+    370
+   ]
+  }
+ },
+ "groups": {},
+ "edges": []
+}

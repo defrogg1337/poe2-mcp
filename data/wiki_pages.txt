@@ -1,0 +1,387 @@
+# poe2wiki.net pages the knowledge base indexes, by the category they were crawled from.
+# `uv run python -m poe2mcp.kb bootstrap` fetches the missing ones into data/raw/wiki/
+# (not in the repository: poe2wiki text is CC BY-NC-SA 3.0). [] = fetched by title, no category.
+
+[]
+Ascendancy class
+Atlas Passive Tree
+Charm
+Conversion
+Flask
+Full release
+Gem
+Item
+Jewel
+Jeweller's Orb
+Life flask
+Mana flask
+Map
+Parry
+Passive Skill Tree
+Pin
+Precursor tablet
+Shield
+Uncut Skill Gem
+Uncut Support Gem
+Version 0.5.0
+Version 0.5.5
+Version 1.0.0
+Version history
+Waystone
+
+[Category:Ailments]
+Ailment
+Bleeding
+Chill
+Chilled ground
+Electrocute
+Flammability
+Freeze
+Ignite
+Ignited ground
+Lightning Ailment
+Poison
+Shock
+Shocked ground
+
+[Category:Allies]
+Ally
+Command
+Companion
+Minion
+Offering
+Totem
+
+[Category:Attributes]
+Attribute
+Dexterity
+Intelligence
+Strength
+
+[Category:Buffs]
+Affinity (buff)
+Arcane Surge
+Archon
+Blood Salve
+Buff
+Buff (gem tag)
+Druidic Prowess
+Guided Freezing Shrine
+Helbrym's Composure
+Hexproof
+Ignagduk's Harvest
+Jade
+Onslaught
+Perfection Buff
+Puppet Master
+Soaring ground
+Soul Eater
+Styrn, Fallen Knight of Aldur
+Surge
+Tailwind
+Thaumaturgical Dynamism
+Umbral Souls
+Unbound Potential
+Undying Will
+Unholy Might
+
+[Category:Charges]
+Charge
+Endurance charge
+Frenzy charge
+Power charge
+
+[Category:Combat mechanics]
+Accuracy
+Aftershocks
+Ancestral Boost
+Attack
+Block
+Chain
+Combo
+Critical hit
+Crushing Blows
+Culling strike
+Decimating Strike
+Deflection
+Empowered skill
+Final Strike
+Fissure
+Flame of Chayula
+Fork
+Guard
+Hit
+Impale
+Knockback
+Melee
+Overkill
+Penetration
+Perfect Timing
+Pierce
+Poison Cloud
+Primed
+Projectile
+Reload
+Return
+Splash Damage
+Split
+Stun
+Thorns
+Toughness
+Unarmed
+
+[Category:Crafting]
+Expedition Crafting
+
+[Category:Damage]
+Blood Loss
+Damage
+Damage conversion
+Damage over time
+Damage redirection
+Pre-mitigation
+Receiving damage
+
+[Category:Damage types]
+Chaos
+Cold
+Damage type
+Elemental damage
+Fire
+Lightning
+Physical
+
+[Category:Debuffs]
+Armour Break
+Blind
+Corrupted Blood
+Covered in Oil
+Critical Weakness
+Crushed
+Curse
+Daze
+Debilitate
+Debuff
+Desecrated ground
+Drought
+Drowning
+Easy Target
+Executioner's Presence
+Exposure
+Gruelling Madness
+Hinder
+Hobble
+Incision
+Intimidate
+Loss of Morale
+Maim
+Oiled ground
+Pacification
+Parried
+Pinned
+Slow
+Soulrend
+Spectral Fire
+Spider's Web
+Temporal Bubble
+Vortex
+Webbed
+Withered
+Withering ground
+Ziggurat Sun
+
+[Category:Defences]
+Armour
+Defences
+Energy Shield
+Evasion
+
+[Category:Encounters]
+Abyss
+Azmerian wisp
+Breach
+Cleansed map
+Coalesced Corruption
+Delirium
+Difficulty
+Encounter
+Essence (encounter)
+Expedition
+Irradiated
+Map juicing
+Pinnacle encounter
+Ritual
+Rogue exile
+Shrine
+Strongbox
+Summoning Circle
+The Genesis Tree
+Verisium Remnant
+
+[Category:Game_mechanics]
+Action speed
+Area
+Banner
+Character death
+Checkpoint
+Concentration
+Cooldown
+Corpse
+Crafting
+Cruel
+Death Summary
+Distance
+Dodge roll
+Dual wielding
+Duration
+Effect consumption
+Effectiveness
+Experience
+Ground surface
+Ice Crystal
+Immobilisation
+Kill
+Level
+Light Radius
+Loss
+Luck
+Magnitude
+Map Device
+Movement
+Movement speed
+Non-Stacking Effects
+Object
+Open Weakness
+Partying
+Point of interest
+Portal
+Power
+Rarity
+Reforging Bench
+Resistance
+Runic Inscriptions
+Salvage Bench
+Self-damage
+Shade
+Shatter
+Skill
+Skill speed
+Sprint
+Stash
+Stat conversion
+Stealth
+Surpassing chance
+Tier
+Trigger
+Volatility
+Waypoint
+Weapon set
+Whirlwind
+
+[Category:Gem tags]
+Ammunition
+Area of effect
+Aura
+Bear
+Channelling
+Conditional
+Detonator
+Gem tag
+Grenade
+Hazard
+Herald
+Invocation
+Lineage support gem
+Mark
+Merging
+Meta
+Nova
+Orb skill
+Overgrow
+Payoff
+Persistent
+Plant
+Remnant
+Repeatable
+Shapeshift
+Slam
+Spell
+Staged
+Storm
+Strike
+Sustained
+Travel
+Warcry
+Werewolf
+Wind
+Wyvern
+
+[Category:Ground effects]
+Caustic ground
+Consecrated ground
+Jagged ground
+Tainted Viscera
+
+[Category:Item mechanics]
+Augment socket
+Corrupted
+Currency item
+Drop-restricted item
+Gem socket
+Inventory
+Item class
+Item filter
+List of item corruption enchantment modifiers
+Mirrored
+Modifier
+Quality
+Sanctified
+Unique item
+
+[Category:Keywords]
+Bifurcated Critical Hits
+Gigantic
+Heat
+Infusion
+Iron Grip
+Iron Will
+Limit
+One-handed
+Recently
+Remote
+Sacrifice (keyword)
+Savage Hit
+Surrounded
+Two-handed
+Verisium Infusion
+
+[Category:Loot containers]
+Chest
+Excavated Chests
+
+[Category:Resources]
+Cost
+Darkness
+Efficiency
+Energy
+Glory
+Guide:Community shorthand
+Infernal Flame
+Leech
+Life
+Mana
+Overflow
+Rage
+Recoup
+Recovery
+Regeneration
+Reservation
+Resource
+Runic Ward
+Spirit
+Valour
+
+[Category:Trading]
+Asynchronous trading
+Currency exchange market
+Trading

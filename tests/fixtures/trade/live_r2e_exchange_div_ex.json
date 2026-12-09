@@ -1,0 +1,192 @@
+{
+ "note": "Standard 2026-12-08, status online; forward = have divine want exalted, reverse = have exalted want divine. poe.ninja at the time: 413.6 exalted per divine.",
+ "ninja_exalted_per_divine": 413.6,
+ "forward": {
+  "id": "H4sIAAAAAAAAAxXIMQrAIAwF0Lv82aVrrlI6BAw0oLFgtAXx7iVvfAvd2UcHLbTHtRkIzYqaYCfcPAV0IuuMuRJeNo-Rj4tLjqpqWkcFHfsHsJlxVk8AAAA",
+  "complexity": null,
+  "result": {
+   "b53dc05b7a810069093ecf421896167fe82181b2cb8c38f502c451": {
+    "id": "0479be4d03b53dc05b7a810069093ecf421896167fe82181b2cb8c38f502c451",
+    "item": null,
+    "listing": {
+     "indexed": "2025-05-01T08:28:54+00:00",
+     "account": {
+      "name": "Seller#4000",
+      "online": {
+       "league": "Standard"
+      }
+     },
+     "offers": [
+      {
+       "exchange": {
+        "currency": "divine",
+        "amount": 1,
+        "whisper": "{0} Divine Orb"
+       },
+       "item": {
+        "currency": "exalted",
+        "amount": 70,
+        "stock": 80,
+        "id": "0479be4d03b53dc05b7a810069093ecf421896167fe82181b2cb8c38f502c451",
+        "whisper": "{0} Exalted Orb"
+       }
+      }
+     ]
+    }
+   },
+   "aa2760077282fc662f7f1d8ed2ba6fda0c5e9be67385a9563d675b": {
+    "id": "1784181d4faa2760077282fc662f7f1d8ed2ba6fda0c5e9be67385a9563d675b",
+    "item": null,
+    "listing": {
+     "indexed": "2026-05-26T19:37:17+00:00",
+     "account": {
+      "name": "Seller#4001",
+      "online": {
+       "league": "Standard"
+      }
+     },
+     "offers": [
+      {
+       "exchange": {
+        "currency": "divine",
+        "amount": 1,
+        "whisper": "{0} Divine Orb"
+       },
+       "item": {
+        "currency": "exalted",
+        "amount": 1,
+        "stock": 3,
+        "id": "1784181d4faa2760077282fc662f7f1d8ed2ba6fda0c5e9be67385a9563d675b",
+        "whisper": "{0} Exalted Orb"
+       }
+      }
+     ]
+    }
+   },
+   "b7b6431197e31bbc09d737c4d11c8d34148b3c90ae3d855e8afacd": {
+    "id": "759cc60486b7b6431197e31bbc09d737c4d11c8d34148b3c90ae3d855e8afacd",
+    "item": null,
+    "listing": {
+     "indexed": "2026-12-07T23:41:15+00:00",
+     "account": {
+      "name": "Seller#4002",
+      "online": {
+       "league": "Standard"
+      }
+     },
+     "offers": [
+      {
+       "exchange": {
+        "currency": "divine",
+        "amount": 1,
+        "whisper": "{0} Divine Orb"
+       },
+       "item": {
+        "currency": "exalted",
+        "amount": 1,
+        "stock": 55,
+        "id": "759cc60486b7b6431197e31bbc09d737c4d11c8d34148b3c90ae3d855e8afacd",
+        "whisper": "{0} Exalted Orb"
+       }
+      }
+     ]
+    }
+   },
+   "a59e404a530f2c525499541db98599f537692913517115296d8632": {
+    "id": "7555debffaa59e404a530f2c525499541db98599f537692913517115296d8632",
+    "item": null,
+    "listing": {
+     "indexed": "2026-12-07T23:39:32+00:00",
+     "account": {
+      "name": "Seller#4003",
+      "online": {
+       "league": "Standard"
+      }
+     },
+     "offers": [
+      {
+       "exchange": {
+        "currency": "divine",
+        "amount": 10,
+        "whisper": "{0} Divine Orb"
+       },
+       "item": {
+        "currency": "exalted",
+        "amount": 1,
+        "stock": 1,
+        "id": "7555debffaa59e404a530f2c525499541db98599f537692913517115296d8632",
+        "whisper": "{0} Exalted Orb"
+       }
+      }
+     ]
+    }
+   },
+   "5b6b903fc70d226ae0c689d275e63519e40e46cfe3498cc973a7a2": {
+    "id": "078653f4a25b6b903fc70d226ae0c689d275e63519e40e46cfe3498cc973a7a2",
+    "item": null,
+    "listing": {
+     "indexed": "2026-12-08T00:06:16+00:00",
+     "account": {
+      "name": "Seller#4004",
+      "online": {
+       "league": "Standard"
+      }
+     },
+     "offers": [
+      {
+       "exchange": {
+        "currency": "divine",
+        "amount": 20,
+        "whisper": "{0} Orbe Divino"
+       },
+       "item": {
+        "currency": "exalted",
+        "amount": 1,
+        "stock": 26282,
+        "id": "078653f4a25b6b903fc70d226ae0c689d275e63519e40e46cfe3498cc973a7a2",
+        "whisper": "{0} Orbe Exaltado"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "total": 5
+ },
+ "reverse": {
+  "id": "H4sIAAAAAAAAAxXKMQrAIAwF0Lv82aVrrlI6BAw0oFEw2oJ499b18Saas_cGmijVtRgIxZKaYAXcPAR0Ql5OLhFXwMPmm6KOnX7Japp7Bh3rA8gSxWdPAAAA",
+  "complexity": null,
+  "result": {
+   "e09d5c178c2e82034d54e54508fa283d9f550fa7755ebaa869edce": {
+    "id": "195f43a051e09d5c178c2e82034d54e54508fa283d9f550fa7755ebaa869edce",
+    "item": null,
+    "listing": {
+     "indexed": "2026-12-07T23:50:42+00:00",
+     "account": {
+      "name": "Seller#4005",
+      "online": {
+       "league": "Standard"
+      }
+     },
+     "offers": [
+      {
+       "exchange": {
+        "currency": "exalted",
+        "amount": 2,
+        "whisper": "{0} Exalted Orb"
+       },
+       "item": {
+        "currency": "divine",
+        "amount": 1,
+        "stock": 382,
+        "id": "195f43a051e09d5c178c2e82034d54e54508fa283d9f550fa7755ebaa869edce",
+        "whisper": "{0} Divine Orb"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "total": 1
+ }
+}

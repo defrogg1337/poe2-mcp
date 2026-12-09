@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.poe2mcp/
+*.db
+*.db-wal
+*.db-shm
+/data/raw/reddit/*.json
+
+# Local-only: machine paths, internal agent reports, third-party raw texts (fetched by `poe2mcp.kb bootstrap`)
+.mcp.json
+/docs/audit/
+/docs/review/
+/docs/scenarios/
+/data/raw/patchnotes/
+/data/raw/wiki/

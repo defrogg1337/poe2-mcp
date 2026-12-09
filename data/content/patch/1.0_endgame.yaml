@@ -1,0 +1,351 @@
+# Path of Exile 2 — 1.0.0 endgame, league, campaign (Acts 5–6) and quest changes, in depth.
+# Source: GGG's OFFICIAL notes "Content Update 1.0.0 — Path of Exile 2: Full Release" (incl. the 8 Dec update),
+# https://pathofexile2.com/community/post/683, local copy data/raw/patchnotes/1.0.0.official.md.
+# Sections used: Conquerors of Wraeclast League, The Complete Six-Act Campaign, Player Changes (Trial / Spirits),
+# Endgame Changes, League Changes, Monster Changes, Quest Changes, UI/General, Bug Fixes (Campaign/Endgame/Leagues).
+# Companion to data/content/patch/1.0_changes.yaml (short per-change entries, ids p10-*): this file holds
+# topic-level entries (ids p10e-*) that group everything the notes say about one system and — just as
+# important — what they do NOT say (names, numbers, rewards), so the assistant does not invent them.
+# confidence: verified = the claim is quoted/paraphrased from the official notes; anything else is labelled.
+# Written 2026-12-08 (pre-launch; 1.0 launches 2026-12-11). Re-check after launch: game data (poe2db) will
+# name the league materials, factions and Act 5–6 bosses.
+
+# ---------------------------------------------------------------- CONQUERORS OF WRAECLAST (LEAGUE MECHANIC)
+- id: p10e-conquerors-campaign-varric
+  title: "Conquerors of Wraeclast in the campaign: Varric, supply caches, points of interest, battles"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Varric", "Conquerors of Wraeclast", "Conquerors league", "supply caches", "Варрик", "Завоеватели Рэкласта", "лига завоевателей"]
+  summary: "The league mechanic starts in the campaign: every campaign area has small supply caches guarded by monsters — kill the guards, take the cache, return to Varric to plan the next battle. Over 70 new points of interest across the campaign let you recruit troops and take on unique missions. In battles your recruited army fights the enemy army while you push into the enemy back line and kill their strongest fighters."
+  details: |
+    - Official: "join Varric and his mercenaries and conquer Wraeclast!"; "Rescue new allies, locate enemy fortifications, deploy your troops on the battlefield, and lead your army to victory."
+    - Troops: "Each unit has its own strengths and weaknesses, so choose your troops carefully." The notes give no unit names, unit stats, army size limits or how troops are paid for.
+    - Supply caches: "In each area throughout the campaign you will find small caches of supplies. Kill the monsters guarding them, grab them, and return to Varric to make your next battle plan." No numbers (supplies per cache, what supplies buy) are given.
+    - Points of interest: "over 70 new points of interest, offering opportunities to recruit troops and take on unique missions."
+    - Your role in battles: "support your army by pushing into the enemy's back line and taking down their strongest fighters" — the player still fights; the army is not fully automatic.
+    - NOT in the official notes: whether skipping caches/POIs hurts later endgame progress, rewards of individual missions, battle failure penalties. Say "unknown until launch" if asked.
+    - Endgame continuation: stronghold, factions, commanders, castle sieges — see p10e-conquerors-stronghold-factions, p10e-conquerors-commanders, p10e-conquerors-castle-sieges.
+  tags: ["1.0", league, conquerors, varric, campaign, troops, supply-cache, points-of-interest, battle]
+
+- id: p10e-conquerors-endgame-storyline
+  title: "Conquerors endgame storyline: stop the ancient Blood Lord; unlocks the global castle war"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Blood Lord", "endgame storyline", "Кровавый лорд", "Повелитель крови"]
+  summary: "The league adds a new endgame storyline: prevent the awakening of the ancient Blood Lord by rescuing allies, locating enemy fortifications and leading your army. Completing that storyline is the gate for the league's global feature — faction-wide castle sieges (100+ castles)."
+  details: |
+    - Official: "Explore the new endgame storyline and prevent the awakening of the ancient Blood Lord."
+    - Official gate: "there's also a new global feature available to everyone who has completed the endgame storyline" (the faction castle war, see p10e-conquerors-castle-sieges).
+    - NOT in the official notes: the Blood Lord's name, whether he is a fightable boss, the number of storyline steps, area levels, or rewards for finishing. Pre-release coverage names a vampire lord / Sanguar bloodline — unconfirmed (see the conflicts note in farm-1-0-castle-sieges).
+  tags: ["1.0", league, conquerors, storyline, blood-lord, endgame, castle]
+
+- id: p10e-conquerors-stronghold-factions
+  title: "Stronghold and the three factions (Conquerors of Wraeclast endgame)"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["stronghold", "factions", "faction choice", "оплот", "фракция", "фракции"]
+  summary: "In the endgame you establish a stronghold with Varric for your growing army and choose one of three factions; each faction has its own style of fortress and unique troops to recruit. Your faction is also your team in the global castle war."
+  details: |
+    - Official: "In the endgame, join Varric in establishing a stronghold for your growing army. Choose between three factions, each with its own style of fortress and unique troops to recruit."
+    - Official: "Team up with all the other players in your chosen faction to conquer Wraeclast!" — the faction choice decides which player-wide side you fight for in castle sieges.
+    - NOT in the official notes: faction names, which troops each faction has, whether the choice can be changed, stronghold upgrade costs or levels. Do not recommend a faction from the notes alone — there is nothing to compare yet.
+  tags: ["1.0", league, conquerors, stronghold, faction, fortress, troops]
+
+- id: p10e-conquerors-commanders
+  title: "Commanders: real-time delegated Atlas mapping with troops and Waystones"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["commanders", "commander", "delegated mapping", "командир", "командиры"]
+  summary: "Conquerors of Wraeclast adds a real-time endgame system that delegates Atlas progression to your own commanders: give a commander troops and Waystones and their army clears maps and collects the rewards for you."
+  details: |
+    - Official: "a new real-time endgame system that lets you delegate your Atlas progression to your own commanders. Assign your commander with troops and Waystones, and they'll send their army to clear maps and collect the rewards."
+    - "Real-time": it runs on a clock, not by you playing the map. Commanders consume Waystones (so Waystone sustain matters twice: for you and for them).
+    - NOT in the official notes: the number of commanders (GGG's 2026-11-12 announcement said up to 3 — not repeated in the patch notes), mission timers, reward size vs. playing the map yourself, whether Tablets can be given to them, whether commander-cleared maps award Atlas points (Core Atlas points come only from icon maps in the fortress and quest objectives, see p10-atlas-tree-75-points).
+    - Strategy note: farm-1-0-commanders-atlas.
+  tags: ["1.0", league, conquerors, commander, atlas, waystone, idle, troops]
+
+- id: p10e-conquerors-castle-sieges
+  title: "Castle sieges: 100+ castles per league, faction war, rarity bonus and special maps"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["castle siege", "castles", "siege", "faction war", "замки", "осада замков", "осада"]
+  summary: "After the endgame storyline, every player in a faction fights together for Wraeclast: over 100 castles can be sieged across the league. Capturing a castle from another faction gives benefits including increased item rarity and access to special maps with rewarding modifiers, and any castle held by your faction is a launching point for exploring the Atlas."
+  details: |
+    - Official: "There are over 100 castles to siege across the league. Capture a castle from another faction to gain various benefits, including increased item rarity and access to special maps with rewarding modifiers. In addition, any castle held by your faction can serve as a launching point for exploring the Atlas."
+    - Gate: available to "everyone who has completed the endgame storyline" (p10e-conquerors-endgame-storyline).
+    - Conquering castles also opens their treasury rooms (p10e-castle-treasury-loot).
+    - NOT in the official notes: how much rarity, how long a capture lasts, what the special maps' modifiers are, whether castles can be lost back, the name "Hunting Grounds" (press-release wording only).
+    - Strategy note: farm-1-0-castle-sieges.
+  tags: ["1.0", league, conquerors, castle, siege, faction, rarity, atlas]
+
+- id: p10e-castle-treasury-loot
+  title: "Castle treasury rooms: gold, items and the fracture-reforging material"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["treasury", "treasury room", "castle treasury", "reforging material", "казна", "сокровищница"]
+  summary: "Conquered castles reveal treasury rooms with piles of gold, useful items and often a new crafting material that reforges gear: it replaces unwanted modifiers with random fractured modifiers, which stay locked on the item even through other crafts."
+  details: |
+    - Official: "Conquer castles to uncover their treasury rooms. Alongside piles of gold and useful items, you'll often find a new type of crafting material that lets you reforge your gear, replacing unwanted modifiers with random fractured modifiers which are then locked onto the item even when doing other crafts."
+    - "often", not always; the replacement mods are random (you pick what to remove, not what you get — the notes do not say you can choose either).
+    - Fractured = locked: later Chaos/Annul/etc. cannot remove them. Desecrated mods "cannot be Fractured" (official, Item Changes).
+    - Forgemaster's Bench is NOT this material: the official notes only rename the 3-to-1 Reforging Bench to the Forgemaster's Bench (p10-forgemaster-workbench) and never link it to the league material.
+    - The material has no official name in the notes; fan names (Forgemarks, Infused Bloodvials) are unconfirmed (p10-forgemarks-bloodvials). Crafting detail: p10-reforging-fractured-mods.
+  tags: ["1.0", league, conquerors, castle, treasury, reforging, fractured, gold, crafting]
+
+- id: p10e-conquerors-challenges-variants
+  title: "Conquerors challenges and league variants: Lordsworn Armour Set, Totem Pole, HC/SSF"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Lordsworn Armour Set", "Conquerors Totem", "challenges", "челленджи", "испытания лиги"]
+  summary: "Completing 2, 4, 6 and 8 Conquerors challenges awards pieces of the Lordsworn Armour Set (cosmetic, only obtainable in this league); from the 1st challenge on each challenge gives a piece of the Conquerors of Wraeclast Totem hideout decoration. The league has Standard, Hardcore and SSF variants (private versions allowed); Hardcore deaths move to Standard Conquerors."
+  details: |
+    - Official: "Earn pieces of the Lordsworn Armour Set when you complete 2, 4, 6, and 8 challenges"; "These challenge rewards are only obtainable in this league."
+    - Totem Pole decoration "permanently showcases how many of the Conquerors of Wraeclast challenges you completed".
+    - Variants: Standard, Hardcore, Solo Self-Found; same core mechanics and items. HC is parented to its Standard equivalent.
+    - Early Access leagues: character creation closed at Full Release (p10-early-access-league-closed).
+    - The notes do not list the challenges themselves.
+  tags: ["1.0", league, conquerors, challenges, cosmetic, hardcore, ssf]
+
+# ---------------------------------------------------------------- ATLAS / WAYSTONES / TABLETS / MAPS
+- id: p10e-atlas-progression-1-0
+  title: "Atlas progression in 1.0: 75-point Core tree, points only from fortress icon maps and quests, no auto-completion"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Core Atlas Tree", "atlas points", "atlas progression", "очки атласа", "дерево атласа"]
+  summary: "1.0 rebuilds the Core Atlas Tree into far fewer nodes needing 75 points; points come only from maps with Icons in the fortress and from quest objectives (many more available than needed), and the 0.5 mechanics that completed fortress maps for you to grant points are removed. League Pinnacle Bosses give 3 points to their mechanic tree (was 6; Expedition unchanged)."
+  details: |
+    - Official: "The number of points required to fully allocate the new tree is 75"; GGG's intent: "most players completing it at approximately the same time as killing the Pinnacle boss of the fortress."
+    - Official: "Points for the Core Atlas Tree now only come from maps with Icons in the fortress or quest objectives ... the vast majority of these maps are optional."
+    - Official: "The previous mechanics that involved completing fortress maps for you in order to give you points have been removed" — the 0.5 trick of re-killing the Arbiter of Divinity / Origin Core to auto-complete regions (farm-atlas-rush-fortress-points, 0.5.5) no longer gives Core points. The bonuses from those maps stay available to do later.
+    - Difficulty: some nodes that increased difficulty are now multi-choice nodes, so the difficulty increases are optional.
+    - Mechanic trees: League Pinnacle Bosses award 3 Atlas Passive Points of their own tree (previously 6); Expedition is not affected (p10-pinnacle-atlas-points).
+    - Bug fixed: Atlas passives giving increased Chest and Strongbox Item Quantity had less effect than stated — they now work as written.
+    - NOT in the official notes: the list of new node names, how many icon maps exist, Tower changes.
+  tags: ["1.0", atlas, atlas-tree, atlas-points, fortress, endgame, breaking, progression]
+
+- id: p10e-waystones-tablets-maps
+  title: "Waystones, Tablets and maps in 1.0: what the official notes change (and don't)"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["waystones", "tablets", "precursor tablets", "unique maps", "вейстоуны", "таблетки"]
+  summary: "Official 1.0.0 map-system changes are small: Crisis Fragments and Origin Cradle/Spark no longer scale with the Tablet 'increased Waystones found' mod (Waystone-found on the Waystone still counts); six unique/special maps can now be failed; Ancient Modifiers no longer appear in City Biomes; Waystone popups show the area's monster level; commanders consume Waystones. No Waystone tier or Tablet crafting rework is listed."
+  details: |
+    - Fragments: "Ancient Crisis Fragment, Faded Crisis Fragment, Weathered Crisis Fragment, Origin Cradle, and Origin Spark" no longer scale with the increased-Waystones-found-in-Area Tablet modifier "but still scale with Waystone chance found on Waystones themselves" (p10-crisis-fragment-drops). Fragment farmers: put Waystone-found on the Waystone, not on the Tablet.
+    - Failable maps (cannot be repeated on death): The Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, The Patriarch Halls, The Matriarch Halls (p10-failable-maps).
+    - Ancient Modifiers no longer appear in City Biomes. The Immured Fury has a minimap icon before it spawns.
+    - UI: "Waystone item popups now display the monster level an area will have."
+    - League: Commanders take Waystones as input (p10e-conquerors-commanders); faction castles are launch points for the Atlas and captured castles unlock special maps (p10e-conquerors-castle-sieges).
+    - Bug fixes: hideouts on the Atlas could add mods to hidden maps (e.g. unrevealed Breach Cities) — fixed; reward-chest items from Atlas hideouts are now allocated to the map owner.
+    - NOT in the official notes (mirror only, unverified): lower random league-content spawn before using Waystones/Tablets (p10-league-spawn-transition); fewer Delirium Tablets from The Grand Mirror. Do not present these as 1.0 facts.
+  tags: ["1.0", waystone, tablet, map, crisis-fragment, unique-map, atlas, endgame]
+
+- id: p10e-precursor-beacon-reliquary-rewards
+  title: "Corrupted Precursor Beacon and Twilight Reliquary: more unique reward options"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Corrupted Precursor Beacon", "Twilight Reliquary", "of Unmaking", "foiled uniques"]
+  summary: "The Corrupted Precursor Beacon gets 48 new Unique reward options and adds Swords, Daggers and Traps as reward options; all weapon types can roll the 'of Unmaking' guaranteed modifier. The Twilight Reliquary can yield 2259 more foiled Unique item options."
+  details: |
+    - Official: "Added 48 new Unique item reward options to the Corrupted Precursor Beacon." / "Added Swords, Daggers and Traps as reward options for the Corrupted Precursor Beacon. Additionally all Weapon types have access to "of Unmaking" guaranteed modifier."
+    - Official: "Added 2259 more foiled Unique Item options that the Twilight Reliquary can yield." (More options = any single target is diluted.)
+    - Bug fixed: a Corrupted Precursor Beacon in a hideout on the Atlas could stop applying mods to surrounding maps until closed and re-opened.
+    - The notes give no drop rates or costs.
+  tags: ["1.0", precursor-beacon, twilight-reliquary, unique, foil, atlas, endgame]
+
+- id: p10e-atlas-master-options
+  title: "Doryani and Jado Atlas Master options in 1.0 (full list)"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Atlas Master", "Doryani", "Jado", "Secrets of the Azmeri", "Archaic Corruption", "Dam the River"]
+  summary: "Doryani: Dam the River also lets Azmeri Spirits Influence Rare Monsters; Archaic Corruption adds 13% chance to Corrupt an Essence an additional time; Head of the Snake / Stitch the Flesh wording only. Jado: Eastern Knowledge replaced by Secrets of the Azmeri; Stolen Relics' strongbox is now Ornate."
+  details: |
+    - Secrets of the Azmeri (replaces Eastern Knowledge): killing Possessed monsters Possesses you with one Non-Released Spirit for 0.5 s per 10 empowerment of the Azmeri Spirit; 50% reduced maximum empowerment of Azmeri Spirits; only one Spirit this way.
+    - Jado's Stolen Relics: the Strongbox is now an Ornate Strongbox, so the Intriguing Designs Atlas passive no longer disables it.
+    - Head of the Snake: "Players may not Revive during Pinnacle Boss Encounters" (description only). Stitch the Flesh: revives may not exceed 6 (description only).
+    - Bug fixes: Jado's "Ancient Activations" and Doryani's "Head of the Snake" now require maps to have a Powerful Map Boss.
+    - Short entry: p10-doryani-master-changes.
+  tags: ["1.0", atlas-master, doryani, jado, azmeri, essence, strongbox, atlas]
+
+# ---------------------------------------------------------------- PINNACLES / BOSSES
+- id: p10e-pinnacle-boss-changes
+  title: "Pinnacle and map boss changes in 1.0 (points, revives, Atziri, Abyss, bug fixes)"
+  category: boss
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["pinnacle changes", "boss changes 1.0", "изменения пинаклов", "изменения боссов"]
+  summary: "No pinnacle boss gets new HP/damage numbers in the official 1.0.0 notes. Changes: League Pinnacle Bosses give 3 Atlas points (was 6, Expedition excepted); no revives in Pinnacle encounters under Head of the Snake (wording); Atziri no longer grants extra Fate of the Vaal passives (bug); Abyss boss 'continue' buttons are clearer; several map-boss exploits/bugs fixed."
+  details: |
+    - Atlas points: League Pinnacle Bosses award 3 points of their tree (previously 6); Expedition not affected.
+    - Atziri: "Fixed a bug which could sometimes cause characters to gain more than the intended number of Fate of the Vaal Atlas Passives upon each defeat of Atziri." Atziri's Temple: doors could be walked through before a room was done / had mismatched blocking — fixed.
+    - Summoning Circle Runes now only spawn a checkpoint if the Summoning Circle checkpoint has been activated (League Changes; the notes do not say which mechanic).
+    - Abyss: buttons to continue the Abyss boss fight instead of ending it are "much more obvious"; Vessel of Kulemak's life bar could disappear — fixed.
+    - Vruun, Marshal of Xesht: the Clasped Hands he creates are now removed when he is defeated.
+    - Kingsmarch: after defeating The Aberration in the Ruins of Kingsmarch a quick-travel button returns you to the ship.
+    - Map bosses fixed: Syvora, Daughter of the Deep (Rugosa) on-death effect could stick Corrupted Bosses; Caedron, the Hyena Lord (Wetlands) invulnerability spot; Brakkus, the Juggernaut (Pit) killable from outside the arena; Razed Fields boss fight could start before entering the arena; Stone Circle extra bosses summoned before the animation ended; Delirium monsters/shards could spawn in boss arenas.
+    - Boss life bars could show the wrong name — fixed.
+    - NOT in the notes: Arbiter of Ash / Arbiter of Divinity / Xesht / Simulacrum stat changes, new pinnacle bosses for the league. Use boss entries in farming/bosses.yaml (and their stated patch) for fight details.
+  tags: ["1.0", pinnacle, boss, atziri, abyss, kulemak, atlas-points, bug-fix]
+
+# ---------------------------------------------------------------- EXISTING LEAGUE MECHANICS
+- id: p10e-abyss-changes
+  title: "Abyss in 1.0: Abyssal Omens scale with quantity, Void Omens not guaranteed, Lichborn-free exiles"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Abyssal Omens", "Amanamu's Void Omens", "Lament Portent Absent", "омены бездны"]
+  summary: "Amanamu's Void Omens now only have a chance to drop (previously 100%); all Abyssal Omens scale with quantity modifiers but have a lower base drop chance. Rogue Exiles can now appear near an Abyss without becoming Lichborn. Lament, Portent and Absent amulets are now weighted: Lament most common, Portent rarer, Absent rarest."
+  details: |
+    - Official (League Changes): "Amanamu's Void Omens now only have a chance to drop, rather than being 100% chance. All Abyssal Omens now scale with quantity modifiers but have a lower base chance to drop."
+    - Practical: low-quantity setups lose Abyssal Omen income; high item-quantity setups may recover it — the notes give no numbers, so the break-even is unknown.
+    - "Rogue Exiles are now able to be found near an Abyss without becoming Lichborn."
+    - Amanamu's Tithe support now grants an Abyssal Modifier for 20 s when you cull with supported skills (max 1), requires level 65 (Support Gem Changes).
+    - Fixes: Abyss Overrun spreading from the "Endless War" notable sometimes failed to appear; Vessel of Kulemak life bar; Guild Abyss Stash Tab left-click removal; the Abyss boss 'continue' buttons are much more obvious.
+  tags: ["1.0", abyss, omen, amanamu, rogue-exile, lichborn, quantity, farming, nerf]
+
+- id: p10e-delirium-ritual-changes
+  title: "Delirium and Ritual in 1.0: splinters drop during encounters, Chaotic Ritual Omens removed"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Simulacrum Splinter", "Omen of Chaotic Rarity", "Omen of Chaotic Quantity", "Omen of Chaotic Monsters", "Omen of Chaotic Effectiveness"]
+  summary: "Delirium: Simulacrum Splinter drops are no longer withheld until the end of Delirium encounters, and Delirium monsters/shards no longer spawn in boss arenas (bug fix). Ritual: Omen of Chaotic Rarity, Chaotic Quantity, Chaotic Monsters and Chaotic Effectiveness are no longer obtainable; the Contrition passive now applies its damage to all Ritual Altar skills (bug fix)."
+  details: |
+    - Delirium (official): "Simulacrum Splinter drops are no longer withheld until the end of Delirium Encounters." Fix: The Grand Mirror map objective showed "Kill all Rare Monsters" while the real objective is "Investigate the Grand Mirror".
+    - Ritual (official): the four Chaotic omens above "are no longer obtainable" — any 0.5 Ritual plan that bought/used them is dead.
+    - Ritual fix: "Invigorated Sacrifices: Contrition" was not applying the increased damage to all skills used by Ritual Altars (so Contrition altars are harder now). Petition Splinters in a remove-only Ritual Stash slot can be removed.
+    - Monster-side Azmeri/Wisp changes: p10-wisp-atlas-rework.
+    - NOT in the official notes (mirror only, unverified): fewer Delirium Tablets from The Grand Mirror / permanent-Delirium maps.
+  tags: ["1.0", delirium, simulacrum, splinter, ritual, omen, farming, breaking]
+
+- id: p10e-breach-expedition-changes
+  title: "Breach and Expedition in 1.0: Essence of the Breach quality, Dormant Burrower collision, points unchanged"
+  category: farming
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Essence of the Breach", "Grand Expeditions", "Dormant Burrower", "Hiveblood"]
+  summary: "Few Breach/Expedition changes: Essence of the Breach now applies +20% to Maximum Quality as a Fractured Modifier; Dormant Burrower objects in Grand Expeditions no longer block parts of the Sloughed Gully; Expedition keeps its pinnacle Atlas points (the 6->3 cut does not apply). Hideouts on the Atlas no longer add mods to unrevealed Breach Cities."
+  details: |
+    - Official (Item Changes): "Essence of the Breach now applies +20% to Maximum Quality as a Fractured Modifier." Combined with the new 50% item-quality hard cap (Item Changes).
+    - Official (League Changes): "The collision on the Dormant Burrower objects in Grand Expeditions has been removed so that they no longer block access to other parts of the area in the Sloughed Gully."
+    - Official (Endgame): pinnacle point cut "Expedition is not affected by this change."
+    - UI: Breach Hiveblood and gold notifications no longer overlap; Desecrated Breach Modifiers have new visuals.
+    - Fix: the Clasped Hands created by Vruun, Marshal of Xesht are now removed when Vruun is defeated.
+    - NOT in the official notes (mirror only, unverified): Runic Modifier rarity bonus reduced for Normal/Magic monsters (p10-league-content-nerfs).
+  tags: ["1.0", breach, expedition, essence, quality, fractured, farming]
+
+- id: p10e-azmeri-spirits-player-buffs
+  title: "Azmeri Spirit possession buffs on players reworked (Owl, Serpent, Primate, Bear, Boar, Ox, Wolf, Stag, Cat)"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Azmeri Spirits", "Spirit of the Owl", "Spirit of the Cat", "Spirit of the Stag", "Rite of Passage", "wisps", "виспы", "духи азмири"]
+  summary: "The Spirit buffs players get from Rite of Passage or other sources were rewritten; each now gives stats and periodically summons a spiritual animal. Example: Cat = 60% increased Evasion, 30% increased Crit chance, 10% Skill Speed, 5% Movement Speed; Stag = +3% all max elemental res, 10% Skill Speed, 5% Movement Speed, 20% damage as extra Lightning."
+  details: |
+    - Owl: 25% ES Recharge Rate, 30% increased Damage, 20% of Damage as extra Cold; summons a freezing/chilling cold tornado.
+    - Serpent: 20% of Damage as extra Chaos, 50% increased Poison magnitude, 30% increased Damage; spiritual snakes strike with poisoning chaos.
+    - Primate: 30% increased Minion Damage, +23% Chaos Resistance, +3% max Chaos Resistance; summons spiritual primates.
+    - Bear: 30% Life Regeneration Rate, 60% Stun Threshold, 60% Stun Buildup, 8% reduced damage taken; bear slams.
+    - Boar: 20% of Damage as extra Physical, 50% increased Bleed magnitude, 8% reduced damage taken; exploding boars that Aggravate Bleeding.
+    - Ox: 50% reduced Slowing Potency of debuffs on you, 60% increased Elemental Ailment Threshold and Armour, 8% reduced damage taken; ox stampede.
+    - Wolf: 10% Skill Speed, 5% Movement Speed, Break Armour equal to 10% of Hit damage; maiming wolf dash.
+    - Stag: +3% all max elemental res, 10% Skill Speed, 5% Movement Speed, 20% of Damage as extra Lightning; lightning bolts.
+    - Cat: 60% Evasion, 30% Crit chance, 10% Skill Speed, 5% Movement Speed; cats that hit low-life enemies hard.
+    - Atlas side (Spirit-releasing passives, Sacred Sap, Secrets of the Azmeri): p10-wisp-atlas-rework, p10e-atlas-master-options. Fixes: Spirit of the Fox no longer erases other Spirits; minimum empowerment no longer over-powers Released Spirits.
+  tags: ["1.0", azmeri, spirit, wisp, possession, buff, atlas, mechanic]
+
+- id: p10e-trial-of-the-sekhemas-changes
+  title: "Trial of the Sekhemas in 1.0: damage to Ward costs Honour, Rattlecage drops an Uncut Spirit Gem"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Trial of the Sekhemas", "Sekhemas", "Rattlecage", "Honour", "испытание сехем", "сехемы"]
+  summary: "In the Trial of the Sekhemas, damage dealt to Ward now causes Honour loss (Ward no longer shields Honour). Rattlecage, the Earthbreaker drops an Uncut Spirit Gem when first defeated. Rare monsters failing to spawn in Hourglass Trials is fixed."
+  details: |
+    - Official (Player Changes): "In the Trial of the Sekhemas, damage dealt to Ward now causes Honour loss."
+    - Official (Monster Changes): "Rattlecage, the Earthbreaker in the Trial of the Sekhemas now drops an Uncut Spirit Gem when first defeated." — a first-kill reward, not a farm.
+    - Fixes: rare monsters in Hourglass Trials; The Triskelion Reforged could be lost by cancelling the Dispel animation.
+    - Trial of Chaos and ascendancy-trial structure are not mentioned in the 1.0.0 notes.
+  tags: ["1.0", sekhemas, trial, ward, honour, rattlecage, spirit-gem, ascendancy]
+
+# ---------------------------------------------------------------- CAMPAIGN ACTS 5–6 / QUESTS
+- id: p10e-acts-5-6-bosses-rewards
+  title: "Acts 5 and 6: bosses and rewards — what the official notes say and what they don't"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Act 5", "Act 6", "Acts 5 and 6", "Oriath", "Benedictus", "акт 5", "акт 6", "пятый акт", "шестой акт"]
+  summary: "Acts 5 and 6 add 24 distinct areas, 18 new Unique Bosses, over 20 new Champion Rare encounters and 120+ new base item types (Act 5–6 art style); the story returns to a ravaged Oriath to end the Twilight Order and the Beast. The official notes name only one new campaign boss (Benedictus, First Herald of Utopia, in a bug fix) and list NO Act 5–6 quest rewards (passive points, ascendancy trials, resistances)."
+  details: |
+    - Official: "Return to an Oriath ravaged by countless disasters, make your way through the horrors that await and put an end to the Twilight Order and the Beast once and for all!"; "There are 24 distinct areas to explore in Acts 5 and 6 combined"; "18 new Unique Bosses and over 20 new Champion Rare encounters."
+    - Benedictus, First Herald of Utopia: "Fixed a progression block that could occur when respawning at a checkpoint immediately after defeating Benedictus" — the act/area is not stated.
+    - Rewards: the notes do not say what Acts 5–6 quests give, nor where the removed Interludes' rewards went ("Content from the interludes has been moved elsewhere in the game"). Do not invent passive-point or resistance rewards; say unknown until launch.
+    - Campaign XP: "Adjusted the experience gained throughout the campaign, in order to reduce cases of players becoming underlevelled."
+    - League: Conquerors supply caches and 70+ points of interest are spread through the campaign (p10e-conquerors-campaign-varric).
+    - Area levels / leveling: leveling/general.yaml (Act 5 levels from the wiki, Act 6 unpublished). Short entry: p10-campaign-acts-5-6.
+    - Other campaign fixes: The Bloated Miller's basic melee can now be blocked/parried; The Devourer's acid ground at arena entrances is visible; Deshar monster spawns near the Path of Mourning exit; Act 3 "Scrying Pool" map icon.
+  tags: ["1.0", campaign, act5, act6, oriath, boss, quest-reward, twilight-order]
+
+- id: p10e-quest-changes
+  title: "Quest changes in 1.0: Interlude quests disabled, Finding the Forge, Una, Audience with the King, gem reshaping"
+  category: league
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+  aliases: ["Interludes", "Finding the Forge", "Audience with the King", "Hooded One", "Una", "квесты", "интерлюдии"]
+  summary: "Interlude quests Recruit the Ezomytes, Recruit the Maraketh, Recruit the Vaal, Clearing the Way, Howling Winds and Siege of Oriath are disabled. Finding the Forge (Act 1) starts from Renly after healing the Hooded One in Clearfell; Una can be summoned into the Grim Tangle right after freeing the Hooded One. The Hooded One can now reshape skill/support gems into an uncut gem of the same type and level for gold."
+  details: |
+    - Early Access characters who were in the Interludes were moved to Kingsmarch (Act 4 town) to continue into Acts 5–6; EA characters with Endgame Town access keep it.
+    - Characters that had a Seven Pillars (Qimah) landmark bonus lost it (from Alima's Disgrace, could not be changed otherwise).
+    - Audience with the King: if you have not met Aoife when you loot your first Audience with the King, the quest now directs you to travel to Caer Tarth.
+    - Gem reshaping (Skill Changes): "The Hooded One can now reshape your skill and support gems in exchange for gold, turning them into an uncut gem of the matching type and level. Gems that cannot be crafted using an uncut gem cannot be reshaped." Gold cost not stated.
+    - First-kill reward: Rattlecage (Trial of the Sekhemas) drops an Uncut Spirit Gem (p10e-trial-of-the-sekhemas-changes).
+    - No quest reward values (passive points, respec points) changed in the notes.
+  tags: ["1.0", quest, interlude, campaign, hooded-one, uncut-gem, gold, early-access]

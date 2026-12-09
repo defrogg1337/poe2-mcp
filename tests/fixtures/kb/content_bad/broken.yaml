@@ -1,0 +1,63 @@
+# Fixture: one valid entry, several broken ones, and a YAML syntax error in the middle.
+- id: good-one
+  title: Good entry
+  category: mechanic
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: https://www.poe2wiki.net/wiki/Armour, kind: wiki}
+  summary: Armour reduces physical hit damage.
+  details: Armour applies to hits only.
+  tags: [armour]
+
+- id: Bad_ID
+  title: Bad id
+  category: mechanic
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: https://example.com, kind: wiki}]
+  summary: x
+  tags: [x]
+
+- id: weird-category
+  title: Weird category
+  category: tips
+  patch: "0.5"
+  confidence: sure
+  sources: [{url: https://example.com, kind: wiki}]
+  summary: x
+  tags: [x]
+
+- id: number-patch
+  title: Unquoted patch and odd source kind
+  category: mechanic
+  patch: 1.0
+  confidence: likely
+  sources: [{url: https://example.com, kind: forum}]
+  summary: Kept, with warnings.
+  details: ok
+  tags: [Mixed]
+
+- id: trap-without-rule
+  title: Trap missing its fields
+  category: trap
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: https://example.com, kind: wiki}]
+  summary: x
+  tags: [x]
+
+- id: broken-yaml
+  title: "unterminated
+  category: mechanic
+
+- just a string
+
+- id: good-one
+  title: Duplicate of the first id
+  category: mechanic
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: https://example.com, kind: wiki}]
+  summary: duplicate
+  tags: [x]

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "poe2": {
+      "command": "uv",
+      "args": ["run", "--directory", "<absolute path to this folder>", "poe2mcp"]
+    }
+  }
+}

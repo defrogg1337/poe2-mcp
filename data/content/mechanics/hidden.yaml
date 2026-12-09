@@ -1,0 +1,429 @@
+# Non-obvious PoE2 interactions and hidden numbers. Sources: poe2wiki.net (fetched 2026-12-08,
+# raw wikitext in data/raw/wiki/). Live patch 0.5.5h.
+
+- id: hid-leech-40k-cap
+  title: "Leech ignores hit damage above 40,000"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Leech", kind: wiki, date: "2026-06-03"}
+  summary: "For leech, a hit counts as at most 40,000 damage (damage types scaled down proportionally) - beyond that more damage does not raise leech, only leech % does."
+  tags: [leech, cap, hidden]
+
+- id: hid-leech-resistance
+  title: "Monsters have hidden leech resistance in late game"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Leech", kind: wiki, date: "2026-06-03"}
+  summary: "Hidden monster leech resistance at high monster levels reduces leech linearly; since 0.5.0 it starts later and is the same for all rarities."
+  tags: [leech, monster, hidden]
+
+- id: hid-leech-stops-unreserved
+  title: "Leech stops at unreserved maximum, not 'full life'"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Leech", kind: wiki, date: "2026-06-03"}
+    - {url: "https://www.poe2wiki.net/wiki/Reservation", kind: wiki, date: "2025-12-22"}
+  summary: "All leech instances are removed when the unreserved part of the resource is full (75% with 25% reserved; 150% with Couture of Crimson). With reservation the character is never 'on full life'."
+  tags: [leech, reservation, full life]
+
+- id: hid-instant-leech-split
+  title: "Instant leech splits the instance"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Leech", kind: wiki, date: "2026-06-03"}
+  summary: "20% instant leech of 1000: 200 at once, 800 over the remaining 0.8 s."
+  tags: [leech, instant]
+
+- id: hid-evasion-crit-recheck
+  title: "Evasion re-rolls against crits (downgrade)"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Evasion", kind: wiki, date: "2026-07-27"}
+    - {url: "https://www.poe2wiki.net/wiki/Critical_hit", kind: wiki, date: "2026-09-25"}
+  summary: "If an evadable hit lands and crits, evasion is checked again (plain RNG, no entropy); success turns the crit into a normal hit (Forced Outcome = reroll)."
+  tags: [evasion, crit, downgrade]
+
+- id: hid-entropy-shared
+  title: "Evasion entropy is shared by all attackers and resets after 3.33 s"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Evasion", kind: wiki, date: "2026-07-27"}
+  summary: "All monsters write to one entropy counter; after 100 ticks (3.33 s) without attacks it gets a new random start. Displayed evade chance is vs the average accuracy of a monster of your level."
+  tags: [evasion, entropy, display]
+
+- id: hid-armour-max-prevent
+  title: "Armour never prevents more than armour/10 against big hits"
+  category: hidden
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Armour", kind: wiki, date: "2026-09-12"}
+  summary: "Against a hit much larger than armour, at most armour/10 is prevented (1000 armour = ~100 damage max). Armour is weak against one-shots."
+  conflicts: "Depends on armour constant (10·D per wiki; 12·D variant claimed elsewhere, not found in read sources)."
+  tags: [armour, big hits, one-shot]
+
+- id: hid-armour-break-normal-x3
+  title: "Armour break is x3 vs normal and x2 vs magic monsters"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Armour_Break", kind: wiki, date: "2026-09-12"}
+  summary: "Armour break is tripled vs normal and doubled vs magic monsters; Fully Broken gives 20% increased physical damage taken only to non-players."
+  tags: [armour break, rarity]
+
+- id: hid-light-stun-adaptation
+  title: "Players gain 50% more light stun threshold per recent light stun"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Stun", kind: wiki, date: "2026-08-06"}
+  summary: "Each light stun in the last 4 s gives the player's light stun threshold +50% more; chance <15% discarded; light stun 0.53 s."
+  tags: [stun, light stun, threshold]
+
+- id: hid-monster-stun-multipliers
+  title: "Monster stun multipliers differ from player ones"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Stun", kind: wiki, date: "2026-08-06"}
+  summary: "Monsters: melee 33% more, physical 100% more stun (166% more combined). Player: 50% and 50% (125%). Since 0.2.0f monster elemental/chaos/ranged stun is further reduced."
+  tags: [stun, monster, physical, melee]
+
+- id: hid-ailment-threshold-not-life
+  title: "Monster ailment threshold ignores monster life"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Ailment", kind: wiki, date: "2026-05-14"}
+    - {url: "https://www.poe2wiki.net/wiki/Partying", kind: wiki, date: "2025-08-24"}
+  summary: "Monster ailment threshold and poise depend on level and rarity, not life; so party/mod life bonuses do not hinder stun/freeze."
+  tags: [ailment threshold, poise, party, monster]
+
+- id: hid-boss-freeze-diminish
+  title: "Bosses get harder to freeze after each freeze"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Freeze", kind: wiki, date: "2026-08-19"}
+  summary: "After each freeze (direct or via buildup) a boss's freeze threshold rises and slowly decays back; after a freeze buildup accumulates more slowly (0.1.0e)."
+  tags: [freeze, boss, diminishing]
+
+- id: hid-chill-rarity-after-cap
+  title: "Unique monsters max out at 25% chill"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Chill", kind: wiki, date: "2026-10-28"}
+    - {url: "https://www.poe2wiki.net/wiki/Slow", kind: wiki, date: "2026-06-19"}
+  summary: "Rarity slow penalty applies after the 50% cap: uniques effectively get 25% chill. Monsters cannot be slowed below 25% base speed; in a party slows get -10% effect per extra player (to -50%)."
+  tags: [chill, slow, unique, party]
+
+- id: hid-curse-level-gate
+  title: "Curses and exposure fail on much higher-level monsters"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Curse", kind: wiki, date: "2026-06-05"}
+  summary: "Curses/exposure do not apply to monsters significantly above the gem's level requirement - keep the gem levelled (the restriction disappears at high levels)."
+  tags: [curse, exposure, gem level]
+
+- id: hid-minion-level-bonus
+  title: "Minions get up to 50% more damage vs non-unique from skill level"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Minion", kind: wiki, date: "2026-09-13"}
+  summary: "Minions deal more hit and ailment damage to non-unique enemies: 3% at skill level 3 -> 50% at level 8."
+  tags: [minion, skill level, damage]
+
+- id: hid-minion-revive-diminishing
+  title: "Minion revive timer adds diminishing time per death"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Minion", kind: wiki, date: "2026-09-13"}
+  summary: "First death 7.5 s; then +3.75, +2.5, +1.875 s ... (cap 7.5 s). Minions that are too far away despawn and return at once. Max 255 permanent minions per type."
+  tags: [minion, revive, timer]
+
+- id: hid-granted-skills-no-spirit
+  title: "Item/ascendancy-granted persistent skills don't reserve spirit"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Spirit", kind: wiki, date: "2026-06-01"}
+  summary: "Persistent buffs and permanent minions granted by items (sceptres) or ascendancy do not reserve Spirit (confirmed by GGG on Discord)."
+  tags: [spirit, sceptre, granted skill]
+
+- id: hid-server-tick-cap
+  title: "Max ~30.3 actions per second (33 ms server frame)"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Skill_speed", kind: wiki, date: "2026-06-14"}
+  summary: "A non-channelled action happens at most once per 33 ms server frame; use times <0.033 s lose DPS although the tooltip does not show it."
+  tags: [skill speed, server tick, dps]
+
+- id: hid-ignite-reapply-gap
+  title: "Igniting ground re-ignites only after a ~0.25 s gap"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Ignite", kind: wiki, date: "2026-01-08"}
+  summary: "Ignited Ground and similar auras apply a normal ignite and reapply only after it expires plus ~0.25 s Flammability interval (since 0.4.0, previously infinite)."
+  tags: [ignite, ground, aura]
+
+- id: hid-impale-poison-explosion
+  title: "Extracting impale from a poisoned enemy explodes"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Impale", kind: wiki, date: "2026-12-06"}
+  summary: "Extracting Impale from a poisoned enemy instead causes an unscalable physical explosion in a 1.5 m radius (damage = stored)."
+  tags: [impale, poison, explosion]
+
+- id: hid-thorns-zero-crit
+  title: "Thorns has 0% base crit and ignores weapon/attack mods"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Thorns", kind: wiki, date: "2026-10-29"}
+  summary: "Thorns base crit chance is 0% - needs '+% Thorns Critical Hit Chance' (Briarpatch +25%). Retaliation triggers on blocked hits, not on evaded ones."
+  tags: [thorns, crit, block]
+
+- id: hid-dual-wield-crit
+  title: "Dual-wield combined hits crit if either hand crits"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Critical_hit", kind: wiki, date: "2026-09-25"}
+    - {url: "https://www.poe2wiki.net/wiki/Dual_wielding", kind: wiki, date: "2026-11-23"}
+  summary: "Skills hitting with both hands at once roll crit per hand; if one crits the whole hit counts as a crit, but the non-crit hand is not scaled."
+  tags: [dual wield, crit]
+
+- id: hid-monster-projectile-crit
+  title: "Monster multi-projectiles share one crit roll"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Critical_hit", kind: wiki, date: "2026-09-25"}
+  summary: "Projectiles of one monster skill use either all crit or none; for players and allies each projectile rolls separately."
+  tags: [crit, projectile, monster]
+
+- id: hid-cull-party
+  title: "Cull threshold uses single-player monster life"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Culling_strike", kind: wiki, date: "2026-06-01"}
+  summary: "Culling threshold uses the monster's single-player life - in a party the relative threshold is lower. Culling kills give no overkill."
+  tags: [culling, party]
+
+- id: hid-party-loot
+  title: "Party item bonuses"
+  category: hidden
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Partying", kind: wiki, date: "2025-08-24"}
+  summary: "In-game party table (controller UI, wiki): currency items and other items each +11% / +22% / +32% / +42% / +51% for 2-6 players; item rarity +0%. Monster life rises steeply (normal +50% per extra player, unique +100%)."
+  details: |
+    - Table (players in area 2/3/4/5/6): Currency +11/+22/+32/+42/+51%; Other Items same; Increased Item Rarity +0% at all sizes.
+    - Monster life: Normal +50/+100/+150/+200/+250%; Magic +60..+300%; Rare +80..+400%; Unique +100..+500%.
+    - Waystone drop chance is not affected by party size; waystones go to the map creator.
+    - Item-rarity mods only count for the player who lands the killing blow.
+  conflicts: "The same wiki page also quotes a pre-EA interview: ~100% more currency and ring/amulet drops and ~28% more items per party member ({{confirm}}). That is older and contradicts the in-game table; prefer the table."
+  tags: [party, loot, currency]
+
+- id: hid-buff-expiry-cap
+  title: "Buff expiry slowdown capped at 75%"
+  category: hidden
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Buff", kind: wiki, date: "2026-05-22"}
+  summary: "'Buffs on you expire slower' sources add up; cap 75% slower (x4 duration)."
+  tags: [buff, expiry, duration]
+
+- id: hid-guard-cap-ci
+  title: "Guard is capped at 200% of max life (2 with CI)"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Guard", kind: wiki, date: "2026-01-02"}
+  summary: "Guard cannot exceed 200% of max life - with Chaos Inoculation (1 life) max Guard is 2."
+  tags: [guard, chaos inoculation]
+
+- id: hid-support-attribute-limit
+  title: "Number of supports per colour is limited by attributes"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Gem", kind: wiki, date: "2026-09-22"}
+  summary: "Every 5 Str/Dex/Int allows 1 red/green/blue support across all skills (20/40/30 -> 4/8/6). If requirements are not met only that specific support is disabled."
+  tags: [support, attributes, colour]
+
+- id: hid-spirit-support-rank
+  title: "Spirit-reserving supports: one copy per rank across all skills"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Gem", kind: wiki, date: "2026-09-22"}
+  summary: "Supports that add Spirit reservation: one copy of each rank per character (Herbalism I once, but Herbalism II separately)."
+  tags: [support, spirit, herbalism]
+
+- id: hid-triggered-not-skill-use
+  title: "Triggered skills don't count as using a skill"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Skill", kind: wiki, date: "2026-07-07"}
+    - {url: "https://www.poe2wiki.net/wiki/Ancestral_Boost", kind: wiki, date: "2026-11-09"}
+  summary: "Triggered skills do not count as 'using a skill' (no 'if you've attacked/cast recently') and do not get Ancestral Boost."
+  tags: [trigger, skill use, meta]
+
+- id: hid-dodge-avoid-frames
+  title: "Dodge roll avoidance window is 52.9% of the roll"
+  category: hidden
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Dodge_roll", kind: wiki, date: "2026-09-18"}
+  summary: "Projectile/melee avoidance = first 529/1000 of the roll; roll distance scales with sqrt(movement speed); action speed speeds the animation, skill speed does not."
+  conflicts: "Numbers from LocalIdentity via PoEwiki Discord, not official."
+  tags: [dodge roll, iframes, movement speed]
+
+- id: hid-rage-hit-cooldown
+  title: "Rage on hit has a shared 0.5 s cooldown"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Rage", kind: wiki, date: "2026-12-06"}
+  summary: "All Rage-on-hit sources are combined and trigger at most once per 0.5 s; Rage and Darkness share one maximum."
+  tags: [rage, darkness, cooldown]
+
+- id: hid-recoup-full-resource
+  title: "Recoup keeps ticking at full resource"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Recoup", kind: wiki, date: "2026-06-07"}
+  summary: "Recoup continues even at full resource (unlike leech and flasks, which stop at maximum) - the excess is simply lost."
+  tags: [recoup, flask, leech]
+
+- id: hid-es-interrupt-not-life-loss
+  title: "What interrupts life recharge (Eternal Youth)"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+  summary: "With Eternal Youth, life recharge is interrupted only by direct life loss from damage; life loss over time (Grasping Wounds), life costs and sacrifice do not interrupt it."
+  tags: [eternal youth, recharge, life]
+
+- id: hid-chaos-es-priority-mixed
+  title: "Mixed hits apply chaos to ES first"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+  summary: "If a hit has several damage types, the chaos part is applied to ES first to maximise the doubled ES loss (GGG Viperesque)."
+  tags: [chaos, energy shield, mixed damage]
+
+- id: hid-block-stun-freeze
+  title: "Blocked hits still stun and build freeze"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Block", kind: wiki, date: "2026-10-07"}
+    - {url: "https://www.poe2wiki.net/wiki/Freeze", kind: wiki, date: "2026-08-19"}
+  summary: "Block negates damage but not stun (light stun, heavy buildup) or freeze buildup; blocking does not work while stunned/frozen."
+  tags: [block, stun, freeze]
+
+- id: hid-projectile-speed-no-range
+  title: "Projectile speed doesn't add range (community test)"
+  category: hidden
+  patch: "0.5"
+  confidence: unverified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Projectile", kind: wiki, date: "2026-10-15"}
+  summary: "Wiki test: Projectile Speed does not increase range in PoE2 (unlike PoE1)."
+  tags: [projectile, speed, range]
+
+- id: hid-exposure-penetration-below-zero
+  title: "Penetration is wasted once resistance is 0 or lower"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Resistance", kind: wiki, date: "2026-05-11"}
+    - {url: "https://www.poe2wiki.net/wiki/Exposure", kind: wiki, date: "2026-08-11"}
+  summary: "Penetration applies last and cannot lower resistance below 0% - if exposure/curses already brought it to 0, penetration is useless (except Leopold's Applause, down to -49%)."
+  tags: [penetration, exposure, resistance]
+
+- id: hid-overcap-vs-curses
+  title: "Overcapped resistance absorbs enemy curses/exposure"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Resistance", kind: wiki, date: "2026-05-11"}
+  summary: "Exposure and curses lower uncapped resistance: 150% fire with a 75% cap absorbs -40% without losing effective resistance."
+  tags: [resistance, overcap, curse, exposure]
+
+- id: hid-skill-cost-zero-vs-none
+  title: "Cost 0 vs no cost matters for added costs"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Cost", kind: wiki, date: "2026-09-27"}
+  summary: "Since 0.5.0 triggered, item-granted and default attacks have 0 mana cost (+cost mods like Archmage add cost to them); skills with no cost at all (Doom Blast) are unaffected."
+  tags: [cost, archmage, trigger]
+
+- id: hid-experience-effectiveness
+  title: "Monster Effectiveness gives XP and quantity"
+  category: hidden
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Effectiveness", kind: wiki, date: "2026-09-21"}
+    - {url: "https://www.poe2wiki.net/wiki/Experience", kind: wiki, date: "2026-11-30"}
+  summary: "Every 2% Effectiveness: +2% more toughness, +1% experience and +1% item quantity; experience is counted in 1% steps (10% and 11% both give 1.05x). Monsters 81+ give experience as level 80."
+  tags: [effectiveness, experience, quantity]

@@ -1,0 +1,77 @@
+# Real-shaped boss titles (data/content/farming/bosses.yaml) for name matching (S7).
+- id: boss-arbiter-of-divinity
+  title: Arbiter of Divinity (Fortress apex pinnacle, 0.5)
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://example.com/aod", kind: guide}]
+  summary: Apex pinnacle.
+  tags: [arbiter, divinity, fortress, pinnacle]
+  tier: pinnacle
+  entry: Origin Core used at the Origin Tower.
+  requirements: {min_dps: 1000000, resists_capped: true, other: ["community: 6000+ life or ~12000 ES"]}
+
+- id: boss-arbiter-of-ash
+  title: Arbiter of Ash (Burning Monolith, now inside the Fortress)
+  category: boss
+  patch: "0.5"
+  confidence: verified
+  sources: [{url: "https://www.switchbladegaming.com/arbiter/", kind: guide}]
+  summary: Fire pinnacle.
+  tags: [arbiter, ash, crisis-fragment, pinnacle]
+  tier: pinnacle
+  entry: "Ancient + Faded + Weathered Crisis Fragment into the Burning Monolith. Quest fragments in two Enigma chambers."
+  requirements:
+    min_dps: 1000000
+    resists_capped: true
+    other: ["min_dps is a community heuristic (Switchblade Gaming)", "community: 5000+ life or ~10000 ES"]
+  dangerous_mechanics: ["Flame Seed: leave the ring"]
+
+- id: boss-xesht-we-that-are-one
+  title: Xesht, We That Are One (Breach pinnacle)
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://example.com/xesht", kind: guide}]
+  summary: Breach pinnacle.
+  tags: [breach, xesht, pinnacle, tul, esh, xoph]
+  tier: pinnacle
+  entry: "0.5: key from defeating Tul and Esh. Older route: 300 Breach Splinters -> Breachstone."
+  requirements: {min_dps: 500000, resists_capped: true, other: ["community: 4000+ life or ~8000 ES"]}
+  dangerous_mechanics: ["Crushing Fists"]
+
+- id: boss-tul-esh-vruun
+  title: "Breach 0.5 bosses: Tul and Esh (Breach Fortress), Vruun, Marshal of Xesht"
+  category: boss
+  patch: "0.5"
+  confidence: verified
+  sources: [{url: "https://example.com/tul", kind: patchnotes}]
+  summary: Breach map bosses.
+  tags: [breach, tul, esh, vruun, key]
+  tier: map_boss
+  entry: Breach Fortress.
+  requirements: {resists_capped: true}
+
+- id: boss-king-in-the-mists
+  title: The King in the Mists (Ritual, gate to the Bodach)
+  category: boss
+  patch: "0.5"
+  confidence: likely
+  sources: [{url: "https://example.com/king", kind: guide}]
+  summary: Ritual pinnacle gate.
+  tags: [ritual, king-in-the-mists, pinnacle]
+  tier: pinnacle
+  entry: "Repeatable: 5x Call of the Shadows"
+  requirements: {min_dps: 1000000, resists_capped: true, other: ["community: 5000+ life or ~10000 ES"]}
+
+- id: boss-queen-in-the-mists
+  title: The Queen in the Mists (Ritual, Atlas-node unlock)
+  category: boss
+  patch: "0.5"
+  confidence: unverified
+  sources: [{url: "https://example.com/queen", kind: guide}]
+  summary: Ritual map boss.
+  tags: [ritual, queen-in-the-mists, mists]
+  tier: map_boss
+  entry: Allocate the Ritual Atlas node.
+  requirements: {}

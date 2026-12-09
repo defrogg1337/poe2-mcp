@@ -1,0 +1,16 @@
+Item Class: Life Flasks
+Rarity: Magic
+Concentrated Ultimate Life Flask of the Medic
+--------
+Recovers 1160 Life over 4.00 Seconds
+Consumes 10 of 75 Charges on use
+Currently has 75 Charges
+--------
+Requires: Level 60
+--------
+Item Level: 70
+--------
+40% increased Amount Recovered
+Removes Bleeding when used
+--------
+Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters.

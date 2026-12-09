@@ -1,0 +1,1219 @@
+# Core PoE2 mechanics: formulas, calculation order, caps. Sources: poe2wiki.net (fetched 2026-12-08,
+# raw wikitext in data/raw/wiki/). Live patch 0.5.5h. 1.0 patch notes were NOT found on the official
+# forum as of 2026-12-08 (patch-notes forum lists up to 0.5.5h), so 1.0 entries are 'unverified'.
+
+- id: mech-armour-formula
+  title: "Armour damage reduction formula"
+  category: mechanic
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Armour", kind: wiki, date: "2026-09-12"}
+  summary: "DR = A / (A + 10*D) vs the physical damage of a hit; cap 90%; minimum 1 damage; does not apply to DoT."
+  details: |
+    - DR(A, D) = A / (A + 10 * D), A = armour, D = raw physical hit damage.
+    - Required armour: A = DR * 10 * D / (1 - DR).
+    - Rules of thumb (wiki): 33% needs 5x damage, 50% -> 10x, 66% -> 20x, 75% -> 30x, 90% -> 90x.
+    - Vs huge hits armour never prevents more than armour/10 damage.
+    - Cap: 90% total physical damage reduction (also 90% for elemental/chaos when armour applies to them via e.g. Blackbraid, Doryani's Prototype — computed independently per type).
+    - Armour only vs hits; cannot reduce a hit below 1 (0.4.0).
+    - 0.1.1: armour made ~15% more effective. 0.2.0: monster armour -30%.
+  conflicts: "Wiki formula A/(A+10·D) cites a pre-0.1.1 video and the section is tagged {{update}} for 0.1.1 changes. Preliminary research claimed a 12·D variant; no source read here states 12·D. Treat constant 10 as current wiki value, not dev-confirmed."
+  tags: [armour, formula, physical, damage reduction, cap]
+
+- id: mech-armour-break
+  title: "Armour Break and Fully Broken Armour"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Armour_Break", kind: wiki, date: "2026-09-12"}
+  summary: "Armour Break lowers armour for 12 s; at 0 the target has Fully Broken Armour and takes 20% increased physical damage from hits."
+  details: |
+    - Debuff 12 s (4 s on players). At 0 armour -> Fully Broken Armour 12 s (4 s on players); no further break while fully broken.
+    - Fully Broken Armour on non-players: 20% increased physical damage taken from hits (not on players since 0.2.0e).
+    - Break amount x3 vs Normal, x2 vs Magic monsters.
+    - Warbringer Imploding Impacts: break below 0 down to -original armour; negative armour becomes a damage multiplier.
+  tags: [armour break, debuff, physical]
+
+- id: trap-armour-applies-dot
+  title: "Armour never reduces damage over time (including bleed)"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Armour", kind: wiki, date: "2026-09-12"}
+  summary: "Armour only works against hits; Bleeding is not reduced by it. Only '#% additional Physical Damage Reduction' mitigates both physical hits and physical DoT. Same principle as PoE1."
+  details: |
+    - Armour never mitigates DoT; bleed is computed from pre-mitigation hit damage.
+    - '#% additional Physical Damage Reduction' mitigates both hits and DoT.
+    - Max physical damage reduction from all sources: 90%. Armour cannot reduce a hit below 1 damage (0.4.0).
+    - Moved from traps.yaml: PoE1 armour does not reduce bleed either, so this is not a PoE1->PoE2 trap.
+  tags: [armour, bleed, physical, dot, damage reduction]
+
+- id: mech-evasion-formula
+  title: "Evasion / chance to hit formula"
+  category: mechanic
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Evasion", kind: wiki, date: "2026-07-27"}
+    - {url: "https://www.poe2wiki.net/wiki/Accuracy", kind: wiki, date: "2025-12-20"}
+  summary: "Chance to hit = 1.25*100*Acc / (Acc + 0.3*Eva); minimum 5%, evade chance cap 95%."
+  details: |
+    - Uncapped chance to hit = Acc * 1.25 * 100 / (Acc + Eva * 0.3).
+    - Hit chance min 5% (evade max 95%). Can exceed 100% only via Amazon 'Critical Strike' notable (max 125%).
+    - 'Can't be Evaded'/'Always Hit' -> 100%. 'Cannot Evade' (Bramblejack), Pinned and Parried targets can't evade.
+    - Blind: -20% evasion and accuracy. Maim: -15% evasion, -30% movement speed.
+    - Character sheet evade % uses average monster accuracy at your level.
+  conflicts: "Formula sourced from a Reddit comment (cited by wiki), not official patch notes."
+  tags: [evasion, accuracy, formula, hit chance]
+
+- id: mech-evasion-entropy
+  title: "Evasion entropy algorithm"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Evasion", kind: wiki, date: "2026-07-27"}
+  summary: "Entropy: counter + attacker's chance to hit; >=100 means a hit (then -100). Reset after 100 server ticks (3.33 s)."
+  details: |
+    1. If first attack or > 100 server ticks (3.33 s) since last attempted hit: entropy = random 0-99.
+    2. entropy += attacker chance to hit (integer %).
+    3. entropy < 100 -> evade; else hit and entropy -= 100.
+    - All attackers share one entropy value on the defender.
+    - Crit downgrade re-check (evasion roll again on a crit) is independent and doesn't change entropy.
+    - Works against all enemy hits (attacks and spells) except boss red-flash skills (0.3.0).
+  tags: [evasion, entropy]
+
+- id: mech-deflection
+  title: "Deflection formula"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Deflection", kind: wiki, date: "2026-08-31"}
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+  summary: "Deflect chance = 150% * (1 - A/(A + 0.12*D)), cap 95%; also works against boss red-flash attacks."
+  details: |
+    - Formula from 0.5.0 patch note: chance = 150 * (1 - A/(A + 0.12*D)), A = attacker accuracy, D = deflection rating; capped 95%.
+    - Most deflection rating sources scale with evasion rating.
+    - Unlike evasion, works vs red-flash boss attacks.
+    - Applied after damage-taken modifiers; still applies for ailment calculation (Receiving damage page).
+    - Tailwind: +1% damage prevented from deflected hits per stack; 10 stacks -> deflection prevents 50%.
+  tags: [deflection, defence, evasion, formula]
+
+- id: mech-energy-shield-recharge
+  title: "Energy Shield recharge"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Energy_Shield", kind: wiki, date: "2026-01-16"}
+  summary: "ES recharges at 12.5% of maximum per second after 4 s without losing ES/life; delay = 400/(100+r)."
+  details: |
+    - Recharge starts if no life or ES lost for the delay (default 4 s); rate 12.5% of max ES per second.
+    - Delay = 400 / (100 + r) seconds, r = sum of '% faster start of Energy Shield Recharge' (100% -> 2 s).
+    - Any damage to life or ES restarts the delay (unless 'cannot be interrupted', e.g. Energy Barrier).
+    - Recharge is recovery but not regeneration; other recovery doesn't interact.
+    - Eternal Youth keystone / Tetzlapokal's Desire: life recharges at the same 12.5%/4 s, using ES recharge modifiers.
+    - ES is applied after all mitigation; it is depleted before life.
+  tags: [energy shield, es, recharge, formula]
+
+- id: mech-es-chaos-double
+  title: "Chaos vs Energy Shield"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Energy_Shield", kind: wiki, date: "2026-01-16"}
+    - {url: "https://www.poe2wiki.net/wiki/Chaos", kind: wiki, date: "2025-11-11"}
+  summary: "Chaos damage removes ES at 2x rate; Bleeding and Poison bypass ES and hit life."
+  details: |
+    - Chaos damage removes 2x ES compared to its value; doesn't increase life/mana removed.
+    - Bleeding and Poison DoT bypass ES; bleed also cannot be redirected to mana (MoM).
+    - Chaos Inoculation: immunity to chaos damage.
+  tags: [chaos, energy shield, poison, bleed]
+
+- id: mech-block
+  title: "Block rules"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Block", kind: wiki, date: "2026-10-07"}
+  summary: "Block negates all damage of a hit; hits only; base maximum 50%; red-flash hits cannot be blocked."
+  details: |
+    - Only hits (incl. self-hits); no effect vs DoT or life loss.
+    - Base max block chance 50% for players/minions/monsters (0.3.0, was 75%).
+    - Any non-unblockable (red flash) hit can be blocked since 0.3.0 (not just strikes/projectiles).
+    - Blocked hits still can stun (light stun chance, heavy buildup) and freeze buildup.
+    - Can't block while stunned or frozen.
+    - 'You take #% of damage from Blocked Hits' applies to active and passive block.
+  tags: [block, shield, cap]
+
+- id: mech-active-block
+  title: "Active block: Raise Shield and Parry"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Block", kind: wiki, date: "2026-10-07"}
+    - {url: "https://www.poe2wiki.net/wiki/Parry", kind: wiki, date: "2026-09-23"}
+  summary: "Active block is 100% directional block and builds the player's Heavy Stun meter; a full meter = 3 s stun."
+  details: |
+    - Raise Shield (armoured shields), Parry (bucklers, or one-handed sword in off-hand when dual wielding): directional guaranteed block of non-unblockable hits from the front.
+    - Builds player Heavy Stun meter; full -> active block cancelled, 3 s heavy stun. Bar decays after 2 s of not actively blocking.
+    - Parry: moves at 25% speed while channelling, 1 m range for strikes, 1.5 m for projectiles; light stun immune while active. Counter applies Parried (2 s): 50% more attack damage taken, cannot evade.
+    - Hits actively blocked still roll evasion; if 'evaded', no heavy stun buildup.
+  tags: [block, parry, raise shield, heavy stun, buckler]
+
+- id: mech-resistance-formula
+  title: "Resistances, caps, penetration order"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Resistance", kind: wiki, date: "2026-05-11"}
+    - {url: "https://www.poe2wiki.net/wiki/Penetration", kind: wiki, date: "2025-12-22"}
+  summary: "Damage = D*(100-R)/100; cap 75% (hard cap 90%); penetration applies after exposure/curses and not below 0%."
+  details: |
+    - Fire, cold, lightning, chaos resistances; 'elemental resistances' excludes chaos.
+    - Default max 75%, can be raised to hard cap 90%. Negative values increase damage taken.
+    - Exposure and curses reduce uncapped resistance (overcap absorbs them).
+    - Penetration applies last, to the effective value; does nothing at <=0% resistance.
+    - 'Ignore resistance' treats it as 0% and ignores further modifications.
+    - Inverted resistance (Rakiata's Flow) multiplies by -1.
+    - Physical has no resistance (physical damage reduction instead; Overwhelm ignores it, not below 0).
+  tags: [resistance, cap, penetration, exposure]
+
+- id: mech-res-penalty-table
+  title: "Elemental resistance penalties by progression (0.5)"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Resistance", kind: wiki, date: "2026-05-11"}
+  summary: "Act2 −10, Act3 −20, Act4 −30, Interlude 54-59 −40, 60-64 −50, area level 65+ −60%."
+  details: |
+    Quest resist rewards (0.5): +10% cold (Act 1 Beira), +10% lightning (Act 2), +10% fire (Act 3), +5% each from Act 4 tattoos, +5% all elemental (Interlude 2 Seven Pillars choice).
+  tags: [resistance, penalty, campaign, endgame]
+
+- id: mech-res-penalty-1-0
+  title: "1.0: campaign restructure may change resistance penalty breakpoints"
+  category: mechanic
+  patch: "1.0"
+  confidence: unverified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Full_release", kind: wiki, date: "2026-12-05"}
+  summary: "1.0 removes Interludes and adds Acts 5-6, so the resistance penalty table (keyed to Interludes) will almost certainly change; exact values unknown — the penalty is not in official 1.0.0 notes."
+  details: |
+    - Full release page: Acts 5 and 6 added, Interludes removed (11 Dec 2026); confirmed by the official 1.0.0 notes (pathofexile2.com post 683).
+    - The 0.5 penalty table uses Interlude area levels; the official 1.0.0 notes (published 2026-12-08) do not mention resistance penalties, so 1.0 values remain unpublished. poe2wiki's Act page implies -10% per act (Act 5 -40%, Act 6 -50%, -60% endgame) — unverified.
+  tags: [resistance, penalty, 1.0, campaign]
+
+- id: mech-penetration-exposure
+  title: "Exposure"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Exposure", kind: wiki, date: "2026-08-11"}
+  summary: "Exposure lowers all elemental resistances (default -20% for 4 s), can push them negative; weaker on stronger enemies."
+  details: |
+    - Default -20% for 4 s (Resistance page); stacks with curses (e.g. Elemental Weakness).
+    - 15% less effect on Magic, 30% less on Rare, 50% less on Unique.
+    - Cannot be applied to monsters much higher than skill level requirement.
+    - Penetration only works on positive resistances (Leopold's Applause exception down to -49%).
+  tags: [exposure, resistance, debuff]
+
+- id: mech-receiving-damage-order
+  title: "Order of operations when receiving a hit"
+  category: mechanic
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+  summary: "Avoidance (movement, dodge roll i-frames, evasion) -> damage calculation -> damage taken as -> immunities -> DR -> resistances -> damage taken -> deflection -> stun/ailment thresholds -> block -> resources."
+  details: |
+    1. Avoid hit: movement, dodge roll avoidance frames, projectile avoidance, evasion. Only these prevent on-hit effects.
+    2. 'Before being hit' effects.
+    3. Attacker damage: flat (base + added) -> conversion (skill step, then global step) -> increased (additive) and more (multiplicative) -> crit (evasion re-check may downgrade) -> roll in range (lucky/unlucky) -> double/triple damage.
+    4. 'Cannot take X damage'.
+    5. Damage taken as (shift, once, simultaneous).
+    6. Mitigation: cannot take (again) -> immunities -> damage avoidance -> damage reduction (armour etc., before resistances, per type) -> resistances (exposure, then penetration).
+    7. Damage taken modifiers: flat, then increased/reduced sum, then more/less.
+    8. Deflection.
+    9. Stun, pin, ailment buildup rolled from damage here.
+    10. Block (prevents damage and most on-hit effects; not stun/freeze).
+    11. Final damage -> resources (see mech-damage-to-resources).
+  conflicts: "Page has an {{update}} banner: adapted from PoE1 wiki, order may need re-testing."
+  tags: [order of operations, damage taken, mitigation, defence]
+
+- id: mech-damage-to-resources
+  title: "Order damage is taken from resources"
+  category: mechanic
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+    - {url: "https://www.poe2wiki.net/wiki/Runic_Ward", kind: wiki, date: "2026-06-06"}
+  summary: "Redirection (Loyalty) -> Guard-like buffs -> ES -> % to mana (MoM) -> life loss prevention -> life -> (Runic Ward below 1 life)."
+  details: |
+    1. Damage redirection to other entities (each unique effect multiplicative, same stat additive).
+    2. Buffs that absorb 'before life/ES' (Guard, Sorcery Ward).
+    3. Energy shield (chaos 2x; bleed/poison bypass).
+    4. Mind over Matter style % to mana.
+    5. Life loss prevention (multiplicative between sources), e.g. Grasping Wounds delays life loss over 4 s.
+    6. Life. Then Runic Ward absorbs damage that would drop life below 1.
+    7. 'Avoid death from hits' effects leave 1 life; cannot stop DoT or instant death.
+  tags: [energy shield, guard, mind over matter, runic ward, life]
+
+- id: mech-increased-more
+  title: "Increased vs more modifiers"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+  summary: "All increased/reduced add into one multiplier; each more/less multiplies separately."
+  details: |
+    - Example: 50% inc fire + 10% inc spell on a fire spell -> x1.6 fire.
+    - More/less from the same source scale within source (10% more per stage at 5 stages = 50% more).
+    - Min/max damage modifiers (Heft) apply after conversion.
+  tags: [increased, more, scaling, damage]
+
+- id: mech-conversion
+  title: "Damage conversion (two-step)"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Damage_conversion", kind: wiki, date: "2026-06-18"}
+  summary: "Step 1 = skill conversion, step 2 = global conversion (items, passives, supports) of the remainder; converted damage is scaled only by its new type."
+  details: |
+    - Applied after flat damage is summed, before increased/more.
+    - Any type to any type, no ordering; cannot convert a type into itself.
+    - Example: skill 80% phys->fire, Avatar of Fire 75%: 100 phys -> 80 fire + 20 phys -> 95 fire + 5 phys.
+    - Overconversion >100% in a step is normalised proportionally (100% cold + 50% fire -> 67/33).
+    - Item base hidden conversion (Smithing Hammer) happens before local mods.
+    - Does not apply to damage over time.
+  tags: [conversion, damage, fire, physical]
+
+- id: mech-gain-as-extra
+  title: "Gain as extra damage"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Damage_conversion", kind: wiki, date: "2026-06-18"}
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+  summary: "Gain as extra uses base damage, before increased/more; additive within a step, step 1 x step 2 multiplicative; can gain damage of the same type."
+  details: |
+    - 'Gain 20% of Damage as extra Fire' on 50 phys + 50 fire -> 50 phys + 70 fire (non-recursive).
+    - Skill-inherent gain (Flame Breath, Eye of Winter) = step 1; Extraction, Archmage, Mana Tempest, Infernal Cry = step 2 (tested 0.5).
+    - Embitter applies to both steps.
+  tags: [gain as extra, conversion, extra damage]
+
+- id: mech-crit-check
+  title: "Critical hit roll"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Critical_hit", kind: wiki, date: "2026-09-25"}
+  summary: "Crit is rolled once per skill use (0-99.99); all hits of that use crit or none do."
+  details: |
+    - Exceptions: Sustained skills roll per hit; Channelling per cast interval; player/ally multi-projectile skills roll per projectile (monster projectiles share one roll).
+    - Lucky crit: two rolls keep better; unlucky keep worse.
+    - Forced Outcome (Inevitable Critical Hits): reroll failures, each reroll 30% less crit bonus (additive), auto-crit after 4 fails.
+    - Bifurcated: two independent checks, bonus applied twice if both succeed.
+    - Additional base crit (Critical Weakness etc.) is added before increased/more.
+    - Prevent-crit effects (Resolute Technique) override always-crit.
+    - Unarmed base crit 5%; spells have base crit on the gem; minions have their own crit.
+  conflicts: "Per-projectile rolls (player/ally multi-projectile skills) UNVERIFIED: the wiki's only source is a community post, not GGG; no PoE2 dev post or patch note found. Source: https://x.com/empyriangaming/status/1863700977091744102 (cited by wiki Critical hit, rev 2026-09-25). The once-per-use rule cites a 2012 PoE1 Mark_GGG post."
+  tags: [crit, critical hit, roll, lucky, projectile]
+
+- id: mech-crit-damage-bonus
+  title: "Critical damage bonus"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Critical_hit", kind: wiki, date: "2026-09-25"}
+  summary: "Base crit damage bonus +100% (players and minions); monsters get 40% less bonus. Flat + first, then increased/more."
+  details: |
+    - Flat '+#% to Critical Damage Bonus' added to base 100%, then increased/more applied.
+    - Weapon crit bonus mods (and Soul Core of Ticaba on weapon) are local.
+    - Defence: 'Take #% reduced Extra Damage from Critical Hits', 'Hits against you have #% reduced Critical Damage Bonus'.
+  tags: [crit, critical damage bonus, multiplier]
+
+- id: mech-luck
+  title: "Lucky / unlucky"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Luck", kind: wiki, date: "2026-05-18"}
+  summary: "Lucky: roll twice, take the better. Binary chance: 2p - p^2; damage range expectation: (min+2*max)/3."
+  details: |
+    - Unlucky binary: p^2; unlucky damage EV (2·min+max)/3.
+    - Lucky damage bonus = range/(6·average); 0 min damage -> +33%.
+    - Lucky and unlucky on the same thing cancel.
+    - Lucky 'damage' only affects hit damage rolls, not ailment rolls, accuracy or crit.
+  tags: [lucky, unlucky, luck, formula]
+
+- id: mech-accuracy
+  title: "Accuracy sources and distance penalty"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Accuracy", kind: wiki, date: "2025-12-20"}
+  summary: "+6 accuracy per level and +6 per Dex; player attacks lose up to 90% less accuracy at 9 m (linear from 2 m)."
+  details: |
+    - Spells don't use accuracy; player minions always hit.
+    - Distance penalty: none <=2 m, linear to 90% less at >=9 m (0.3.0). Enemies have none (unless Tactician's Stay Light, Use Cover / Vigilant View).
+    - Accuracy also opposes deflection.
+  tags: [accuracy, distance, dexterity]
+
+- id: mech-light-stun
+  title: "Light stun"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Stun", kind: wiki, date: "2026-08-06"}
+  summary: "Light stun chance = hit damage / target max life (100% when damage = max life); <15% is discarded; 0.53 s."
+  details: |
+    - Player stun threshold base = maximum life.
+    - Players get 50% more light stun threshold per light stun suffered in past 4 s.
+    - Blocked hits can still light stun.
+    - Player physical and melee: each 50% more light stun chance (multiplicative). Monsters: melee 33% more, physical 100% more.
+    - Dodge roll grants stun resistance; Unwavering Stance: immune to light stun, no dodge roll.
+  tags: [stun, light stun, threshold]
+
+- id: mech-heavy-stun
+  title: "Heavy stun"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Stun", kind: wiki, date: "2026-08-06"}
+  summary: "All non-cold hit damage builds Heavy Stun; a full meter gives a long stun (immobilised)."
+  details: |
+    - Cold damage builds freeze/chill instead of heavy stun.
+    - Physical and player melee: 50% more buildup each (125% more combined).
+    - Daze: 50% more stun buildup. Pinned also light-stuns.
+    - Buildup decays after a period without buildup; harder to re-stun after a heavy stun.
+    - Player minions can't be heavy stunned unless specified.
+    - Players only accumulate heavy stun while actively blocking, on a mount (decays after 2 s), or hit while sprinting (knocked down). Player heavy stun = 3 s; can't evade or block during it.
+  tags: [stun, heavy stun, buildup]
+
+- id: mech-primed
+  title: "Primed for Stun / Freeze / Pin / Electrocution thresholds"
+  category: mechanic
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Primed", kind: wiki, date: "2026-09-14"}
+    - {url: "https://www.poe2wiki.net/wiki/Stun", kind: wiki, date: "2026-08-06"}
+    - {url: "https://www.poe2wiki.net/wiki/Electrocute", kind: wiki, date: "2025-12-16"}
+  summary: "Primed: an enemy with buildup above the threshold (40% for normal monsters) is instantly affected by Crushing Blows etc."
+  details: |
+    - Freeze/Pin: Normal 40%, Magic 50%, Rare 60%, Unique 70%.
+    - Electrocution: Normal 40%, Magic 50%, Rare 60%, Unique 70% (0.2.0 patch note).
+    - Stun: see conflict.
+    - Crushing Blows heavy-stun targets primed for stun.
+  conflicts: "Primed for Stun: Stun page says Normal 40 / Magic 50 / Rare 60 / Unique 70; Primed page says Normal 40 / Magic 60 / Rare 70 / Unique 80. Both wiki, different revisions."
+  tags: [primed, stun, freeze, pin, electrocute, crushing blows]
+
+- id: mech-ailment-threshold
+  title: "Ailment threshold and poise"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Ailment", kind: wiki, date: "2026-05-14"}
+  summary: "Player ailment threshold = 50% of max life; for monsters it depends on monster level (not life) and rarity."
+  details: |
+    - Player base ailment threshold = half of max life (0.2.0); some mods add ES/mana based threshold.
+    - Monster ailment threshold and poise (for freeze, electrocute, pin, stun) scale with monster level, with rarity multipliers; independent of monster life (values from game files via LocalIdentity).
+    - T1 waystone monsters level 65, T16 level 80; magic/rare +1, bosses +2.
+    - Chill always applies if above minimum; poison and bleed use explicit chance.
+    - Chance to inflict is multiplicative with target's avoid chance; 100% avoid blocks even ground effects.
+  tags: [ailment, threshold, poise, monster level]
+
+- id: mech-ignite
+  title: "Ignite"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Ignite", kind: wiki, date: "2026-01-08"}
+  summary: "Ignite: 80% of the hit's fire damage (pre-mitigation) over 4 s as fire DoT; does not stack, only the strongest deals damage."
+  details: |
+    - Stacking: several ignites can sit on one enemy, each with its own duration, but only the highest-damage instance deals damage (no default stack limit to raise, unlike poison). A weaker new ignite does nothing until the stronger one expires.
+    - % modified multiplicatively by ignite/ailment magnitude; not by generic damage mods.
+    - Resistance applied separately to hit and to ignite (no double-dip).
+    - Chance via Flammability (see mech-flammability).
+    - Igniting aura effects (Ignited Ground): re-apply only after previous ignite expires + ~0.25 s flammability interval (0.4.0).
+    - Compounding (Incinerate, Flame Breath): new ignite replaces old and is multiplied by compound count.
+  tags: [ignite, fire, dot, ailment]
+
+- id: mech-flammability
+  title: "Flammability"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Flammability", kind: wiki, date: "2026-05-06"}
+  summary: "Each fire hit adds a Flammability stack: 1% per 5% of ailment threshold dealt; total (max 100%) = ignite chance."
+  details: |
+    - Lasts 8 s on enemies, 4 s on players; stacks with independent timers; additive magnitudes.
+    - Modifiers to ailment/ignite chance increase Flammability magnitude.
+    - Non-hit igniters need target at >=50% Flammability.
+    - Immunity/removal of ignite also affects Flammability.
+  tags: [flammability, ignite, fire, chance]
+
+- id: mech-bleed
+  title: "Bleeding"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Bleeding", kind: wiki, date: "2026-08-31"}
+  summary: "Bleed: 75% of the hit's physical damage (pre-mitigation) over 5 s; +100% on monsters while moving or Aggravated; does not stack."
+  details: |
+    - Explicit chance only; any hit (spells too) can bleed.
+    - Only highest bleed deals damage.
+    - Bypasses ES, can't be redirected to mana.
+    - Aggravated bleed permanently counts as 'moving' (doesn't stack with actual moving).
+    - Rupture: bleed deals damage faster. Incision: +10% bleed chance per stack, removed on bleed.
+    - Blood Loss: total physical DoT taken, used by some skills.
+    - 0.5.0: no moving bonus on players.
+  tags: [bleed, physical, dot, aggravate]
+
+- id: mech-poison
+  title: "Poison"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Poison", kind: wiki, date: "2026-08-23"}
+    - {url: "https://www.poe2wiki.net/wiki/Ailment", kind: wiki, date: "2026-05-14"}
+  summary: "Poison: 20% of the hit's physical+chaos damage over 2 s as chaos DoT; default stack limit 1."
+  details: |
+    - Explicit chance only.
+    - Highest-damage poisons up to stack limit deal damage; limit applies to external poison (Poison Cloud).
+    - Bypasses ES.
+  conflicts: "poe2wiki Poison page: 20% of the hit's phys+chaos damage over 2 s (20% total). poe2wiki Ailment page: 20% per second with 2 s base duration (40% total). Pages disagree; Ailment page uses the same per-second wording for Ignite (20%/s x 4 s = 80%) and Bleed (15%/s x 5 s = 75%)."
+  tags: [poison, chaos, dot, stacks]
+
+- id: mech-shock
+  title: "Shock"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Shock", kind: wiki, date: "2026-09-30"}
+  summary: "Shock: 20% increased damage taken (up to 100%), 8 s on monsters, 4 s on players; does not stack (only the highest-effect shock applies); 25% chance per 100% of ailment threshold dealt."
+  details: |
+    - Chance = 25% per 100% of ailment threshold dealt (damage after mitigation, per GGG staff on Discord).
+    - Stacking: each shock instance has its own duration but only the highest-effect one applies; Stormweaver's Strike Twice is the listed exception.
+    - Additive with other damage-taken modifiers.
+  conflicts: "Shock page: chance uses damage AFTER mitigation; Ailment page: ailment chance generally uses damage BEFORE mitigation."
+  tags: [shock, lightning, damage taken]
+
+- id: mech-chill
+  title: "Chill"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Chill", kind: wiki, date: "2026-10-28"}
+  summary: "Chill slows action speed from cold damage: minimum 30% (otherwise discarded), maximum 50%; 8 s on monsters, 2 s on players."
+  details: |
+    - Magnitude scales with damage (after mitigation) vs ailment threshold.
+    - Non-damage chills (Chilled Ground) default 30%.
+    - Slow magnitude mods apply; rarity less-slow applies after cap (unique effective max 25%).
+    - Skill effect duration does not affect chill duration.
+    - Independent of freeze.
+    - Stacking: the Chill page has no explicit rule; it treats "two stacks of chill" (only when reflecting chill on yourself via Heavy Snows or Snakebite + Way of the Stonefist) as a special case, so by default one chill (the strongest) applies. Inferred, not stated.
+  tags: [chill, cold, slow]
+
+- id: mech-ailment-stacking
+  title: "Do ailments stack? Ignite, shock, chill, bleeding, poison stacking rules"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Ignite", kind: wiki, date: "2026-01-08"}
+    - {url: "https://www.poe2wiki.net/wiki/Shock", kind: wiki, date: "2026-09-30"}
+    - {url: "https://www.poe2wiki.net/wiki/Bleeding", kind: wiki, date: "2026-08-31"}
+    - {url: "https://www.poe2wiki.net/wiki/Poison", kind: wiki, date: "2026-08-23"}
+    - {url: "https://www.poe2wiki.net/wiki/Chill", kind: wiki, date: "2026-10-28"}
+  summary: "Only poison stacks (default limit 1, raisable). Ignite, bleeding and shock do not stack: instances keep separate durations but only the strongest one deals damage / applies. Chill: one at a time by default (inferred)."
+  details: |
+    - Ignite: "does not stack; each instance of ignite has an independent duration and only the highest damage instance of ignite will deal damage". Exception: compounding skills (Incinerate, Flame Breath) replace the old ignite with one multiplied by the compound count.
+    - Bleeding: same rule as ignite; only the highest-damage bleed deals damage.
+    - Shock: only the highest-effect shock applies (Stormweaver's Strike Twice changes this).
+    - Poison: stack limit 1 by default; "+N to poison stack limit" style modifiers raise it; the highest-damage poisons up to the limit deal damage, the limit also covers external poison (Poison Cloud).
+    - Chill: the wiki gives no explicit stacking rule; two chills at once are described only for self-reflected chill (Heavy Snows, Snakebite + Way of the Stonefist), so treat one chill (the strongest) as the default — inferred, not confirmed.
+    - So "more ignites per second" does not add damage; a bigger single hit (stronger ignite) does. PoE1 players expecting multiple ignites/bleeds to add up are wrong in PoE2 except for poison stacks.
+  poe1_difference: "PoE1 (3.x) also lets only the strongest ignite deal damage, but poison stacks without a limit there; in PoE2 poison has a stack limit of 1 by default."
+  tags: [ailment, stacking, ignite, shock, chill, bleed, poison, stack]
+
+- id: mech-freeze
+  title: "Freeze"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Freeze", kind: wiki, date: "2026-08-19"}
+  summary: "Freeze: action speed 0; duration from damage vs threshold; otherwise buildup accumulates to 100% -> fixed-duration freeze."
+  details: |
+    - Frozen monsters that die shatter (no corpse).
+    - Bosses: freeze threshold rises after each freeze, decays back over time.
+    - Block doesn't stop freeze buildup.
+    - 0.2.0: freeze builds ~48% slower on enemies.
+  tags: [freeze, cold, buildup]
+
+- id: mech-electrocute
+  title: "Electrocute"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Electrocute", kind: wiki, date: "2025-12-16"}
+    - {url: "https://www.poe2wiki.net/wiki/Immobilisation", kind: wiki, date: "2026-06-01"}
+  summary: "Electrocute: action speed 0 + immobilise; built up; needs a source - lightning does not inflict it by itself."
+  details: |
+    - Counts as elemental ailment (fixed 0.2.0e).
+    - 0.2.0: builds ~44% slower on non-players.
+  tags: [electrocute, lightning, immobilise]
+
+- id: mech-leech
+  title: "Leech"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Leech", kind: wiki, date: "2026-06-03"}
+  summary: "Leech = % of hit damage recovered over 1 s; only the instance with the highest recovery rate is active."
+  details: |
+    - Unlimited instances queue, but only highest recovery rate one recovers until it expires (0.5.0).
+    - All leech for a resource removed when unreserved resource is full.
+    - Hit damage for leech capped at 40,000 (scaled down evenly).
+    - Monster leech resistance (hidden) grows with monster level in late game.
+    - Instant leech: % recovered instantly, rest over remaining duration.
+  tags: [leech, recovery, life, mana]
+
+- id: mech-recoup
+  title: "Recoup"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Recoup", kind: wiki, date: "2026-06-07"}
+  summary: "Recoup returns % of hit damage taken (after resistances) over 8 s; DoT does not trigger it."
+  details: |
+    - Each instance independent; continues even at full resource.
+    - Recoup speed shortens duration, same total.
+    - Some nodes recoup damage prevented instead.
+  tags: [recoup, recovery]
+
+- id: mech-life-mana-base
+  title: "Base life and mana"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Life", kind: wiki, date: "2026-09-25"}
+    - {url: "https://www.poe2wiki.net/wiki/Mana", kind: wiki, date: "2025-04-17"}
+    - {url: "https://www.poe2wiki.net/wiki/Level", kind: wiki, date: "2026-11-30"}
+  summary: "Life: 28 at level 1, +12/level, +2/Str. Mana: 34, +4/level, +2/Int, regen 4%/s. Low life/mana <=35%."
+  details: |
+    - Each level: +12 life, +4 mana, +6 accuracy, 1 passive point; level-up refills resources and flask/charm charges.
+    - Full life = 100% (or above via overflow) unless reserved.
+    - Max character level 100; skill level natural cap 20, hard max 40.
+  tags: [life, mana, level, base stats]
+
+- id: mech-attributes
+  title: "Attributes"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Attribute", kind: wiki, date: "2026-04-13"}
+    - {url: "https://www.poe2wiki.net/wiki/Strength", kind: wiki, date: "2026-05-26"}
+    - {url: "https://www.poe2wiki.net/wiki/Gem", kind: wiki, date: "2026-09-22"}
+  summary: "Str +2 life, Dex +6 accuracy, Int +2 mana; class start 15/11/7; every 5 points of an attribute = 1 support gem of that colour."
+  details: |
+    - Pure classes start 15 in main attribute, hybrids 11, others 7.
+    - Support colour limit: 1 red/green/blue support per 5 Str/Dex/Int.
+    - Some effects remove inherent bonus (Iron Grip, Iron Will, Heroic Tragedy notables).
+  tags: [attributes, strength, dexterity, intelligence]
+
+- id: mech-flasks
+  title: "Life and mana flasks"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Flask", kind: wiki, date: "2026-01-16"}
+    - {url: "https://www.poe2wiki.net/wiki/Life_flask", kind: wiki, date: "2026-01-16"}
+  summary: "One life and one mana flask; recover over time; effect ends at full resource; normal/magic/unique only."
+  details: |
+    - Charges from kills (by rarity), wells, checkpoints; some mods generate charges over time.
+    - Unequipping removes all charges.
+  tags: [flask, life flask, mana flask]
+
+- id: mech-charms
+  title: "Charms"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Charm", kind: wiki, date: "2026-01-19"}
+  summary: "Charms trigger automatically on their condition; slots from belt (1-3 by ilvl), passives, quest; max 3."
+  details: |
+    - Belts ilvl 30+: 1-2 slots, ilvl 60+: 1-3 slots (0.2.0f).
+    - Same-type charms activate one at a time; different types simultaneously.
+    - Quality increases charm effect duration.
+    - Prefixes can restore life/mana or grant Guard on use.
+  tags: [charm, belt, utility]
+
+- id: mech-guard
+  title: "Guard"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Guard", kind: wiki, date: "2026-01-02"}
+  summary: "Guard absorbs hit damage after mitigation until depleted; cap 200% of max life; does not stack."
+  details: |
+    - Higher new Guard overwrites; lower new Guard extends current duration proportionally (0.3.0).
+    - Chaos Inoculation -> max Guard 2.
+  tags: [guard, buff, defence]
+
+- id: mech-spirit
+  title: "Spirit"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Spirit", kind: wiki, date: "2026-06-01"}
+  summary: "Spirit is reserved by persistent buffs, permanent minions and trigger meta gems; 0 base, +100 from quests."
+  details: |
+    - Quest skulls (0.5): Gembloom +30 (Act 1), Gemrot +30 (Act 3), Gemcrust +40 (Interlude 3).
+    - Item-granted persistent buffs/minions (sceptres) and ascendancy-granted ones do not reserve spirit.
+    - Other sources: equipment (implicits/explicits/uniques), desecrated Amanamu mods, passives and ascendancy passives.
+  conflicts: "Gemcrust Skull source is in Interlude 3, which is removed in 1.0 — quest source of the last 40 spirit may move in 1.0 (unverified)."
+  tags: [spirit, reservation, persistent]
+
+- id: mech-reservation-efficiency
+  title: "Reservation efficiency"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Reservation", kind: wiki, date: "2025-12-22"}
+  summary: "Reservation = base / (1 + efficiency/100); multipliers (Matsya) multiply; cost modifiers do not apply."
+  details: |
+    - 100% reduced efficiency or more -> infinite reservation.
+    - Doesn't affect reservation not from skills (Widow's Reign, Blood Price).
+    - Reserved resources can't be recovered/used; persistent reservations survive death.
+  tags: [reservation, efficiency, spirit, formula]
+
+- id: mech-skill-panel
+  title: "Skill gems and the skills panel"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Gem", kind: wiki, date: "2026-09-22"}
+    - {url: "https://www.poe2wiki.net/wiki/Skill", kind: wiki, date: "2026-07-07"}
+    - {url: "https://www.poe2wiki.net/wiki/Gem_socket", kind: wiki, date: "2026-07-15"}
+  summary: "9 skill slots; each skill gem has 2 support sockets, up to 5 via Jeweller's Orbs; one copy of each skill gem."
+  details: |
+    - Extra skill slots: Unset Ring, Augmented Flesh.
+    - Jeweller's Orbs SET socket count (0.2.0): Lesser/Greater/Perfect; usable on item-granted skills (0.5.0).
+    - Item-granted skills: sockets by item level; passive-granted by character level (6-link, lvl 20 at char level 90).
+    - Gem levels from Uncut Skill Gems up to 20; Gemcutter's Prism +5% quality to 20%.
+    - Weapon default attacks/skills are supportable and have 0 base cost.
+  tags: [gems, skill panel, sockets, jeweller, uncut]
+
+- id: mech-support-rules
+  title: "Support gem rules: duplicate supports on different skills, same category, Lineage and Spirit limits"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Gem", kind: wiki, date: "2026-09-22"}
+    - {url: "https://www.poe2wiki.net/wiki/Lineage_support_gem", kind: wiki, date: "2026-09-01"}
+    - {url: "https://www.poe2wiki.net/wiki/Persistent", kind: wiki, date: "2025-12-24"}
+  summary: "The same regular support can be used on several different skills (unlimited copies since 0.3.0), but one skill cannot hold two supports of the same category. Lineage supports: one copy per character (3 on different skills with Solus Ipse). Spirit-reserving supports: one copy per rank across all skills. Each skill gem only once."
+  details: |
+    - Duplicates across skills: 0.3.0 "Removed the restriction of having one of each support gem per character. You can use as many copies as you like." (wiki Gem, version history).
+    - Same skill: "You cannot have multiple support gems that share the same category socketed to the same skill" (wiki Gem; GGG forum thread 3834300 cited) — e.g. a Lineage support and its regular version.
+    - Lineage: "Only one copy of each Lineage support gem can be socketed across all your skills"; Solus Ipse allows up to three copies on different skills.
+    - Spirit-reserving supports: one copy per rank (Herbalism I once, Herbalism II may go on another skill).
+    - Skill gems: no multiple copies of the same skill gem in the main skill sockets (0.3.0); spectres/tamed beasts excepted.
+    - Supports per colour limited by attributes: 1 per 5 Str/Dex/Int; supports you don't meet requirements for are disabled individually.
+    - Supports have tiers (I-III), not levels; 'Skills you use yourself' supports can't support persistent skills (0.3.0).
+    - Supports in a meta gem support the meta gem and compatible socketed skills.
+  tags: [support, duplicate, copies, same, category, lineage, tier, rules]
+
+- id: mech-lineage
+  title: "Lineage support gems"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Lineage_support_gem", kind: wiki, date: "2026-09-01"}
+  summary: "Lineage supports are 'unique' supports: one copy per character (3 with Solus Ipse), cannot be cut from Uncut gems, usually req. level 65."
+  details: |
+    - Share categories with normal supports (e.g. Ratha's Assault with Double Barrel I); one per category per skill.
+    - Only drops (global pool or specific bosses/encounters).
+  tags: [lineage, support, unique]
+
+- id: mech-meta-energy
+  title: "Meta gems and Energy"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Meta", kind: wiki, date: "2025-11-11"}
+    - {url: "https://www.poe2wiki.net/wiki/Energy", kind: wiki, date: "2026-09-11"}
+  summary: "Meta (trigger) gems accumulate Energy; at maximum they trigger all socketed skills at once; Energy depends on enemy Power."
+  details: |
+    - Each meta gem tracks energy independently, even duplicates.
+    - Multiple socketed skills: energy costs combined, all trigger together; overflow energy discarded.
+    - Energy rounds down to 0.01.
+    - Monster Power (rarity) affects energy gain; ignite strength matters for ignite-based gain (0.1.0d).
+    - Skills socketed in meta gems can't gain energy themselves; inanimate objects don't generate energy; no triggering in town.
+    - Invocation: stores energy, triggers on use according to stored energy (Ritual Cadence: every 2 s).
+    - Triggered skills don't count as 'skill use'.
+  tags: [meta gem, energy, trigger, invocation]
+
+- id: mech-weapon-sets
+  title: "Weapon sets"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Weapon_set", kind: wiki, date: "2026-09-11"}
+  summary: "Two weapon sets; skills are bound to set 1/2/both, auto-swap is instant; 24 weapon set passive points from the campaign."
+  details: |
+    - Up to 24 points per set: 24 points in total from 12 campaign rewards (2 each, Book of Specialisation etc.) in 0.5; they convert regular points.
+    - Weapon Master (Witchhunter) converts additional 100 points.
+    - Keystones and jewel sockets not set-specific.
+    - Same item can be assigned to both sets.
+    - Glory/Combo only build for skills enabled in current weapon set.
+    - 0.5.5: auras/supports from inactive set no longer apply (bug fix).
+  conflicts: "Point sources listed include Interlude bosses and Trial of the Ancestors; both are removed/absent in 1.0 (Full release page), so point sources likely change in 1.0 (unverified)."
+  tags: [weapon set, weapon swap, passive points]
+
+- id: mech-permanent-minions
+  title: "Permanent vs temporary minions"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Minion", kind: wiki, date: "2026-09-13"}
+  summary: "Permanent minions (Spirit) are summoned automatically and revive after 7.5 s; temporary minions cost mana and do not revive."
+  details: |
+    - Revive timer: first death sets 7.5 s; each further death adds less (+3.75, +2.5, +1.875 ...), capped 7.5 s.
+    - Minions use only minion/ally modifiers.
+    - Minion attacks always hit.
+    - More damage vs non-unique: 3% at skill level 3 scaling to 50% at skill level 8.
+    - Command skills can be put on the skill bar.
+    - Minions too far away despawn and revive immediately.
+    - Weapon swap resource changes remove newest minions first (0.5.0).
+  tags: [minion, permanent, revive, spirit]
+
+- id: mech-companions
+  title: "Companions"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Companion", kind: wiki, date: "2026-05-22"}
+  summary: "Companion is a special permanent minion; one by default; two with Trusted Kinship/Yriel's Fostering; any number of different ones with Sylvan's Effigy."
+  tags: [companion, minion]
+
+- id: mech-archon
+  title: "Archon buffs"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Archon", kind: wiki, date: "2026-06-02"}
+  summary: "Archon buff lasts 10 s, only one at a time, then 20 s cooldown."
+  details: |
+    - Elemental Archon: 25% more elemental spell damage, no non-elemental spell damage, 100% more freeze buildup / flammability magnitude / shock chance for spells; lost when you attack (0.5.0).
+    - Nature's Archon: 25% more plant damage, immediate Overgrow, 200% more plant duration, +2 plant limit.
+    - Archon of Undeath: 25% more minion damage, 200% more command cooldown recovery, 100% more temporary minion limit; revives persistent undead.
+    - Archon of Chayula: 20% more phys/chaos, 25% wither on hit, triggers Chayula's Will every 3 s.
+  tags: [archon, buff, caster, minion]
+
+- id: mech-runic-ward
+  title: "Runic Ward"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Runic_Ward", kind: wiki, date: "2026-06-06"}
+  summary: "Runic Ward (since 0.5.0, Expedition items) is 'ES in reverse': prevents life dropping below 1; regen 5%/s; cost of Kalguuran skills."
+  details: |
+    - If one damage instance exceeds life + ward -> death.
+    - Monsters with any Ward immune to Culling Strike.
+  tags: [runic ward, ward, kalguuran]
+
+- id: mech-dodge-roll
+  title: "Dodge roll"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Dodge_roll", kind: wiki, date: "2026-09-18"}
+  summary: "Dodge roll 4.6 m, no cooldown or cost; avoids projectiles and melee attacks during the first 529/1000 of the animation; cancels most skills."
+  details: |
+    - Distance = floor((4.6 + A) * sqrt(M) * 10)/10; Duration = base / (sqrt(M*R) * S). M = movement speed mult, R = 1 + roll speed/100, S = action speed mult.
+    - Not affected by skill speed, affected by action speed.
+    - Size 0 during roll (can pass gaps between enemies); can't cross gaps/elevation.
+    - Bulwark: no avoidance, constant DR while rolling. Unwavering Stance: no roll. Blink replaces roll.
+  tags: [dodge roll, movement, iframes]
+
+- id: mech-sprint
+  title: "Sprint"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Sprint", kind: wiki, date: "2026-12-05"}
+  summary: "Holding dodge after a roll = sprint: +50% increased movement speed; a hit while sprinting = knockdown like heavy stun."
+  details: |
+    - Ends on skill use, release, collision. Short grace period at start.
+    - Removes Stealth. Pathfinder Running Assault prevents knockdown.
+  tags: [sprint, movement speed, heavy stun]
+
+- id: mech-movement-speed
+  title: "Movement speed and penalties"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Movement_speed", kind: wiki, date: "2026-08-28"}
+  summary: "Armour/shield base penalty applies first, then increased; while using skills 70% less movement speed (command skills 50%)."
+  details: |
+    - Example: ES body armour -3%, boots +20% -> (100-3)*1.2 = 116.4%.
+    - Bucklers and foci have no penalty.
+    - Onslaught 10% increased MS; Tailwind 1%/stack.
+  tags: [movement speed, penalty, armour]
+
+- id: mech-charges
+  title: "Charges"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Charge", kind: wiki, date: "2025-12-23"}
+  summary: "Endurance/Frenzy/Power: max 3, 15 s, refreshed on gain; no inherent bonuses - skills consume them."
+  details: |
+    - Charge timers pause while using charge-consuming skills.
+    - Skills that consume a charge cannot generate the same charge.
+  tags: [charges, endurance, frenzy, power]
+
+- id: mech-culling
+  title: "Culling strike"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Culling_strike", kind: wiki, date: "2026-06-01"}
+  summary: "Thresholds: Normal 35%, Magic 20%, Rare 10%, Unique 5%; effective more DPS = T/(1-T)."
+  details: |
+    - Checked on life before the hit's damage; ignores ES and guard; evaded hits can't cull.
+    - Based on single-player monster life (party life bonus lowers relative threshold).
+    - Ward-protected monsters immune.
+  tags: [culling, threshold]
+
+- id: mech-skill-speed
+  title: "Skill speed and action speed"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Skill_speed", kind: wiki, date: "2026-06-14"}
+    - {url: "https://www.poe2wiki.net/wiki/Action_speed", kind: wiki, date: "2025-12-30"}
+  summary: "Skill speed (attack/cast/...) sources add together; action speed is a separate multiplier (slows); max 1 action per 33 ms server tick."
+  details: |
+    - Attack speed, cast speed, throw speed, totem placement, warcry speed, reload speed are additive with generic skill speed.
+    - Flat '+# seconds to total attack time' added after speed mods.
+    - Max ~30.3 non-channelled actions/s.
+    - Slows multiplicative; monsters: 15/30/50% less slow on magic/rare/unique, 10% less per extra party player (max 50%), floor 25% base speed.
+  tags: [skill speed, attack speed, cast speed, action speed, slow]
+
+- id: mech-cost
+  title: "Skill cost"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Cost", kind: wiki, date: "2026-09-27"}
+  summary: "Cost is paid during the skill use; triggered/item-granted skills have 0 base cost, but +cost modifiers still apply to them."
+  details: |
+    - 0.5.0: many no-cost skills now cost 0 mana so added costs (Archmage etc.) apply; true no-cost skills unaffected.
+    - Ammunition skills pay on reload.
+  tags: [cost, mana, trigger]
+
+- id: mech-rage
+  title: "Rage"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Rage", kind: wiki, date: "2026-12-06"}
+  summary: "Rage: 1% more attack damage per point, max 30; lose 5/s after 4 s without gaining; generation on hit at most once per 0.5 s."
+  details: |
+    - Shares maximum with Darkness.
+    - Primal Hunger nullifies Rage bonuses.
+    - Bear form: endurance charge per 15 rage spent.
+  tags: [rage, resource, attack]
+
+- id: mech-curses
+  title: "Curses"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Curse", kind: wiki, date: "2026-06-05"}
+  summary: "1 curse per enemy by default; effect -15/-30/-50% on magic/rare/unique; gated by monster level."
+  details: |
+    - Curse effect mods are 'magnitude' (additive with other magnitude mods) since 0.2.0.
+    - All curses create Runic Inscriptions.
+  tags: [curse, hex, debuff]
+
+- id: mech-death
+  title: "Death and respawns in endgame"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Character_death", kind: wiki, date: "2026-12-01"}
+  summary: "Endgame death = -10% of the level's experience and -1 portal (attempt); no portals left = map failed."
+  details: |
+    - Portals/respawn attempts depend on number of waystone modifiers or boss difficulty.
+    - Failed maps lose existing modifiers (tablets, encounter icons) when retried.
+    - Rushing the map boss and respawning removes all other monsters and encounters.
+    - Campaign: no penalty, area resets; party members can revive (2.5 s + 1.5 s per previous death), only in acts.
+  tags: [death, portals, experience, map]
+
+- id: mech-thorns
+  title: "Thorns"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Thorns", kind: wiki, date: "2026-10-29"}
+  summary: "Thorns is a separate retaliation hit against a melee hit on you (including blocked, not evaded); neither attack nor spell."
+  details: |
+    - Scaled by global mods (increased physical, crit chance), conversion; not attack/spell/weapon mods.
+    - Base thorns crit chance 0%; '+% to Thorns Critical Hit Chance' needed.
+    - Can inflict ailments.
+    - 'Deal your Thorns Damage' (Barbs, Prized Pain) creates a separate thorns hit; Quill Burst/Runic Tempering are real skills.
+  tags: [thorns, retaliation]
+
+- id: mech-combo
+  title: "Combo"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Combo", kind: wiki, date: "2026-11-17"}
+  summary: "Combo = number of melee strike hits in the last 8 s, tracked per skill; +1 per strike, not per target."
+  details: |
+    - Lost on actual weapon swap; built only for skills enabled on current set.
+    - Martial Master: projectile/AoE hits build combo.
+  tags: [combo, strike, melee]
+
+- id: mech-projectile-behaviour
+  title: "Pierce, fork, chain, split"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Pierce", kind: wiki, date: "2025-12-18"}
+    - {url: "https://www.poe2wiki.net/wiki/Chain", kind: wiki, date: "2025-12-21"}
+    - {url: "https://www.poe2wiki.net/wiki/Split", kind: wiki, date: "2026-10-16"}
+    - {url: "https://www.poe2wiki.net/wiki/Fork", kind: wiki, date: "2025-12-21"}
+  summary: "Split has top priority; one behaviour per collision; chain after pierce/fork are exhausted; 250% pierce = 2 guaranteed + 50% for a third."
+  details: |
+    - Fork splits into two on first non-pierced hit.
+    - Terrain chain once by default (additive chance).
+    - Fork/split continuations share max distance and can't rehit targets.
+  tags: [projectile, pierce, fork, chain, split]
+
+- id: mech-impale
+  title: "Impale"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Impale", kind: wiki, date: "2026-12-06"}
+  summary: "Impale stores part of the hit's physical damage; the next attack extracts the strongest stack (up to 20); indefinite on monsters, 4 s on players."
+  details: |
+    - Hits that inflict impale cannot extract.
+    - Extracting from a poisoned enemy: physical explosion within 1.5 m.
+  tags: [impale, physical]
+
+- id: mech-withered
+  title: "Withered"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Withered", kind: wiki, date: "2025-12-16"}
+  summary: "Wither: 5% increased chaos damage taken per stack, up to 10 stacks, each with its own timer."
+  tags: [withered, chaos, debuff]
+
+- id: mech-dot-general
+  title: "Damage over time"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Damage_over_time", kind: wiki, date: "2025-09-22"}
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+  summary: "DoT is not a hit: cannot be evaded or blocked, not reduced by armour; resistances apply; penetration does not."
+  details: |
+    - DoT happens at start of server frame, after over-time recovery, before hits.
+    - Kills from minion DoT are attributed to the player.
+  tags: [dot, damage over time, penetration]
+
+- id: mech-buff-debuff-stacking
+  title: "Buff/debuff stacking default"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Buff", kind: wiki, date: "2026-05-22"}
+    - {url: "https://www.poe2wiki.net/wiki/Debuff", kind: wiki, date: "2025-12-19"}
+  summary: "Identical buffs/debuffs do not stack - the strongest applies; 'Recently' = last 4 s."
+  details: |
+    - 'Unaffected' debuffs are still applied (for 'while affected by' item synergies) but have no effect.
+    - Buff expiry slower capped at 75% (4x duration).
+  tags: [buff, debuff, stacking, recently]
+
+- id: mech-glory-banner
+  title: "Glory and banners"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Glory", kind: wiki, date: "2026-09-14"}
+    - {url: "https://www.poe2wiki.net/wiki/Banner", kind: wiki, date: "2026-11-14"}
+  summary: "Glory is tracked per skill and decays after 15 s without gain; banners require 200 Glory."
+  details: |
+    - Can't gain Glory while the skill is active, except banners.
+    - Banner aura radius 6 m; one banner at a time (Tactician exception).
+  tags: [glory, banner, conditional]
+
+- id: mech-totems
+  title: "Totems"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Totem", kind: wiki, date: "2026-10-15"}
+  summary: "Totem limit 1; placed at the cursor within line of sight; placement speed is a type of skill speed."
+  details: |
+    - Base limit 1 (same default as PoE1). +1 from Soul Mantle, Overabundance I/II supports, specific notables, Tactician's Cannons, Ready!; generic skill-limit increases (Idol of Uldurn) also work.
+    - Ancestral Bond keystone doubles the limit but each totem reserves spirit instead.
+  tags: [totem, limit, ancestral bond, overabundance]
+
+- id: mech-warcry
+  title: "Warcries"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Warcry", kind: wiki, date: "2026-09-23"}
+  summary: "Warcries: use time + cooldown; strength scales with number and Power of nearby enemies; cooldown can be bypassed by spending an Endurance Charge."
+  details: |
+    - Warcries empowering N attacks expire after fixed 15 s.
+  tags: [warcry, cooldown, endurance]
+
+- id: mech-shapeshift
+  title: "Shapeshifting (talisman forms)"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Shapeshift", kind: wiki, date: "2026-12-07"}
+  summary: "Talismans grant Bear/Werewolf/Wyvern forms; an incompatible skill (spell/other weapon) exits the form; triggered and persistent skills do not."
+  details: |
+    - Bear: +10 armour per level, 30% armour applies to elemental, endurance charge per 15 rage spent.
+    - Werewolf: on all fours after ~1 s moving or sprint -> 30% increased MS.
+    - Wyvern needs character level 6.
+  tags: [shapeshift, druid, talisman, bear, werewolf, wyvern]
+
+- id: mech-ancestral-boost
+  title: "Ancestral Boost"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Ancestral_Boost", kind: wiki, date: "2026-11-09"}
+  summary: "Ancestral Boost: slams and spells get 30% more damage and 25% increased AoE; strikes hit +2 targets; triggered skills are not boosted."
+  tags: [ancestral boost, slam, strike, empowered]
+
+- id: mech-reload-ammo
+  title: "Crossbow ammunition and reload"
+  category: mechanic
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Reload", kind: wiki, date: "2025-12-20"}
+  summary: "Ammunition skills fire loaded bolts, then reload; the skill's cost is paid on reload, not on firing."
+  details: |
+    - Reload time scaled by skill speed, attack speed, crossbow reload speed (local attack speed too).
+  tags: [crossbow, ammunition, reload]
+
+- id: mech-reload-ammo-1-0
+  title: "1.0: crossbow ammunition skills reload in the background"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+    - {url: "https://www.poe2wiki.net/wiki/Full_release", kind: wiki, date: "2026-12-05"}
+  summary: "Official 1.0.0: 'Crossbow Ammo Skills now continue to reload in the background while using another ammo skills' and 'now pay their costs on skill use (previously on reload)'. (wiki highlight: ammunition skills auto-reload while not loaded.)"
+  details: |
+    - Same rework: each Grenade fired consumes 1 cooldown and extra grenades fire as a quick barrage; Cluster/Explosive Grenade and Incendiary Shot consume 5 Heat (was 15); Rapid Shot no longer overheats.
+    - Bug fix: increased reload speed modifiers on crossbows were applying twice the intended benefit (fixed — expect slower reloads than in 0.5 with reload-speed mods).
+    - Several crossbow bases got new reload times (e.g. Engraved/Painted/Varnished 0.6 s, Bleak/Desolate 1.0 s).
+  tags: [crossbow, ammunition, reload, 1.0]
+
+- id: mech-full-release-1-0
+  title: "1.0 mechanic changes: highlights with the official numbers"
+  category: mechanic
+  patch: "1.0"
+  confidence: verified
+  sources:
+    - {url: "https://pathofexile2.com/community/post/683", kind: patchnotes, date: "2026-12-08"}
+    - {url: "https://www.poe2wiki.net/wiki/Full_release", kind: wiki, date: "2026-12-05"}
+  summary: "1.0 (11 Dec 2026), official 1.0.0 notes: Poison 4s base (was 2s), Bleeding 30% magnitude (was 15%) and 8s on monsters, Ignite 5s (was 4s), Exposure -30% (was -20%); almost all increased crit removed from the tree; 63 jewel sockets moved behind notables; Corrupted Blood, Impale, Armour Break, Freeze/Pin reworked; Atlas tree 75 points. 0.5 ailment numbers elsewhere in this file are outdated for 1.0."
+  details: |
+    The wiki Full release highlights are all confirmed by the official 1.0.0 notes (pathofexile2.com post 683):
+    - Damaging ailments: Poison base 4 s + Necrotic Poison; Bleeding 30% of pre-mitigation phys per second, 8 s on monsters; Ignite 5 s; Corrupted Blood is a pool that doubles life loss (see p10-poison-changes, p10-ailment-base-values, p10-corrupted-blood-rework).
+    - Crit: "Removed almost all sources of increased Critical Hit chance from the Passive Skill Tree"; Critical Weakness now +1% total crit, 10 stacks.
+    - Jewel sockets: 63 sockets behind Notables (not on attribute highways); radius jewels 30% smaller.
+    - New implicits on many maces/crossbows; ascendancy reworks (Infernalist, Blood Mage, Acolyte of Chayula and others).
+    - Crossbow ammo skills reload in the background (mech-reload-ammo-1-0).
+    - Atlas: Core Atlas Tree rebuilt, 75 points to complete.
+    - Acts 5 and 6 added, Interludes removed; Duelist and Shadow; swords, daggers, traps.
+    - Death Recap UI; the Hooded One reshapes gems into uncut gems for gold.
+  tags: [1.0, full release, patch, ailments, crit]

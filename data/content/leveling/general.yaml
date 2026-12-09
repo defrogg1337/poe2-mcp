@@ -1,0 +1,309 @@
+# Campaign / leveling essentials for PoE2 (0.5.5 live facts + what the 1.0 notes change).
+# Researched 2026-12-08 (1.0 launches 2026-12-11). Schema: docs/CONTENT_SCHEMA.md, section "leveling".
+# 1.0 facts were re-checked on 2026-12-08 against GGG's OFFICIAL 1.0.0 notes
+# (https://pathofexile2.com/community/post/683, data/raw/patchnotes/1.0.0.official.md) and the GGG press release
+# (forum thread 4013917); poe2wiki 1.0 edits are pre-launch. Everything 1.0 that is not in the official notes is
+# marked unverified / "not in official 1.0.0 notes". No checklist field here on purpose: checklists for
+# progression_next live in data/content/farming/progression.yaml (stage campaign).
+
+- id: lvl-campaign-structure
+  title: "Campaign structure: 0.5 = Acts 1-4 + 3 Interludes; 1.0 = six acts, Interludes removed"
+  category: leveling
+  patch: "1.0"
+  confidence: likely
+  stage: campaign
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+    - url: "https://www.pathofexile.com/forum/view-thread/4013917"
+      kind: dev_post
+      date: "2026-11-12"
+    - url: "https://www.poe2wiki.net/wiki/Act_5"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Interlude"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Act_4"
+      kind: wiki
+  summary: "1.0 (2026-12-11) completes the story with Acts 5 (Oriath) and 6; the three Interludes are removed (content moved elsewhere) and their quests disabled (official 1.0.0 notes). Area levels: Act 1 1-15, Act 2 16-31, Act 3 33-45, Act 4 46-53; 0.5 Interludes 54-64; 1.0 Act 5 54-60 (wiki, pre-launch); Act 6 levels not published."
+  details: |
+    - Official (GGG press release 2026-11-12): full release brings Acts 5 and 6, ten classes, 26 ascendancies.
+    - Official 1.0.0 notes: Acts 5-6 have 24 distinct areas, 18 new Unique Bosses, 20+ new Champion Rare encounters,
+      120+ new base types; campaign experience adjusted to reduce being underlevelled. Interlude quests disabled:
+      Recruit the Ezomytes / Maraketh / Vaal, Clearing the Way, Howling Winds, Siege of Oriath. Early Access
+      characters in the Interludes were moved to Kingsmarch (Act 4 town).
+    - 1.0 (official): Act 1 'Finding the Forge' (Salvage Bench quest) now starts from Renly after healing The Hooded One
+      in Clearfell; Una can be summoned straight to the Grim Tangle after the Tree of Souls rescue.
+    - 1.0 league (Conquerors of Wraeclast, official): supply caches in every campaign area (bring to Varric) and 70+
+      points of interest to recruit troops; optional for leveling.
+    - Not in official 1.0.0 notes (unofficial mirror only): random league-content spawn chance reduced in the
+      transition from campaign to endgame (until you use Waystones/Tablets).
+    - Area levels (poe2wiki): Act 1 Riverbank 1 -> Ogham Manor 15; Act 2 Vastiri Outskirts 16 -> Spires of Deshar 30,
+      Dreadnought 31; Act 3 Sandswept Marsh 33 -> Black Chambers 45; Act 4 islands 46-52, Ngakanu/Heart of the
+      Tribe 53. 0.5 Interludes 54-64 (scaled with progress). 1.0 Act 5 (wiki): Oriath Harbour 54 -> Noble Terraces 60.
+    - Unknown before launch: Act 6 area levels, where the Interlude rewards went (wiki only says "content from
+      the interludes has been moved elsewhere in the game"), level at which the campaign ends (0.5: ~65).
+  conflicts: "poe2wiki's Act 5 page lists a quest 'The Siege of Oriath' while the official 1.0.0 notes list 'Siege of Oriath' (Interlude quest) as disabled; poe2db's Act 5/Act 6 pages still show 0.5 data mining (Interlude areas filed under 'Act 6') and are not 1.0 data."
+  tags: [leveling, campaign, act5, act6, interlude, area-level, oriath, "1.0", route]
+
+- id: lvl-quest-passive-points
+  title: "Quest passive points: 24 (weapon-set) points from Books of Specialisation"
+  category: leveling
+  patch: "0.5"
+  confidence: verified
+  stage: campaign
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Weapon_set"
+      kind: wiki
+      date: "2026-09-11"
+    - url: "https://www.poe2wiki.net/wiki/Passive_Skill_Tree"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/getting-started/permanent-stats-from-campaign"
+      kind: guide
+      date: "2026-09-18"
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "The campaign gives 24 extra passive points (99 from levels + 24 = 123), always in pairs (+2) from bosses/quests; they can be spent as normal points or as Weapon Set points (keystones and jewel sockets cannot be weapon-set). 8 of the 24 came from the Interludes, which 1.0 removes."
+  details: |
+    - Act 1: The Crowbell (Hunting Grounds) +2; Una's Lute (Ogham Farmlands, give to Una) +2.
+    - Act 2: Kabala, Constrictor Queen (Keth) +2; Final Letter from Deshar to Shambrin (Tradition's Toll) +2.
+    - Act 3: Mighty Silverfist (Jungle Ruins) +2; Sacrificial Heart sacrificed at the Aggorat altar +2.
+    - Act 4: Dark Mists quest (Omniphobia, Journey's End) +2; Yama the White + speak to Hinekora (Trial of the Ancestors) +2.
+    - 0.5 Interludes: Oswin (Wolvenhold) +2; Akthi & Anundr -> Risu +2; Abominable Yeti -> Hilda +2; finish all
+      three Interludes (Siege of Oriath) +2.
+    - 1.0: those Interlude quests are disabled; whether Acts 5-6 give the same 8 points is NOT in the notes (unverified).
+    - Refunding: points allocated to both weapon sets need one removed from each set to get one normal point back.
+    - Endgame extras: Olroth's Boon (10-rune Verisium Remnant) +1 weapon-set point; Martyr of the First Edict +1 (maxroll).
+  conflicts: "poe2wiki 'Quest reward' page lists Act 4 points as Journey's End (Captain Hartlin) + Yama; Weapon set page and maxroll (0.4+ change) say Dark Mists + Hinekora. Treat both Act 4 sources as 'do the Act 4 side quests'."
+  tags: [leveling, passive-points, book-of-specialisation, weapon-set, quest-reward, campaign, permanent-buff]
+
+- id: lvl-quest-spirit
+  title: "Spirit from the campaign: 30 + 30 + 40 = 100 (last 40 was an Interlude reward)"
+  category: leveling
+  patch: "0.5"
+  confidence: verified
+  stage: campaign
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Spirit"
+      kind: wiki
+      date: "2026-06-01"
+    - url: "https://www.poe2wiki.net/wiki/Gemcrust_Skull"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/getting-started/permanent-stats-from-campaign"
+      kind: guide
+      date: "2026-09-18"
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "Characters start with 0 Spirit. Quest skulls give +30 (Gembloom, King in the Mists, Freythorn, Act 1), +30 (Gemrot, Ignagduk, Azak Bog, Act 3) and +40 (Gemcrust, Lythara, Interlude 3). Each also gives an Uncut Spirit Gem. In 1.0 the Interludes are gone; where the +40 moved is unverified."
+  details: |
+    - King in the Mists is summoned by completing the Ritual encounters in Freythorn (optional zone - do not skip it).
+    - Ignagduk is in the Azak Bog, a side area off the Matlan Waterways (activate the Waterways waypoint).
+    - Gemcrust Skull also grants a level 14 Uncut Spirit Gem (wiki).
+    - Other early Spirit: Solar amulets (base implicit Spirit) from ~level 30 vendors; sceptres. Item- and
+      ascendancy-granted persistent skills/minions do not reserve Spirit.
+    - 1.0 notes: Rattlecage (first floor boss of Trial of the Sekhemas) now drops an Uncut Spirit Gem on its first kill.
+    - Planning rule while leveling: assume 30 Spirit after Act 1 and 60 after Act 3; budget one 30-Spirit buff
+      (a Herald, Wind Dancer, Time of Need...) before Act 3.
+  conflicts: "Location of the +40 Spirit reward in 1.0 is unknown: the Gemcrust Skull came from Interlude 3 (removed). poe2wiki says Interlude content 'has been moved elsewhere' without details."
+  tags: [leveling, spirit, quest-reward, gembloom, gemrot, gemcrust, uncut-spirit-gem, campaign, permanent-buff]
+
+- id: lvl-quest-resists-life-other
+  title: "Permanent campaign buffs: resistances, life, mana, charm slot - which are permanent choices"
+  category: leveling
+  patch: "0.5"
+  confidence: verified
+  stage: campaign
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Quest_item"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Resistance"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/getting-started/permanent-stats-from-campaign"
+      kind: guide
+      date: "2026-09-18"
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "Free stats: +10% cold (Beira, Act 1), +10% lightning (Sisters of Garukhan, Act 2), +10% fire (Blackjaw, Act 3), three Act 4 tattoos (+5% res or +5 attribute each), +20 life (Candlemass), +5% max mana (Act 4), +1 charm slot (Act 2 relics). Venom draught (Act 3), Shark Fin (Act 4) and tattoos are permanent choices."
+  details: |
+    - Act 1: Beira of the Rotten Pack (Clearfell) +10% cold res; Candlemass (Ogham Manor, click the Psalm of Madness) +20 life.
+    - Act 2: Kabala + Sun Clan relics on the Valley of the Titans altar: +1 charm slot and 30% charm charges or 30% charm
+      duration (changeable). Sisters of Garukhan shrine (Spires of Deshar) +10% lightning res.
+    - Act 3: Corpse-snake Venom to Servi: 25% stun threshold / 30% elemental ailment threshold / 25% mana regen -
+      PERMANENT, pick for your build. Blackjaw (Jiquani's Machinarium) +10% fire res. Orok Campsite basket
+      (Sandswept Marsh) = guaranteed Lesser Jeweller's Orb (3rd support socket).
+    - Act 4: Halls of the Dead - 3 tests (Tawhoa/Tasalio/Ngamahu): +5% lightning/cold/fire res or +5 Dex/Int/Str,
+      PERMANENT. Silent Hall (Eye of Hinekora) +5% max mana. Goddess of Justice (Abandoned Prison) 30% life or
+      mana flask recovery (changeable). Great White One -> Shark Fin to Kaimana: 30% increased Armour/Evasion/ES
+      or the hybrid option (permanent).
+    - 0.5 Interlude 2: Molten One's Gift (Khari Crossing, Skullmaw Stairway) +5% max life; Seven Pillars in Qimah:
+      choose +5% all ele res / +5 all attributes / 15% defences / 3% move speed / 20% presence / 12% CDR
+      (changeable; maxroll: res or attributes are the safe early pick; avoid Alima's 5% XP pillar - it inverts the others).
+    - 1.0: Interludes removed; +5% life and the Seven Pillars choice have no confirmed 1.0 location (not in official
+      1.0.0 notes; they say existing characters lose their Seven Pillars bonus). Max charm slots are now 6 (was 3);
+      belts give +1-2 charm slots (was +1-3) (official).
+  conflicts: "The resist reward table on poe2wiki 'Resistance' still lists Qimah (Interlude 2) for +5% all res; that area is removed in 1.0 and its replacement is not documented."
+  tags: [leveling, resistance, life, mana, charm-slot, quest-reward, permanent-buff, tattoo, venom-draught, campaign]
+
+- id: lvl-ascendancy-trials-timing
+  title: "When to do the Ascension Trials while leveling (Sekhemas Act 2, Chaos Act 3)"
+  category: leveling
+  patch: "1.0"
+  confidence: likely
+  stage: campaign
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Ascension_Trials"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/getting-started/trials-of-ascendancy"
+      kind: guide
+      date: "2026-12-07"
+    - url: "https://www.poe2wiki.net/wiki/Djinn_Barya"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Inscribed_Ultimatum"
+      kind: wiki
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "Points 1-2: Act 2 Trial of the Sekhemas with Balbala's Barya (kill Balbala, the Traitor in Traitor's Passage; 1 floor, area 22+). Points 3-4: Act 3 Trial of Chaos with the Chimeral Inscribed Ultimatum (kill Xyclucian in Chimeral Wetlands; 4 rooms, area 39+). Points 5-6 and 7-8 need dropped keys (60+ and 75+), i.e. late campaign / maps. Quest keys are not consumed on failure."
+  details: |
+    - Total 8 ascendancy points = 4 trials x 2. Any mix of trial types works; the 2nd set can be either the next
+      tier of the same trial or tier 1 of the other trial (usually easier and earlier: Act 3 Chaos).
+    - Tiers: Sekhemas Djinn Barya 22+/45+/60+/75+ = 1/2/3/4 floors; Chaos Inscribed Ultimatum 39-59 = 4 rooms,
+      60-74 = 7 rooms (4 points), 75+ = 10 rooms (6 points); 8 points = 10 rooms + all three Fate keys + Trialmaster,
+      or 4-floor Sekhemas (Zarokh). Keys show whether they grant points to this character.
+    - Character level must be a few levels below the key's area level; 0.2.0f: 7-room Chaos from level 55,
+      10-room from level 65.
+    - maxroll route: ascend in Act 2 asap (weak builds: come back after a few levels / at ~27+ before the Dreadnought);
+      Act 3 Chaos right after Azak Bog; 3rd set with a 60+ Djinn Barya (drops near campaign end / first maps);
+      4th set at 75+ (T11-ish maps or trade).
+    - Sekhemas tips: Honour = separate bar from life+ES, not healed by flasks; put the free Urn Relic in the altar
+      (Augment it); Rattlecage is fire-heavy and weak to cold; Balbala deals chaos/poison and is weak to cold.
+    - Trial of Chaos: Xyclucian uses all three elements + chaos; prioritise fire and cold res; drop it via the pillars.
+    - 1.0 (official 1.0.0 notes): trial access and tiers are not changed; Rattlecage's first kill now drops an Uncut
+      Spirit Gem; in the Trial of the Sekhemas, damage dealt to Ward now causes Honour loss; multi-choice ascendancy
+      nodes display as a list and existing characters must re-select them.
+      maxroll (updated 2026-12-07): the 3rd trial (Act 4 Trial of the Ancestors) is still not implemented at 1.0,
+      planned post-launch.
+    - Respec ascendancy: redo a trial of at least your highest completed tier with all ascendancy points refunded
+      (refund for gold at Balbala / the Trialmaster).
+  conflicts: "Tier 3 Trial of Chaos: poe2wiki says Inscribed Ultimatum area level 75+ gives 10 rooms; maxroll says 'Level 65+ Inscribed Ultimatum with 10 rounds' (0.2.0f lowered the CHARACTER level to 65). Check the key's 'Number of Trials' line in game."
+  tags: [leveling, ascendancy, trial-of-the-sekhemas, trial-of-chaos, balbala, xyclucian, djinn-barya, inscribed-ultimatum, ascension-trial, трайал, асцендант]
+
+- id: lvl-resist-and-level-targets
+  title: "Resistance and level targets per act while leveling"
+  category: leveling
+  patch: "0.5"
+  confidence: likely
+  stage: campaign
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Resistance"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Act"
+      kind: wiki
+    - url: "https://www.poe2wiki.net/wiki/Experience"
+      kind: wiki
+    - url: "https://maxroll.gg/poe2/getting-started/comprehensive-league-start-leveling-guide"
+      kind: guide
+      date: "2026-09-08"
+  summary: "Elemental res penalty: Act 2 -10%, Act 3 -20%, Act 4 -30%, 0.5 Interludes -40%/-50% by area level, endgame -60%. Aim as close to 75% as gear allows; the Act 1 boss needs ~30-40% cold res (maxroll). Stay near the area level: XP is full up to a few levels under the monsters, reduced when you outlevel them."
+  details: |
+    - Practical res targets (maxroll): get a Sapphire ring/charm before the Act 1 boss (struggle under 30-40% cold);
+      fire res for Rudja (Act 2 Mawdun Mine) and Act 3 bosses; Topaz ring for Jamanra (lightning).
+      50% instead of 75% res = double damage taken.
+    - Res sources while leveling: quest rewards (see lvl-quest-resists-life-other), Ruby/Sapphire/Topaz rings (from ~lvl 8/12/16),
+      Prismatic rings (~35), resistance Runes in sockets, charms, the Buried Shrines Elemental Offering ring (Act 2).
+    - XP: players get full XP vs monsters up to +3 (lvl 1-15), +4 (16-31), +5 (32-47), +6 (48-63) levels above them;
+      being over the monster level reduces XP (formula on poe2wiki Experience). No XP loss on death in the campaign.
+    - Rough level = area level of the act you are in: Act 1 ends ~15, Act 2 ~31, Act 3 ~45, Act 4 ~53 (area levels).
+    - 1.0 (unverified): poe2wiki's Act page says each act applies another -10%, reaching -60% in the epilogue,
+      which implies Act 5 -40% and Act 6 -50%; the official 1.0.0 notes do not list penalty values.
+  tags: [leveling, resistance, penalty, res-cap, area-level, experience, campaign, targets]
+
+- id: lvl-gear-currency-while-leveling
+  title: "Gear and currency while leveling: move speed, flasks, rings, runes, what to spend"
+  category: leveling
+  patch: "0.5"
+  confidence: likely
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/getting-started/comprehensive-league-start-leveling-guide"
+      kind: guide
+      date: "2026-09-08"
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "Priorities: movement speed > resistances > life > base damage (weapon for attacks, +skill levels for spells). Movement speed boot tiers 10% (lvl 1), 15% (16), 20% (33), 25% (46). Upgrade flasks at 4/10/16/23/30/40/50/60. Use Transmute/Augment/Regal on campaign gear; in trade leagues save Exalted/Chaos/Divine for trading."
+  details: |
+    - Flasks (maxroll level breakpoints): Medium 4, Greater 10, Grand 16, Giant 23, Colossal 30, Gargantuan 40,
+      Transcendent 50, Ultimate 60. Look for 'Gains X charges per second' suffixes (~26 and ~45) for boss fights.
+    - Jewellery: Ruby 8, Sapphire 12, Topaz 16, Solar (Spirit) amulet 30, Pearl (cast speed) 32, Prismatic 35.
+    - Rarity is not value: a good magic item beats a bad rare. Vendors refresh often - check every town visit;
+      gamble at the act's gambler for a specific weapon base.
+    - Runes: socket Iron/damage runes into a 2-socket weapon (attacks); resistance runes into armour. Unlock the
+      Salvage Bench in Act 1 (Renly's tools from Ogham Village) and salvage quality/socketed gear you do not use.
+    - Sell for gold early (flasks, weapons), later disenchant for Transmute/Regal shards. Regal only magic items with
+      2 good mods you will keep (e.g. move speed + res boots). Alchemy: an up-to-date weapon or a Solar amulet.
+    - Reforging (3 same-base same-rarity items -> 1 new) unlocks in Act 3 (Mektul in the Molten Vault). 1.0 (official):
+      the Reforging Bench is renamed the Forgemaster's Bench.
+    - First endgame purchases (maxroll): capped ele res, 25-30% move speed boots, a passable weapon, Lesser Jeweller's Orbs.
+    - 1.0 (official): max charm slots 6 (was 3); Rune of Acrobatics renamed Rune of Liberation and gives +1 charm slot
+      in weapons; Tense Crossbow now needs level 5; many endgame bases need level 61 (was 65); campaign experience
+      adjusted to reduce being underlevelled.
+  tags: [leveling, gear, movement-speed, flasks, runes, vendor, currency, regal, transmute, salvage, reforging, campaign]
+
+- id: lvl-uncut-gems
+  title: "Uncut gems while leveling: drop levels and how to spend them"
+  category: leveling
+  patch: "0.5"
+  confidence: verified
+  stage: campaign
+  sources:
+    - url: "https://www.poe2wiki.net/wiki/Uncut_Skill_Gem"
+      kind: wiki
+      date: "2025-09-18"
+    - url: "https://www.poe2wiki.net/wiki/Uncut_Support_Gem"
+      kind: wiki
+      date: "2025-10-15"
+    - url: "https://maxroll.gg/poe2/getting-started/comprehensive-league-start-leveling-guide"
+      kind: guide
+      date: "2026-09-08"
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "An Uncut Skill/Spirit Gem engraves a new gem or raises an existing gem to its level; Uncut Support Gems engrave supports (not lineage). Their level follows area level: skill gem lvl 2 at area 4, 3 at 7, 4 at 11, 5 at 15, 6 at 19, 7 at 23, 8 at 27, 9 at 32, 10 at 37, 11 at 42, 12 at 47, 13 at 53, 14 at 58; supports tier 2 from area 16, 3 from 33, 4 from 45, 5 from 55."
+  details: |
+    - Spend high uncut skill gems on your main damage skills first; leave movement/utility/primer skills low
+      (mana cost rises with level; maxroll warns not to level Leap Slam / warcries on Boneshatter).
+    - You can have only one copy of each skill gem; each skill starts with 2 support sockets (Lesser Jeweller's Orb
+      -> 3rd; Act 3 Orok Campsite gives one guaranteed).
+    - Guaranteed early uncut gems (maxroll, 0.5): Clearfell Abandoned Stash (skill), The Devourer (lvl 2 skill),
+      Renly quest (support), Leitis rescue (lvl 5 skill), Zarka after the first Jamanra (lvl 7), Mektul (lvl 10),
+      King in the Mists / Ignagduk / Lost City golden chest (Uncut Spirit Gems); many optional bosses drop more.
+    - Gemcutter's Prism on long-term skills is risk-free.
+    - 1.0 notes (official): the Gemcutting menu now opens on your equipped martial weapon type; crafting a higher-tier
+      support gem on the Skills tab upgrades the socketed copy in place; the Hooded One can reshape skill and support
+      gems into an uncut gem of the same type and level for gold.
+  tags: [leveling, uncut-gem, uncut-skill-gem, uncut-support-gem, uncut-spirit-gem, gem-level, jewellers-orb, campaign]
+
+- id: lvl-campaign-unlocks
+  title: "Campaign unlocks not to miss: Salvage, Reforging, Well of Souls, trade hideout, Runeforging"
+  category: leveling
+  patch: "0.5"
+  confidence: likely
+  stage: campaign
+  sources:
+    - url: "https://maxroll.gg/poe2/getting-started/comprehensive-league-start-leveling-guide"
+      kind: guide
+      date: "2026-09-08"
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: patchnotes
+      date: "2026-12-08"
+  summary: "Act 1 Ogham Village: Renly's smithing tools -> Salvage Bench. Act 2 Lightless Passage (off Mastodon Badlands) -> Well of Souls (Abyss desecrated crafting). Act 3 Molten Vault (Mektul, a DPS check) -> Reforging Bench. Act 4 Whakapanu Island -> hideout with Currency Exchange / async trade; four Torn Map Pieces -> Plunder's Point -> Runeforging."
+  details: |
+    - Salvage and Reforging unlocks are per league / game mode (only needed on the first character).
+    - Mektul has a time limit; with low damage come back after finishing Act 3.
+    - 1.0 (official): 'Finding the Forge' now starts from Renly after healing The Hooded One in Clearfell; the
+      Reforging Bench is renamed the Forgemaster's Bench.
+  tags: [leveling, salvage-bench, reforging-bench, forgemaster, well-of-souls, trade, hideout, runeforging, campaign, unlock]

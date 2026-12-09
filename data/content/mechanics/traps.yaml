@@ -1,0 +1,590 @@
+# PoE1 knowledge that is WRONG in PoE2. Sources: poe2wiki.net pages fetched 2026-12-08
+# (raw wikitext in data/raw/wiki/, revision timestamps in file headers). Live patch 0.5.5h.
+# wrong_belief must be real PoE1 behaviour or a common/outdated misconception. Rules that behave the
+# same as PoE1 live in core.yaml as category: mechanic (e.g. trap-armour-applies-dot, mech-totems,
+# mech-ignite, mech-evasion-entropy).
+
+- id: trap-chaos-bypasses-es
+  title: "Chaos damage does NOT bypass Energy Shield"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Energy_Shield", kind: wiki, date: "2026-01-16"}
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+  wrong_belief: "Chaos damage bypasses Energy Shield and hits life directly; ES builds need Chaos Inoculation or chaos res."
+  correct_rule: "In PoE2 chaos damage hits ES first like other damage types, but removes 2x as much ES as its damage value. Only Bleeding and Poison (DoT) bypass ES."
+  summary: "In PoE2 chaos damage is taken from ES (it does not bypass it), but ES loses twice as much. Only Bleeding and Poison bypass ES."
+  details: |
+    - Chaos damage removes twice as much energy shield as the damage value; actual damage dealt is not changed.
+    - If chaos hits both ES and life in one instance, the doubling does not change life/mana removed.
+    - With mixed damage types, chaos is applied to ES first to maximise the doubled loss (GGG staff via Discord, cited on Receiving damage).
+    - Bleeding and Poison DoT bypass ES and damage life directly.
+  poe1_difference: "PoE1: chaos damage bypasses ES entirely (except special cases). PoE2: chaos hits ES at 2x rate."
+  tags: [chaos, energy shield, es, bypass, defence, poison, bleed]
+
+- id: trap-dr-after-res-order
+  title: "Damage reduction (armour) applies BEFORE resistances"
+  category: trap
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+  wrong_belief: "Resistances apply first, then armour/damage reduction (common misconception)."
+  correct_rule: "In PoE2 damage reduction (armour, additional phys DR, armour applied to elemental) is calculated before resistances, independently per damage type."
+  summary: "In PoE2 physical DR/armour is calculated before resistances, separately for each damage type."
+  details: |
+    Receiving damage page order: avoidance (movement, dodge roll i-frames, evasion) -> unmitigated damage -> 'cannot take' -> damage taken as -> immunity -> damage avoidance -> damage reduction -> resistance (+exposure, then attacker penetration) -> damage taken modifiers -> deflection -> stun/ailment thresholds -> block -> resources.
+    Page carries an {{update}} banner (adapted from PoE1 wiki), so the order is 'likely' not fully verified.
+  conflicts: "Wiki page notes it was adapted from poewiki and order may need re-testing; DR-before-res is supported by a cited dev stream and Reddit."
+  tags: [armour, resistance, order of operations, damage reduction]
+
+- id: trap-evasion-spells
+  title: "Player evasion works against monster spells too"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Evasion", kind: wiki, date: "2026-07-27"}
+  wrong_belief: "Evasion only protects against attacks; spells always hit."
+  correct_rule: "When defending against monster hits there is no attack/spell distinction: evasion applies to any enemy hit except boss skills with a red flash (0.3.0). Monsters, however, cannot evade player spells."
+  summary: "Player evasion also works against monster spells (except boss red-flash skills). Monsters cannot evade player spells."
+  details: |
+    - 0.3.0: Player Evasion now works on all hits except boss skills that have a red flash.
+    - Monster evasion only applies vs attack hits; spells don't use accuracy.
+  tags: [evasion, spells, red flash, boss]
+
+- id: trap-no-spell-suppression
+  title: "There is no Spell Suppression; Deflection is the evasion-side layer"
+  category: trap
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Deflection", kind: wiki, date: "2026-08-31"}
+  wrong_belief: "Evasion builds should cap spell suppression for 50% less spell damage."
+  correct_rule: "PoE2 has Deflection: chance (vs attacker accuracy) to take less damage from a hit (about 40% less, inferred from Tailwind text); works even vs red-flash boss attacks. Chance = 150% * (1 - A/(A + 0.12*D)), cap 95%."
+  summary: "PoE2 has no spell suppression. Deflection instead: a chance to reduce hit damage, works even against boss red-flash attacks, cap 95%."
+  details: |
+    - Formula (0.5.0): chance = 150 * (1 - A/(A + 0.12*D)), A = attacker accuracy, D = deflection rating. Capped at 95%.
+    - Most deflection rating scales from evasion rating.
+    - Tailwind: +1% of damage from deflected hits prevented per stack; at 10 stacks deflection reduces damage by 50% (implying base 40%).
+    - Where deflection sits in the damage-taken order, and whether it affects ailments from a deflected hit, is NOT stated on the wiki Deflection page or in the 0.5.0 notes (unverified - do not present it as a rule).
+  conflicts: "Base % of damage prevented by deflection is not stated directly on the Deflection page; 40% is inferred from Tailwind text (10 stacks -> 50%). An earlier version of this entry claimed 'applies after damage-taken modifiers, still applies for ailments' with no source; removed."
+  tags: [deflection, evasion, spell suppression, defence]
+
+- id: trap-block-75
+  title: "Max block is 50% by default, not 75%, and spells are blocked by the same stat"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Block", kind: wiki, date: "2026-10-07"}
+  wrong_belief: "Block caps at 75% with separate spell block chance."
+  correct_rule: "Base maximum block chance is 50% (0.3.0). There is one block stat; since 0.3.0 any non-red-flash hit (attack or spell, melee or projectile) can be blocked. Block never works vs DoT or life loss."
+  summary: "Default block cap is 50%; there is no separate spell block; any hit without a red flash can be blocked."
+  details: |
+    - Blocked hits still can Stun/Freeze (Light Stun chance and heavy stun buildup still apply).
+    - Blocking disabled while stunned or frozen.
+    - Active block (Raise Shield, Parry) is directional and builds player Heavy Stun meter; full meter = 3 s heavy stun.
+  tags: [block, shield, spell block, cap]
+
+- id: trap-resist-penalty
+  title: "Endgame elemental resistance penalty is -60%, applied gradually"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Resistance", kind: wiki, date: "2026-05-11"}
+  wrong_belief: "Penalty is -30% after Act 5 and -60% after Act 10 (PoE1)."
+  correct_rule: "PoE2 (0.5): Act 2 -10%, Act 3 -20%, Act 4 -30%, Interlude area level 54-59 -40%, 60-64 -50%, area level 65+ (endgame) -60%. Max res 75% soft cap, 90% hard cap."
+  summary: "Endgame resistance penalty is -60%: -10% per act up to Act 4, then by area level; cap 75%, hard cap 90%."
+  details: |
+    Chaos resistance has no stated progression penalty on the wiki table (only elemental).
+    NOTE 1.0 removes Interludes and adds Acts 5-6 (Full release page), so the breakpoints table may change in 1.0 — see mech-res-penalty-1-0.
+  tags: [resistance, penalty, endgame, cap]
+
+- id: trap-crit-ailments
+  title: "Crits do not guarantee ailments"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Shock", kind: wiki, date: "2026-09-30"}
+    - {url: "https://www.poe2wiki.net/wiki/Flammability", kind: wiki, date: "2026-05-06"}
+  wrong_belief: "Critical strikes always apply elemental ailments (ignite/shock/freeze)."
+  correct_rule: "Crits do not inherently apply ailments. Elemental ailment chance/buildup depends on damage vs target ailment threshold; crits only help indirectly by dealing more damage."
+  summary: "A crit does not guarantee an ailment: chance/buildup depends on damage relative to the target's ailment threshold."
+  details: |
+    - Shock: base 25% chance per 100% of ailment threshold dealt (damage after mitigation).
+    - Ignite: via Flammability magnitude (1% chance per 5% of threshold, max 100%).
+    - Freeze: buildup to 100%.
+  tags: [crit, ailment, shock, ignite, freeze, threshold]
+
+- id: trap-fire-always-ignite-chance
+  title: "Fire damage has no inherent ignite chance — it applies Flammability"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Ignite", kind: wiki, date: "2026-01-08"}
+    - {url: "https://www.poe2wiki.net/wiki/Flammability", kind: wiki, date: "2026-05-06"}
+  wrong_belief: "You need 'chance to ignite' stats; ignite chance is a flat percentage."
+  correct_rule: "Fire hits inflict Flammability (stacking debuff, 8 s on enemies / 4 s on players). Total Flammability magnitude (max 100%) is the chance for fire hits to ignite. Modifiers to ignite/ailment chance scale Flammability magnitude."
+  summary: "Fire applies Flammability; its total magnitude (up to 100%) is the chance to ignite."
+  details: |
+    - Each 1% Flammability magnitude per 5% of ailment threshold dealt (pre-mitigation fire damage).
+    - Non-hit igniters (Flame Wall, Ignited Ground, Incinerate) apply Flammability but cannot ignite until target has >=50%.
+  tags: [ignite, flammability, fire, ailment chance]
+
+- id: trap-ignite-burn-scaling
+  title: "Ignite/bleed/poison are not scaled by generic damage modifiers"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Receiving_damage", kind: wiki, date: "2026-09-08"}
+    - {url: "https://www.poe2wiki.net/wiki/Ignite", kind: wiki, date: "2026-01-08"}
+    - {url: "https://www.poe2wiki.net/wiki/Poison", kind: wiki, date: "2026-08-23"}
+    - {url: "https://www.poe2wiki.net/wiki/Ailment", kind: wiki, date: "2026-05-14"}
+  wrong_belief: "Scale ignite/bleed/poison like PoE1 damage over time: stack 'damage over time multiplier', 'increased burning/fire damage over time' and similar DoT modifiers; hit-only modifiers do not matter for ailments."
+  correct_rule: "Damaging ailments take a % of the hit's pre-mitigation damage (already including all hit modifiers) and are then modified only by ailment magnitude (and resist on target). 'Damage over time multiplier' does not exist in PoE2 sources read."
+  summary: "Damaging ailment damage = % of the hit's pre-mitigation damage; after that only ailment magnitude scales it. Scale the hit, not DoT modifiers."
+  details: |
+    Ignite 80% over 4 s (fire), Bleed 75% over 5 s (physical), Poison of phys+chaos over 2 s (chaos, see conflicts). Mitigation (resistance) applies to the ailment independently of the hit.
+  conflicts: "Poison: poe2wiki Poison page says 20% of the hit over 2 s; poe2wiki Ailment page says 20% per second for 2 s (40% total)."
+  tags: [ignite, bleed, poison, magnitude, scaling, dot]
+
+- id: trap-poison-infinite-stacks
+  title: "Poison stack limit is 1 by default"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Poison", kind: wiki, date: "2026-08-23"}
+  wrong_belief: "Poison stacks infinitely; every hit adds another full poison."
+  correct_rule: "Default poison stack limit is 1; only the highest-damage poisons up to your limit deal damage. Limit is raised by specific stats. The limit also applies to external poison sources such as Poison Clouds."
+  summary: "Default poison limit is 1 stack; only the strongest poisons within the limit deal damage."
+  tags: [poison, stacks, limit, chaos]
+
+- id: trap-bleed-moving-player
+  title: "Bleeding on players is not stronger while moving"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Bleeding", kind: wiki, date: "2026-08-31"}
+  wrong_belief: "Don't move while bleeding — it triples bleed damage."
+  correct_rule: "Since 0.5.0 bleed on players is not increased by moving. Bleed on monsters deals +100% while moving or if Aggravated."
+  summary: "Since 0.5.0 bleeding on players is not stronger while moving (on monsters +100%)."
+  tags: [bleed, moving, aggravate]
+
+- id: trap-chance-to-bleed-attacks-only
+  title: "Bleed and poison are not attack-only and use explicit chance"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Bleeding", kind: wiki, date: "2026-08-31"}
+    - {url: "https://www.poe2wiki.net/wiki/Ailment", kind: wiki, date: "2026-05-14"}
+  wrong_belief: "Bleeding can only be inflicted by attacks (PoE1 default)."
+  correct_rule: "Bleeding can be applied by any hit including spells. Poison/bleed chance is a static explicit chance, not threshold-based like elemental ailments."
+  summary: "Any hit (including spells) can inflict bleed. Bleed/poison chance is a fixed explicit chance, not threshold-based."
+  tags: [bleed, poison, spell, chance]
+
+- id: trap-shock-stacks-50
+  title: "Shock is 20% increased damage taken, non-stacking"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Shock", kind: wiki, date: "2026-09-30"}
+  wrong_belief: "Shock effect scales with the size of the hit, up to 50% increased damage taken (PoE1)."
+  correct_rule: "Default shock = 20% increased damage taken (additive with other damage taken mods), max 100% via magnitude mods. Only highest shock applies. Duration 8 s on non-characters, 4 s on characters."
+  summary: "Shock = 20% increased damage taken, does not stack (strongest applies), 8 s on monsters."
+  tags: [shock, lightning, damage taken]
+
+- id: trap-chill-any-amount
+  title: "Chill under 30% is discarded; max 50%"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Chill", kind: wiki, date: "2026-10-28"}
+  wrong_belief: "Any cold hit applies a small chill (5-30%)."
+  correct_rule: "Chill below 30% slow magnitude is discarded; max 50% (70% with Stormweaver Heavy Snows). Rarity slow reduction applies after the cap (unique: effective 25%). 8 s on monsters, 2 s on players."
+  summary: "Chill below 30% is discarded, maximum 50%; effectively 25% on unique monsters."
+  tags: [chill, cold, slow, cap]
+
+- id: trap-freeze-instant
+  title: "Freeze is mostly built up, not an instant chance"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Freeze", kind: wiki, date: "2026-08-19"}
+  wrong_belief: "Each cold hit has a % chance to freeze for a duration based on damage."
+  correct_rule: "Hits that fail to reach the freeze threshold add Freeze Buildup; at 100% buildup a fixed-duration freeze is applied and buildup resets. Bosses gain increased freeze threshold each time they are frozen (decays over time). Block does not stop freeze buildup."
+  summary: "Freeze is built up (buildup to 100%), and bosses become more resistant after each freeze."
+  tags: [freeze, buildup, cold, boss]
+
+- id: trap-electrocute-lightning
+  title: "Lightning does not electrocute by default"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Electrocute", kind: wiki, date: "2025-12-16"}
+  wrong_belief: "Electrocute is lightning's equivalent of freeze, so any lightning damage builds it automatically (common misconception)."
+  correct_rule: "Electrocute (action speed 0, immobilise) is usually from lightning, but lightning cannot inflict electrocute by default — it needs a source (support/passive/skill)."
+  summary: "Electrocute needs an explicit source; lightning does not inflict it by default."
+  tags: [electrocute, lightning, immobilise]
+
+- id: trap-flask-utility
+  title: "No utility flasks — only Life and Mana flasks; utility is Charms"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Flask", kind: wiki, date: "2026-01-16"}
+    - {url: "https://www.poe2wiki.net/wiki/Charm", kind: wiki, date: "2026-01-19"}
+  wrong_belief: "Run 5 flasks: life, mana, quicksilver, granite, jade with permanent uptime."
+  correct_rule: "Only one Life flask and one Mana flask can be equipped. No rare flasks. Utility effects come from Charms (automatic, up to 3 slots from belt/passives/quest), which trigger on conditions and cannot be manually activated."
+  summary: "Only life and mana flasks (one each). Utility comes from charms (trigger automatically, up to 3 slots)."
+  tags: [flask, charm, utility, quicksilver]
+
+- id: trap-charm-manual
+  title: "Charms cannot be pressed manually"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Charm", kind: wiki, date: "2026-01-19"}
+  wrong_belief: "Charms are like PoE1 utility flasks: press a key to use them."
+  correct_rule: "Charms activate automatically when their implicit condition is met and they have enough charges; they cannot be reused until the duration expires. Two charms of the same type: only one activates at a time. Charm slots come from belt implicit (1-3, by ilvl), passives, quest 'Ancient Vows'; max 3."
+  summary: "Charms trigger on their own condition; two identical charms do not trigger at the same time."
+  tags: [charm, belt, slots]
+
+- id: trap-leech-stacks
+  title: "Only the strongest leech instance recovers"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Leech", kind: wiki, date: "2026-06-03"}
+  wrong_belief: "Leech instances stack additively, capped by max leech rate (20% of life per second)."
+  correct_rule: "Since 0.5.0 only one leech instance per resource is active: the one with the highest recovery rate; next instance applies after it expires. Each instance lasts 1 s by default. Leech-per-hit capped at 40,000 damage considered."
+  summary: "Leech: only the fastest instance (1 s) is active; hit damage counted for leech is capped at 40,000."
+  poe1_difference: "PoE1: many instances stack up to max leech rate."
+  tags: [leech, recovery, life]
+
+- id: trap-recoup-4s
+  title: "Recoup is over 8 seconds, not 4"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Recoup", kind: wiki, date: "2026-06-07"}
+  wrong_belief: "Recoup returns damage taken over 4 seconds."
+  correct_rule: "PoE2 recoup duration is 8 s by default; based on damage taken after resistance (some nodes use damage prevented). DoT does not trigger recoup. Continues even when resource is full. Recoup speed shortens time without reducing amount."
+  summary: "Recoup happens over 8 seconds; from hits (not DoT); continues even at full resource."
+  tags: [recoup, recovery]
+
+- id: trap-mana-regen-base
+  title: "Base mana regeneration is 4% per second"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Regeneration", kind: wiki, date: "2025-09-22"}
+    - {url: "https://www.poe2wiki.net/wiki/Mana", kind: wiki, date: "2025-04-17"}
+  wrong_belief: "Base mana regen is 1.75% per second."
+  correct_rule: "Players innately regenerate 4% of maximum mana per second (does not grow with level)."
+  summary: "Base mana regeneration is 4% of maximum mana per second."
+  tags: [mana, regeneration]
+
+- id: trap-mana-cost-upfront
+  title: "Skill costs are paid during the skill, cancel stops payment"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Cost", kind: wiki, date: "2026-09-27"}
+    - {url: "https://www.poe2wiki.net/wiki/Mana", kind: wiki, date: "2025-04-17"}
+    - {url: "https://www.poe2wiki.net/wiki/Reload", kind: wiki, date: "2025-12-20"}
+  wrong_belief: "Mana cost is fully paid when you press the skill."
+  correct_rule: "Cost is spread over a short period while the skill is activated. Cancelling (e.g. dodge roll) stops the remaining cost, but already spent cost is not refunded. Ammunition skills pay their cost on reload, not on firing (poe2wiki Reload)."
+  summary: "Skill cost is deducted during the skill animation; cancelling stops further payment (no refund)."
+  tags: [mana, cost, cancel, dodge roll]
+
+- id: trap-attributes-bonus
+  title: "Attribute bonuses: Str +2 life, Dex +6 accuracy, Int +2 mana — no % damage/ES/evasion"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Attribute", kind: wiki, date: "2026-04-13"}
+  wrong_belief: "Str gives +0.5 life and 1% melee phys per 5; Dex gives 2 accuracy and 1% evasion per 5; Int gives 0.5 mana and 1% ES per 5."
+  correct_rule: "Each Strength = +2 maximum life; each Dexterity = +6 accuracy rating; each Intelligence = +2 maximum mana. No other inherent bonuses."
+  summary: "1 Str = +2 life; 1 Dex = +6 accuracy; 1 Int = +2 mana. No other bonuses."
+  poe1_difference: "PoE1 attributes give % damage / % evasion / % ES."
+  tags: [attributes, strength, dexterity, intelligence]
+
+- id: trap-support-gem-colour-links
+  title: "No item sockets/links — supports go into the skill gem, limited by attributes"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Gem", kind: wiki, date: "2026-09-22"}
+    - {url: "https://www.poe2wiki.net/wiki/Gem_socket", kind: wiki, date: "2026-07-15"}
+  wrong_belief: "You need a 6-link body armour with correct socket colours (chromatics, fusings)."
+  correct_rule: "Skill gems are placed in the skills panel; each skill gem has 2-5 support sockets (set via Jeweller's Orbs). Gear has no gem sockets. Number of support gems of each colour is limited by attributes: 1 support per 5 points of the matching attribute (Str=red, Dex=green, Int=blue)."
+  summary: "Links live in the skill gems (2-5 support sockets via Jeweller's Orbs). Supports per colour = attribute/5."
+  tags: [gems, sockets, links, supports, jeweller]
+
+- id: trap-duplicate-supports
+  title: "Support restrictions: category exclusivity, lineage once per character"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Gem", kind: wiki, date: "2026-09-22"}
+    - {url: "https://www.poe2wiki.net/wiki/Lineage_support_gem", kind: wiki, date: "2026-09-01"}
+  wrong_belief: "Supports have no restrictions except link count; any combination of different supports can be linked to one skill."
+  correct_rule: "A skill cannot have two supports of the same category (incl. a lineage and its non-lineage version). Lineage supports: one copy per character (3 with Solus Ipse). Spirit-adding supports: one copy per rank across all skills. Regular supports: unlimited copies since 0.3.0. One copy of each skill gem."
+  summary: "No two supports of the same category on one skill; the same regular support on different skills is fine; lineage = 1 copy per character; each skill gem only once."
+  tags: [support, lineage, category, duplicate, copies, same, gems]
+
+- id: trap-gem-level-supports
+  title: "Support gems have no levels and cannot be corrupted"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Gem", kind: wiki, date: "2026-09-22"}
+    - {url: "https://www.poe2wiki.net/wiki/Level", kind: wiki, date: "2026-11-30"}
+  wrong_belief: "Level supports to 20 and use 21/20 or 20/23 corrupted supports; Empower/Enlighten."
+  correct_rule: "Support gems do not have levels and cannot be corrupted or levelled; instead many have tiers (I, II, III). Skill gems level via Uncut Skill Gems up to 20 (hard max 40 with +levels). Gemcutter's Prism adds 5% quality (cap 20%, 23% via corruption)."
+  summary: "Supports have no levels (tiers I-III instead); skill gems are levelled with Uncut gems up to 20."
+  tags: [support, gem level, tier, uncut, quality]
+
+- id: trap-gem-xp
+  title: "Skill gems are not levelled by experience"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Uncut_Skill_Gem", kind: wiki, date: "2025-09-18"}
+  wrong_belief: "Socket a gem and it gains XP over time."
+  correct_rule: "Skill gems are engraved from Uncut Skill Gems and levelled by applying a higher-level Uncut Skill Gem; uncut gem level depends on area level."
+  summary: "Gems do not gain experience - their level is set by Uncut Skill Gems."
+  tags: [gem, level, uncut]
+
+- id: trap-auras-mana-reservation
+  title: "Persistent buffs and permanent minions reserve Spirit, not mana"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Spirit", kind: wiki, date: "2026-06-01"}
+    - {url: "https://www.poe2wiki.net/wiki/Reservation", kind: wiki, date: "2025-12-22"}
+  wrong_belief: "Auras reserve % of mana; use Enlighten / reduced mana reservation."
+  correct_rule: "Persistent buffs, permanent minions and trigger meta gems reserve Spirit. Characters have 0 base spirit; +100 permanent from campaign quests (30+30+40), rest from gear (sceptres, body armour, amulets...) and ascendancies. Reservation efficiency: reserved = base / (1 + eff/100)."
+  summary: "Auras/permanent minions/meta gems reserve Spirit (base 0, +100 from quests, the rest from gear)."
+  tags: [spirit, reservation, aura, minion, meta]
+
+- id: trap-minion-resummon
+  title: "Permanent minions auto-summon and revive; they cannot be cast manually"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Minion", kind: wiki, date: "2026-09-13"}
+  wrong_belief: "Recast Raise Zombie/Summon Skeletons to resummon dead minions."
+  correct_rule: "Permanent minions (spirit-reserved) are selected in the skill menu and summoned automatically; they revive after a 7.5 s timer (extra deaths add diminishing time). Temporary minions cost mana and don't revive. Minions only benefit from modifiers that say minion/ally. Minion attacks always hit."
+  summary: "Permanent minions are summoned automatically and revive (7.5 s timer); there is no manual cast."
+  tags: [minion, permanent, revive, spirit]
+
+- id: trap-crit-multiplier
+  title: "Critical damage bonus is +100% by default; crit rolls once per skill use"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Critical_hit", kind: wiki, date: "2026-09-25"}
+  wrong_belief: "Base critical strike multiplier is 150% (PoE1)."
+  correct_rule: "Default critical damage bonus +100% (200% damage) for players and minions; monsters 40% less bonus. Crit is rolled once per skill use (all hits of that use crit or not), except Sustained/Channelling skills and player multi-projectile skills, which roll independently."
+  summary: "Base crit damage bonus +100%; crit is rolled once per skill use (except sustained/channelling and player multi-projectile skills)."
+  conflicts: "Multi-projectile exception UNVERIFIED: the wiki's only source is a community post, not GGG; no PoE2 dev post or patch note found. Source: https://x.com/empyriangaming/status/1863700977091744102 (cited by wiki Critical hit, rev 2026-09-25). The once-per-use rule itself cites a 2012 PoE1 Mark_GGG post."
+  tags: [crit, critical, multiplier, roll, projectile]
+
+- id: trap-accuracy-spells
+  title: "Accuracy falls off with distance for player attacks"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Accuracy", kind: wiki, date: "2025-12-20"}
+  wrong_belief: "Accuracy is a flat chance regardless of range; projectile builds have the same hit chance at any distance."
+  correct_rule: "Player attacks get 0 penalty within 2 m, increasing linearly to 90% less accuracy at 9+ m. Enemies have no such penalty. Chance to hit = 1.25*100*Acc/(Acc + 0.3*Evasion), min 5%."
+  summary: "Player attacks lose accuracy with distance: from 0 (2 m) to 90% less (9 m+)."
+  tags: [accuracy, distance, projectile, hit chance]
+
+- id: trap-conversion-chain
+  title: "Converted damage does not keep the original type's modifiers"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Damage_conversion", kind: wiki, date: "2026-06-18"}
+  wrong_belief: "Phys converted to fire is boosted by both increased physical and increased fire damage (PoE1)."
+  correct_rule: "Converted damage only uses modifiers of its final type. Conversion can go in any direction (no phys->light->cold->fire->chaos order). Skill conversion (step 1) then global conversion (step 2); overconversion normalised to 100% per step."
+  summary: "Converted damage is scaled only by modifiers of its final type; there is no phys->...->chaos order."
+  poe1_difference: "PoE1: converted damage benefits from modifiers to all types in its chain; strict conversion order."
+  tags: [conversion, damage, scaling, gain as extra]
+
+- id: trap-gain-as-extra-order
+  title: "'Gain as extra' damage is scaled only by its new type"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Damage_conversion", kind: wiki, date: "2026-06-18"}
+  wrong_belief: "Damage gained as extra keeps the original type's history and is scaled by modifiers of both the original and the new type (PoE1)."
+  correct_rule: "Gain conversion adds damage from base (flat) values before increased/more modifiers. Gained damage is only its new type. Skill-inherent gain (step 1) and global gain (step 2) multiply with each other; within a step they add."
+  summary: "Gain as extra is calculated from base damage before increased/more and is only its new type; additive within a step, multiplicative between steps."
+  tags: [gain as extra, conversion, order]
+
+- id: trap-dodge-roll-iframes
+  title: "Dodge roll does not grant full invulnerability"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Dodge_roll", kind: wiki, date: "2026-09-18"}
+  wrong_belief: "Dodge roll makes you immune to everything for the whole roll and is a free speed boost (common misconception; PoE1 has no dodge roll)."
+  correct_rule: "Dodge roll avoids projectiles and melee attacks only during the first 529/1000 of the roll; it does not avoid area/other damage. Travels 4.6 m, no cost/cooldown, cancels most skills. Total distance per time equals walking — it's not a net speed gain."
+  summary: "Dodge roll avoids projectiles and melee attacks only during the first ~53% of the animation; it is not a speed boost."
+  tags: [dodge roll, iframes, movement]
+
+- id: trap-charges-grant-stats
+  title: "Endurance/Frenzy/Power charges grant no inherent stats"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Charge", kind: wiki, date: "2025-12-23"}
+  wrong_belief: "Each endurance charge gives 4% phys DR and res, frenzy 4% more damage and attack speed, power +40% crit chance."
+  correct_rule: "Charges do not inherently grant bonuses; they are consumed by skills to empower them (unless specific passives/items grant per-charge stats). Default max 3 each, duration 15 s (refreshed on gain)."
+  summary: "Charges give nothing by themselves - skills consume them. Max 3, 15 s."
+  tags: [charges, endurance, frenzy, power]
+
+- id: trap-culling-10
+  title: "Culling Strike threshold depends on rarity"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Culling_strike", kind: wiki, date: "2026-06-01"}
+  wrong_belief: "Culling strike kills any enemy below 10% life."
+  correct_rule: "Cull thresholds: Normal 35%, Magic 20%, Rare 10%, Unique 5% of single-player max life. Monsters with any Runic Ward cannot be culled. DoT cannot cull."
+  summary: "Culling thresholds: normal 35%, magic 20%, rare 10%, unique 5%."
+  tags: [culling, cull, threshold]
+
+- id: trap-stun-player-heavy
+  title: "Players are not heavy-stunned by normal hits"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Stun", kind: wiki, date: "2026-08-06"}
+  wrong_belief: "Big monster hits stun-lock the player unless you have stun avoidance."
+  correct_rule: "Players can be Light Stunned (chance from hit damage vs max life; <15% discarded) but cannot be heavy stunned directly; player heavy stun builds only while actively blocking, riding a mount, or when hit while sprinting. Player heavy stun = 3 s."
+  summary: "Players cannot be heavy stunned directly - only while actively blocking, mounted or sprinting."
+  tags: [stun, heavy stun, light stun, player]
+
+- id: trap-cold-stun
+  title: "Cold damage cannot build Heavy Stun"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Stun", kind: wiki, date: "2026-08-06"}
+  wrong_belief: "All damage contributes equally to stun."
+  correct_rule: "All non-cold damage builds heavy stun; cold builds freeze instead. Physical and player melee each give 50% more buildup (multiplicative, 125% more combined)."
+  summary: "Cold does not build Heavy Stun; physical and player melee each give 50% more (125% more combined)."
+  tags: [stun, cold, physical, melee]
+
+- id: trap-projectile-speed-range
+  title: "Projectile speed does not increase range"
+  category: trap
+  patch: "0.5"
+  confidence: likely
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Projectile", kind: wiki, date: "2026-10-15"}
+  wrong_belief: "Increased projectile speed lets projectiles travel further."
+  correct_rule: "Per wiki (community test), projectile speed does not increase range in PoE2."
+  summary: "Projectile speed does not increase range (per a wiki test)."
+  tags: [projectile, speed, range]
+
+- id: trap-exp-loss-campaign
+  title: "Death XP penalty: none in the campaign, 10% of level in endgame"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Character_death", kind: wiki, date: "2026-12-01"}
+    - {url: "https://www.poe2wiki.net/wiki/Experience", kind: wiki, date: "2026-11-30"}
+  wrong_belief: "Deaths in the later campaign cost experience, as in the second half of the PoE1 campaign."
+  correct_rule: "No death penalty in the campaign (area resets). In endgame (area level 65+) lose 10% of next-level XP (2.5% with Omen of Amelioration); cannot de-level; most pinnacle zones have no XP loss. Each death in a map consumes a portal (respawn attempt)."
+  summary: "No XP penalty in the campaign; in endgame -10% of the level's XP, and each death in a map uses a portal."
+  tags: [death, experience, penalty, portals]
+
+- id: trap-curse-limit-auras
+  title: "Curses are weaker on magic/rare/unique and gem-level gated"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Curse", kind: wiki, date: "2026-06-05"}
+    - {url: "https://www.poe2wiki.net/wiki/Exposure", kind: wiki, date: "2026-08-11"}
+  wrong_belief: "Curses have full effect on magic and rare monsters and work on any monster regardless of the curse gem's level; only bosses resist curse effect (PoE1 model)."
+  correct_rule: "Curses and Exposure: 15% less effect on Magic, 30% less on Rare, 50% less on Unique. Curse skills cannot curse monsters significantly above the gem's level requirement. Default 1 curse per enemy."
+  summary: "Curses/Exposure: -15/-30/-50% effect on magic/rare/unique; limited by the curse gem's level."
+  tags: [curse, exposure, boss, rarity]
+
+- id: trap-weapon-swap-tree
+  title: "Weapon set passives are a subset of regular points, not extra points"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Weapon_set", kind: wiki, date: "2026-09-11"}
+  wrong_belief: "Weapon swap is just a backup set (PoE1); or weapon set points are bonus free points."
+  correct_rule: "Skills are assigned to weapon set 1/2/both; using a skill bound to the other set auto-swaps (instant since 0.3.0). Weapon Set Passive Points (24 from campaign) convert regular points into set-specific allocations; keystones and jewel sockets can't be set-specific."
+  summary: "Weapon set points are not extra - they convert regular points; skills are bound to a set and auto-swap."
+  tags: [weapon set, weapon swap, passive tree]
+
+- id: trap-ward-poe1
+  title: "Runic Ward is not PoE1 Ward (it's below life, not above)"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Runic_Ward", kind: wiki, date: "2026-06-06"}
+  wrong_belief: "Ward absorbs hit damage before life and fully restores after a delay."
+  correct_rule: "Runic Ward (0.5.0, Expedition items) is 'ES in reverse': damage is taken from life first; Ward only absorbs damage that would reduce life below 1. Base regen 5%/s. Used as cost for Kalguuran skills."
+  summary: "Runic Ward is 'ES in reverse': it only takes damage when life would drop below 1; regen 5%/s."
+  tags: [runic ward, ward, kalguuran, expedition]
+
+- id: trap-overflow-default
+  title: "Recovery cannot exceed max unless Overflow (cap 150%)"
+  category: trap
+  patch: "0.5"
+  confidence: verified
+  sources:
+    - {url: "https://www.poe2wiki.net/wiki/Overflow", kind: wiki, date: "2026-01-27"}
+  wrong_belief: "Overflow lets recovery go up to 200% of maximum (outdated pre-0.3.0 PoE2 value)."
+  correct_rule: "Overflow keyword allows recovery beyond maximum up to 150% (since 0.3.0, was 2x); overflowed resource can only be recovered by the overflow source."
+  summary: "Overflow allows recovery beyond maximum up to 150% (2x before 0.3.0)."
+  tags: [overflow, recovery]

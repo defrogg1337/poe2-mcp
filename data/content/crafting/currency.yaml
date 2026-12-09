@@ -1,0 +1,2076 @@
+# Generated 2026-12-08 from poe2db.tw (Stackable_Currency / Omen / Essence / Abyss / Crafting), 0.5.x patch notes mirror, community guides.
+# Schema: docs/CONTENT_SCHEMA.md (category crafting). Live patch 0.5.5h; 1.0 entries are marked patch "1.0".
+- id: "craft-currency-orb-of-transmutation"
+  title: "Orb of Transmutation (Greater / Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Normal -> Magic with 1 random modifier. Greater: min modifier level 44, Perfect: min modifier level 70."
+  details: |
+    Exact text (poe2db): "Upgrades a Normal item to a Magic item with 1 modifier".
+    - Orb of Transmutation: no level floor (stack 40).
+    - Greater Orb of Transmutation: Minimum Modifier Level 44 (0.5.0: lowered from 55).
+    - Perfect Orb of Transmutation: Minimum Modifier Level 70.
+    - "Minimum Modifier Level" = only modifiers whose required mod level >= N can roll; item level must still allow them.
+    - Transmutation Shard is the shard form (combines into an orb; ratio not verified here).
+  tags: ["transmutation", "magic", "normal", "greater", "perfect", "min-mod-level"]
+  poe1_difference: "PoE1 Transmutation adds 1-2 mods and has no Greater/Perfect tiers with mod-level floors."
+- id: "craft-currency-orb-of-augmentation"
+  title: "Orb of Augmentation (Greater / Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Adds 1 random modifier to a Magic item (needs a free affix). Greater: min mod level 44, Perfect: 70."
+  details: |
+    Exact text: "Augments a Magic item with a new random modifier".
+    - Magic items hold max 1 prefix + 1 suffix.
+    - Greater: Minimum Modifier Level 44 (0.5.0: previously 55). Perfect: 70.
+  tags: ["augmentation", "magic", "greater", "perfect"]
+  poe1_difference: "Same idea as PoE1, but PoE2 adds Greater/Perfect tiers with mod-level floors."
+- id: "craft-currency-regal-orb"
+  title: "Regal Orb (Greater / Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "Magic -> Rare, keeps existing mods and adds 1 random modifier. Greater: min mod level 35, Perfect: 50."
+  details: |
+    Exact text: "Upgrades a Magic item to a Rare item, adding 1 modifier".
+    - Greater Regal Orb: Minimum Modifier Level 35. Perfect Regal Orb: 50.
+    - Omens: Sinistral Coronation (prefix only), Dextral Coronation (suffix only), Homogenising Coronation (same type as an existing mod).
+    - Regal Shard: shard form.
+  tags: ["regal", "rare", "magic", "greater", "perfect"]
+  poe1_difference: "Same as PoE1 regal; omens and Greater/Perfect tiers are PoE2-only."
+- id: "craft-currency-orb-of-alchemy"
+  title: "Orb of Alchemy"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Orb_of_Alchemy", kind: "poe2db"}
+  summary: "Normal or Magic -> Rare with exactly 4 random modifiers; existing modifiers are NOT kept."
+  details: |
+    Exact text: "Upgrades a Normal or Magic item to a Rare item with 4 random modifiers".
+    Item tooltip: "Current modifiers are not retained."
+    - Always 4 mods (not a range). Omen of Sinistral Alchemy -> max prefixes (3P/1S); Dextral -> max suffixes (1P/3S).
+    - No Greater/Perfect versions.
+  tags: ["alchemy", "rare", "4 mods"]
+  poe1_difference: "PoE1 Alchemy works on Normal only and gives 4-6 mods (rare 1-6 random count)."
+- id: "craft-currency-exalted-orb"
+  title: "Exalted Orb (Greater / Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Exalted_Orb", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "Adds 1 random modifier to a Rare item with a free affix. Greater: min mod level 35, Perfect: 50."
+  details: |
+    Exact text: "Augments a Rare item with a new random modifier". Tooltip: "Rare items can have up to six random modifiers."
+    - Greater Exalted Orb: Minimum Modifier Level 35; Perfect: 50.
+    - Omens: Greater Exaltation (adds 2), Sinistral/Dextral Exaltation (prefix/suffix only), Homogenising Exaltation (same type as an existing mod), Catalysing Exaltation (consumes catalyst quality to weight the corresponding mod type).
+    - With Omen of Greater Exaltation the item needs 2 free affixes of the allowed kind (engine assumption; not verified what happens with only 1 free slot).
+  tags: ["exalted", "exalt", "rare", "greater", "perfect"]
+  poe1_difference: "PoE2 Exalted Orb is a common basic currency (PoE1: rare/expensive). Multiple tiers & omens are PoE2-only."
+- id: "craft-currency-chaos-orb"
+  title: "Chaos Orb (Greater / Perfect)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Rare only: removes 1 random modifier and adds 1 new random modifier. Greater: min mod level 35, Perfect: 50. It does NOT reroll the whole item."
+  details: |
+    Exact text: "Removes a random modifier and augments a Rare item with a new random modifier".
+    - Greater Chaos Orb: Minimum Modifier Level 35 (applies to the ADDED mod); Perfect Chaos Orb: 50.
+    - Fractured modifiers are never removed (engine: removal pool = non-fractured explicit mods).
+    - Omens: Whittling (removes the lowest-level modifier), Sinistral Erasure (removes only prefixes), Dextral Erasure (removes only suffixes).
+    - On Waystones: Omens of Chaotic Rarity/Quantity/Monsters/Effectiveness make the Chaos Orb replace ALL mods with mods that do not grant the named stat (up to 3 of these omens at once).
+  tags: ["chaos", "rare", "reroll", "greater", "perfect", "trap"]
+  poe1_difference: "PoE1 Chaos Orb rerolls ALL modifiers of a rare. PoE2 Chaos swaps exactly one modifier."
+- id: "craft-currency-orb-of-annulment"
+  title: "Orb of Annulment"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Orb_of_Annulment", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+  summary: "Removes 1 random modifier from a Magic or Rare item (rarity unchanged)."
+  details: |
+    Exact text: "Removes a random modifier from an item". Tooltip: "...left click on a magic or rare item".
+    - Fractured mods cannot be removed.
+    - Omens: Greater Annulment (removes 2), Sinistral/Dextral Annulment (prefix/suffix only), Omen of Light (only Desecrated mods).
+    - 0.5.5 Hotfix 6 touched Sinistral/Dextral Erasure & Annulment omens (exact change not captured).
+  tags: ["annulment", "annul", "remove"]
+  poe1_difference: "Same as PoE1 annul; PoE2 adds side-targeting omens."
+- id: "craft-currency-divine-orb"
+  title: "Divine Orb"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Divine_Orb", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - {url: "https://poe2.mrwproject.com/changes/", kind: "other"}
+  summary: "Rerolls the numeric values of an item's modifiers. With Omen of the Blessed: implicits only. With Omen of Sanctification on a Rare: Sanctifies (multiplies each value x0.78-1.22, then item is locked)."
+  details: |
+    Exact text: "Randomises the numeric values of modifiers on an item".
+    - Values reroll within each mod's tier range; fractured mods keep their values (likely, PoE convention; not confirmed on poe2db).
+    - Omen of the Blessed: "next Divine Orb will only reroll Implicit Modifiers".
+    - Omen of Sanctification: "next Divine Orb used on a Rare item will Sanctify it". 0.5.0: "Sanctifying an item now multiplies each modifier value based on the current value, instead of randomising values." Multiplier per mod reported as 0.78-1.22 (rounded up) by community tools; Sanctified items cannot be modified further and cannot take some Augments.
+  tags: ["divine", "values", "sanctify", "sanctified"]
+  poe1_difference: "Same core as PoE1. Sanctify is PoE2-only."
+  conflicts: "Sanctify range: 0.78-1.22 (MrW overlay notes / codex) vs older 0.8-1.2 (0.3-era guides). Pre-0.5 sanctify randomised values; 0.5 multiplies current value."
+- id: "craft-currency-fracturing-orb"
+  title: "Fracturing Orb"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Fracturing_Orb", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Fractures (locks) a random modifier on a Rare with at least 4 modifiers. Cannot be used on items that already have a Fractured mod."
+  details: |
+    Exact text: "Fracture a random modifier on a rare item with at least 4 modifiers, locking it in place."
+    Tooltip: "Cannot be used on Fractured items."
+    - Chance to hit a specific mod = 1 / number of eligible mods.
+    - Fractured mods cannot be removed by Chaos/Annulment and are not transformed by Fluxes (0.5.x: "Fractured modifiers can no longer be transformed by Fluxes nor the Passion of Aldur, Breath of Aldur").
+    - 0.5.1 Hotfix 2: "Runeforging no longer un-Fractures mods."
+    - 1.0 change (official 1.0.0 notes): needs 4 Fracturable modifiers; Desecrated mods cannot be fractured — see p10-fracturing-orb-fracturable.
+  tags: ["fracture", "fractured", "fracturing", "lock"]
+  poe1_difference: "PoE1 fracturing orb needs 4+ mods too, but PoE1 fractured items come from drops/Fracturing Orb with different source; behaviour is similar."
+- id: "craft-currency-fracturing-orb-1-0"
+  title: "Fracturing Orb in 1.0: needs 4 fracturable mods, Desecrated mods cannot be fractured"
+  category: "crafting"
+  patch: "1.0"
+  confidence: "verified"
+  sources:
+    - url: "https://pathofexile2.com/community/post/683"
+      kind: "patchnotes"
+      date: "2026-12-08"
+    - {url: "https://www.pathofexile.com/forum/view-thread/4022338", kind: "dev_post", date: "2026-12-04"}
+  summary: "1.0 (official notes): Fracturing Orb needs at least 4 FRACTURABLE modifiers (was: 4 modifiers); Desecrated modifiers cannot be Fractured."
+  details: |
+    Official 1.0.0 (pathofexile2.com post 683): "Fracturing Orbs can now only be used on a Rare item with at least 4 Fracturable Modifiers (previously 4 Modifiers)."
+    "Desecrated Modifiers now state that they cannot be Fractured."
+    Also: "The +1 Prefix Modifiers Allowed and +1 Suffix Modifier Allowed Jewel Modifiers granted by the Ancient Potent Liquid Contempt and Ancient Liquid Contempt are now considered Fractured Modifiers."
+    And: "Essence of the Breach now applies +20% to Maximum Quality as a Fractured Modifier."
+    (The earlier unofficial copy named 'Potent Liquid Contempt' instead of 'Ancient Potent Liquid Contempt'.)
+  tags: ["fracture", "1.0", "desecrated"]
+- id: "craft-currency-orb-of-chance"
+  title: "Orb of Chance"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Orb_of_Chance", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Omen", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Normal item -> either a Unique of that base or the item is destroyed. Omen of Chance prevents destruction; Omen of the Ancients upgrades to a random Unique of the same item class."
+  details: |
+    Exact text: "Unpredictably either upgrades a Normal item to Unique rarity or destroys it".
+    - Success/destroy probability is not published.
+    - 0.5.0: "You can now use Orbs of Chance on Tablets."
+    - Chance Shard: shard form.
+  tags: ["chance", "unique", "destroy", "trap"]
+  poe1_difference: "PoE1 Chance can produce Magic/Rare/Unique and never destroys the item. PoE2 Chance is Unique-or-destroyed."
+- id: "craft-currency-vaal-orb"
+  title: "Vaal Orb (corruption outcomes)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "likely"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Vaal_Orb", kind: "poe2db"}
+    - {url: "https://maxroll.gg/poe2/resources/corruption-outcomes", kind: "guide", date: "2026-05-24"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - {url: "https://poe2.mrwproject.com/changes/", kind: "other"}
+  summary: "Corrupts an item with one random outcome (all roughly equally likely): no change, 1-3 modifiers changed, Corrupted enchantment, or +1 socket (Wand/Staff: quality up to 23%). On Uniques the value outcome multiplies current values x0.78-1.22."
+  details: |
+    Exact text: "Modifies an item unpredictably and Corrupts it". Tooltip: "Corrupted items cannot be modified again."
+    Outcomes per Maxroll (updated 2026-05-24):
+    - Non-unique equipment: Nothing happens | 1-3 affixes randomized | Add a Corrupted enchantment | +1 socket ignoring limit (Helmet, Gloves, Boots, Body, Shield, Focus, Martial Weapon) or Wand/Staff quality up to 23%.
+    - Uniques: Nothing | affixes multiplied 0.78-1.22x of CURRENT roll | Corrupted enchantment | same special.
+    - Magic/Rare Jewels: Nothing | 1-3 affixes randomized | Corrupted enchantment | add or remove an affix ignoring limits.
+    - Unique Jewels: no change (50%) | enchant | multiply explicit magnitudes 0.78-1.22.
+    - Skill gems: nothing | +/-1 level | +/-1 socket | -7%..+3% quality.
+    - Waystones: nothing | +/-1 tier | convert all affixes to prefixes or suffixes | add random affixes (Rare).
+    0.5.0: "The Corruption outcome that randomises the numeric values of the modifiers on an item beyond the normal range now multiplies each modifier based on the current value". "Omen of Corruption can no longer be obtained." 
+  tags: ["vaal", "corrupt", "corruption", "enchant", "socket"]
+  poe1_difference: "PoE1 Vaal outcomes include implicit corruption, white sockets, reroll to rare (brick). PoE2 has enchantments and extra sockets; no brick-to-rare on equipment."
+  conflicts: "Rare '1-3 affixes randomized' — MrW describes it as 1-3 affixes REPLACED (new mods); engine treats as replace. Exact probabilities unpublished ('equally likely' per Maxroll text). Codex lists an 'implicit added'/'becomes Rare' outcome in a summary table that conflicts with its own detail section."
+- id: "craft-currency-mirror-of-kalandra"
+  title: "Mirror of Kalandra"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Creates a Mirrored copy of an item (copy and original become Mirrored and cannot be modified)."
+  details: "Exact text: \"Creates a Mirrored copy of an item\". Mirrored items cannot be modified (PoE convention)."
+  tags: ["mirror"]
+  poe1_difference: "Same as PoE1."
+- id: "craft-currency-hinekoras-lock"
+  title: "Hinekora's Lock"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Lets an item preview ('foresee') the result of the next currency used on it; any modification removes the foresight."
+  details: |
+    Exact text: "Allows an item to foresee the result of the next Currency item used on it / Modifying the item in any way removes the ability to foresee".
+    0.5.x: "The Hinekora's Lock remnant crafting option has been temporarily disabled." (refers to the Remnant crafting option, not the item).
+  tags: ["hinekora", "preview", "foresee"]
+  poe1_difference: "PoE1 equivalent is Hinekora's Lock in Settlers (same concept)."
+- id: "craft-currency-scroll-of-wisdom"
+  title: "Scroll of Wisdom"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Identifies an item."
+  details: "Exact text: \"Identifies an item\"."
+  tags: ["identify", "wisdom"]
+- id: "craft-currency-blacksmiths-whetstone"
+  title: "Blacksmith's Whetstone"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Improves the quality of a martial weapon (max 20% normal quality)."
+  details: |
+    Exact text: "Improves the quality of a martial weapon".
+    - Quality step per use by rarity is not published on poe2db (engine: unverified amount).
+  tags: ["quality", "blacksmiths_whetstone"]
+  poe1_difference: "Same role as PoE1 quality currency."
+- id: "craft-currency-arcanists-etcher"
+  title: "Arcanist's Etcher"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Improves the quality of a wand, staff or sceptre (max 20% normal quality)."
+  details: |
+    Exact text: "Improves the quality of a wand, staff or sceptre".
+    - Quality step per use by rarity is not published on poe2db (engine: unverified amount).
+  tags: ["quality", "arcanists_etcher"]
+  poe1_difference: "Same role as PoE1 quality currency."
+- id: "craft-currency-armourers-scrap"
+  title: "Armourer's Scrap"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Improves the quality of an armour (max 20% normal quality)."
+  details: |
+    Exact text: "Improves the quality of an armour".
+    - Quality step per use by rarity is not published on poe2db (engine: unverified amount).
+  tags: ["quality", "armourers_scrap"]
+  poe1_difference: "Same role as PoE1 quality currency."
+- id: "craft-currency-glassblowers-bauble"
+  title: "Glassblower's Bauble"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Improves the quality of a flask (max 20% normal quality)."
+  details: |
+    Exact text: "Improves the quality of a flask".
+    - Quality step per use by rarity is not published on poe2db (engine: unverified amount).
+  tags: ["quality", "glassblowers_bauble"]
+  poe1_difference: "Same role as PoE1 quality currency."
+- id: "craft-currency-gemcutters-prism"
+  title: "Gemcutter's Prism"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Improves the quality of a Skill Gem (max 20% normal quality)."
+  details: |
+    Exact text: "Improves the quality of a Skill Gem".
+    - Quality step per use by rarity is not published on poe2db (engine: unverified amount).
+  tags: ["quality", "gemcutters_prism"]
+  poe1_difference: "Same role as PoE1 quality currency."
+- id: "craft-currency-lesser-jewellers-orb"
+  title: "Lesser Jeweller's Orb"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Sets a Skill Gem to have 3 Support Gem Sockets."
+  details: "Exact text: \"Sets a Skill Gem to have 3 Support Gem Sockets\"."
+  tags: ["jeweller", "skill gem", "support sockets"]
+  poe1_difference: "PoE1 Jeweller's Orb rerolls item sockets; PoE2 Jeweller's sets support sockets on skill gems."
+- id: "craft-currency-greater-jewellers-orb"
+  title: "Greater Jeweller's Orb"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Sets a Skill Gem to have 4 Support Gem Sockets."
+  details: "Exact text: \"Sets a Skill Gem to have 4 Support Gem Sockets\"."
+  tags: ["jeweller", "skill gem", "support sockets"]
+  poe1_difference: "PoE1 Jeweller's Orb rerolls item sockets; PoE2 Jeweller's sets support sockets on skill gems."
+- id: "craft-currency-perfect-jewellers-orb"
+  title: "Perfect Jeweller's Orb"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Sets a Skill Gem to have 5 Support Gem Sockets."
+  details: "Exact text: \"Sets a Skill Gem to have 5 Support Gem Sockets\"."
+  tags: ["jeweller", "skill gem", "support sockets"]
+  poe1_difference: "PoE1 Jeweller's Orb rerolls item sockets; PoE2 Jeweller's sets support sockets on skill gems."
+- id: "craft-currency-artificers-orb"
+  title: "Artificer's Orb"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Adds an Augment Socket to a Martial Weapon, wand, staff or Armour (up to the base's socket limit)."
+  details: "Exact text: \"Adds an Augment Socket to a Martial Weapon, wand, staff or Armour\". Artificer's Shard is the shard form. Per-base socket maximums are not listed on poe2db (engine: unverified)."
+  tags: ["artificer", "socket", "augment"]
+  poe1_difference: "No PoE1 equivalent (PoE1 sockets are gem sockets)."
+- id: "craft-currency-orb-of-extraction"
+  title: "Orb of Extraction"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Destroys an Equipment item, returning any non Socket-Bound Augments socketed in it."
+  details: "Exact text: \"Destroys an Equipment item, returning any non Socket-Bound Augments socketed in it\"."
+  tags: ["augment", "runes", "soul core", "extraction"]
+- id: "craft-currency-architects-orb"
+  title: "Architect's Orb"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Modifies an already Corrupted Equipment or Jewel item unpredictably, or destroys it."
+  details: "Exact text: \"Modifies a Corrupted Equipment or Jewel item unpredictably or destroys it\". Outcome table and destroy chance not published (engine: unverified)."
+  tags: ["architect", "corrupted", "destroy"]
+- id: "craft-currency-crystallised-corruption"
+  title: "Crystallised Corruption"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Modifies a Corrupted Skill Gem unpredictably or destroys it."
+  details: "Exact text: \"Modifies a Corrupted Skill Gem unpredictably or destroys it\". Outcomes unpublished."
+  tags: ["corrupted", "skill gem"]
+- id: "craft-currency-core-destabiliser"
+  title: "Core Destabiliser"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Modifies a Soul Core unpredictably, with a chance to destroy it."
+  details: "Exact text: \"Modifies a Soul Core unpredictably, with a chance to destroy it\"."
+  tags: ["soul core", "augment"]
+- id: "craft-currency-ancient-infuser"
+  title: "Ancient Infuser"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Modifies a Tablet unpredictably and Corrupts it."
+  details: "Exact text: \"Modifies a Tablet unpredictably and Corrupts it\"."
+  tags: ["tablet", "corrupt"]
+- id: "craft-currency-vaal-cultivation-orb"
+  title: "Vaal Cultivation Orb"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Replaces up to 2 modifiers on a Corrupted Vaal Unique; used on other Uniques it replaces them with a Corrupted Unique of the same Item Class."
+  details: "Exact text: \"Replaces up to 2 modifiers on a Corrupted Vaal Unique / Replaces other Uniques with a Corrupted Unique of the same Item Class\"."
+  tags: ["vaal", "unique", "corrupted"]
+- id: "craft-currency-yaomacs-orb-of-sacrifice"
+  title: "Yaomac's Orb of Sacrifice"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Upgrades a Corruption Enchantment on a Rare Weapon or Quiver and removes a random Modifier."
+  details: |
+    Exact text: "Upgrades a Corruption Enchantment on a Rare Weapon or Quiver and removes a random Modifier".
+    0.5.4: "These currencies upgrade Corrupted Enchantments on items, at the cost of randomly removing an Explicit Modifier."
+  tags: ["sacrifice", "corruption enchant", "corrupted"]
+- id: "craft-currency-kopecs-orb-of-sacrifice"
+  title: "Kopec's Orb of Sacrifice"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Upgrades a Corruption Enchantment on a Rare Armour and removes a random Modifier."
+  details: |
+    Exact text: "Upgrades a Corruption Enchantment on a Rare Armour and removes a random Modifier".
+    0.5.4: "These currencies upgrade Corrupted Enchantments on items, at the cost of randomly removing an Explicit Modifier."
+  tags: ["sacrifice", "corruption enchant", "corrupted"]
+- id: "craft-currency-kamasas-orb-of-sacrifice"
+  title: "Kamasa's Orb of Sacrifice"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Upgrades a Corruption Enchantment on a Rare Amulet, Ring or Belt and removes a random Modifier."
+  details: |
+    Exact text: "Upgrades a Corruption Enchantment on a Rare Amulet, Ring or Belt and removes a random Modifier".
+    0.5.4: "These currencies upgrade Corrupted Enchantments on items, at the cost of randomly removing an Explicit Modifier."
+  tags: ["sacrifice", "corruption enchant", "corrupted"]
+- id: "craft-currency-yuguls-orb-of-sacrifice"
+  title: "Yugul's Orb of Sacrifice"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Upgrades a Corruption Enchantment on a Rare Jewel and removes a random Modifier."
+  details: |
+    Exact text: "Upgrades a Corruption Enchantment on a Rare Jewel and removes a random Modifier".
+    0.5.4: "These currencies upgrade Corrupted Enchantments on items, at the cost of randomly removing an Explicit Modifier."
+  tags: ["sacrifice", "corruption enchant", "corrupted"]
+- id: "craft-currency-vaal-armourers-infuser"
+  title: "Vaal Armourer's Infuser"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Improves the quality of an Armour beyond maximum by up to 10%, with a chance to Corrupt it; item must have >= 20% quality."
+  details: |
+    Exact text: "Improves the quality of an Armour, exceeding maximum quality by up to 10% with a chance of Corrupting it".
+    0.5.0: "All Infusers can only be used on items at or above 20% Quality." Corruption chance not published.
+  tags: ["infuser", "quality", "vaal", "corrupt"]
+- id: "craft-currency-vaal-blacksmiths-infuser"
+  title: "Vaal Blacksmith's Infuser"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Improves the quality of a Martial Weapon beyond maximum by up to 10%, with a chance to Corrupt it; item must have >= 20% quality."
+  details: |
+    Exact text: "Improves the quality of a Martial Weapon, exceeding maximum quality by up to 10% with a chance of Corrupting it".
+    0.5.0: "All Infusers can only be used on items at or above 20% Quality." Corruption chance not published.
+  tags: ["infuser", "quality", "vaal", "corrupt"]
+- id: "craft-currency-vaal-arcanists-infuser"
+  title: "Vaal Arcanist's Infuser"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Improves the quality of a wand, staff or sceptre beyond maximum by up to 10%, with a chance to Corrupt it; item must have >= 20% quality."
+  details: |
+    Exact text: "Improves the quality of a wand, staff or sceptre, exceeding maximum quality by up to 10% with a chance of Corrupting it".
+    0.5.0: "All Infusers can only be used on items at or above 20% Quality." Corruption chance not published.
+  tags: ["infuser", "quality", "vaal", "corrupt"]
+- id: "craft-currency-vaal-catalysing-infuser"
+  title: "Vaal Catalysing Infuser"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Improves the quality of a ring or amulet beyond maximum by up to 10%, with a chance to Corrupt it; item must have >= 20% quality."
+  details: |
+    Exact text: "Improves the quality of a ring or amulet, exceeding maximum quality by up to 10% with a chance of Corrupting it".
+    0.5.0: "All Infusers can only be used on items at or above 20% Quality." Corruption chance not published.
+  tags: ["infuser", "quality", "vaal", "corrupt"]
+- id: "craft-currency-blazing-flux"
+  title: "Blazing Flux"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Blazing_Flux", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Transforms all Cold and Lightning Resistance modifiers on an item to equivalent Fire Resistance modifiers (Magic or Rare; fractured mods are not transformed)."
+  details: |
+    Exact text: "Transforms all Cold and Lightning Resistance modifiers on an item to equivalent Fire Resistance modifiers". Tooltip: magic or rare item. Equivalency table (tier-for-tier, e.g. +(41-45)% elemental -> +(24-27)% chaos) on poe2db Blazing_Flux page.
+    0.5.0: "Added 3 Fluxes which can be crafted from Remnants". 0.5.x: "Fractured modifiers can no longer be transformed by Fluxes".
+    1.0 (official 1.0.0 notes, pathofexile2.com post 683): "Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier to their corresponding type, and can no longer create multiple modifiers of the same type." See p10-solvents-one-mod.
+  tags: ["flux", "resistance", "transform", "blazing_flux"]
+  conflicts: "Changes in 1.0: 'all' -> a single random modifier (official 1.0.0 notes). The name stays Flux; the unofficial translated copy's 'Solvent' names were artefacts."
+- id: "craft-currency-chilling-flux"
+  title: "Chilling Flux"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Blazing_Flux", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Transforms all Fire and Lightning Resistance modifiers on an item to equivalent Cold Resistance modifiers (Magic or Rare; fractured mods are not transformed)."
+  details: |
+    Exact text: "Transforms all Fire and Lightning Resistance modifiers on an item to equivalent Cold Resistance modifiers". Tooltip: magic or rare item. Equivalency table (tier-for-tier, e.g. +(41-45)% elemental -> +(24-27)% chaos) on poe2db Blazing_Flux page.
+    0.5.0: "Added 3 Fluxes which can be crafted from Remnants". 0.5.x: "Fractured modifiers can no longer be transformed by Fluxes".
+    1.0 (official 1.0.0 notes, pathofexile2.com post 683): "Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier to their corresponding type, and can no longer create multiple modifiers of the same type." See p10-solvents-one-mod.
+  tags: ["flux", "resistance", "transform", "chilling_flux"]
+  conflicts: "Changes in 1.0: 'all' -> a single random modifier (official 1.0.0 notes). The name stays Flux; the unofficial translated copy's 'Solvent' names were artefacts."
+- id: "craft-currency-crackling-flux"
+  title: "Crackling Flux"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Blazing_Flux", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Transforms all Fire and Cold Resistance modifiers on an item to equivalent Lightning Resistance modifiers (Magic or Rare; fractured mods are not transformed)."
+  details: |
+    Exact text: "Transforms all Fire and Cold Resistance modifiers on an item to equivalent Lightning Resistance modifiers". Tooltip: magic or rare item. Equivalency table (tier-for-tier, e.g. +(41-45)% elemental -> +(24-27)% chaos) on poe2db Blazing_Flux page.
+    0.5.0: "Added 3 Fluxes which can be crafted from Remnants". 0.5.x: "Fractured modifiers can no longer be transformed by Fluxes".
+    1.0 (official 1.0.0 notes, pathofexile2.com post 683): "Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier to their corresponding type, and can no longer create multiple modifiers of the same type." See p10-solvents-one-mod.
+  tags: ["flux", "resistance", "transform", "crackling_flux"]
+  conflicts: "Changes in 1.0: 'all' -> a single random modifier (official 1.0.0 notes). The name stays Flux; the unofficial translated copy's 'Solvent' names were artefacts."
+- id: "craft-currency-void-flux"
+  title: "Void Flux"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Blazing_Flux", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Transforms all Fire, Cold and Lightning Resistance modifiers on an item to equivalent Chaos resistance modifiers (Magic or Rare; fractured mods are not transformed)."
+  details: |
+    Exact text: "Transforms all Fire, Cold and Lightning Resistance modifiers on an item to equivalent Chaos resistance modifiers". Tooltip: magic or rare item. Equivalency table (tier-for-tier, e.g. +(41-45)% elemental -> +(24-27)% chaos) on poe2db Blazing_Flux page.
+    0.5.0: "Added 3 Fluxes which can be crafted from Remnants". 0.5.x: "Fractured modifiers can no longer be transformed by Fluxes".
+    1.0 (official 1.0.0 notes, pathofexile2.com post 683): "Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier to their corresponding type, and can no longer create multiple modifiers of the same type." See p10-solvents-one-mod.
+  tags: ["flux", "resistance", "transform", "void_flux"]
+  conflicts: "Changes in 1.0: 'all' -> a single random modifier (official 1.0.0 notes). The name stays Flux; the unofficial translated copy's 'Solvent' names were artefacts."
+- id: "craft-currency-perfect-flux"
+  title: "Perfect Flux"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Upgrades the Skills on an item to Level 20."
+  details: "Exact text: \"Upgrades the Skills on an item to Level 20\"."
+  tags: ["flux", "skill level"]
+- id: "craft-currency-thaumaturgic-flux"
+  title: "Thaumaturgic Flux (Level 5-20)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "16 items (Level 5 ... Level 20); each 'Upgrades a Kalguuran Skill Gem to level N'."
+  details: "Exact text pattern: \"Upgrades a Kalguuran Skill Gem to level N\" for N = 5..20. Counts as \"Any Flux\" for The Artisan Challenge (0.5.x)."
+  tags: ["flux", "kalguuran", "skill gem"]
+- id: "craft-currency-gnawed-jawbone"
+  title: "Gnawed Jawbone (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Weapon or Quiver: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3). Maximum Item Level 64."
+  details: |
+    Exact text: "Desecrates a Rare Weapon or Quiver".
+    Restriction: Maximum Item Level 64.
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "gnawed"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["weapon", "quiver"]
+- id: "craft-currency-preserved-jawbone"
+  title: "Preserved Jawbone (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Weapon or Quiver: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3)."
+  details: |
+    Exact text: "Desecrates a Rare Weapon or Quiver".
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "preserved"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["weapon", "quiver"]
+- id: "craft-currency-ancient-jawbone"
+  title: "Ancient Jawbone (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Weapon or Quiver: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3). Minimum Modifier Level 40."
+  details: |
+    Exact text: "Desecrates a Rare Weapon or Quiver".
+    Restriction: Minimum Modifier Level 40.
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "ancient"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["weapon", "quiver"]
+- id: "craft-currency-gnawed-rib"
+  title: "Gnawed Rib (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Armour: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3). Maximum Item Level 64."
+  details: |
+    Exact text: "Desecrates a Rare Armour".
+    Restriction: Maximum Item Level 64.
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "gnawed"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["armour"]
+- id: "craft-currency-preserved-rib"
+  title: "Preserved Rib (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Armour: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3)."
+  details: |
+    Exact text: "Desecrates a Rare Armour".
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "preserved"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["armour"]
+- id: "craft-currency-ancient-rib"
+  title: "Ancient Rib (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Armour: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3). Minimum Modifier Level 40."
+  details: |
+    Exact text: "Desecrates a Rare Armour".
+    Restriction: Minimum Modifier Level 40.
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "ancient"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["armour"]
+- id: "craft-currency-gnawed-collarbone"
+  title: "Gnawed Collarbone (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Amulet, Ring or Belt: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3). Maximum Item Level 64."
+  details: |
+    Exact text: "Desecrates a Rare Amulet, Ring or Belt".
+    Restriction: Maximum Item Level 64.
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "gnawed"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["amulet", "ring", "belt"]
+- id: "craft-currency-preserved-collarbone"
+  title: "Preserved Collarbone (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Amulet, Ring or Belt: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3)."
+  details: |
+    Exact text: "Desecrates a Rare Amulet, Ring or Belt".
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "preserved"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["amulet", "ring", "belt"]
+- id: "craft-currency-ancient-collarbone"
+  title: "Ancient Collarbone (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Amulet, Ring or Belt: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3). Minimum Modifier Level 40."
+  details: |
+    Exact text: "Desecrates a Rare Amulet, Ring or Belt".
+    Restriction: Minimum Modifier Level 40.
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "ancient"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["amulet", "ring", "belt"]
+- id: "craft-currency-preserved-cranium"
+  title: "Preserved Cranium (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Jewel: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3)."
+  details: |
+    Exact text: "Desecrates a Rare Jewel".
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "preserved"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["jewel"]
+- id: "craft-currency-preserved-vertebrae"
+  title: "Preserved Vertebrae (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Waystone: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3)."
+  details: |
+    Exact text: "Desecrates a Rare Waystone".
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "preserved"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["waystone"]
+- id: "craft-currency-altered-collarbone"
+  title: "Altered Collarbone (Desecration bone)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Abyss", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Crafting", kind: "poe2db"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Desecrates a Rare Amulet, Ring or Belt with a chance for otherworldly modifiers: adds an unrevealed Desecrated modifier, revealed at the Well of Souls (choose 1 of 3)."
+  details: |
+    Exact text: "Desecrates a Rare Amulet, Ring or Belt with a chance for otherworldly modifiers".
+    Mechanics (Abyss, 0.3+):
+    - Adds 1 unrevealed Desecrated modifier (prefix or suffix). It is revealed at the Well of Souls where you pick 1 of 3 options (Omen of Abyssal Echoes: reroll the 3 options once).
+    - If the item has no free affix, a random modifier is removed first (community codex; likely).
+    - Omens: Sinistral/Dextral Necromancy (prefix/suffix only), Sovereign/Liege/Blackblooded (guaranteed Ulaman/Amanamu/Kurgal mod on weapon/jewellery), Putrefaction (replace all mods with up to 6 unrevealed + corrupt).
+    - Gnawed = item level <= 64; Ancient = min modifier level 40; Preserved = no restriction.
+    - Limit: 1 Desecrated modifier per item (community, likely) -- see craft_rules global_limits.
+  tags: ["desecrate", "desecration", "abyss", "bone", "altered"]
+  poe1_difference: "No PoE1 equivalent (closest: Eldritch/Searing Exarch implicits, but desecrated mods are explicit prefixes/suffixes)."
+  conflicts: "Desecration on a full item (6 mods) removing a random mod first is from a community codex, not poe2db."
+  item_targets: ["amulet", "ring", "belt"]
+- id: "craft-currency-flesh-catalyst"
+  title: "Flesh Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Life modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Life modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Life) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "life"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-neural-catalyst"
+  title: "Neural Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Mana modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Mana modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Mana) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "mana"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-carapace-catalyst"
+  title: "Carapace Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Armour, Evasion and Energy Shield modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Armour, Evasion and Energy Shield modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Armour, Evasion and Energy Shield) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "armour, evasion and energy shield"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-uul-netols-catalyst"
+  title: "Uul-Netol's Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Physical modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Physical modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Physical) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "physical"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-xophs-catalyst"
+  title: "Xoph's Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Fire modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Fire modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Fire) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "fire"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-tuls-catalyst"
+  title: "Tul's Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Cold modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Cold modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Cold) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "cold"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-eshs-catalyst"
+  title: "Esh's Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Lightning modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Lightning modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Lightning) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "lightning"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-chayulas-catalyst"
+  title: "Chayula's Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Chaos modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Chaos modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Chaos) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "chaos"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-reaver-catalyst"
+  title: "Reaver Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Attack modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Attack modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Attack) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "attack"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-sibilant-catalyst"
+  title: "Sibilant Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Caster modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Caster modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Caster) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "caster"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-skittering-catalyst"
+  title: "Skittering Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Speed modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Speed modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Speed) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "speed"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-adaptive-catalyst"
+  title: "Adaptive Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Attribute modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Attribute modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Attribute) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "attribute"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-necrotic-catalyst"
+  title: "Necrotic Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Minion modifiers on a ring or amulet; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Minion modifiers on a ring or amulet / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Minion) modifiers; cap 20% on normal ring/amulet (Breach rings higher via Genesis Tree, codex).
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "minion"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["ring", "amulet"]
+- id: "craft-currency-refined-flesh-catalyst"
+  title: "Refined Flesh Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Life modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Life modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Life) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "life"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-neural-catalyst"
+  title: "Refined Neural Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Mana modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Mana modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Mana) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "mana"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-carapace-catalyst"
+  title: "Refined Carapace Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Armour, Evasion and Energy Shield modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Armour, Evasion and Energy Shield modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Armour, Evasion and Energy Shield) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "armour, evasion and energy shield"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-uul-netols-catalyst"
+  title: "Refined Uul-Netol's Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Physical modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Physical modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Physical) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "physical"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-xophs-catalyst"
+  title: "Refined Xoph's Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Fire modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Fire modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Fire) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "fire"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-tuls-catalyst"
+  title: "Refined Tul's Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Cold modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Cold modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Cold) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "cold"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-eshs-catalyst"
+  title: "Refined Esh's Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Lightning modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Lightning modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Lightning) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "lightning"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-chayulas-catalyst"
+  title: "Refined Chayula's Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Chaos modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Chaos modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Chaos) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "chaos"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-reaver-catalyst"
+  title: "Refined Reaver Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Attack modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Attack modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Attack) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "attack"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-sibilant-catalyst"
+  title: "Refined Sibilant Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Caster modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Caster modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Caster) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "caster"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-skittering-catalyst"
+  title: "Refined Skittering Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Speed modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Speed modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Speed) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "speed"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-adaptive-catalyst"
+  title: "Refined Adaptive Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Attribute modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Attribute modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Attribute) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "attribute"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-refined-necrotic-catalyst"
+  title: "Refined Necrotic Catalyst"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+  summary: "Adds quality that enhances Minion modifiers on a jewel; replaces other quality types."
+  details: |
+    Exact text: "Adds quality that enhances Minion modifiers on a jewel / Replaces other quality types".
+    - Catalyst quality increases the magnitude of matching (Minion) modifiers; this catalyst targets jewels. The jewel quality cap is not stated in the sources read (wiki Quality gives a 20% default limit for items that can have quality and the 20% catalyst cap only for rings/amulets) - unverified, check in game.
+    - 0.5.0: Catalysts no longer drop from monsters (Genesis Tree only); 12 new jewel catalysts added; Necrotic (minion) added later in 0.5.x.
+    - Omen of Catalysing Exaltation consumes all catalyst quality to raise the chance of the corresponding modifier type on the next Exalted Orb.
+  tags: ["catalyst", "quality", "minion"]
+  poe1_difference: "Same concept as PoE1 catalysts; PoE2 adds jewel (Refined) catalysts."
+  item_targets: ["jewel"]
+- id: "craft-currency-diluted-liquid-ire"
+  title: "Diluted Liquid Ire (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 7% Delirious; 20% increased Magic Monsters.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: (10 — 20)% increased Armour
+    - Sapphire Prefix: (10 — 20)% increased maximum Energy Shield
+    - Emerald Prefix: (10 — 20)% increased Evasion Rating
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-diluted-liquid-guilt"
+  title: "Diluted Liquid Guilt (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 9% Delirious; 8% increased Pack Size.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: (5 — 15)% increased Fire Damage
+    - Sapphire Prefix: (5 — 15)% increased Cold Damage
+    - Emerald Prefix: (5 — 15)% increased Lightning Damage
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-diluted-liquid-greed"
+  title: "Diluted Liquid Greed (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 10% Delirious; 8% increased Rarity of Items found.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: (5 — 15)% increased Global Physical Damage
+    - Sapphire Prefix: (7 — 13)% increased Chaos Damage
+    - Emerald Prefix: (5 — 15)% increased Elemental Damage
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-liquid-paranoia"
+  title: "Liquid Paranoia (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 12% Delirious; 15% increased Rare Monsters.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: (5 — 15)% increased Attack Damage
+    - Sapphire Suffix: (2 — 4)% increased Cast Speed
+    - Emerald Suffix: (2 — 4)% increased Attack Speed
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-liquid-envy"
+  title: "Liquid Envy (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 15% Delirious; 30% increased Waystones found in Area.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: (4 — 6)% of Skill Mana Costs Converted to Life Costs
+    - Sapphire Prefix: (5 — 15)% increased Spell Damage
+    - Emerald Suffix: (3 — 5)% increased Cooldown Recovery Rate
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-liquid-disgust"
+  title: "Liquid Disgust (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 18% Delirious; 30% increased Tablets found in Area.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: (5 — 10)% increased Life Regeneration rate
+    - Sapphire Suffix: Recover (1 — 2)% of maximum Mana on Kill
+    - Emerald Suffix: Recover (1 — 2)% of maximum Life on Kill
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-liquid-despair"
+  title: "Liquid Despair (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 20% Delirious; 30% increased Stack size of Simulacrum Splinters found in your Maps.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: Gain 1 Rage on Melee Hit
+    - Sapphire Suffix: (5 — 15)% increased Critical Hit Chance for Spells
+    - Emerald Suffix: (6 — 16)% increased Critical Hit Chance for Attacks
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-concentrated-liquid-fear"
+  title: "Concentrated Liquid Fear (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 22% Delirious; Rare Monsters have a 25% Surpassing chance to have an additional Modifier.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: (10 — 20)% increased Warcry Speed
+    - Sapphire Suffix: (10 — 20)% increased Critical Spell Damage Bonus
+    - Emerald Suffix: (10 — 20)% increased Critical Damage Bonus for Attack Damage
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-concentrated-liquid-suffering"
+  title: "Concentrated Liquid Suffering (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 25% Delirious; Unique Monsters in your Maps have 1 additional Rare Modifiers.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: +(1 — 2) to Maximum Rage
+    - Sapphire Prefix: (4 — 6)% increased Area of Effect
+    - Emerald Suffix: (1 — 2)% increased Movement Speed
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-concentrated-liquid-isolation"
+  title: "Concentrated Liquid Isolation (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 50% Delirious.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: +1% to Maximum Fire Resistance
+    - Sapphire Suffix: +1% to Maximum Cold Resistance
+    - Emerald Suffix: +1% to Maximum Lightning Resistance
+    - Diamond Suffix: +1% to Maximum Chaos Resistance
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-ancient-diluted-liquid-ire"
+  title: "Ancient Diluted Liquid Ire (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: Small Passive Skills in Radius also grant (2 — 3)% increased Armour
+    - Sapphire Prefix: Small Passive Skills in Radius also grant (2 — 3)% increased maximum Energy Shield
+    - Emerald Prefix: Small Passive Skills in Radius also grant (2 — 3)% increased Evasion Rating
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-diluted-liquid-guilt"
+  title: "Ancient Diluted Liquid Guilt (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: Small Passive Skills in Radius also grant (1 — 2)% increased Fire Damage
+    - Sapphire Prefix: Small Passive Skills in Radius also grant (1 — 2)% increased Cold Damage
+    - Emerald Prefix: Small Passive Skills in Radius also grant (1 — 2)% increased Lightning Damage
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-diluted-liquid-greed"
+  title: "Ancient Diluted Liquid Greed (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: Small Passive Skills in Radius also grant (1 — 2)% increased Global Physical Damage
+    - Sapphire Prefix: Small Passive Skills in Radius also grant (1 — 2)% increased Chaos Damage
+    - Emerald Prefix: Small Passive Skills in Radius also grant (1 — 2)% increased Elemental Damage
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-liquid-paranoia"
+  title: "Ancient Liquid Paranoia (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: Small Passive Skills in Radius also grant (1 — 2)% increased Attack Damage
+    - Sapphire Suffix: Notable Passive Skills in Radius also grant (1 — 2)% increased Cast Speed
+    - Emerald Suffix: Notable Passive Skills in Radius also grant (1 — 2)% increased Attack Speed
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-liquid-envy"
+  title: "Ancient Liquid Envy (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: Notable Passive Skills in Radius also grant (2 — 3)% of Skill Mana Costs Converted to Life Costs
+    - Sapphire Prefix: Small Passive Skills in Radius also grant (1 — 2)% increased Spell Damage
+    - Emerald Suffix: Notable Passive Skills in Radius also grant (1 — 3)% increased Cooldown Recovery Rate
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-liquid-disgust"
+  title: "Ancient Liquid Disgust (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: Notable Passive Skills in Radius also grant (3 — 5)% increased Life Regeneration rate
+    - Sapphire Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill
+    - Emerald Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-liquid-despair"
+  title: "Ancient Liquid Despair (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit
+    - Sapphire Suffix: Notable Passive Skills in Radius also grant (3 — 7)% increased Critical Hit Chance for Spells
+    - Emerald Suffix: Notable Passive Skills in Radius also grant (3 — 7)% increased Critical Hit Chance for Attacks
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-concentrated-liquid-fear"
+  title: "Ancient Concentrated Liquid Fear (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: Small Passive Skills in Radius also grant (2 — 3)% increased Warcry Speed
+    - Sapphire Suffix: Notable Passive Skills in Radius also grant (5 — 10)% increased Critical Spell Damage Bonus
+    - Emerald Suffix: Notable Passive Skills in Radius also grant (5 — 10)% increased Critical Damage Bonus for Attack Damage
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-concentrated-liquid-suffering"
+  title: "Ancient Concentrated Liquid Suffering (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: Notable Passive Skills in Radius also grant +1 to Maximum Rage
+    - Sapphire Prefix: Notable Passive Skills in Radius also grant (2 — 3)% increased Area of Effect
+    - Emerald Suffix: Notable Passive Skills in Radius also grant 1% increased Movement Speed
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-concentrated-liquid-isolation"
+  title: "Ancient Concentrated Liquid Isolation (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: Increases and Reductions to / Cold and Lightning Damage in Radius are transformed to apply to Fire Damage
+    - Sapphire Prefix: Increases and Reductions to / Fire and Lightning Damage in Radius are transformed to apply to Cold Damage
+    - Emerald Prefix: Increases and Reductions to / Cold and Fire Damage in Radius are transformed to apply to Lightning Damage
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-potent-liquid-melancholy"
+  title: "Potent Liquid Melancholy (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 50% Delirious.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree
+    - Sapphire Suffix: Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree
+    - Emerald Suffix: Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-potent-liquid-ferocity"
+  title: "Potent Liquid Ferocity (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 50% Delirious.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: (40 — 60)% increased Effect of Suffixes
+    - Ruby Suffix: (40 — 60)% increased Effect of Prefixes
+    - Sapphire Prefix: (40 — 60)% increased Effect of Suffixes
+    - Sapphire Suffix: (40 — 60)% increased Effect of Prefixes
+    - Emerald Prefix: (40 — 60)% increased Effect of Suffixes
+    - Emerald Suffix: (40 — 60)% increased Effect of Prefixes
+    - Diamond Prefix: (40 — 60)% increased Effect of Suffixes
+    - Diamond Suffix: (40 — 60)% increased Effect of Prefixes
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-potent-liquid-contempt"
+  title: "Potent Liquid Contempt (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Basic Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier".
+    Used in a Delirium area (as map item): Players in Area are 50% Delirious.
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: +1 Suffix Modifier allowed
+    - Ruby Suffix: +1 Prefix Modifier allowed
+    - Sapphire Prefix: +1 Suffix Modifier allowed
+    - Sapphire Suffix: +1 Prefix Modifier allowed
+    - Emerald Prefix: +1 Suffix Modifier allowed
+    - Emerald Suffix: +1 Prefix Modifier allowed
+    - Diamond Prefix: +1 Suffix Modifier allowed
+    - Diamond Suffix: +1 Prefix Modifier allowed
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - Also usable at The Withered Willow to Instil Amulets with a Notable Passive Skill.
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+    - '+1 Suffix/Prefix Modifier allowed' raises the jewel's affix cap. 1.0: the official 1.0.0 notes make these mods Fractured only for "Ancient Potent Liquid Contempt and Ancient Liquid Contempt"; plain Potent Liquid Contempt is not named (the unofficial copy had named it).
+  tags: ["liquid emotion", "delirium", "jewel", "crafted"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["ruby", "sapphire", "emerald", "diamond"]
+- id: "craft-currency-ancient-potent-liquid-melancholy"
+  title: "Ancient Potent Liquid Melancholy (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: Upgrades Radius to Very Large / local jewel effect base radius [500]
+    - Sapphire Prefix: Upgrades Radius to Very Large / local jewel effect base radius [500]
+    - Emerald Prefix: Upgrades Radius to Very Large / local jewel effect base radius [500]
+    - Diamond Prefix: Upgrades Radius to Very Large / local jewel effect base radius [500]
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-potent-liquid-ferocity"
+  title: "Ancient Potent Liquid Ferocity (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Suffix: Notable Passive Skills in Radius also grant +(5 — 7)% to Fire Resistance
+    - Sapphire Suffix: Notable Passive Skills in Radius also grant +(5 — 7)% to Cold Resistance
+    - Emerald Suffix: Notable Passive Skills in Radius also grant +(5 — 7)% to Lightning Resistance
+    - Diamond Suffix: Notable Passive Skills in Radius also grant +(4 — 5)% to Chaos Resistance
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-ancient-potent-liquid-contempt"
+  title: "Ancient Potent Liquid Contempt (Liquid Emotion)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://poe2db.tw/us/Diluted_Liquid_Ire", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+  summary: "Removes a random modifier from a Rare Time-Lost Jewel and adds a guaranteed Crafted modifier depending on the jewel type."
+  details: |
+    Exact effect: "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier".
+    Guaranteed crafted modifier by jewel type:
+    - Ruby Prefix: +1 Suffix Modifier allowed
+    - Ruby Suffix: +1 Prefix Modifier allowed
+    - Sapphire Prefix: +1 Suffix Modifier allowed
+    - Sapphire Suffix: +1 Prefix Modifier allowed
+    - Emerald Prefix: +1 Suffix Modifier allowed
+    - Emerald Suffix: +1 Prefix Modifier allowed
+    - Diamond Prefix: +1 Suffix Modifier allowed
+    - Diamond Suffix: +1 Prefix Modifier allowed
+    - The added modifier is a Crafted modifier (counts toward the 1 crafted modifier limit, likely).
+    - 3-to-1 reforge at the crafting bench upgrades to the next emotion.
+    - '+1 Suffix/Prefix Modifier allowed' raises the jewel's affix cap. 1.0 (official 1.0.0 notes): the +1 Prefix / +1 Suffix Modifier Allowed mods from Ancient Potent Liquid Contempt and Ancient Liquid Contempt "are now considered Fractured Modifiers".
+  tags: ["liquid emotion", "delirium", "jewel", "crafted", "time-lost"]
+  poe1_difference: "PoE1 Delirium oils anoint passives/amulets; PoE2 Liquid Emotions also craft jewel mods."
+  item_targets: ["time-lost jewel"]
+- id: "craft-currency-rogues-marker"
+  title: "Rogue's Marker"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Creates a portal to the Rogue Harbour from a Town or Hideout / Used as Currency for services in the Rogue Harbour"
+  details: "poe2db text: \"Creates a portal to the Rogue Harbour from a Town or Hideout / Used as Currency for services in the Rogue Harbour\". Not an item-modifying crafting currency."
+  tags: ["currency", "non-crafting"]
+- id: "craft-currency-gold"
+  title: "Gold"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Can be spent at Vendors."
+  details: "poe2db text: \"Can be spent at Vendors.\". Not an item-modifying crafting currency."
+  tags: ["currency", "non-crafting"]
+- id: "craft-currency-verisium"
+  title: "Verisium"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Runeforging material (Verisium Anvil)."
+  details: "poe2db text: \"Runeforging material (Verisium Anvil).\". Not an item-modifying crafting currency."
+  tags: ["currency", "non-crafting"]
+- id: "craft-currency-exceptional-verisium"
+  title: "Exceptional Verisium"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Higher-grade Runeforging material."
+  details: "poe2db text: \"Higher-grade Runeforging material.\". Not an item-modifying crafting currency."
+  tags: ["currency", "non-crafting"]
+- id: "craft-currency-liquid-verisium"
+  title: "Liquid Verisium"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Immediately start a Runic Remnant Encounter with a random Runic Inscription"
+  details: "poe2db text: \"Immediately start a Runic Remnant Encounter with a random Runic Inscription\". Not an item-modifying crafting currency."
+  tags: ["currency", "non-crafting"]
+- id: "craft-currency-cryptic-key"
+  title: "Cryptic Key"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "verified"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+  summary: "Opens an unopened Strongbox allowing it to be opened an additional time"
+  details: "poe2db text: \"Opens an unopened Strongbox allowing it to be opened an additional time\". Not an item-modifying crafting currency."
+  tags: ["currency", "non-crafting"]
+- id: "craft-currency-augments-runes-soul-cores"
+  title: "Augments: Runes, Soul Cores, Idols (general socketing rules)"
+  category: "crafting"
+  patch: "0.5"
+  confidence: "likely"
+  sources:
+    - {url: "https://poe2db.tw/us/Stackable_Currency", kind: "poe2db"}
+    - {url: "https://pathofexile2.wiki.fextralife.com/Patch_Notes_050", kind: "patchnotes"}
+    - url: "https://domistae.github.io/poe2-leveling/poe2_crafting_codex.html"
+      kind: "guide"
+    - {url: "https://poe2db.tw/us/Runes", kind: "poe2db"}
+  summary: "Runes, Soul Cores and other Augments are socketed into Augment Sockets (added by Artificer's Orb / Vaal outcome); the bonus depends on the item class. Orb of Extraction destroys the item and returns non Socket-Bound Augments."
+  details: |
+    - Augment sockets: Artificer's Orb "Adds an Augment Socket to a Martial Weapon, wand, staff or Armour"; Vaal Orb can add +1 socket ignoring the limit.
+    - Each Rune/Soul Core lists a bonus per slot (e.g. Body Rune: Armour -> max Life; 0.5.0 values +30/45/60).
+    - Some cores have a Limit (0.5.x: "The Soul Core of Jiquani now has a Limit of 1").
+    - 0.5.x: some Augments "can no longer be socketed into Augment Sockets on Corrupted or Sanctified items".
+    - 0.5.0: 60+ runes created by destroying a unique (Aldur's Legacy) and 15 meta-crafting runes from Remnants.
+    - Core Destabiliser modifies a Soul Core (chance to destroy).
+    - 1.0 (official 1.0.0 notes, pathofexile2.com post 683): Body Rune in Armour +30/60/75/90 life; Vision Runes no longer obtainable; 7 new Aldur's Legacy runes, which are now Socket-Bound and can't be socketed into the Unique they came from; new Soul Core of Vizoma; Soul Core of Quipolatl Limited to 1; hard cap on item quality 50% (was 40%). (The unofficial copy's "Odur's Legacy", "Illusion Rune" and "Vezoma" were translation artefacts.)
+  tags: ["rune", "soul core", "augment", "socket", "idol"]
+  poe1_difference: "PoE1 has gem sockets/links on gear; PoE2 gear sockets hold Augments, skill gems hold support sockets."
+  conflicts: "Socket limits per base not captured."
